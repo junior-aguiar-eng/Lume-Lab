@@ -19,9 +19,9 @@
   var VIEW_HELP = {
     simulator: 'No laboratório, altere uma variável por vez e observe o bloco “O que mudou”. Ative “Mostrar variáveis decisivas” para saber quais fatos realmente mudam o resultado.',
     timeline: 'Na linha do tempo, arraste os marcos ou use as setas do teclado. Mover “hoje” mostra o instante em que o prazo se consuma.',
-    tree: 'Na árvore, o caminho do cenário atual fica em destaque. Clique em uma pergunta para respondê-la ali mesmo.',
+    tree: 'Na árvore, o caminho do cenário atual fica em destaque. Selecione uma pergunta e teste uma resposta para ver o caminho mudar.',
     combiner: 'Na grade, cada célula é um cenário. Clique para adotá-lo: a faixa de resultados e o laboratório passam a usá-lo.',
-    comparison: 'Na matriz, a coluna do cenário atual é realçada. Marque “só o que diverge” para ir direto à diferença.',
+    comparison: 'Na matriz, a coluna do cenário atual é realçada. Marque “Mostrar só o que diverge” para ocultar as linhas iguais.',
     organogram: 'No organograma, os nós acionados pelo cenário atual aparecem realçados.',
     map: 'No mapa, passe o mouse ou foque um item para ver suas ligações. A cor do traço indica o tipo da relação.',
     recall: 'Na recordação ativa, responda antes de abrir o fundamento. Sorteie cenários para treinar.',

@@ -1,4 +1,4 @@
-# LUME Lab v0.2.31
+# LUME Lab v0.2.32
 
 Em Direito Penal, a calculadora de dosimetria fica em `#penal-dosimetria`. A lógica está em `js/domain/dosimetria.js` e a interface em `js/ui/dosimetria.js`. O cálculo é pedagógico e adota 30 dias por mês. As extensões dose-*.js tratam do histórico, das fases, do regime e da prescrição por crime. A linha do tempo pressupõe consumação como termo inicial, causas suspensivas previamente delimitadas e fatos desde 06/05/2010. A parte executória é restrita ao recorte indicado na tela. Não abrange a liquidação da execução nem leis especiais.
 
@@ -12,6 +12,10 @@ Projeto independente de estudo jurídico interativo. Catorze laboratórios em ci
 - **Inventário e partilha** trata dos procedimentos e dos ritos. A árvore da via extrajudicial e o quadro de ritos compartilham os fatos editados. O instituto tem acesso à partilha com valores.
 
 A aba **Prazos** fica na central **Calculadoras de sucessões** (`#sucessoes-calculadoras`).
+
+## Regenerar os vínculos normativos
+
+Execute `python tools/gerar_textos.py --offline` para reconstruir os vínculos e a lei seca a partir do acervo versionado e das fontes manuais. A geração preserva as datas de consulta. Para cada entrada manual, registre em `conf` a data documentada da conferência no formato AAAA-MM-DD. Se faltar evidência, mantenha a ficha pendente. O gerador recusa entradas manuais sem data. Confira o diff de `js/data/textos.js` e rode `npm run verify`.
 
 ## Estrutura
 
@@ -37,7 +41,7 @@ tests/calculadoras_sucessao.py  partilha ampliada, legítima e prazos pela inter
 tests/testamentaria_ui.py   sublaboratório de Sucessão testamentária pela interface (Playwright)
 tests/sucessaogeral_ui.py   sublaboratório de Sucessão em geral pela interface (Playwright)
 tests/inventario_ui.py      sublaboratório de Inventário e partilha pela interface (Playwright)
-tools/gerar_textos.py      gerador editorial do texto literal (rede; fora do Lab)
+tools/gerar_textos.py      gerador editorial do texto literal (rede ou --offline)
 js/data/textos.js          texto literal e lei seca por instituto (gerado)
 docs/                      esta documentação
 ```

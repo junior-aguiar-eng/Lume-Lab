@@ -1,5 +1,12 @@
 # Registro de alterações
 
+## 0.2.32 — Etapa 0 em revisão
+
+- As fichas dos arts. 1.659 e 1.660 do Código Civil agora abrem o texto do acervo no Caso Maré. Os testes também protegem os vínculos dos arts. 1.842, 1.843 e 1.853.
+- O gerador preserva a data registrada para cada fonte manual. O modo offline reutiliza os textos do acervo. Nenhuma nova consulta é atribuída aos 178 dispositivos.
+- A comparação de Inventário distingue a prova prévia do ITCMD da obrigação tributária e explica quando o tabelião comunica o fisco. A síntese reflete os §§ 1º e 2º do art. 15 na cópia de 11/12/2026. A consulta ao [CNJ](https://atos.cnj.jus.br/atos/detalhar/179) retornou HTTP 403. Vigência e revisão humana pendentes.
+- As dicas da árvore e da matriz explicam o efeito de cada ação. A verificação inclui teclado, tela de 375 px e HTML offline.
+
 ## 0.2.31 — Incorporação seletiva do artefato 0.2.18–0.2.21
 
 Entradas da linha paralela do artefato que ainda não estavam no repositório. A estrutura de módulos por área, a dosimetria, o caso integrado, a calculadora de colaterais e as árvores guiadas foram preservados.

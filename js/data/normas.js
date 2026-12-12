@@ -579,7 +579,9 @@
     }
     cnj('cnj-res35-12a', 'Resolução CNJ 35/2007, art. 12-A (Res. 571/2024)', 'Admite inventário por escritura com interessado menor ou incapaz se o quinhão ou a meação dele forem pagos em parte ideal de cada bem, sem ato de disposição sobre esses bens, e se o Ministério Público se manifestar a favor, condição de eficácia; impugnação leva ao juízo.');
     cnj('cnj-res35-12b', 'Resolução CNJ 35/2007, art. 12-B (Res. 571/2024)', 'Admite inventário por escritura com testamento se todos estiverem assistidos por advogado, houver autorização expressa do juízo sucessório na ação de abertura e cumprimento, por sentença transitada, e todos forem capazes e concordes, observado o art. 12-A se houver incapaz; vedada se o testamento reconhecer filho ou contiver declaração irrevogável.');
-    cnj('cnj-res35-15', 'Resolução CNJ 35/2007, art. 15 (Res. 695/2026)', 'A escritura de inventário e partilha não depende da prova do prévio recolhimento do ITCMD; as partes declaram ciência da obrigação tributária, e o tabelião comunica o fisco em cinco dias se o imposto não foi recolhido.');
+    n('cnj-res35-15', 'Resolução CNJ 35/2007, art. 15 (Res. 695/2026)', 'lei', 'A escritura dispensa a prova de recolhimento prévio do ITCMD. Isso não dispensa o imposto devido. As partes declaram ciência das obrigações tributárias. Já recolhido o imposto, não se aplica a comunicação do § 2º. Sem recolhimento prévio, o tabelião comunica a lavratura ao fisco em cinco dias ou conforme a legislação tributária.');
+    N['cnj-res35-15'].pend = 'A síntese segue a cópia do acervo de 11/12/2026. Falta reconferir a redação vigente no portal do CNJ e registrar a revisão jurídica.';
+    N['cnj-res35-15'].url = 'https://atos.cnj.jus.br/atos/detalhar/179';
     function stj(id, ref, sint, orgao, reg, pub) {
       n(id, ref, 'juris', sint, 'conferida'); N[id].conf = D17; N[id].url = IT + reg + '&dt_publicacao=' + pub;
       N[id].fonte = 'STJ, Portal de Dados Abertos, espelho do acórdão (' + orgao + '), registro ' + reg.slice(0, 4) + '/' + reg.slice(4, 11) + '-' + reg.slice(11) + ', publicação ' + pub;

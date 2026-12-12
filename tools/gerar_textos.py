@@ -3,6 +3,7 @@
 
 Ferramenta editorial: roda fora do navegador e não é dependência do Lab.
   python3 tools/gerar_textos.py [pasta_cache]
+  python3 tools/gerar_textos.py --offline  # reutiliza textos e datas já registrados no acervo
 Fontes:
   - normas.leg.br (JSON-LD por dispositivo, versões datadas, licença CC BY 4.0): CC, CF, CPC.
   - API de Dados Abertos do Senado: nome da lei alteradora de cada versão (datAssinatura = data da versão).
@@ -14,7 +15,6 @@ from datetime import date
 
 HOJE = date.today().isoformat()
 CACHE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '.cache')
-os.makedirs(CACHE, exist_ok=True)
 UA = {'User-Agent': 'LUME-Lab-gerador/0.1 (ferramenta editorial)', 'Accept': 'application/json'}
 
 DIPLOMAS = {
@@ -57,17 +57,17 @@ TEXTO_MANUAL = {
     'l9278:7': {'dip': 'Lei 9.278/1996', 'rot': 'Art. 7º', 'urn': 'urn:lex:br:federal:lei:1996-05-10;9278!art7',
                 'partes': [{'id': 'cpt', 'rot': '', 'txt': 'Dissolvida a união estável por rescisão, a assistência material prevista nesta Lei será prestada por um dos conviventes ao que dela necessitar, a título de alimentos.'},
                            {'id': 'par1u', 'rot': 'Parágrafo único.', 'txt': 'Dissolvida a união estável por morte de um dos conviventes, o sobrevivente terá direito real de habitação, enquanto viver ou não constituir nova união ou casamento, relativamente ao imóvel destinado à residência da família.'}],
-                'fonte': 'Planalto, texto da Lei 9.278/1996 (o normas.leg.br não tem o texto estruturado desta lei); sem anotação de revogação no art. 7º', 'url': 'https://www.planalto.gov.br/ccivil_03/leis/l9278.htm'},
+                'fonte': 'Planalto, texto da Lei 9.278/1996 (o normas.leg.br não tem o texto estruturado desta lei); sem anotação de revogação no art. 7º', 'url': 'https://www.planalto.gov.br/ccivil_03/leis/l9278.htm', 'conf': '2026-12-11'},
     'tese:809': {'dip': 'STF', 'rot': 'Tema 809 da repercussão geral (RE 878.694)', 'urn': None,
                  'partes': [{'id': 'tese', 'rot': 'Tese:', 'txt': 'No sistema constitucional vigente, é inconstitucional a distinção de regimes sucessórios entre cônjuges e companheiros, devendo ser aplicado, em ambos os casos, o regime estabelecido no art. 1.829 do CC/2002.'}],
                  'fonte': 'STF, acórdão dos ED no RE 878.694/MG (Plenário, 19 a 25/10/2018), que transcreve a tese; autenticação pelo código B462-A810-8BD9-145B', 'url': 'http://www.stf.jus.br/portal/autenticacao/autenticarDocumento.asp',
-                 'nota': 'A mesma tese foi fixada, no mesmo julgamento, para a união estável homoafetiva (Tema 498, RE 646.721).'},
+                 'nota': 'A mesma tese foi fixada, no mesmo julgamento, para a união estável homoafetiva (Tema 498, RE 646.721).', 'conf': '2026-12-11'},
     'tese:1236': {'dip': 'STF', 'rot': 'Tema 1.236 da repercussão geral (ARE 1.309.642)', 'urn': None,
                   'partes': [{'id': 'tese', 'rot': 'Tese:', 'txt': 'Nos casamentos e uniões estáveis envolvendo pessoa maior de 70 anos, o regime de separação de bens previsto no art. 1.641, II, do Código Civil, pode ser afastado por expressa manifestação de vontade das partes, mediante escritura pública.'}],
-                  'fonte': 'STF, extrato de ata do ARE 1.309.642 de 1º/2/2024 (Plenário, unanimidade); autenticação pelo código 53E6-CDB9-8E68-B257', 'url': 'http://www.stf.jus.br/portal/autenticacao/autenticarDocumento.asp'},
-    'res35:12-A': {'dip': 'Resolução CNJ 35/2007', 'sigla': 'Res. CNJ 35/2007', 'rot': 'Art. 12-A', 'urn': None, 'partes': [{'id': 'cpt', 'rot': '', 'txt': 'O inventário poderá ser realizado por escritura pública, ainda que inclua interessado menor ou incapaz, desde que o pagamento do seu quinhão hereditário ou de sua meação ocorra em parte ideal em cada um dos bens inventariados e haja manifestação favorável do Ministério Público.'}, {'id': 'par1', 'rot': '§ 1º', 'txt': 'Na hipótese do caput deste artigo é vedada a prática de atos de disposição relativos aos bens ou direitos do interessado menor ou incapaz.'}, {'id': 'par2', 'rot': '§ 2º', 'txt': 'Havendo nascituro do autor da herança, para a lavratura nos termos do caput, aguardar-se-á o registro de seu nascimento com a indicação da parentalidade, ou a comprovação de não ter nascido com vida.'}, {'id': 'par3', 'rot': '§ 3º', 'txt': 'A eficácia da escritura pública do inventário com interessado menor ou incapaz dependerá da manifestação favorável do Ministério Público, devendo o tabelião de notas encaminhar o expediente ao respectivo representante.'}, {'id': 'par4', 'rot': '§ 4º', 'txt': 'Em caso de impugnação pelo Ministério Público ou terceiro interessado, o procedimento deverá ser submetido à apreciação do juízo competente.'}], 'fonte': 'CNJ, texto compilado da Resolução 35/2007 em atos.cnj.jus.br (consultado em 11/12/2026)', 'url': 'https://atos.cnj.jus.br/atos/detalhar/179', 'nota': 'Incluído pela Resolução CNJ 571, de 26/8/2024.'},
-    'res35:12-B': {'dip': 'Resolução CNJ 35/2007', 'sigla': 'Res. CNJ 35/2007', 'rot': 'Art. 12-B', 'urn': None, 'partes': [{'id': 'cpt', 'rot': '', 'txt': 'É autorizado o inventário e a partilha consensuais promovidos extrajudicialmente por escritura pública, ainda que o autor da herança tenha deixando testamento, desde que obedecidos os seguintes requisitos:'}, {'id': 'cpt_inc1', 'rot': 'I –', 'txt': 'os interessados estejam todos representados por advogado devidamente habilitado;'}, {'id': 'cpt_inc2', 'rot': 'II –', 'txt': 'exista expressa autorização do juízo sucessório competente em ação de abertura e cumprimento de testamento válido e eficaz, em sentença transitada em julgado;'}, {'id': 'cpt_inc3', 'rot': 'III –', 'txt': 'todos os interessados sejam capazes e concordes;'}, {'id': 'cpt_inc4', 'rot': 'IV –', 'txt': 'no caso de haver interessados menores ou incapazes, sejam também observadas as exigências do art. 12-A desta Resolução;'}, {'id': 'cpt_inc5', 'rot': 'V –', 'txt': 'nos casos de testamento invalidado, revogado, rompido ou caduco, a invalidade ou ineficácia tenha sido reconhecida por sentença judicial transitada em julgado na ação de abertura e cumprimento de testamento.'}, {'id': 'par1', 'rot': '§ 1º', 'txt': 'Formulado o pedido de escritura pública de inventário e partilha nas hipóteses deste artigo, deve ser apresentada, junto com o pedido, a certidão do testamento e, constatada a existência de disposição reconhecendo filho ou qualquer outra declaração irrevogável, a lavratura de escritura pública de inventário e partilha ficará vedada e o inventário deverá ser feito obrigatoriamente pela via judicial.'}, {'id': 'par2', 'rot': '§ 2º', 'txt': 'Sempre que o tabelião tiver dúvidas quanto ao cabimento da escritura de inventário e partilha consensual, deverá suscitá-la ao juízo competente em matéria de registros públicos.'}], 'fonte': 'CNJ, texto compilado da Resolução 35/2007 em atos.cnj.jus.br (consultado em 11/12/2026)', 'url': 'https://atos.cnj.jus.br/atos/detalhar/179', 'nota': 'Incluído pela Resolução CNJ 571, de 26/8/2024. O caput diz "deixando" no texto oficial.'},
-    'res35:15': {'dip': 'Resolução CNJ 35/2007', 'sigla': 'Res. CNJ 35/2007', 'rot': 'Art. 15', 'urn': None, 'partes': [{'id': 'cpt', 'rot': '', 'txt': 'A lavratura das escrituras públicas de inventário e partilha não se condiciona à comprovação do prévio recolhimento do Imposto sobre Transmissão Causa Mortis e Doação (ITCMD).'}, {'id': 'par1', 'rot': '§ 1º', 'txt': 'O tabelião consignará na escritura a declaração das partes, devidamente orientadas pelo(s) seu(s) advogado(s) assistente(s), quanto à ciência da obrigação tributária principal e acessória, e sobre a apuração e recolhimento do ITCMD conforme a legislação estadual ou distrital aplicável, mencionando eventuais isenções ou não incidências.'}, {'id': 'par2', 'rot': '§ 2º', 'txt': 'Não sendo previamente recolhido o ITCMD, deverá o tabelião informar a lavratura da escritura pública de inventário e partilha ao fisco, no prazo de 5 dias, ou conforme dispuser a legislação tributária.'}], 'fonte': 'CNJ, texto compilado da Resolução 35/2007 em atos.cnj.jus.br (consultado em 11/12/2026)', 'url': 'https://atos.cnj.jus.br/atos/detalhar/179', 'nota': 'Redação dada pela Resolução CNJ 695, de 26/8/2026; a redação anterior exigia o recolhimento dos tributos antes da escritura.'},
+                  'fonte': 'STF, extrato de ata do ARE 1.309.642 de 1º/2/2024 (Plenário, unanimidade); autenticação pelo código 53E6-CDB9-8E68-B257', 'url': 'http://www.stf.jus.br/portal/autenticacao/autenticarDocumento.asp', 'conf': '2026-12-11'},
+    'res35:12-A': {'dip': 'Resolução CNJ 35/2007', 'sigla': 'Res. CNJ 35/2007', 'rot': 'Art. 12-A', 'urn': None, 'partes': [{'id': 'cpt', 'rot': '', 'txt': 'O inventário poderá ser realizado por escritura pública, ainda que inclua interessado menor ou incapaz, desde que o pagamento do seu quinhão hereditário ou de sua meação ocorra em parte ideal em cada um dos bens inventariados e haja manifestação favorável do Ministério Público.'}, {'id': 'par1', 'rot': '§ 1º', 'txt': 'Na hipótese do caput deste artigo é vedada a prática de atos de disposição relativos aos bens ou direitos do interessado menor ou incapaz.'}, {'id': 'par2', 'rot': '§ 2º', 'txt': 'Havendo nascituro do autor da herança, para a lavratura nos termos do caput, aguardar-se-á o registro de seu nascimento com a indicação da parentalidade, ou a comprovação de não ter nascido com vida.'}, {'id': 'par3', 'rot': '§ 3º', 'txt': 'A eficácia da escritura pública do inventário com interessado menor ou incapaz dependerá da manifestação favorável do Ministério Público, devendo o tabelião de notas encaminhar o expediente ao respectivo representante.'}, {'id': 'par4', 'rot': '§ 4º', 'txt': 'Em caso de impugnação pelo Ministério Público ou terceiro interessado, o procedimento deverá ser submetido à apreciação do juízo competente.'}], 'fonte': 'CNJ, texto compilado da Resolução 35/2007 em atos.cnj.jus.br (consultado em 11/12/2026)', 'url': 'https://atos.cnj.jus.br/atos/detalhar/179', 'nota': 'Incluído pela Resolução CNJ 571, de 26/8/2024.', 'conf': '2026-12-11'},
+    'res35:12-B': {'dip': 'Resolução CNJ 35/2007', 'sigla': 'Res. CNJ 35/2007', 'rot': 'Art. 12-B', 'urn': None, 'partes': [{'id': 'cpt', 'rot': '', 'txt': 'É autorizado o inventário e a partilha consensuais promovidos extrajudicialmente por escritura pública, ainda que o autor da herança tenha deixando testamento, desde que obedecidos os seguintes requisitos:'}, {'id': 'cpt_inc1', 'rot': 'I –', 'txt': 'os interessados estejam todos representados por advogado devidamente habilitado;'}, {'id': 'cpt_inc2', 'rot': 'II –', 'txt': 'exista expressa autorização do juízo sucessório competente em ação de abertura e cumprimento de testamento válido e eficaz, em sentença transitada em julgado;'}, {'id': 'cpt_inc3', 'rot': 'III –', 'txt': 'todos os interessados sejam capazes e concordes;'}, {'id': 'cpt_inc4', 'rot': 'IV –', 'txt': 'no caso de haver interessados menores ou incapazes, sejam também observadas as exigências do art. 12-A desta Resolução;'}, {'id': 'cpt_inc5', 'rot': 'V –', 'txt': 'nos casos de testamento invalidado, revogado, rompido ou caduco, a invalidade ou ineficácia tenha sido reconhecida por sentença judicial transitada em julgado na ação de abertura e cumprimento de testamento.'}, {'id': 'par1', 'rot': '§ 1º', 'txt': 'Formulado o pedido de escritura pública de inventário e partilha nas hipóteses deste artigo, deve ser apresentada, junto com o pedido, a certidão do testamento e, constatada a existência de disposição reconhecendo filho ou qualquer outra declaração irrevogável, a lavratura de escritura pública de inventário e partilha ficará vedada e o inventário deverá ser feito obrigatoriamente pela via judicial.'}, {'id': 'par2', 'rot': '§ 2º', 'txt': 'Sempre que o tabelião tiver dúvidas quanto ao cabimento da escritura de inventário e partilha consensual, deverá suscitá-la ao juízo competente em matéria de registros públicos.'}], 'fonte': 'CNJ, texto compilado da Resolução 35/2007 em atos.cnj.jus.br (consultado em 11/12/2026)', 'url': 'https://atos.cnj.jus.br/atos/detalhar/179', 'nota': 'Incluído pela Resolução CNJ 571, de 26/8/2024. O caput diz "deixando" no texto oficial.', 'conf': '2026-12-11'},
+    'res35:15': {'dip': 'Resolução CNJ 35/2007', 'sigla': 'Res. CNJ 35/2007', 'rot': 'Art. 15', 'urn': None, 'partes': [{'id': 'cpt', 'rot': '', 'txt': 'A lavratura das escrituras públicas de inventário e partilha não se condiciona à comprovação do prévio recolhimento do Imposto sobre Transmissão Causa Mortis e Doação (ITCMD).'}, {'id': 'par1', 'rot': '§ 1º', 'txt': 'O tabelião consignará na escritura a declaração das partes, devidamente orientadas pelo(s) seu(s) advogado(s) assistente(s), quanto à ciência da obrigação tributária principal e acessória, e sobre a apuração e recolhimento do ITCMD conforme a legislação estadual ou distrital aplicável, mencionando eventuais isenções ou não incidências.'}, {'id': 'par2', 'rot': '§ 2º', 'txt': 'Não sendo previamente recolhido o ITCMD, deverá o tabelião informar a lavratura da escritura pública de inventário e partilha ao fisco, no prazo de 5 dias, ou conforme dispuser a legislação tributária.'}], 'fonte': 'CNJ, texto compilado da Resolução 35/2007 em atos.cnj.jus.br (consultado em 11/12/2026)', 'url': 'https://atos.cnj.jus.br/atos/detalhar/179', 'nota': 'Redação dada pela Resolução CNJ 695, de 26/8/2026; a redação anterior exigia o recolhimento dos tributos antes da escritura.', 'conf': '2026-12-11'},
 }
 NOTAS = {'cc:1790': 'Nota do laboratório: dispositivo declarado inconstitucional pelo STF (Temas 809 e 498). Aplica-se ao companheiro o regime do art. 1.829. O texto permanece publicado e é exibido para estudo.'}
 
@@ -85,7 +85,7 @@ NORMA_TEXTO = {'cc1815a': ['cc:1815-A'], 'cc1800': ['cc:1800'],
                'cnj-res35-12a': ['res35:12-A'], 'cnj-res35-12b': ['res35:12-B'], 'cnj-res35-15': ['res35:15'],
                'cf5-xxx': ['cf:5-xxx'], 'cf226-3': ['cf:226-3'], 'cc1641': ['cc:1641'], 'cc1822': ['cc:1822'], 'cpc610': ['cpc:610'], 'l9278-7': ['l9278:7'],
                'cc1845': ['cc:1845'], 'cc1846': ['cc:1846'], 'stf-t809': ['tese:809'], 'stf-t498': ['tese:809'], 'stf-t1236': ['tese:1236']}
-for a in [1829, 1830, 1831, 1832, 1833, 1835, 1836, 1837, 1838, 1839, 1840, 1841, 1842, 1843, 1844, 1851, 1852, 1853, 1855]:  # só as que existem na base
+for a in [1659, 1660, 1829, 1830, 1831, 1832, 1833, 1835, 1836, 1837, 1838, 1839, 1840, 1841, 1842, 1843, 1844, 1851, 1852, 1853, 1855]:  # só as que existem na base
     NORMA_TEXTO['cc%d' % a] = ['cc:%d' % a]
 
 LEI_SECA = {'civil.inventario': {
@@ -284,7 +284,8 @@ def resume_notas(notas):
     return 'Redação vigente, segundo a compilação: ' + '; '.join(itens) + '.'
 
 
-def main():
+def baixar():
+    os.makedirs(CACHE, exist_ok=True)
     idx, alt, textos = {}, {}, {}
     for dip, cfg in DIPLOMAS.items():
         d = get('https://normas.leg.br/api/public/normas?urn=%s&tipo_documento=maior-detalhe' % urllib.parse.quote(cfg['urn'], safe=':;'), 'normas_%s.json' % dip)
@@ -319,18 +320,37 @@ def main():
                          'fonte': 'normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em %s' % '/'.join(reversed(HOJE.split('-'))),
                          'url': 'https://normas.leg.br/?urn=' + urn, 'conf': HOJE}
         if notas: textos[chave]['nota'] = resume_notas(notas)
+    return textos
+
+
+def gerar(textos, data_geracao):
     for chave, t in TEXTO_MANUAL.items():
-        textos[chave] = dict(t, conf=HOJE)
+        if not t.get('conf'):
+            raise ValueError('Conferência manual pendente para ' + chave)
+        date.fromisoformat(t['conf'])
+        textos[chave] = t
     for nid, ks in NORMA_TEXTO.items():
         for k in ks:
             if k not in textos: raise SystemExit('NORMA_TEXTO aponta para dispositivo sem texto: %s -> %s' % (nid, k))
-    out = os.path.join(os.path.dirname(__file__), '..', 'js', 'data', 'textos.js')
     js = ('/* Gerado por tools/gerar_textos.py em %s. Não editar à mão: rode o gerador.\n'
           '   Texto literal das normas (fonte oficial, versão vigente e histórico) e lei seca por instituto. */\n'
           '(function (G) {\n  var L = G.LUME = G.LUME || {};\n'
           '  L.textos = %s;\n  L.normaTexto = %s;\n  L.leiSeca = %s;\n})(typeof window !== \'undefined\' ? window : globalThis);\n') % (
-        HOJE, json.dumps(textos, ensure_ascii=False, indent=1), json.dumps(NORMA_TEXTO, ensure_ascii=False), json.dumps(LEI_SECA, ensure_ascii=False, indent=1))
-    open(out, 'w').write(js)
+        data_geracao, json.dumps(textos, ensure_ascii=False, indent=1), json.dumps(NORMA_TEXTO, ensure_ascii=False), json.dumps(LEI_SECA, ensure_ascii=False, indent=1))
+    return js
+
+
+def main():
+    out = os.path.join(os.path.dirname(__file__), '..', 'js', 'data', 'textos.js')
+    if sys.argv[1:] == ['--offline']:
+        with open(out, encoding='utf-8') as arquivo:
+            dados = arquivo.read().split('  L.textos = ', 1)[1]
+        textos, _ = json.JSONDecoder().raw_decode(dados)
+    else:
+        textos = baixar()
+    js = gerar(textos, HOJE)
+    with open(out, 'w', encoding='utf-8') as arquivo:
+        arquivo.write(js)
     n = sum(len(t['partes']) for t in textos.values()); h = [k for k, t in textos.items() if any('hist' in p for p in t['partes'])]
     print('textos: %d dispositivos, %d partes; com histórico de redação: %s' % (len(textos), n, ', '.join(h) or 'nenhum'))
 
