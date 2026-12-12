@@ -135,7 +135,7 @@
   n('cpc1023', 'CPC, art. 1.023', 'lei', 'Embargos de declaração: prazo de cinco dias.');
   n('cpc1026', 'CPC, art. 1.026', 'lei', 'Embargos de declaração não têm efeito suspensivo e interrompem o prazo para outros recursos.');
   n('cpc1029', 'CPC, art. 1.029, §5º', 'lei', 'Pedido de efeito suspensivo a recurso extraordinário ou especial: antes do juízo de admissibilidade, ao presidente ou vice-presidente do tribunal recorrido; depois, ao tribunal superior ou ao relator, conforme o momento. Não há efeito suspensivo automático.');
-  n('cpc1070', 'CPC, art. 1.070', 'lei', 'É de 15 dias o prazo para qualquer agravo, previsto em lei ou em regimento interno de tribunal.');
+  n('cpc1070', 'CPC, art. 1.070', 'lei', 'O prazo de 15 dias aplica-se ao agravo previsto em lei ou em regimento interno contra decisão de relator ou outra decisão unipessoal proferida em tribunal.');
   n('stj-t988', 'STJ, Tema 988 (REsp 1.696.396/MT e 1.704.520/MT)', 'tema', 'O rol do art. 1.015 é de taxatividade mitigada: cabe agravo de instrumento quando a urgência decorrer da inutilidade do julgamento da questão na apelação.', 'conferida', 'Corte Especial, 5/12/2018.');
 
   /* ---- Direito Penal ---- */
@@ -233,6 +233,9 @@
   conf('l15160', ['lei15160']);
   conf('stj', ['stj-sum195', 'stj-sum220', 'stj-sum243', 'stj-sum415', 'stj-sum438', 'stj-sum659']);
   conf('stf', ['stf-sum497', 'stf-sum723', 'sv10']);
+  N.cpc1070.conf = '2026-12-12';
+  N.cpc1070.fonte = 'Câmara dos Deputados — Código de Processo Civil atualizado';
+  N.cpc1070.url = 'https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html';
   /* conferidas na v0.1.0 em fontes públicas; mantidas, com a origem registrada */
   ['stf-t809', 'stf-t498', 'stf-t1236', 'stf-hc176473', 'stf-adi6581', 'stj-resp1368123', 'stj-resp1472945', 'stj-resp992749', 'stj-resp1617650', 'stj-eresp1281594', 'stj-resp1760966', 'stj-resp1797365', 'stj-t988', 'stj-sum676', 'stj-sum635', 'cjf-enun527'].forEach(function (id) { var x = N[id]; x.conf = x.conf || DIA; x.fonte = x.fonte || 'Conferência v0.1.0 em portais dos tribunais e notícias institucionais'; });
   pend('cf226-3', 'Não conferido nesta rodada: dispositivo não determina cálculo; aguarda conferência no texto compilado da CF.');
