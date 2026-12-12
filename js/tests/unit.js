@@ -632,15 +632,18 @@
       eq([b.env.viaTxt, b.divs], ['Escritura', []]);
     });
     t('Contraste', 'leitura desconhecida é erro de configuração', function () { throws(function () { L.engine.run(divMod(), {}, { leitura: 'seca' }); }, 'config'); });
-    t('Contraste', 'sem divergências, as duas leituras coincidem em todos os módulos', function () {
+    t('Contraste', 'sem divergência disparada, as duas leituras coincidem em todos os módulos', function () {
+      var disparos = 0;
       L.registry.order.forEach(function (id) {
-        var m = L.registry.get(id);
-        eq(!!(m.divergencias && m.divergencias.length), false, id + ' declara divergências: troque este teste pelos casos tests[].lei');
+        var m = L.registry.get(id), tem = !!(m.divergencias && m.divergencias.length);
         L.enumerate(m, 25).states.forEach(function (st) {
           var a = L.engine.run(m, st), b = L.engine.run(m, st, { leitura: 'lei' });
-          eq(JSON.stringify([b.env, b.msgs, b.results.map(function (r) { return [r.value, r.hidden]; }), b.divs]), JSON.stringify([a.env, a.msgs, a.results.map(function (r) { return [r.value, r.hidden]; }), []]), id);
+          if (!tem) eq(b.divs, [], id + ' sem divergências declaradas');
+          if (b.divs.length) { disparos++; return; }
+          eq(JSON.stringify([b.env, b.msgs, b.results.map(function (r) { return [r.value, r.hidden]; })]), JSON.stringify([a.env, a.msgs, a.results.map(function (r) { return [r.value, r.hidden]; })]), id);
         });
       });
+      eq(disparos > 0, true, 'a amostra precisa disparar alguma divergência do piloto');
     });
     t('Contraste', 'store calcula as duas leituras só com divergências', function () {
       var st = L.createStore(divMod(), { persist: false });
@@ -696,7 +699,8 @@
       eq(L.mutantesDoModulo(M).some(function (x) { return /via\.lei\.ok/.test(x.desc); }), true, 'mutações da expressão literal');
     });
     t('Contraste', 'índice global de divergências', function () {
-      eq(Object.keys(L.divergencias), [], 'nenhum módulo registrado declara divergência ainda');
+      eq(Object.keys(L.divergencias).sort().map(function (k) { return k + '@' + L.divergencias[k].modulo; }),
+        ['inv-incapaz-escritura@civil.inventario', 'inv-testamento-escritura@civil.inventario', 'suc-companheiro-1790@civil.sucessoes', 'suc-maior70-1641@civil.sucessoes'], 'divergências do piloto (C4)');
       var idx = L.indexarDivergencias(divMod(), {});
       eq([idx['fx-escritura'].modulo, idx['fx-escritura'].situacao], ['teste.contraste', 'ampliacao']);
       throws(function () { L.indexarDivergencias(divMod(), idx); }, undefined, /Divergência duplicada/);
