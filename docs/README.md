@@ -1,8 +1,22 @@
-# LUME Lab v0.2.37
+# LUME Lab v0.2.38
 
 Em Direito Penal, a calculadora de dosimetria fica em `#penal-dosimetria`. A lógica está em `js/domain/dosimetria.js` e a interface em `js/ui/dosimetria.js`. O cálculo é pedagógico e adota 30 dias por mês. As extensões dose-*.js tratam do histórico, das fases, do regime e da prescrição por crime. A linha do tempo pressupõe consumação como termo inicial, causas suspensivas previamente delimitadas e fatos desde 06/05/2010. A parte executória é restrita ao recorte indicado na tela. Não abrange a liquidação da execução nem leis especiais.
 
 Projeto independente de estudo jurídico interativo. Catorze laboratórios em cinco áreas (Sucessões reúne quatro sublaboratórios e as calculadoras), motor de regras declarativo, base normativa com status de conferência e quatro camadas de teste.
+
+## Exclusão de testes e simulações
+
+Toda atividade que guarda uma simulação, resposta ou tentativa deve permitir ao estudante excluí-la no próprio contexto. Identifique o alvo, explique o alcance e mantenha **Cancelar** e **Confirmar exclusão** lado a lado. O foco inicial fica em Cancelar. Esc fecha o diálogo. Depois de excluir, leve o foco a uma ação disponível. Reutilize `UI.excluir` de `js/ui/core.js`.
+
+| Contexto | O que se pode excluir | O que permanece |
+|---|---|---|
+| Comparar cenários A e B | Uma cópia por vez | A outra cópia e as variáveis atuais |
+| Dosimetria | Cenário A, simulação atual ou prazos de um crime, inclusive pausados | A exclusão de A preserva a ficha atual. A exclusão da simulação atual preserva A. A exclusão dos prazos preserva as penas e os demais crimes |
+| Caso Maré | Tentativa de uma variante ou tentativa do desafio, inclusive o parecer | Outras variantes e atividades independentes |
+| Recordação ativa | Histórico de uma questão, de um caso prático ou da recordação do laboratório | As previsões, as variáveis e os outros laboratórios |
+| Prever antes de ver o resultado | Histórico de previsões do laboratório | A recordação e os cenários |
+
+O navegador armazena contadores agregados de acertos e respostas por identificador. Não há registro individual das tentativas antigas. A exclusão de uma questão abrange seu histórico acumulado. A comparação A/B e as tentativas da Maré duram só na aba. Use métodos do armazenamento do laboratório e mantenha as demais chaves intactas. Teste o cancelamento, a confirmação, o retorno por teclado e, para dados persistentes, a recarga. Os testes automatizados do projeto e o conteúdo dos exemplos continuam disponíveis.
 
 ## Comparar penas e prazos
 

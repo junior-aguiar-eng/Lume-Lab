@@ -35,6 +35,10 @@ git push -u origin HEAD
 
 No segundo ambiente, faça `git fetch origin`, `git switch feat/nome-da-melhoria` e `git pull --ff-only`. Se houver divergência, compare os commits e preserve ambas as versões antes de resolver conflitos. Evite edições simultâneas na mesma branch. Arquivos sem commit e dados do navegador ficam no dispositivo.
 
+## Exclusão de testes e simulações
+
+Ao criar uma atividade que guarda dados do estudante, inclua o caminho de exclusão na mesma entrega. Indique no PR o que é descartado, o que permanece e como testar o cancelamento e a exclusão por teclado. Siga o [guia de exclusão](docs/README.md#exclusão-de-testes-e-simulações).
+
 ## Critérios de aceite
 
 1. Descreva a seção e um exemplo que demonstre a mudança. Em correções, reproduza o defeito com um teste.

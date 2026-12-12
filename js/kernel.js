@@ -3,7 +3,7 @@
 (function (G) {
   'use strict';
   var L = G.LUME = G.LUME || {};
-  L.version = '0.2.37';
+  L.version = '0.2.38';
   L.calc = L.calc || {};
   L.calcMeta = L.calcMeta || {};
   L.normas = L.normas || {};
@@ -375,6 +375,10 @@
       clearSnap: function (slot) { snaps[slot] = null; emit(); },
       loadSnap: function (slot) { if (snaps[slot]) { state = U.clone(snaps[slot].state); compute(); emit(); } },
       subscribe: function (f) { subs.push(f); return function () { subs = subs.filter(function (g) { return g !== f; }); }; },
+      clearProgress: function (ids) {
+        ids.forEach(function (id) { delete progress[id]; });
+        emit();
+      },
       track: function (id, ok) { var p = progress[id] || (progress[id] = { ok: 0, n: 0 }); p.n++; if (ok) p.ok++; emit(); },
       run: function (st, o) { return L.engine.run(mod, st, o); },
       diff: function () {
