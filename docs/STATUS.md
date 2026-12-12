@@ -16,10 +16,12 @@ O [PR #41](https://github.com/junior-aguiar-eng/Lume-Lab/pull/41) integrou I-1 a
 
 **Habitação · v0.2.53** · O [PR de habitação](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fhabitacao-companheiro) depende do [PR #42](https://github.com/junior-aguiar-eng/Lume-Lab/pull/42). Teste de fundamento por vínculo e verificação completa no PR. Após integrar a base, confira o destino e o diff antes do próximo merge.
 
+**C5 · v0.2.54** · O [PR de Prescrição Civil](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afeat%2Fc5-prescricao-civil) depende do [PR #43](https://github.com/junior-aguiar-eng/Lume-Lab/pull/43). [PCIV-1](contraste/civil-prescricao.md) usa o mesmo caso nas duas leituras. A legenda identifica a leitura ampla afastada pelo STJ. Os testes incluem o ato posterior ao triênio, a linha do tempo, a lei seca e a exclusão com cancelamento. Resultados de `npm run verify` no PR.
+
 ## Próxima ação
 
-1. Implementar [PCIV-1](contraste/civil-prescricao.md) como `restricao`, com a legenda “leitura ampla do texto, afastada pelo STJ” e ressalva dos prazos específicos. Recursos e Tutelas formam o próximo par de levantamentos C0.
-2. Conferir fontes e enunciados das onze divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
+1. Revisar na ordem Sucessão legítima, Habitação e Prescrição Civil. Após cada integração, conferir o destino, as diferenças em relação à main e a CI do PR seguinte. Recursos e Tutelas formam o próximo par de levantamentos C0.
+2. Conferir fontes e enunciados das doze divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 
 ## O que já entrou
 
@@ -41,7 +43,7 @@ O [PR #41](https://github.com/junior-aguiar-eng/Lume-Lab/pull/41) integrou I-1 a
 
 ## Pendências e limites
 
-- A revisão humana da síntese do art. 15 da Resolução CNJ 35 continua pendente. Conferir prova de pagamento, comunicação ao fisco e ressalva de prazo tributário. No contraste, I-1, I-2, I-3, I-4, S-1, S-2, S-3, G-1, T-1, INV-1 e INV-2 seguem `pendente` até a revisão final das sínteses e fontes. As questões abertas estão nos [levantamentos](contraste/README.md).
+- A revisão humana da síntese do art. 15 da Resolução CNJ 35 continua pendente. Conferir prova de pagamento, comunicação ao fisco e ressalva de prazo tributário. No contraste, I-1, I-2, I-3, I-4, S-1, S-2, S-3, G-1, T-1, INV-1, INV-2 e PCIV-1 seguem `pendente` até a revisão final das sínteses e fontes. As questões abertas estão nos [levantamentos](contraste/README.md).
 - **Prazos sucessórios.** Continuam pendentes: a prorrogação do vencimento em fim de semana nos laboratórios sucessórios e na calculadora (CC, art. 132, § 1º); a intimação eletrônica em dia não útil em Recursos (Lei 11.419/2006, art. 5º, § 2º); a eventual incidência da Lei 14.010 sobre o prazo da rescisória; e os prazos de outros laboratórios para fatos anteriores a 2003.
 - Preserve a separação do LUME e o funcionamento offline. A publicação exige autorização própria. Consulte [decisões](DECISOES.md), [roteiro](ROADMAP.md) e [histórico](CHANGELOG.md).
 

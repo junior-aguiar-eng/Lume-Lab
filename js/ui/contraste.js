@@ -55,15 +55,14 @@
   function painel(alvo, divs, abertos) {
     divs = doResultado(divs, alvo.id);
     var lit = valor(alvo.lei, alvo.fmt, alvo.ocultoLei), apl = valor(alvo.aplicacao, alvo.fmt, alvo.ocultoAplicacao);
-    var leiTxt;
+    var leiTxt, dHip = divs.find(function (d) { return d.hipotese; });
     if (tem(divs, 'integracao')) {
-      var dHip = divs.find(function (d) { return d.hipotese; });
       leiTxt = [h('span', { text: 'A lei não resolve expressamente.' })];
       if (dHip && lit !== null) leiTxt.push(' ', h('span', { text: dHip.hipotese + ' · ' + lit }));
     }
     else if (lit === null) leiTxt = [h('span', { text: 'A letra do dispositivo não dá resposta neste cenário.' })];
     else if (tem(divs, 'inconstitucional')) leiTxt = [h('s', { text: lit }), h('span', { text: ' Não se aplica: o dispositivo foi declarado inconstitucional.' })];
-    else leiTxt = [h('span', { text: lit })];
+    else leiTxt = [h('span', { text: dHip ? dHip.hipotese + ' · ' + lit : lit })];
     var aplTxt = apl === null ? 'Sem resultado pela aplicação neste cenário.' : apl;
     if (tem(divs, 'controvertida')) aplTxt = 'Não há entendimento consolidado. Resultado adotado pelo laboratório: ' + aplTxt + '.';
     var d = h('details', { class: 'contraste', 'data-ct': alvo.id, open: !!(abertos && abertos[alvo.id]) },

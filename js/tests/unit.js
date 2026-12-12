@@ -859,6 +859,7 @@
         return String(L.dsl.ev(q.correct, r.env));
       }
       var casos = [
+        ['civil.prescricao', { pretensao: 'contratual' }, 'q-pciv-lei', '3', 'q-pciv', '10'],
         ['civil.invalidade', { defeito: 'fraude' }, 'q-efeito-lei', 'acervo', 'q-efeito', 'relativa'],
         ['civil.invalidade', { defeito: 'fraude', casoFraude: 'registro' }, 'q-marco-lei', 'celebracao', 'q-marco', 'registro'],
         ['civil.testamentaria', { forma: 'particular', testemunhas: 2 }, 'q-val-lei', 'nao', 'q-val', 'depende'],
@@ -883,9 +884,19 @@
       eq(bases('companheiro'), [['l9278-7']]);
       eq(bases('solteiro'), []);
     });
+    t('Contraste', 'PCIV-1 mantém o caso e recalcula os marcos nas duas leituras', function () {
+      var m = L.registry.get('civil.prescricao');
+      function simular(pretensao, leitura) {
+        return L.engine.run(m, { pretensao: pretensao, dataInicio: '2022-03-10', referencia: '2026-12-12' }, { leitura: leitura });
+      }
+      var a = simular('contratual', 'aplicacao'), l = simular('contratual', 'lei');
+      eq([a.env.tlBars[0].last, l.env.tlBars[0].last], ['2032-03-10', '2025-03-10']);
+      eq(l.msgs.filter(function (x) { return x.rule === 'pz-contratual'; })[0].b, ['cc206-3-v']);
+      ['divida', 'extracontratual', 'geral'].forEach(function (tipo) { eq(simular(tipo, 'lei').divs, [], tipo); });
+    });
     t('Contraste', 'índice global de divergências', function () {
       eq(Object.keys(L.divergencias).sort().map(function (k) { return k + '@' + L.divergencias[k].modulo; }),
-        ['ger-ato-infracional@civil.sucessaogeral', 'inv-incapaz-escritura@civil.inventario', 'inv-ordem-fundada@civil.inventario', 'inv-preterido-julgada@civil.inventario', 'inv-testamento-escritura@civil.inventario', 'pauliana-efeitos@civil.invalidade', 'pauliana-registro@civil.invalidade', 'suc-companheiro-1790@civil.sucessoes', 'suc-maior70-1641@civil.sucessoes', 'suc-parcial-base@civil.sucessoes', 'test-testemunhas-minimo@civil.testamentaria'], 'divergências do piloto (C4) e da expansão (C5)');
+        ['ger-ato-infracional@civil.sucessaogeral', 'inv-incapaz-escritura@civil.inventario', 'inv-ordem-fundada@civil.inventario', 'inv-preterido-julgada@civil.inventario', 'inv-testamento-escritura@civil.inventario', 'pauliana-efeitos@civil.invalidade', 'pauliana-registro@civil.invalidade', 'pciv-reparacao-contratual@civil.prescricao', 'suc-companheiro-1790@civil.sucessoes', 'suc-maior70-1641@civil.sucessoes', 'suc-parcial-base@civil.sucessoes', 'test-testemunhas-minimo@civil.testamentaria'], 'divergências do piloto (C4) e da expansão (C5)');
       var idx = L.indexarDivergencias(divMod(), {});
       eq([idx['fx-escritura'].modulo, idx['fx-escritura'].situacao], ['teste.contraste', 'ampliacao']);
       throws(function () { L.indexarDivergencias(divMod(), idx); }, undefined, /Divergência duplicada/);

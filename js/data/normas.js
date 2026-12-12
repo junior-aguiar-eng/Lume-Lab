@@ -93,7 +93,7 @@
   n('cc206-5-i', 'CC, art. 206, §5º, I', 'lei', 'Prescreve em cinco anos a pretensão de cobrança de dívidas líquidas constantes de instrumento público ou particular.');
   n('cdc27', 'CDC, art. 27', 'lei', 'Prescreve em cinco anos a pretensão de reparação por fato do produto ou do serviço, a partir do conhecimento do dano e de sua autoria.');
   n('cpc240', 'CPC, art. 240, §§ 1º a 3º', 'lei', 'A interrupção da prescrição, operada pelo despacho que ordena a citação, ainda que proferido por juízo incompetente, retroage à propositura se o autor adotar em dez dias as providências necessárias para viabilizar a citação. A demora exclusiva do serviço judiciário não o prejudica.');
-  n('stj-eresp1281594', 'STJ, EREsp 1.281.594/SP (Corte Especial, 14/5/2019)', 'juris', 'A pretensão de reparação por inadimplemento contratual submete-se ao prazo geral de dez anos do art. 205, e não ao prazo trienal do art. 206, §3º, V.', 'conferida', 'Decisão por maioria (7 a 5).');
+  n('stj-eresp1281594', 'STJ, EREsp 1.281.594/SP (Corte Especial, 15/5/2019)', 'juris', 'A pretensão de reparação por inadimplemento contratual segue o prazo geral de dez anos do art. 205, salvo prazo específico. A Corte Especial restringe o triênio do art. 206, § 3º, V, à reparação extracontratual.', 'conferida', 'Decisão por maioria (7 a 5).');
   n('cc207', 'CC, art. 207', 'lei', 'Salvo disposição legal em contrário, não se aplicam à decadência as normas que impedem, suspendem ou interrompem a prescrição.');
   n('cc208', 'CC, art. 208', 'lei', 'Aplica-se à decadência o disposto nos arts. 195 e 198, I.');
   n('cc166', 'CC, art. 166', 'lei', 'É nulo o negócio jurídico celebrado por absolutamente incapaz, de objeto ilícito ou indeterminável, sem forma prescrita ou com preterição de solenidade essencial, entre outros casos.');
@@ -374,7 +374,9 @@
     stj('stj-resp992749', 'STJ, REsp 992.749/MS (3ª T., Rel. Min. Nancy Andrighi, j. 1º/12/2009)', 'Terceira Turma', '200702295979', '05/02/2010', 'Orientação depois superada pelo REsp 1.472.945/RJ e pelo AgRg nos EREsp 1.472.945 (2ª Seção, j. 24/6/2015)');
     stj('stj-resp1617650', null, 'Terceira Turma', '201602017406', '01/07/2019');
     stj('stj-resp1760966', 'STJ, REsp 1.760.966/SP (3ª T., Rel. Min. Marco Aurélio Bellizze, j. 4/12/2018)', 'Terceira Turma', '201801452716', '07/12/2018');
-    stj('stj-eresp1281594', 'STJ, EREsp 1.281.594/SP (Corte Especial, Rel. Min. Benedito Gonçalves, j. 15/5/2019)', 'Corte Especial', '201102118907', '23/05/2019', 'A data de julgamento estava registrada como 14/5/2019 e foi corrigida pelo espelho oficial');
+    stj('stj-eresp1281594', 'STJ, EREsp 1.281.594/SP (Corte Especial, Rel. Min. Benedito Gonçalves, redator para o acórdão Min. Felix Fischer, j. 15/5/2019)', 'Corte Especial', '201102118907', '23/05/2019', 'A data de julgamento estava registrada como 14/5/2019 e foi corrigida pelo espelho oficial');
+    N['stj-eresp1281594'].conf = '2026-12-12';
+    N['stj-eresp1281594'].fonte = 'STJ, inteiro teor do EREsp 1.281.594/SP, registro 2011/0211890-7, DJe 23/5/2019, ementa e voto vencedor';
     stj('stj-resp1368123', null, 'Segunda Seção', '201201031033', '08/06/2015');
     stj('stj-resp1472945', null, 'Terceira Turma', '201303350033', '19/11/2014', 'Orientação confirmada pela Segunda Seção no AgRg nos EREsp 1.472.945 (j. 24/6/2015, DJe 29/6/2015)');
     stj('stj-resp1797365', 'STJ, REsp 1.797.365/RS (1ª T., Rel. Min. Sérgio Kukina, j. 3/10/2019)', 'Primeira Turma', '201900408487', '22/10/2019', 'Embargos de declaração acolhidos em 26/6/2023 (DJe 28/6/2023), sem efeitos modificativos, só para corrigir a consequência do provimento (restabelecimento da sentença); a tese foi mantida');
