@@ -4,9 +4,9 @@
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
-## Próxima ação
-
 **Processo Civil · v0.2.42** em revisão no [PR #25](https://github.com/junior-aguiar-eng/Lume-Lab/pull/25), de `fix/a1-processo-civil` para `main`, sem dependências. Confira o fundamento do agravo e as duas correntes sobre contestação. O desfecho na Corte Especial sobre o art. 304 aguarda conferência. Após a integração, avance à linha 3, variando a espécie de concurso e comparando as duas aquisições de Helena em Erro.
+
+## Próxima ação
 
 1. **A1.2 · v0.2.41** foi integrada à `main` no [PR #23](https://github.com/junior-aguiar-eng/Lume-Lab/pull/23). O [#22](https://github.com/junior-aguiar-eng/Lume-Lab/pull/22) entrou em `fix/a1-1-prazos-civis` depois da integração do [#21](https://github.com/junior-aguiar-eng/Lume-Lab/pull/21). Confira na main a versão e o bloqueio da consulta anterior ao termo inicial. A revisão humana das sínteses permanece pendente.
 2. **A1 · linha 2** do [plano de evolução](superpowers/plans/2026-12-11-evolucao.md) verifica Recursos e Tutelas. Confira o PR dessa linha antes de retomar.
