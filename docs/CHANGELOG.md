@@ -1,5 +1,11 @@
 # Registro de alterações
 
+## 0.2.51 — Revisão de Inventário e partilha
+
+- I-1 reúne precedentes das duas Turmas de direito privado. I-2 identifica a fonte administrativa do CNJ. Os painéis e a recordação perguntam “Como se aplica na prática?”.
+- I-3 compara a ordem legal de nomeação com a inversão excepcional fundamentada. I-4 contrapõe a rescisória à petição de herança do preterido não citado na partilha julgada. A lei seca inclui o art. 506 do CPC.
+- A [revisão de Inventário](contraste/civil-inventario.md) mantém o Tema 1.200 como jurisprudência comum. Os dois novos pares de recordação elevam a dez os pontos de contraste, com validação editorial pendente.
+
 ## 0.2.50 — Ação pauliana em Invalidade
 
 - INV-1 compara a anulação legal com a ineficácia relativa perante o credor vencedor, até o valor do crédito. A confirmação pelas partes preserva o direito de terceiro.

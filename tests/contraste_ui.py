@@ -1,4 +1,4 @@
-"""Contraste entre lei e jurisprudência no HTML avulso, em Chromium com rede bloqueada.
+"""Contraste entre lei e aplicação no HTML avulso, em Chromium com rede bloqueada.
 
 Piloto da C4: as divergências aprovadas em Inventário (I-1 testamento, I-2 incapaz) e em Sucessão legítima
 (S-1 companheiro, S-2 maior de 70) aparecem no resultado, nas demais visões, na lei seca e na ficha da norma.
@@ -121,15 +121,17 @@ class ContrasteUI(TestCase):
         expect(painel).not_to_have_attribute('open', '')
         expect(kpi.locator('.kv')).to_contain_text('Escritura')
         resumo = painel.locator('summary')
-        expect(resumo).to_contain_text('lei e jurisprudência divergem')
+        expect(resumo).to_contain_text('lei e aplicação divergem')
         resumo.focus()
         page.keyboard.press('Enter')
         expect(painel).to_have_attribute('open', '')
-        self.assertEqual(painel.locator('.ct-q > strong').all_inner_texts(), ['O que a lei diz?', 'Qual o entendimento jurisprudencial?'])
+        self.assertEqual(painel.locator('.ct-q > strong').all_inner_texts(), ['O que a lei diz?', 'Como se aplica na prática?'])
         expect(painel.locator('.ct-lei')).to_contain_text('Via judicial obrigatória')
         expect(painel.locator('.ct-lei .chip')).to_contain_text('610')
         expect(painel.locator('.ct-apl')).to_contain_text('Escritura')
         expect(painel.locator('.ct-apl .chip').filter(has_text='1.808.767')).to_have_count(1)
+        for numero in ('1.951.456', '2.460.192'):
+            expect(painel.locator('.ct-apl .chip').filter(has_text=numero)).to_have_count(1)
         expect(painel.locator('.ct-apl .chip').filter(has_text='Resolução CNJ 35')).to_have_count(1)
         expect(painel.locator('.ct-why')).to_contain_text('a aplicação amplia a letra')
         expect(painel.locator('.ct-why .tag.st')).to_contain_text('a validar')
@@ -147,6 +149,34 @@ class ContrasteUI(TestCase):
         self.cenario(page, INV, {'testamento': 'nao'})
         expect(page.locator('details.contraste')).to_have_count(0)
 
+    def test_inventario_ordem_e_pretericao_independentes(self):
+        page = self.abrir(375)
+        self.cenario(page, INV, {'consenso': False, 'ordem': 'fundada', 'ataque': 'preterido'})
+        ordem = page.locator('details[data-ct="invent"]')
+        expect(ordem.locator('.ct-lei')).to_contain_text('Nomeação impugnável')
+        expect(ordem.locator('.ct-apl')).to_contain_text('2.082.386')
+        expect(ordem.locator('.ct-why')).to_have_count(1)
+        for alvo in ('ataque', 'ultAtaque'):
+            painel = page.locator(f'details[data-ct="{alvo}"]')
+            expect(painel.locator('.ct-lei')).to_contain_text('658')
+            expect(painel.locator('.ct-apl')).to_contain_text('506')
+            expect(painel.locator('.ct-why')).to_have_count(1)
+        self.recordacao(page)
+        expect(page.locator('.rq-par')).to_have_count(2)
+        self.cenario(page, INV, {'ordem': 'sem', 'consenso': True})
+        expect(page.locator('.rq-par')).to_have_count(0)
+
+    def test_incapaz_fonte_administrativa(self):
+        page = self.abrir(375)
+        self.cenario(page, INV, dict(INCAPAZ, ordem='fundada'))
+        painel = page.locator('details[data-ct="via"]')
+        expect(painel.locator('.ct-apl strong')).to_have_text('Como se aplica na prática?')
+        expect(painel.locator('.ct-why')).to_contain_text('exclusivamente de norma administrativa')
+        expect(painel.locator('.ct-apl .chip')).to_have_count(1)
+        self.recordacao(page)
+        expect(page.locator('.rq-par')).to_have_count(1)
+        expect(page.locator('[data-q="q-ordem-lei"]')).to_have_count(0)
+
     def test_filtro_de_fundamentos_leva_ao_contraste(self):
         page = self.abrir(1280)
         self.cenario(page, INV, TESTAMENTO)
@@ -163,17 +193,17 @@ class ContrasteUI(TestCase):
         page = self.abrir(1280)
         self.cenario(page, INV, TESTAMENTO)
         page.get_by_role('tab', name='Escritura, arrolamentos e inventário').click()
-        expect(page.locator('.strip .tag.ct')).to_contain_text('lei e jurisprudência divergem')
+        expect(page.locator('.strip .tag.ct')).to_contain_text('lei e aplicação divergem')
         expect(page.locator('.strip .tag.ct .sr')).to_contain_text('Via judicial obrigatória')
         cab = page.locator('table.cmp thead th')
-        expect(cab.filter(has_text='Escritura pública')).to_contain_text('só pela jurisprudência')
+        expect(cab.filter(has_text='Escritura pública')).to_contain_text('só na aplicação')
         expect(cab.filter(has_text='Arrolamento sumário')).to_contain_text('pela letra da lei')
         expect(cab.filter(has_text='Inventário comum').locator('.tag.ct')).to_have_count(0)
         page.get_by_role('tab', name='Árvore da via extrajudicial').click()
         expect(page.locator('.gnode.ct-aplicacao[data-id="e-escr"]')).to_have_count(1)
         expect(page.locator('.gnode.ct-lei[data-id="e-test"]')).to_have_count(1)
         expect(page.locator('.gnode.ct[data-id="n0"]')).to_have_count(0)
-        self.assertIn('só pela jurisprudência', page.locator('.gnode[data-id="e-escr"]').get_attribute('aria-label'))
+        self.assertIn('só na aplicação', page.locator('.gnode[data-id="e-escr"]').get_attribute('aria-label'))
         expect(page.locator('.scenario-result details.contraste').first).not_to_have_attribute('open', '')
 
     def test_i2_controvertida_nomeia_a_resolucao(self):
@@ -263,7 +293,7 @@ class ContrasteUI(TestCase):
         quadro = art.locator('details.ct-lit')
         expect(quadro).not_to_have_attribute('open', '')
         resumo = quadro.locator('summary')
-        expect(resumo).to_contain_text('Qual o entendimento jurisprudencial?')
+        expect(resumo).to_contain_text('Como se aplica na prática?')
         expect(resumo).to_contain_text('a aplicação amplia a letra')
         expect(resumo).to_contain_text('questão controvertida')
         resumo.focus()
@@ -276,7 +306,7 @@ class ContrasteUI(TestCase):
         chips = quadro.locator('.chip').all_inner_texts()
         self.assertEqual(len(chips), len(set(chips)))
         expect(page.locator('.drawer article.lit[data-k="cc:2016"] details.ct-lit')).to_have_count(1)
-        expect(page.locator('.drawer article.lit[data-k="cpc:617"] details.ct-lit')).to_have_count(0)
+        expect(page.locator('.drawer article.lit[data-k="cpc:617"] details.ct-lit')).to_have_count(1)
         quadro.locator('a.ct-mod').first.click()
         expect(page.locator('.drawer')).to_be_hidden()
         self.assertEqual(page.evaluate('location.hash'), '#civil-inventario')
@@ -324,7 +354,7 @@ class ContrasteUI(TestCase):
             with self.subTest(norma=norma):
                 page.evaluate('id => window.LUME.ui.openNorma(id)', norma)
                 secao = page.locator('.drawer .dw-ct')
-                expect(secao).to_contain_text('Contraste entre lei e jurisprudência')
+                expect(secao).to_contain_text('Contraste entre lei e aplicação')
                 expect(secao.locator('h4')).to_have_count(1)
                 expect(secao.locator('h4')).to_contain_text(papel)
                 expect(secao.locator('li[data-div="%s"] a.ct-mod' % div)).to_contain_text(lab)
@@ -376,7 +406,7 @@ class ContrasteUI(TestCase):
         lei, apl = par.locator('fieldset[data-q="q-val-lei"]'), par.locator('fieldset[data-q="q-val"]')
         self.assertEqual(par.locator('fieldset').evaluate_all('fs => fs.map(f => f.dataset.q)'), ['q-val-lei', 'q-val'])
         expect(lei.locator('.rq-lbl')).to_have_text('O que a lei diz?')
-        expect(apl.locator('.rq-lbl')).to_have_text('Qual o entendimento jurisprudencial?')
+        expect(apl.locator('.rq-lbl')).to_have_text('Como se aplica na prática?')
         expect(lei.locator('legend')).to_contain_text('diante de 2 testemunha(s); a lei pede 3')
         lei.get_by_label('Não: é nulo').check()
         expect(lei).to_have_class('rq right')
@@ -452,8 +482,8 @@ class ContrasteUI(TestCase):
             with self.subTest(largura=largura):
                 page = self.abrir(largura)
                 stat = self.inicio(page)
-                expect(stat.locator('strong')).to_have_text('8')
-                expect(stat.locator('span')).to_have_text('pontos em que lei e tribunais divergem')
+                expect(stat.locator('strong')).to_have_text('10')
+                expect(stat.locator('span')).to_have_text('pontos em que lei e aplicação divergem')
                 for bastidor in ('conferid', 'testados automaticamente', 'regras declarativas', 'a validar', 'sublaboratório', 'modelo fez', 'paráfrase'):
                     expect(page.locator('.home')).not_to_contain_text(bastidor)
                 self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), largura)

@@ -50,6 +50,14 @@
 
   var parametrosDaVia = ['consenso', 'advogado', 'testamento', 'autorizacao', 'incapaz', 'parteIdeal', 'mpFavor', 'valorSM'];
   var resumoDaVia = { title: 'Via e rito no cenário atual', results: ['via', 'rito'] };
+  /* A exceção do art. 617 só interessa quando a via aplicada exige o juízo, mesmo ao calcular a leitura literal. */
+  var testeAplicado = ['or', ['eq', '$testamento', 'nao'], ['and', ['eq', '$testamento', 'sim'], '$autorizacao']];
+  var incapazAplicado = ['or', ['not', '$incapaz'], ['and', '$parteIdeal', '$mpFavor']];
+  var escrituraAplicada = ['and', '$consenso', '$advogado', testeAplicado, incapazAplicado];
+  var inversaoFundada = ['or', '$admiteInversao', ['and', '$extraOk', ['eq', '$ordem', 'fundada']]];
+  var transitoIncompativel = ['and', ['eq', '$ataque', 'preterido'], ['not', '$peticao'],
+    ['or', ['lt', '$transito', '$dataObito'], ['gt', '$transito', '$dataAcao']]];
+  var rescisoria = ['and', ['not', transitoIncompativel], ['not', '$consenso'], ['ne', '$ataque', 'nenhum'], ['not', '$peticao']];
   L.registry.register({
     id: 'civil.inventario', area: 'civil', titulo: 'Inventário e partilha',
     sub: 'Por onde corre, quem administra e como se desfaz a partilha',
@@ -68,31 +76,37 @@
       { id: 'ordem', label: 'Nomeação do inventariante', type: 'select', def: 'respeitada', options: O([['respeitada', 'Segue a ordem legal'], ['fundada', 'Altera a ordem com razão fundada'], ['sem', 'Altera a ordem sem justificar']]) },
       { id: 'credor', label: 'Credor do espólio pede pagamento antes da partilha', type: 'bool', def: false },
       { id: 'bensApos', label: 'Bens fora da partilha', type: 'select', def: 'nenhum', options: O([['nenhum', 'Nenhum'], ['sonegados', 'Sonegados'], ['descobertos', 'Descobertos depois'], ['litigiosos', 'Litigiosos ou de liquidação difícil'], ['remotos', 'Em lugar remoto']]) },
-      { id: 'ataque', label: 'Ataque à partilha já feita', type: 'select', def: 'nenhum', options: O([['nenhum', 'Nenhum'], ['vicio', 'Vício de consentimento'], ['formalidade', 'Preterição de formalidade'], ['preterido', 'Herdeiro preterido']]) },
+      { id: 'ataque', label: 'Ataque à partilha já feita', type: 'select', def: 'nenhum', options: O([['nenhum', 'Nenhum'], ['vicio', 'Vício de consentimento'], ['formalidade', 'Preterição de formalidade'], ['preterido', 'Herdeiro preterido, não citado e sem participação']]), help: 'Para o ataque à partilha, o modelo considera amigável a partilha por acordo e julgada por sentença a que ocorreu sem consenso.' },
       { id: 'vicio', label: 'Vício alegado', type: 'select', def: 'erro', options: O([['erro', 'Erro essencial'], ['dolo', 'Dolo'], ['coacao', 'Coação'], ['incapaz', 'Intervenção de incapaz']]), showWhen: ['eq', '$ataque', 'vicio'] },
       { id: 'marco', label: 'Termo inicial (ato, fim da coação ou da incapacidade)', type: 'date', def: '2025-12-01', showWhen: ['and', ['eq', '$ataque', 'vicio'], '$consenso'],
         help: 'Erro ou dolo: dia do ato. Coação: dia em que cessou. Incapaz: dia em que cessou a incapacidade.' },
-      { id: 'transito', label: 'Trânsito em julgado da partilha', type: 'date', def: '2025-12-01', showWhen: ['and', ['in', '$ataque', 'vicio', 'formalidade'], ['not', '$consenso']] },
+      { id: 'transito', label: 'Trânsito em julgado da partilha', type: 'date', def: '2025-12-01', showWhen: ['and', ['in', '$ataque', 'vicio', 'formalidade', 'preterido'], ['not', '$consenso']], help: 'Para o preterido, esta data serve apenas à comparação com a rescisória. Informe o trânsito entre a abertura da sucessão e a ação.' },
       { id: 'dataAcao', label: 'Data da ação contra a partilha', type: 'date', def: '2026-06-10', showWhen: ['ne', '$ataque', 'nenhum'] }
     ],
-    /* Contraste entre lei e jurisprudência (C4): aprovadas pelo mantenedor em 12/12/2026 a partir de docs/contraste/civil-inventario.md.
+    /* Contraste entre lei e aplicação (C4 e C5): aprovadas pelo mantenedor em 12/12/2026 a partir de docs/contraste/civil-inventario.md.
        Estado pendente até a conferência editorial das sínteses. */
     divergencias: [
-      { id: 'inv-testamento-escritura', situacao: 'ampliacao', lei: ['cpc610'], aplicacao: ['stj-resp1808767', 'stj-resp2181097', 'cnj-res35-12b'], textos: ['cpc:610'],
-        porque: 'O art. 610 do CPC manda ao juízo o inventário com testamento. O STJ admite a escritura se os interessados forem capazes, concordes e assistidos e o testamento estiver registrado em juízo ou houver autorização expressa; a Resolução CNJ 35 (art. 12-B) disciplina o procedimento.',
+      { id: 'inv-testamento-escritura', situacao: 'ampliacao', lei: ['cpc610'], aplicacao: ['stj-resp1808767', 'stj-resp2181097', 'stj-resp1951456', 'stj-aresp2460192', 'cnj-res35-12b'], resultados: ['via', 'invent'], textos: ['cpc:610'],
+        porque: 'O art. 610 do CPC manda ao juízo o inventário com testamento. A 3ª e a 4ª Turmas do STJ admitem a escritura se os interessados forem capazes, concordes e assistidos e o testamento estiver registrado em juízo ou houver autorização expressa. Para a escritura, o art. 12-B da Resolução CNJ 35 exige autorização expressa em sentença transitada em julgado.',
         st: 'pendente' },
-      { id: 'inv-incapaz-escritura', situacao: 'controvertida', lei: ['cpc610', 'cc2016'], aplicacao: ['cnj-res35-12a'], textos: ['cpc:610', 'cc:2016'],
-        porque: 'O art. 610 do CPC leva ao juízo o inventário com interessado incapaz, e o art. 2.016 do CC, a partilha. A Resolução CNJ 35 (art. 12-A), norma administrativa, admite a escritura com quinhão em parte ideal e manifestação favorável do Ministério Público. Não há precedente localizado que confirme ou afaste sua compatibilidade com o CPC.',
+      { id: 'inv-incapaz-escritura', situacao: 'controvertida', lei: ['cpc610', 'cc2016'], aplicacao: ['cnj-res35-12a'], resultados: ['via', 'invent'], textos: ['cpc:610', 'cc:2016'],
+        porque: 'O art. 610 do CPC leva ao juízo o inventário com interessado incapaz, e o art. 2.016 do CC, a partilha. A permissão decorre exclusivamente de norma administrativa do CNJ (Resolução 35, art. 12-A). Exige parte ideal de cada bem, sem atos de disposição, e manifestação favorável do Ministério Público. A compatibilidade com as leis é controvertida, sem precedente vinculante identificado do STF ou STJ sobre o ponto.',
+        st: 'pendente' },
+      { id: 'inv-ordem-fundada', situacao: 'ampliacao', resultados: ['invent'], lei: ['cpc617'], aplicacao: ['stj-resp2082386'], textos: ['cpc:617'],
+        porque: 'O art. 617 do CPC manda seguir a ordem de nomeação. O STJ admite a inversão excepcional por razões fundadas nas circunstâncias do caso e no interesse do espólio. O juiz precisa justificar a escolha.',
+        st: 'pendente' },
+      { id: 'inv-preterido-julgada', situacao: 'restricao', resultados: ['ataque', 'ultAtaque'], lei: ['cpc658', 'cpc975'], aplicacao: ['cpc506', 'cc1824', 'cc205', 'stj-cc124274', 'stj-resp1857852'], textos: ['cpc:658'],
+        porque: 'Lido isoladamente, o art. 658, III, do CPC indica rescisória em dois anos do trânsito em julgado. Pelo art. 506, a partilha é ineficaz perante o herdeiro não citado que não participou. Ele pode pedir a herança diretamente, em regra em dez anos da morte. Os precedentes tratam de homologação. O modelo aplica o mesmo limite da coisa julgada à partilha julgada.',
         st: 'pendente' }
     ],
     rules: [
       { id: 'prazo-abertura', call: 'prazoSuc', out: 'abert', with: { start: '$dataObito', term: ['lit', { m: 2 }], ref: '$dataPedido', regime: 'art16' } },
       /* testOk e incOk ficam em regras próprias porque cada regra liga-se a uma só divergência; os valores e a ordem são os de antes. */
       { id: 'via-testamento', div: 'inv-testamento-escritura',
-        set: { testOk: ['or', ['eq', '$testamento', 'nao'], ['and', ['eq', '$testamento', 'sim'], '$autorizacao']] },
+        set: { testOk: testeAplicado },
         lei: { testOk: ['eq', '$testamento', 'nao'] } },
       { id: 'via-incapaz', div: 'inv-incapaz-escritura',
-        set: { incOk: ['or', ['not', '$incapaz'], ['and', '$parteIdeal', '$mpFavor']] },
+        set: { incOk: incapazAplicado },
         lei: { incOk: ['not', '$incapaz'] } },
       {
         id: 'via', set: {
@@ -104,48 +118,56 @@
           atrasado: '$abert_over'
         }
       },
+      { id: 'excecao-ordem', div: 'inv-ordem-fundada',
+        set: { admiteInversao: ['and', ['eq', '$ordem', 'fundada'], ['not', escrituraAplicada]] },
+        lei: { admiteInversao: false } },
       {
         id: 'textos', set: {
           viaTxt: ['if', ['not', '$extraOk'], 'Via judicial obrigatória',
             ['if', '$extraControv', 'Escritura pública, com leitura controvertida', ['if', '$incapaz', 'Escritura pública, eficaz após o Ministério Público', 'Escritura pública ou via judicial, à escolha']]],
           ritoTxt: ['map', '$rito', { sumario: 'Arrolamento sumário', comum: 'Arrolamento comum', inventario: 'Inventário pelo procedimento comum' }],
           aberturaTxt: ['if', '$abert_over', 'Fora dos dois meses: sujeito à multa estadual', 'Dentro dos dois meses'],
-          inventarianteTxt: ['map', '$ordem', { respeitada: 'Nomeação regular', fundada: 'Alteração admitida, se fundamentada', sem: 'Nomeação impugnável: ordem legal desrespeitada' }],
+          inventarianteTxt: ['if', ['eq', '$ordem', 'respeitada'], 'Nomeação regular',
+            ['if', inversaoFundada, 'Alteração admitida, se fundamentada', 'Nomeação impugnável: ordem legal desrespeitada']],
           sobreTxt: ['map', '$bensApos', { nenhum: 'Não há', sonegados: 'Sobrepartilha dos bens sonegados', descobertos: 'Sobrepartilha dos bens descobertos', litigiosos: 'Bens reservados à sobrepartilha', remotos: 'Bens reservados à sobrepartilha' }]
         }
       },
       { id: 'prazo-anulacao', when: ['and', ['eq', '$ataque', 'vicio'], '$consenso'], call: 'prazoSuc', out: 'anul', with: { start: '$marco', term: ['lit', { y: 1 }], ref: '$dataAcao' } },
-      { id: 'prazo-rescisoria', when: ['and', ['in', '$ataque', 'vicio', 'formalidade'], ['not', '$consenso']], call: 'span', out: 'resc', with: { start: '$transito', term: ['lit', { y: 2 }], ref: '$dataAcao', mode: 'civil' } },
-      { id: 'prazo-peticao', when: ['eq', '$ataque', 'preterido'], call: 'prazoSuc', out: 'pet', with: { start: '$dataObito', term: ['lit', { y: 10 }], ref: '$dataAcao', antigo: ['lit', 20] } },
+      { id: 'via-preterido', div: 'inv-preterido-julgada',
+        set: { peticao: ['eq', '$ataque', 'preterido'] },
+        lei: { peticao: ['and', ['eq', '$ataque', 'preterido'], '$consenso'] } },
+      { id: 'prazo-rescisoria', when: rescisoria, call: 'span', out: 'resc', with: { start: '$transito', term: ['lit', { y: 2 }], ref: '$dataAcao', mode: 'civil' } },
+      { id: 'prazo-peticao', when: '$peticao', call: 'prazoSuc', out: 'pet', with: { start: '$dataObito', term: ['lit', { y: 10 }], ref: '$dataAcao', antigo: ['lit', 20] } },
       {
         id: 'ataque-res', set: {
           ataqueTxt: ['if', ['eq', '$ataque', 'nenhum'], 'Não há',
-            ['if', ['eq', '$ataque', 'preterido'], ['if', '$pet_over', ['if', ['eq', '$pet_transicao', ''], 'Petição de herança prescrita (dez anos da abertura)', 'Petição de herança prescrita (transição do art. 2.028 do CC)'], 'Partilha ineficaz perante o preterido: cabe petição de herança'],
+            ['if', '$peticao', ['if', '$pet_over', ['if', ['eq', '$pet_transicao', ''], 'Petição de herança prescrita (dez anos da abertura)', 'Petição de herança prescrita (transição do art. 2.028 do CC)'], 'Partilha ineficaz perante o preterido: cabe petição de herança'],
               ['if', '$consenso', ['if', ['eq', '$ataque', 'formalidade'], 'Fora do art. 658: examina-se a validade do ato', ['if', '$anul_over', 'Decaiu o direito de anular (um ano)', 'Anulação da partilha amigável no prazo']],
-                ['if', '$resc_over', 'Decaiu o direito à rescisória (dois anos)', 'Ação rescisória da partilha julgada no prazo']]]],
-          ultAtaque: ['if', ['eq', '$ataque', 'nenhum'], '', ['if', ['eq', '$ataque', 'preterido'], '$pet_last', ['if', '$consenso', ['if', ['eq', '$ataque', 'vicio'], '$anul_last', ''], '$resc_last']]]
+                ['if', transitoIncompativel, 'Rescisória em dois anos. Confira a data do trânsito em julgado.',
+                  ['if', '$resc_over', 'Decaiu o direito à rescisória (dois anos)', 'Ação rescisória da partilha julgada no prazo']]]]],
+          ultAtaque: ['if', ['or', transitoIncompativel, ['eq', '$ataque', 'nenhum']], '', ['if', '$peticao', '$pet_last', ['if', '$consenso', ['if', ['eq', '$ataque', 'vicio'], '$anul_last', ''], '$resc_last']]]
         }
       },
       { id: 'm-610', when: ['not', '$extraOk'], say: [{ k: 'lei', t: 'Via judicial', x: 'Havendo testamento ou interessado incapaz, o CPC manda o inventário ao juízo; a escritura pública exige todos capazes, concordes e assistidos por advogado ou defensor.', b: ['cpc610'] }] },
       { id: 'm-escritura', when: '$extraOk', say: [{ k: 'lei', t: 'Inventário por escritura pública', x: 'Com todos capazes e concordes e assistidos por advogado ou defensor, o inventário e a partilha podem ser feitos por escritura pública, título hábil para registro e para levantar valores. A via é facultativa: os herdeiros podem preferir o juízo.', b: ['cpc610'] }] },
       { id: 'm-sem-advogado', when: ['and', '$consenso', ['not', '$advogado']], say: [{ k: 'lei', tone: 'warn', t: 'Assistência obrigatória', x: 'O tabelião só lavra a escritura se todas as partes estiverem assistidas por advogado ou defensor público.', b: ['cpc610'] }] },
       { id: 'm-testamento-stj', when: ['and', '$consenso', ['eq', '$testamento', 'sim']], say: [
-        { k: 'juris', t: 'Testamento e escritura', x: 'O STJ admite o inventário extrajudicial com testamento se os interessados forem capazes, concordes e assistidos, desde que o testamento tenha sido registrado judicialmente ou haja autorização do juízo.', b: ['stj-resp1808767', 'stj-resp2181097'] },
+        { k: 'juris', t: 'Testamento e escritura', x: 'O STJ admite o inventário extrajudicial com testamento se os interessados forem capazes, concordes e assistidos, desde que o testamento tenha sido registrado judicialmente ou haja autorização do juízo.', b: ['stj-resp1808767', 'stj-resp2181097', 'stj-resp1951456', 'stj-aresp2460192'] },
         { k: 'lei', t: 'Requisitos da Resolução CNJ 35', x: 'A resolução exige autorização expressa do juízo sucessório, por sentença transitada em julgado, na ação de abertura e cumprimento do testamento.', b: ['cnj-res35-12b'] }] },
       { id: 'm-sem-autorizacao', when: ['and', '$consenso', ['eq', '$testamento', 'sim'], ['not', '$autorizacao']], say: [{ k: 'lei', tone: 'warn', t: 'Falta a autorização do juízo', x: 'Sem a autorização expressa na ação de abertura e cumprimento do testamento, o inventário segue em juízo.', b: ['cnj-res35-12b', 'cpc610'] }] },
       { id: 'm-reconhece', when: ['eq', '$testamento', 'reconhece'], say: [{ k: 'lei', tone: 'warn', t: 'Declaração irrevogável no testamento', x: 'Se o testamento reconhece filho ou contém outra declaração irrevogável, a escritura é vedada e o inventário é judicial.', b: ['cnj-res35-12b'] }] },
-      { id: 'm-incapaz-res', when: ['and', '$consenso', '$advogado', '$incapaz', '$testOk'], say: [{ k: 'lei', t: 'Escritura com interessado incapaz', x: 'A Resolução CNJ 35 admite escritura com menor ou incapaz se o quinhão dele for pago em parte ideal de cada bem, sem ato de disposição sobre os bens dele, e se o Ministério Público se manifestar a favor, condição da eficácia da escritura.', b: ['cnj-res35-12a'] }] },
+      { id: 'm-incapaz-res', when: ['and', '$consenso', '$advogado', '$incapaz', '$testOk'], say: [{ k: 'lei', t: 'Escritura com interessado incapaz', x: 'A norma administrativa do CNJ (Resolução 35, art. 12-A) admite escritura com menor ou incapaz se o quinhão dele for pago em parte ideal de cada bem, sem ato de disposição sobre os bens dele, e se o Ministério Público se manifestar a favor, condição da eficácia da escritura.', b: ['cnj-res35-12a'] }] },
       { id: 'm-incapaz-lei', when: ['and', '$extraOk', '$incapaz'], say: [{ k: 'controversia', t: 'Resolução e lei', x: 'O caput do art. 610 do CPC e o art. 2.016 do CC levam ao juízo o inventário e a partilha com incapaz; a via extrajudicial nesse caso vem da resolução do CNJ, e há quem questione se ato normativo pode ampliá-la.', b: ['cpc610', 'cc2016', 'cnj-res35-12a'] }] },
       { id: 'm-incapaz-test', when: '$extraControv', say: [{ k: 'controversia', t: 'Testamento e incapaz ao mesmo tempo', x: 'O art. 12-B da resolução exige, no inciso III, todos capazes e concordes, mas o inciso IV manda observar o art. 12-A se houver incapaz. A conciliação dos incisos não é pacífica.', b: ['cnj-res35-12b', 'cnj-res35-12a'] }] },
       { id: 'm-sumario', when: ['eq', '$rito', 'sumario'], say: [{ k: 'lei', t: 'Arrolamento sumário', x: 'Partilha amigável entre partes capazes é homologada de plano. Questões sobre o lançamento e o pagamento do imposto de transmissão não são examinadas: o fisco lança administrativamente depois da homologação.', b: ['cpc659', 'cpc662'] }] },
       { id: 'm-comum', when: ['eq', '$rito', 'comum'], say: [{ k: 'lei', t: 'Arrolamento comum', x: 'Espólio de até mil salários mínimos segue o arrolamento, com estimativa de valores e plano de partilha do inventariante; havendo incapaz, exige-se a concordância de todas as partes e do Ministério Público. Provada a quitação dos tributos, o juiz julga a partilha.', b: ['cpc664', 'cpc665'] }] },
       { id: 'm-inventario', when: ['eq', '$rito', 'inventario'], say: [{ k: 'lei', t: 'Inventário pelo procedimento comum', x: 'Sem consenso entre capazes e fora do arrolamento comum, o inventário segue o procedimento completo, e a partilha é julgada por sentença depois de pago o imposto de transmissão.', b: ['cpc654', 'cc2016'] }] },
-      { id: 'm-judicial-partilha', when: ['not', '$partilhaAmigavel'], say: [{ k: 'lei', t: 'Partilha judicial', x: 'A partilha é sempre judicial se os herdeiros divergirem ou se algum for incapaz; buscam-se a maior igualdade possível e, para bens indivisíveis, a adjudicação com reposição ou a venda judicial.', b: ['cc2016', 'cc2017', 'cc2019'] }] },
+      { id: 'm-judicial-partilha', when: ['not', '$partilhaAmigavel'], say: [{ k: 'lei', t: 'Partilha judicial', x: 'Pela letra do art. 2.016 do CC, a partilha é judicial se os herdeiros divergirem ou se algum for incapaz; buscam-se a maior igualdade possível e, para bens indivisíveis, a adjudicação com reposição ou a venda judicial.', b: ['cc2016', 'cc2017', 'cc2019'] }] },
       { id: 'm-questoes', when: ['not', '$consenso'], say: [{ k: 'lei', t: 'Questões no inventário', x: 'O juiz do inventário decide as questões de direito cujos fatos estejam provados por documento; as que dependem de outras provas vão às vias ordinárias.', b: ['cpc612'] }] },
       { id: 'm-atraso', when: '$abert_over', say: [{ k: 'lei', tone: 'warn', t: 'Inventário fora do prazo', x: 'O inventário deve ser instaurado em dois meses da abertura (até {abert_last|date}). O atraso não impede o inventário, mas a lei estadual pode impor multa sobre o imposto de transmissão.', b: ['cpc611', 'stf-sum542'] }, { k: 'lei', when: '$abert_dilatado', t: 'Regime emergencial de 2020', x: 'A sucessão foi aberta a partir de 1º/02/2020: os dois meses do art. 611 do CPC contam de 30/10/2020, e não da abertura (Lei 14.010/2020, art. 16).', b: ['l14010-16'] }] },
       { id: 'm-prazo', when: ['not', '$abert_over'], say: [{ k: 'lei', t: 'Prazo do inventário', x: 'Instaurado dentro de dois meses (até {abert_last|date}), deve ser ultimado nos doze meses seguintes, prorrogáveis pelo juiz.', b: ['cpc611'] }, { k: 'lei', when: '$abert_dilatado', t: 'Regime emergencial de 2020', x: 'A sucessão foi aberta a partir de 1º/02/2020: os dois meses do art. 611 do CPC contam de 30/10/2020, e não da abertura (Lei 14.010/2020, art. 16).', b: ['l14010-16'] }] },
       { id: 'm-ordem', when: ['eq', '$ordem', 'respeitada'], say: [{ k: 'lei', t: 'Ordem de nomeação', x: 'Primeiro o cônjuge ou companheiro que convivia com o falecido; depois o herdeiro na posse dos bens, qualquer herdeiro, o herdeiro menor por seu representante, o testamenteiro, o cessionário, o inventariante judicial e pessoa estranha idônea.', b: ['cpc617'] }] },
-      { id: 'm-ordem-fundada', when: ['eq', '$ordem', 'fundada'], say: [{ k: 'juris', t: 'Flexibilização da ordem', x: 'A ordem do art. 617 deve ser seguida, sem escolha livre do juiz, mas pode ser alterada excepcionalmente quando houver razões fundadas.', b: ['stj-resp2082386', 'cpc617'] }] },
+      { id: 'm-ordem-fundada', when: inversaoFundada, say: [{ k: 'juris', t: 'Flexibilização da ordem', x: 'A ordem do art. 617 deve ser seguida, sem escolha livre do juiz, mas pode ser alterada excepcionalmente quando houver razões fundadas.', b: ['stj-resp2082386', 'cpc617'] }] },
       { id: 'm-ordem-sem', when: ['eq', '$ordem', 'sem'], say: [{ k: 'juris', tone: 'warn', t: 'Ordem desrespeitada', x: 'Sem razão fundada, a nomeação fora da ordem legal pode ser impugnada: a flexibilização é excepcional e precisa ser justificada.', b: ['stj-resp2082386', 'cpc617'] }] },
       { id: 'm-credor', when: '$credor', say: [{ k: 'lei', t: 'Credor do espólio', x: 'Antes da partilha, o credor com prova literal da dívida vencida pede o pagamento ao juízo do inventário. Concordando as partes, separam-se dinheiro ou bens suficientes; donatários são ouvidos se a dívida puder reduzir liberalidades.', b: ['cpc642'] }] },
       { id: 'm-sonegados', when: ['in', '$bensApos', 'sonegados', 'descobertos'], say: [{ k: 'lei', t: 'Sobrepartilha', x: 'Bens sonegados e bens da herança descobertos depois da partilha vão à sobrepartilha, sem anular a partilha feita.', b: ['cpc669', 'cc2022'] }] },
@@ -155,10 +177,10 @@
         { k: 'lei', t: 'Anulação da partilha amigável', x: 'A partilha amigável, por escritura, termo nos autos ou escrito homologado, é anulável por dolo, coação, erro essencial ou intervenção de incapaz. O direito extingue-se em um ano: último dia em {anul_last|date}.', b: ['cpc657', 'cc2027'] },
         { k: 'lei', when: ['gt', '$anul_diasRjet', 0], t: 'Suspensão extraordinária de 2020', x: 'De 12/06 a 30/10/2020, a Lei 14.010/2020 impediu ou suspendeu os prazos de prescrição e também os de decadência. O ano para anular a partilha ganhou {anul_diasRjet|int} dias; sem a suspensão, terminaria em {anul_semRjet|date}.', b: ['l14010-3'] },
         { k: 'juris', t: 'Prazo decadencial', x: 'O STJ aplica o prazo de um ano à anulação de partilha amigável homologada por vício de consentimento.', b: ['stj-resp2181097'] }] },
-      { id: 'm-rescisoria', when: ['and', ['in', '$ataque', 'vicio', 'formalidade'], ['not', '$consenso']], say: [{ k: 'lei', t: 'Rescisão da partilha julgada', x: 'A partilha julgada por sentença é rescindível pelos vícios da partilha amigável, por preterição de formalidades legais ou se preteriu herdeiro ou incluiu quem não o seja. O prazo é de dois anos do trânsito em julgado: último dia em {resc_last|date}.', b: ['cpc658', 'cpc975'] }] },
+      { id: 'm-rescisoria', when: rescisoria, say: [{ k: 'lei', t: 'Rescisão da partilha julgada', x: 'A partilha julgada por sentença é rescindível pelos vícios da partilha amigável, por preterição de formalidades legais ou se preteriu herdeiro ou incluiu quem não o seja. O prazo é de dois anos do trânsito em julgado: último dia em {resc_last|date}.', b: ['cpc658', 'cpc975'] }] },
       { id: 'm-formalidade-amig', when: ['and', ['eq', '$ataque', 'formalidade'], '$consenso'], say: [{ k: 'simpl', t: 'Formalidade na partilha amigável', x: 'O art. 658, II, trata da partilha julgada por sentença. Na partilha amigável, o defeito de forma se examina como invalidade do próprio negócio, o que o modelo não calcula.', b: ['cpc658', 'cc166'] }] },
-      { id: 'm-preterido', when: ['eq', '$ataque', 'preterido'], say: [
-        { k: 'juris', t: 'Herdeiro que não participou', x: 'A sentença que homologa a partilha não faz coisa julgada contra herdeiro que não participou do inventário; ele busca seu quinhão por petição de herança, sem precisar rescindir a partilha.', b: ['stj-cc124274', 'stj-resp1857852'] },
+      { id: 'm-preterido', when: '$peticao', say: [
+        { k: 'juris', t: 'Herdeiro que não participou', x: 'O STJ reconhece que a homologação da partilha não atinge o herdeiro não citado que ficou fora do inventário. Pelo art. 506 do CPC, o modelo aplica esse limite também à partilha julgada. Cabe petição de herança sem prévia rescisória.', b: ['cpc506', 'cc1824', 'stj-cc124274', 'stj-resp1857852'] },
         { k: 'juris', when: ['eq', '$pet_transicao', ''], t: 'Prazo da petição de herança', x: 'Prescreve em dez anos contados da abertura da sucessão, e a ação de investigação de paternidade não impede nem suspende esse prazo: último dia em {pet_last|date}.', b: ['stj-t1200', 'cc205'] },
         { k: 'lei', when: ['eq', '$pet_transicao', 'antigo'], t: 'Sucessão aberta sob o CC/1916', x: 'O prazo era de vinte anos (CC/1916, art. 177), e o CC/2002 o reduziu a dez. Como mais da metade dos vinte anos já havia transcorrido em 11/01/2003, vale o prazo antigo, contado da abertura da sucessão: último dia em {pet_last|date}. A ação de investigação de paternidade não impede nem suspende esse prazo.', b: ['cc2028', 'stj-t1200', 'stf-sum149'] },
         { k: 'lei', when: ['eq', '$pet_transicao', 'novo'], t: 'Sucessão aberta sob o CC/1916', x: 'O prazo era de vinte anos (CC/1916, art. 177), e o CC/2002 o reduziu a dez. Em 11/01/2003 não havia transcorrido mais da metade dos vinte anos: os dez anos do art. 205 correm por inteiro a partir da vigência do novo Código, com último dia em {pet_last|date}. A ação de investigação de paternidade não impede nem suspende esse prazo.', b: ['cc2028', 'cc205', 'stj-t1200'] },
@@ -173,7 +195,7 @@
       { id: 'ultAbert', label: 'Último dia para instaurar', expr: '$abert_last', fmt: 'date', type: 'row' },
       { id: 'invent', label: 'Inventariante', expr: '$inventarianteTxt', type: 'row', hideWhen: '$extraOk' },
       { id: 'sobre', label: 'Bens fora da partilha', expr: '$sobreTxt', type: 'row', hideWhen: ['eq', '$bensApos', 'nenhum'] },
-      { id: 'ultAtaque', label: 'Último dia para agir contra a partilha', expr: '$ultAtaque', fmt: 'date', type: 'row', hideWhen: ['or', ['eq', '$ataque', 'nenhum'], ['and', ['eq', '$ataque', 'formalidade'], '$consenso']] }
+      { id: 'ultAtaque', label: 'Último dia para agir contra a partilha', expr: '$ultAtaque', fmt: 'date', type: 'row', hideWhen: ['or', transitoIncompativel, ['eq', '$ataque', 'nenhum'], ['and', ['eq', '$ataque', 'formalidade'], '$consenso']] }
     ],
     key: ['via', 'rito', 'ataque'],
     predict: { result: 'via', pergunta: 'Neste cenário, o inventário pode ser feito em cartório?' },
@@ -234,14 +256,21 @@
     ],
     recall: [
       { id: 'q-via', q: 'O inventário pode ser feito em cartório?', opts: O([['sim', 'Sim'], ['nao', 'Não: deve ser judicial']]), correct: ['if', '$extraOk', 'sim', 'nao'], expl: '{viaTxt}.', b: ['cpc610', 'cnj-res35-12a', 'cnj-res35-12b'] },
-      { id: 'q-via-lei-test', leitura: 'lei', div: 'inv-testamento-escritura', par: 'q-via', q: 'O senhor Ivo deixou testamento, e o juízo do testamento autorizou a via extrajudicial. Pela letra do art. 610 do CPC, o inventário pode ser feito em cartório?',
+      { id: 'q-via-lei-test', leitura: 'lei', div: 'inv-testamento-escritura', par: 'q-via', when: escrituraAplicada, q: 'O senhor Ivo deixou testamento, e o juízo do testamento autorizou a via extrajudicial. Pela letra do art. 610 do CPC, o inventário pode ser feito em cartório?',
         opts: O([['sim', 'Sim'], ['nao', 'Não: deve ser judicial']]), correct: ['if', '$extraOk', 'sim', 'nao'], expl: '{viaTxt}: havendo testamento, o art. 610, caput, manda proceder ao inventário judicial.', b: ['cpc610'] },
-      { id: 'q-via-lei-inc', leitura: 'lei', div: 'inv-incapaz-escritura', par: 'q-via', q: 'Um herdeiro do senhor Ivo é incapaz; seu quinhão sai em parte ideal de cada bem, e o Ministério Público concorda. Pela letra do CPC e do CC, o inventário pode ser feito em cartório?',
+      { id: 'q-via-lei-inc', leitura: 'lei', div: 'inv-incapaz-escritura', par: 'q-via', when: escrituraAplicada, q: 'Um herdeiro do senhor Ivo é incapaz; seu quinhão sai em parte ideal de cada bem, e o Ministério Público concorda. Pela letra do CPC e do CC, o inventário pode ser feito em cartório?',
         opts: O([['sim', 'Sim'], ['nao', 'Não: deve ser judicial']]), correct: ['if', '$extraOk', 'sim', 'nao'], expl: '{viaTxt}: com interessado incapaz, o art. 610 do CPC exige inventário judicial, e o art. 2.016 do CC, partilha judicial.', b: ['cpc610', 'cc2016'] },
       { id: 'q-rito', q: 'Se correr em juízo, qual é o rito?', opts: O([['sumario', 'Arrolamento sumário'], ['comum', 'Arrolamento comum'], ['inventario', 'Inventário pelo procedimento comum']]), correct: '$rito', expl: '{ritoTxt}.', b: ['cpc659', 'cpc664', 'cpc665'] },
       { id: 'q-sobre', q: 'O que acontece com esses bens?', when: ['ne', '$bensApos', 'nenhum'], opts: O([['sobre', 'Vão à sobrepartilha'], ['anula', 'Anula-se a partilha'], ['perde', 'Ficam com quem os detém']]), correct: 'sobre', expl: '{sobreTxt}.', b: ['cpc669', 'cc2022'] },
+      { id: 'q-ordem', div: 'inv-ordem-fundada', q: 'A viúva está internada e impossibilitada de administrar o espólio. O juiz pode, por esse motivo, preferir o filho que já cuida dos bens e fundamentar a inversão?',
+        opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$admiteInversao', 'sim', 'nao'], expl: 'A inversão excepcional exige razão fundada no interesse do espólio.', b: ['stj-resp2082386'] },
+      { id: 'q-ordem-lei', leitura: 'lei', div: 'inv-ordem-fundada', par: 'q-ordem', q: 'A viúva que convivia com Ivo está internada. A letra do art. 617 permite preferir o filho que já administra os bens por esse motivo?',
+        opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$admiteInversao', 'sim', 'nao'], expl: 'O art. 617 manda seguir a ordem e não prevê essa ressalva.', b: ['cpc617'] },
+      { id: 'q-ataque-lei', leitura: 'lei', div: 'inv-preterido-julgada', par: 'q-ataque', q: 'Bia foi preterida na partilha julgada por sentença. Não foi citada e ficou fora do processo. Que via indica a letra do art. 658, III, do CPC?',
+        opts: O([['anulacao', 'Anulação em um ano'], ['rescisoria', 'Rescisória em dois anos'], ['peticao', 'Petição de herança']]),
+        correct: ['if', '$peticao', 'peticao', 'rescisoria'], expl: 'O art. 658, III, inclui a preterição. O art. 975 conta dois anos do trânsito em julgado.', b: ['cpc658', 'cpc975'] },
       { id: 'q-ataque', q: 'Qual é a via contra a partilha?', when: ['in', '$ataque', 'vicio', 'preterido'], opts: O([['anulacao', 'Anulação em um ano'], ['rescisoria', 'Rescisória em dois anos'], ['peticao', 'Petição de herança']]),
-        correct: ['if', ['eq', '$ataque', 'preterido'], 'peticao', ['if', '$consenso', 'anulacao', 'rescisoria']], expl: '{ataqueTxt}.', b: ['cpc657', 'cpc658', 'stj-cc124274'] }
+        correct: ['if', '$peticao', 'peticao', ['if', '$consenso', 'anulacao', 'rescisoria']], expl: '{ataqueTxt}.', b: ['cpc657', 'cpc658', 'cpc506', 'cc1824', 'stj-cc124274'] }
     ],
     cases: [
       { id: 'c1', titulo: 'O cartório ou o fórum', partes: ['Os herdeiros concordam: ', { v: 'consenso' }, '. Testamento: ', { v: 'testamento' }, '. Há interessado incapaz: ', { v: 'incapaz' }, '. ', { t: '{viaTxt}. Se judicial: {ritoTxt}.' }], pergunta: 'Que fato, sozinho, leva o inventário ao juízo?' },
@@ -268,7 +297,12 @@
       { n: 'Testamento e incapaz: leitura controvertida', s: { testamento: 'sim', incapaz: true }, e: { extraControv: true, viaTxt: 'Escritura pública, com leitura controvertida' }, msgs: ['m-incapaz-test'] },
       { n: 'Inventário pedido fora dos dois meses', s: { dataPedido: '2025-10-21' }, e: { atrasado: true, aberturaTxt: 'Fora dos dois meses: sujeito à multa estadual' }, msgs: ['m-atraso'], nomsgs: ['m-prazo'] },
       { n: 'Último dia dos dois meses', s: { dataPedido: '2025-10-20' }, e: { atrasado: false } },
-      { n: 'Ordem alterada com razão fundada (REsp 2.082.386)', s: { ordem: 'fundada', consenso: false }, e: { inventarianteTxt: 'Alteração admitida, se fundamentada' }, msgs: ['m-ordem-fundada'] },
+      { n: 'Ordem alterada com razão fundada (REsp 2.082.386)', s: { ordem: 'fundada', consenso: false }, e: { inventarianteTxt: 'Alteração admitida, se fundamentada' }, msgs: ['m-ordem-fundada'], lei: { inventarianteTxt: 'Nomeação impugnável: ordem legal desrespeitada' } },
+      { n: 'Preterido sem citação na partilha julgada após o biênio', s: { consenso: false, ataque: 'preterido', dataObito: '2020-11-10', dataPedido: '2020-12-01', transito: '2022-03-15', dataAcao: '2024-06-10' },
+        e: { ataqueTxt: 'Partilha ineficaz perante o preterido: cabe petição de herança', ultAtaque: '2030-11-10' }, msgs: ['m-preterido'], nomsgs: ['m-rescisoria'],
+        lei: { ataqueTxt: 'Decaiu o direito à rescisória (dois anos)', ultAtaque: '2024-03-15' } },
+      { n: 'Trânsito posterior à ação impede só o cálculo literal do biênio', s: { consenso: false, ataque: 'preterido', transito: '2026-07-10' },
+        e: { peticao: true, ultAtaque: '2035-08-20' }, lei: { peticao: false, ultAtaque: '', ataqueTxt: 'Rescisória em dois anos. Confira a data do trânsito em julgado.' } },
       { n: 'Ordem alterada sem justificar', s: { ordem: 'sem', consenso: false }, e: { inventarianteTxt: 'Nomeação impugnável: ordem legal desrespeitada' }, msgs: ['m-ordem-sem'] },
       { n: 'Credor do espólio', s: { credor: true }, msgs: ['m-credor'] },
       { n: 'Bens sonegados: sobrepartilha e pena', s: { bensApos: 'sonegados' }, e: { sobreTxt: 'Sobrepartilha dos bens sonegados' }, msgs: ['m-sonegados', 'm-sonegados-pena'] },

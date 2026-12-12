@@ -115,7 +115,7 @@
         h('button', { type: 'button', class: 'btn', on: { click: function () { aviso.textContent = ''; store.randomize(); } } }, 'Sortear novo cenário'));
       if (temContraste) botoes.appendChild(h('button', { type: 'button', class: 'btn', 'data-sorteio-contraste': '', on: { click: function () {
         var st = sortearContraste(mod, store);
-        aviso.textContent = st ? '' : 'Não há outro cenário com divergência entre a lei e a jurisprudência nas perguntas deste laboratório.';
+        aviso.textContent = st ? '' : 'Não há outro cenário com divergência entre a lei e a aplicação nas perguntas deste laboratório.';
         if (st) store.replace(st);
       } } }, 'Sortear cenário com divergência'));
       host.appendChild(h('div', { class: 'actions' }, botoes,
@@ -158,7 +158,7 @@
           if (pares[q.id]) {
             var grupo = h('div', { class: 'rq-par' }), todas = pares[q.id].concat([q]);
             pares[q.id].forEach(function (lit) { grupo.appendChild(card(lit, leituras.lei.env, 'O que a lei diz?')); });
-            grupo.appendChild(card(q, env, 'Qual o entendimento jurisprudencial?'));
+            grupo.appendChild(card(q, env, 'Como se aplica na prática?'));
             if (todas.every(function (x) { return answers[x.id] !== undefined; })) {
               var vistos = {};
               pares[q.id].forEach(function (lit) {
@@ -171,7 +171,7 @@
             return;
           }
           if (q.leitura === 'lei') list.appendChild(card(q, leituras.lei.env, 'O que a lei diz?'));
-          else list.appendChild(card(q, env, q.div !== undefined ? 'Qual o entendimento jurisprudencial?' : null));
+          else list.appendChild(card(q, env, q.div !== undefined ? 'Como se aplica na prática?' : null));
         });
         var done = 0, ok = 0; Object.keys(store.progress).forEach(function (k) { if (k.indexOf(mod.id + ':') === 0 && k.indexOf(':predict') < 0) { done += store.progress[k].n; ok += store.progress[k].ok; } });
         prog.textContent = done ? 'Seu histórico neste laboratório: ' + ok + ' acertos em ' + done + (done === 1 ? ' resposta.' : ' respostas.') : '';
