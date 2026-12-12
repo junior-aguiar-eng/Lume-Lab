@@ -14,7 +14,7 @@ O [PR #30](https://github.com/junior-aguiar-eng/Lume-Lab/pull/30) concluiu a ver
 Situação da [C5](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md#c5--expansão-e-treino).
 
 - Página inicial: o total de divergências aparece como recurso da ferramenta, sem estado de conferência (decisão do mantenedor de 12/12/2026, [DECISOES](DECISOES.md#experiência-de-estudo)). As seis de Sucessões e as duas de Invalidade aguardam conferência das fontes.
-- Estender o contraste às demais áreas na ordem de A1. A v0.2.50 integrou [INV-1](contraste/civil-invalidade.md) e [INV-2](contraste/civil-pauliana.md). A v0.2.51 atualiza I-1 e I-2 e inclui I-3 e I-4 em [Inventário](contraste/civil-inventario.md). A v0.2.52 inclui as notas de modulação de S-1 e S-2 e integra S-3 em [Sucessão legítima](contraste/civil-sucessoes.md). A correção da habitação segue separada. A próxima implementação aprovada é [PCIV-1](contraste/civil-prescricao.md). Recursos e Tutelas formam o próximo par. Cada divergência aprovada exige testes das duas leituras e evidência da revisão no PR.
+- Estender o contraste às demais áreas na ordem de A1. A v0.2.50 integrou [INV-1](contraste/civil-invalidade.md) e [INV-2](contraste/civil-pauliana.md). A v0.2.51 atualiza I-1 e I-2 e inclui I-3 e I-4 em [Inventário](contraste/civil-inventario.md). A v0.2.52 inclui as notas de modulação de S-1 e S-2 e integra S-3 em [Sucessão legítima](contraste/civil-sucessoes.md). A v0.2.53 corrige a fundamentação da habitação em PR próprio. A próxima implementação aprovada é [PCIV-1](contraste/civil-prescricao.md). Recursos e Tutelas formam o próximo par. Cada divergência aprovada exige testes das duas leituras e evidência da revisão no PR.
 
 ## Como organizar as conversas
 
