@@ -2,6 +2,7 @@
    Uso:  node js/tests/run.js                 → unitários + módulos (casos, invariantes, varredura, visões)
          node js/tests/run.js civil.sucessoes → só um módulo
          node js/tests/run.js --mutacao       → também o teste de mutação (mais lento)
+         node js/tests/run.js civil.prescricao --gerar-referencia → atualiza só esse módulo
          AVISOS=1 node js/tests/run.js        → imprime avisos do validador
    Sai com código 1 se houver qualquer falha. */
 var path = require('path'), fs = require('fs');
@@ -25,16 +26,21 @@ assert.equal(registro.order.length, arquivos.length, 'Cada arquivo deve registra
 registro.familias.forEach(f => f.modulos.forEach(id => assert.equal(registro.get(id)?.area, f.area, id)));
 require(path.join(__dirname, 'unit.js')); require(path.join(__dirname, 'mutation.js'));
 var refFile = path.join(__dirname, 'referencia.js');
+var args = process.argv.slice(2), only = args.filter(function (a) { return a.charAt(0) !== '-'; })[0];
+if (only && !registro.get(only)) { console.log('FALHA módulo inexistente: "' + only + '". Disponíveis: ' + registro.order.join(', ')); process.exit(2); }
 if (process.argv.indexOf('--gerar-referencia') >= 0) {
   var G0 = globalThis.LUME.gerarReferencia();
+  if (only) {
+    require(refFile);
+    G0 = Object.assign({}, globalThis.LUME.referencia, { [only]: G0[only] });
+  }
   fs.writeFileSync(refFile, '/* Gerado por: node js/tests/run.js --gerar-referencia — fotografia de comportamento para regressão. Não editar à mão. */\n(function (G) { G.LUME.referencia = ' + JSON.stringify(G0) + '; })(typeof window !== \'undefined\' ? window : globalThis);\n');
   console.log('Referência gravada: ' + Object.keys(G0).map(function (k) { return k + ' ' + G0[k].length; }).join(', ')); process.exit(0);
 }
 if (fs.existsSync(refFile)) require(refFile);
 else { console.log('FALHA referência de regressão ausente: ' + refFile + '\n(gere com --gerar-referencia somente depois de revisar o comportamento)'); process.exit(1); }
-var L = globalThis.LUME, args = process.argv.slice(2), only = args.filter(function (a) { return a.charAt(0) !== '-'; })[0], mut = args.indexOf('--mutacao') >= 0;
+var L = globalThis.LUME, mut = args.indexOf('--mutacao') >= 0;
 var fail = 0, total = 0, t0 = Date.now();
-if (only && !L.registry.get(only)) { console.log('FALHA módulo inexistente: "' + only + '". Disponíveis: ' + L.registry.order.join(', ')); process.exit(2); }
 if (!only) {
   var u = L.unitSuite(), ub = u.filter(function (x) { return !x.ok; });
   console.log((ub.length ? 'FALHA ' : 'ok    ') + 'unitários  ' + (u.length - ub.length) + '/' + u.length);

@@ -9,6 +9,60 @@ SITE = ROOT / 'dist' / 'site'
 
 
 class Site(unittest.TestCase):
+    def conferir_civil(self, page, base):
+        # Casos c1 de invalidade e prescrição, pelas variáveis do laboratório.
+        page.goto(base + '#civil-invalidade')
+        vicio = page.get_by_label('Vício do negócio')
+        motivos = page.locator('.msgs')
+        expect(page.locator('[data-res=last]')).to_have_text('10/05/2026')
+        expect(motivos).to_contain_text('CC, art. 178')
+        vicio.select_option('simulacao')
+        expect(page.locator('[data-res=espTxt] .kv')).to_have_text('Nulidade')
+        expect(page.locator('[data-res=conf]')).to_have_text('Não')
+        expect(page.locator('[data-res=last]')).to_have_count(0)
+        expect(motivos).to_contain_text('O negócio simulado é nulo')
+        expect(motivos).to_contain_text('CC, art. 167')
+        vicio.select_option('erro')
+        expect(page.locator('[data-res=situacao] .kv')).to_have_text('Anulabilidade decaída')
+        expect(page.locator('[data-res=legit]')).to_contain_text('Somente os interessados')
+        expect(page.locator('[data-res=last]')).to_have_text('10/05/2026')
+        expect(motivos).not_to_contain_text('CC, art. 167')
+
+        page.goto(base + '#civil-prescricao')
+        referencia = page.get_by_label('Data de referência (hoje)')
+        referencia.fill('2024-12-10')
+        limite = page.locator('[data-res=limite] .kv')
+        situacao = page.locator('[data-res=situ] .kv')
+        expect(limite).to_have_text('15/03/2022')
+        expect(situacao).to_have_text('Consumada')
+        page.get_by_role('switch', name='Houve ato interruptivo').press('Space')
+        ato = page.get_by_label('Data do ato interruptivo')
+        for dia in ('14', '15'):
+            ato.fill(f'2022-03-{dia}')
+            expect(limite).to_have_text(f'{dia}/03/2025')
+            expect(situacao).to_have_text('Em curso')
+            expect(motivos).to_contain_text('Interrupção: recomeço por inteiro')
+            expect(motivos).to_contain_text('CC, art. 202')
+        ato.fill('2022-03-16')
+        expect(limite).to_have_text('15/03/2022')
+        expect(situacao).to_have_text('Consumada')
+        expect(motivos).to_contain_text('Interrupção tardia')
+        expect(motivos).not_to_contain_text('recomeç')
+        page.get_by_role('tab', name='Linha do tempo').press('Enter')
+        expect(page.locator('.tl-table')).to_contain_text('ato tardio')
+        expect(page.locator('.tl-table')).not_to_contain_text('recomeça')
+        page.get_by_role('tab', name='Laboratório').press('Enter')
+        expect(ato).to_have_value('2022-03-16')
+        referencia.fill('2019-03-14')
+        expect(motivos).to_contain_text('Datas fora de ordem')
+        page.get_by_role('button', name='Restaurar padrão').press('Enter')
+        expect(referencia).to_have_value('2026-12-10')
+        expect(ato).to_be_hidden()
+        expect(limite).to_have_text('15/03/2022')
+        expect(situacao).to_have_text('Consumada')
+        expect(motivos).not_to_contain_text('Interrupção tardia')
+        expect(motivos).not_to_contain_text('Datas fora de ordem')
+
     def test_publicacao(self):
         with sync_playwright() as p:
             browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
@@ -33,6 +87,7 @@ class Site(unittest.TestCase):
                         else:
                             route.fulfill(path=arquivos[url])
                     ctx.route('**/*', servir)
+                    self.conferir_civil(page, base)
                     page.goto(base + '#home')
                     page.locator('.hero a[href="#sucessoes"]').press('Enter')
                     expect(page.locator('.fam h1')).to_have_text('Sucessões')
