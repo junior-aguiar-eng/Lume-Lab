@@ -480,10 +480,18 @@ class HtmlAvulso(TestCase):
         area = page.locator('.mare .desafio')
         def acao(nome):
             area.get_by_role('button', name=nome).press('Enter')
+        def conferir_acoes():
+            botoes = area.locator('.mare-acoes button')
+            expect(botoes).to_have_count(2)
+            self.assertEqual(botoes.evaluate_all('bs => new Set(bs.map(b => b.offsetTop)).size'), 1)
+            self.assertTrue(area.locator('.mare-acoes').evaluate('el => el.scrollWidth <= el.clientWidth'))
         def escolher(nome, indice):
             area.locator(f'input[name="{nome}"]').nth(indice).check()
         page.locator('.mare .opt').first.click()
         acao('Aceitar desafio')
+        for largura in (1440, 600, 320, 375):
+            page.set_viewport_size({'width': largura, 'height': 950})
+            conferir_acoes()
         expect(page.locator('.mare-retorno')).to_contain_text('Reveja')
         for tentativa in range(2):
             escolher('ato', 1 if not tentativa else 0)
@@ -494,6 +502,7 @@ class HtmlAvulso(TestCase):
                 area.get_by_role('checkbox').nth(i).check()
             acao('Protocolar diligências')
             expect(area).to_contain_text('15h54' if tentativa else '15h32')
+            conferir_acoes()
             escolher('titulo', 2 if not tentativa else 0)
             escolher('via', 0)
             escolher('variacao', 1)
@@ -513,6 +522,7 @@ class HtmlAvulso(TestCase):
                 expect(area).not_to_contain_text('Espelho comentado')
                 entradas.first.fill(valores[0])
             acao('Entregar parecer')
+            conferir_acoes()
             expect(area).to_contain_text('Sua conta fecha')
             expect(area).to_contain_text('0 de 2 identificadas' if tentativa else '2 de 2 identificadas')
             expect(area).to_contain_text('Revise a minuta' if tentativa else 'Minuta correta')

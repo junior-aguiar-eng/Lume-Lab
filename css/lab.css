@@ -484,10 +484,13 @@ input:not([type]),input[inputmode]{font:inherit;color:var(--ink);background:var(
 /* Caso integrado de Sucessões */
 .mare{max-width:900px}
 .mare-guia .mare-acoes{margin-bottom:0}
-.mare-guia .btn{white-space:normal;text-align:center}
+.mare-acoes{display:flex;flex-wrap:nowrap;gap:var(--s2);margin:var(--s3) 0;overflow-x:auto;scrollbar-width:thin;padding:4px;margin-inline:-4px}
+.mare-acoes .btn{flex:0 1 auto;min-width:min-content;text-align:center;white-space:normal;padding:6px 12px;overflow-wrap:normal}
+.mare-acoes .btn[aria-pressed]{flex:none;white-space:nowrap}
+@media(max-width:640px){.mare-acoes .btn{min-height:44px;padding:6px 8px}}
 .mare-acoes small{font-variant-numeric:tabular-nums;opacity:.85}
 .mare-retorno:focus{outline:2px solid var(--accent);outline-offset:4px;scroll-margin-block:5rem}
-.mare-acoes,.mare-ficha,.mare-linha{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
+.mare-ficha,.mare-linha{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
 .mare-ficha{padding:var(--s4);border-radius:var(--r);background:var(--accent-soft);gap:var(--s4)}
 .mare-ficha>div{flex:1 1 150px}
 .mare-ficha>div:first-child{flex-grow:2}
@@ -502,7 +505,6 @@ input:not([type]),input[inputmode]{font:inherit;color:var(--ink);background:var(
 .mare summary{cursor:pointer;color:var(--accent)}
 .mare-linha{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:var(--s2);font-variant-numeric:tabular-nums}
 .mare-linha small{color:var(--mute)}
-.mare .btn{white-space:normal}
 
 /* Dosimetria */
 .dose-grid,.dose-vetores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}

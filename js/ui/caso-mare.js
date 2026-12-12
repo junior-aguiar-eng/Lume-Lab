@@ -251,8 +251,10 @@
       bloco.appendChild(h('div', { class: 'mare-acoes' },
         i ? botao('Voltar', function () { ir(i - 1); }) : null,
         resposta !== undefined ? botao('Tentar de novo', function () { delete t.respostas[i]; ir(i); }) : null,
-        resposta !== undefined && i < 3 ? botao('Próxima etapa →', function () { ir(i + 1); }, 'btn primary') : null));
-      if (i === 3 && resposta !== undefined) page.appendChild(botao('Refazer este cenário', function () { delete tentativas[atual]; mudar(atual); }));
+        resposta !== undefined && i < 3 ? botao('Próxima etapa →', function () { ir(i + 1); }, 'btn primary') : null,
+        i === 3 && resposta !== undefined ? botao('Refazer este cenário', function () { delete tentativas[atual]; mudar(atual); }) : null));
+      var selecionado = page.querySelector('.mare-acoes [aria-pressed=true]');
+      selecionado.parentElement.scrollLeft = selecionado.offsetLeft - selecionado.parentElement.offsetLeft - 4;
       page.appendChild(UI.desafioMare(reais, escritura));
       if (foco) {
         var alvo = page.querySelector(foco);
