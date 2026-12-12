@@ -1,5 +1,11 @@
 # Registro de alterações
 
+## 0.2.44 — Prisão preventiva
+
+- A explicação sobre a liberação após a identificação só aparece quando a preventiva cabe em tese e a dúvida de identidade é a única hipótese de admissibilidade. A comparação passa a indicar o art. 313, § 1º, do CPP.
+- A ficha do art. 313 inclui os incisos V e VI. O laboratório identifica o limite da simulação, que examina os incisos I a III e o § 1º.
+- Os testes conferem os motivos de impedimento e a retirada e restituição do pressuposto probatório do art. 312.
+
 ## 0.2.43 — Concurso de crimes e Erro
 
 - Na continuidade específica, o máximo da faixa respeita a soma das penas e o triplo. Duas penas de cinco anos admitem até dez anos no modelo. O alerta de cumprimento considera o máximo corrigido.

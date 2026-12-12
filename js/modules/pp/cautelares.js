@@ -2,7 +2,7 @@
 (function (G) {
   'use strict';
   var L = G.LUME, O = L.h.O;
-  var BLQ = { nenhum: 'Nenhum: preventiva cabível', provocacao: 'Provocação ilegítima', fumus: 'Falta prova do crime ou indício de autoria', periculum: 'Falta perigo da liberdade', contemporaneidade: 'Perigo não contemporâneo', fundamentacao: 'Fundamentação não concreta', admissibilidade: 'Fora das hipóteses do art. 313', subsidiariedade: 'Medidas diversas da prisão bastam' };
+  var BLQ = { nenhum: 'Nenhum: preventiva cabível', provocacao: 'Provocação ilegítima', fumus: 'Falta prova do crime ou indício de autoria', periculum: 'Falta perigo da liberdade', contemporaneidade: 'Perigo não contemporâneo', fundamentacao: 'Fundamentação não concreta', admissibilidade: 'Nenhuma hipótese modelada do art. 313', subsidiariedade: 'Medidas diversas da prisão bastam' };
   var desfechoPreventiva = {
     label: 'À vista desses elementos, o juiz pode decretar a preventiva?',
     correct: '$decisaoTxt',
@@ -65,8 +65,8 @@
       { id: 'fundConcreta', label: 'Fundamentação em fatos concretos e individualizada', type: 'bool', def: true, showWhen: ['ne', '$periculum', 'nenhum'] },
       { id: 'doloso', label: 'Crime doloso', type: 'bool', def: true },
       { id: 'penaMaxAnos', label: 'Pena máxima cominada (anos)', type: 'num', def: 6, min: 1, max: 30, step: 1, probe: [2, 4, 8], showWhen: '$doloso' },
-      { id: 'condenadoDoloso', label: 'Condenado por outro crime doloso, em sentença transitada em julgado', type: 'bool', def: false },
-      { id: 'violDomestica', label: 'Violência doméstica, para garantir medidas protetivas', type: 'bool', def: false },
+      { id: 'condenadoDoloso', label: 'Condenação definitiva por outro crime doloso, observada a ressalva do art. 64, I, do CP', type: 'bool', def: false },
+      { id: 'violDomestica', label: 'Violência doméstica e familiar nas condições do art. 313, III, para garantir medidas protetivas de urgência', type: 'bool', def: false },
       { id: 'duvidaIdentidade', label: 'Dúvida sobre a identidade civil do investigado', type: 'bool', def: false },
       { id: 'medidasSuficientes', label: 'Medidas cautelares diversas da prisão são suficientes', type: 'bool', def: false },
       { id: 'diasSemRevisao', label: 'Dias desde a decretação ou da última revisão', type: 'num', def: 30, min: 0, max: 365, step: 10, probe: [0, 60, 100] }
@@ -91,17 +91,17 @@
       { id: 'm-per', when: ['and', '$provOk', '$fumus', ['not', '$temPeric']], say: [{ k: 'lei', tone: 'alert', t: 'Falta periculum libertatis', x: 'A preventiva exige perigo gerado pelo estado de liberdade: ordem pública ou econômica, instrução ou aplicação da lei penal.', b: ['cpp312'] }] },
       { id: 'm-cont', when: ['and', '$provOk', '$fumus', '$temPeric', ['not', '$contempOk']], say: [{ k: 'lei', tone: 'alert', t: 'Perigo precisa ser contemporâneo', x: 'O perigo deve ser atual, e não remoto em relação aos fatos que o justificariam.', b: ['cpp312'] }, { k: 'controversia', t: 'Parâmetro de contemporaneidade', x: 'A lei não fixa prazo. Saber quanto tempo basta para que o perigo deixe de ser atual depende das circunstâncias e é objeto de debate na jurisprudência.', b: ['cpp312'] }] },
       { id: 'm-fund', when: ['and', '$provOk', '$fumus', '$temPeric', '$contempOk', ['not', '$fundOk']], say: [{ k: 'lei', tone: 'alert', t: 'Fundamentação concreta', x: 'A decisão deve apontar fatos novos ou contemporâneos que a justifiquem. Gravidade abstrata e fórmulas genéricas não bastam.', b: ['cpp315', 'cpp312'] }] },
-      { id: 'm-adm', when: ['and', '$provOk', '$fumus', '$temPeric', '$contempOk', '$fundOk', ['not', '$admissivel']], say: [{ k: 'lei', tone: 'alert', t: 'Fora das hipóteses de admissibilidade', x: 'Crime doloso com pena máxima de até quatro anos, sem outro enquadramento, não admite preventiva.', b: ['cpp313'] }] },
+      { id: 'm-adm', when: ['and', '$provOk', '$fumus', '$temPeric', '$contempOk', '$fundOk', ['not', '$admissivel']], say: [{ k: 'lei', tone: 'alert', t: 'Admissibilidade não demonstrada no modelo', x: 'O inciso I exige crime doloso com pena privativa de liberdade máxima superior a quatro anos. Nenhuma outra hipótese simulada foi marcada. Os incisos V e VI do art. 313 ficam fora do modelo e exigem análise separada.', b: ['cpp313'] }] },
       { id: 'm-sub', when: ['eq', '$bloqueio', 'subsidiariedade'], say: [{ k: 'lei', tone: 'alert', t: 'Subsidiariedade', x: 'A preventiva só vale quando não cabível outra medida cautelar. Se as do art. 319 bastam, prefere-se a menos gravosa.', b: ['cpp282', 'cpp319'] }] },
       { id: 'm-ok', when: '$cabe', say: [{ k: 'lei', t: 'Preventiva cabível, em tese', x: 'Todos os portões foram superados. A decisão ainda precisa ser motivada e fundamentada, caso a caso.', b: ['cpp312', 'cpp313', 'cpp315'] }, { k: 'simpl', tone: 'warn', t: 'Limite do modelo', x: 'O laboratório confia no que você marcou sobre contemporaneidade e fundamentação concretas. Ele não avalia a prova nem o texto da decisão.', b: [] }] },
-      { id: 'm-duvida', when: '$soDuvida', say: [{ k: 'lei', tone: 'warn', t: 'Dúvida sobre a identidade', x: 'A hipótese de dúvida sobre a identidade civil autoriza a preventiva, mas o investigado deve ser posto em liberdade logo após a identificação, salvo outro motivo para mantê-la.', b: ['cpp313'] }] },
+      { id: 'm-duvida', when: ['and', '$soDuvida', '$cabe'], say: [{ k: 'lei', tone: 'warn', t: 'Dúvida sobre a identidade', x: 'A dúvida sobre a identidade civil satisfaz o art. 313, § 1º, se presentes os demais requisitos da preventiva. Após a identificação, o preso deve ser imediatamente posto em liberdade, salvo se outra hipótese justificar a manutenção da prisão.', b: ['cpp313'] }] },
       { id: 'm-rev', when: '$revisaoVencida', say: [{ k: 'lei', tone: 'alert', t: 'Revisão em atraso', x: 'A necessidade da prisão deve ser revista a cada 90 dias, em decisão fundamentada.', b: ['cpp316'] }, { k: 'juris', t: 'Atraso não revoga', x: 'O STF decidiu que o descumprimento do prazo não gera revogação automática. O juízo deve reavaliar a necessidade da prisão.', b: ['stf-adi6581'] }] },
       { id: 'sintese', set: { decisaoTxt: ['if', '$cabe', 'Cabível', 'Não cabível'], motivoTxt: ['map', '$bloqueio', BLQ] } }
     ],
     results: [
       { id: 'decisao', label: 'Preventiva', expr: '$decisaoTxt', type: 'kpi', cond: 'prova do crime, indícios de autoria, perigo da liberdade, contemporaneidade e fundamentação concreta são premissas que você marcou; no caso real dependem de prova e de valoração do juiz.' },
       { id: 'motivo', label: 'Primeiro portão que trava', expr: '$motivoTxt', type: 'kpi' },
-      { id: 'adm', label: 'Admissibilidade (art. 313)', expr: ['if', '$admissivel', 'Presente', 'Ausente'], type: 'row' },
+      { id: 'adm', label: 'Admissibilidade no modelo (art. 313)', expr: ['if', '$admissivel', 'Presente', 'Ausente'], type: 'row' },
       { id: 'rev', label: 'Revisão nonagesimal', expr: ['if', '$revisaoVencida', 'Em atraso', 'Em dia'], type: 'row', hideWhen: ['not', '$cabe'] }
     ],
     key: ['decisao', 'motivo'],
@@ -119,7 +119,7 @@
           { id: 'n3', label: 'Perigo da liberdade?', kind: 'q', ask: 'periculum', text: 'Ordem pública ou econômica, instrução ou aplicação da lei penal.', b: ['cpp312'] },
           { id: 'n4', label: 'Perigo contemporâneo?', kind: 'q', ask: 'contemporaneo', text: 'O perigo deve ser atual.', b: ['cpp312'] },
           { id: 'n5', label: 'Fundamentação concreta?', kind: 'q', ask: 'fundConcreta', text: 'Fatos individualizados, não fórmula genérica.', b: ['cpp315'] },
-          { id: 'n6', label: 'Hipótese do art. 313?', kind: 'q', ask: 'doloso', text: 'Doloso com máximo acima de quatro anos; reincidência específica em condenação transitada; violência doméstica; dúvida sobre a identidade.', b: ['cpp313'] },
+          { id: 'n6', label: 'Hipótese do art. 313?', kind: 'q', ask: 'doloso', text: 'Confira a pena máxima do crime doloso, a condenação anterior por outro crime doloso com a ressalva do art. 64, I, do CP, a proteção em violência doméstica e familiar ou a dúvida de identidade (§ 1º). Os incisos V e VI exigem análise separada.', b: ['cpp313'] },
           { id: 'n7', label: 'Medidas do art. 319 bastam?', kind: 'q', ask: 'medidasSuficientes', text: 'A preventiva é subsidiária.', b: ['cpp282', 'cpp319'] },
           { id: 'ok', label: 'Preventiva cabível', kind: 'end', text: 'Revisão a cada 90 dias.', b: ['cpp316'] },
           { id: 'x1', label: 'Não cabe: provocação', kind: 'end', text: 'Preventiva de ofício vedada.', b: ['stj-sum676'] },
@@ -127,7 +127,7 @@
           { id: 'x3', label: 'Não cabe: sem perigo', kind: 'end', text: 'Falta periculum libertatis.', b: ['cpp312'] },
           { id: 'x4', label: 'Não cabe: perigo remoto', kind: 'end', text: 'Falta contemporaneidade.', b: ['cpp312'] },
           { id: 'x5', label: 'Não cabe: fundamentação genérica', kind: 'end', text: 'Falta fundamentação concreta.', b: ['cpp315'] },
-          { id: 'x6', label: 'Não cabe: inadmissível', kind: 'end', text: 'Fora do art. 313.', b: ['cpp313'] },
+          { id: 'x6', label: 'Não cabe: inadmissível', kind: 'end', text: 'Nenhuma hipótese simulada. Confira separadamente os incisos V e VI.', b: ['cpp313'] },
           { id: 'x7', label: 'Medida diversa da prisão', kind: 'end', text: 'Aplica-se o art. 319.', b: ['cpp319'] }
         ],
         edges: [
@@ -142,11 +142,11 @@
       },
       {
         id: 'cmp', type: 'comparison', title: 'Hipóteses do art. 313', items: [
-          { id: 'i', label: 'Inciso I', a: ['and', '$doloso', ['gt', '$penaMaxAnos', 4]] }, { id: 'ii', label: 'Inciso II', a: '$condenadoDoloso' }, { id: 'iii', label: 'Inciso III', a: '$violDomestica' }, { id: 'pu', label: 'Parágrafo único', a: '$duvidaIdentidade' }
+          { id: 'i', label: 'Inciso I', a: ['and', '$doloso', ['gt', '$penaMaxAnos', 4]] }, { id: 'ii', label: 'Inciso II', a: '$condenadoDoloso' }, { id: 'iii', label: 'Inciso III', a: '$violDomestica' }, { id: 'pu', label: '§ 1º', a: '$duvidaIdentidade' }
         ],
         rows: [
-          { l: 'Hipótese', v: { i: 'Crime doloso com pena máxima superior a quatro anos', ii: 'Condenação anterior por crime doloso, em sentença transitada em julgado', iii: 'Crime envolvendo violência doméstica e familiar, para garantir medidas protetivas', pu: 'Dúvida sobre a identidade civil, ou falta de elementos para esclarecê-la' }, b: ['cpp313'] },
-          { l: 'Efeito', v: { i: 'Admite a preventiva, se presentes os demais requisitos', ii: 'Admite a preventiva, se presentes os demais requisitos', iii: 'Admite a preventiva, se presentes os demais requisitos', pu: 'Admite a preventiva; liberdade após a identificação, salvo outro motivo' }, b: ['cpp313'] }
+          { l: 'Hipótese', v: { i: 'Crime doloso com pena privativa de liberdade máxima superior a quatro anos', ii: 'Condenação definitiva por outro crime doloso, observada a ressalva do art. 64, I, do CP', iii: 'Violência doméstica e familiar contra mulher, criança, adolescente, idoso, enfermo ou pessoa com deficiência, para garantir medidas protetivas de urgência', pu: 'Dúvida sobre a identidade civil, ou falta de elementos para esclarecê-la' }, b: ['cpp313'] },
+          { l: 'Efeito', v: { i: 'Admite a preventiva, se presentes os demais requisitos', ii: 'Admite a preventiva, se presentes os demais requisitos', iii: 'Admite a preventiva, se presentes os demais requisitos', pu: 'Exige os demais requisitos. Liberdade imediata após a identificação, salvo outra hipótese que justifique a prisão' }, b: ['cpp313'] }
         ]
       },
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [audiencia(false), arquivo(true), audiencia(true), arquivo(false)] }
@@ -156,23 +156,24 @@
       { id: 'q-ofi', q: 'O juiz pode converter o flagrante em preventiva por iniciativa própria?', opts: O([['nao', 'Não'], ['sim', 'Sim']]), correct: 'nao', expl: 'Súmula 676 do STJ.', b: ['stj-sum676'] },
       { id: 'q-rev', q: 'A inobservância da revisão de 90 dias revoga automaticamente a preventiva?', when: '$revisaoVencida', opts: O([['nao', 'Não'], ['sim', 'Sim']]), correct: 'nao', expl: 'O juízo deve reavaliar, mas a prisão não se revoga por si só.', b: ['stf-adi6581'] }
     ],
-    cases: [{ id: 'c1', titulo: 'Flagrante e conversão', partes: ['O juiz recebe o auto de prisão em flagrante. Pena máxima do crime: ', { v: 'penaMaxAnos' }, ' anos; provocação: ', { v: 'provocacao' }, '. ', { t: 'Preventiva: {motivoTxt}.' }], pergunta: 'Reduza a pena máxima a quatro anos e depois marque as demais hipóteses do art. 313.' }],
+    cases: [{ id: 'c1', titulo: 'Flagrante e conversão', partes: ['O juiz recebe o auto de prisão em flagrante. Pena máxima do crime: ', { v: 'penaMaxAnos' }, ' anos; provocação: ', { v: 'provocacao' }, '. ', { t: 'Preventiva: {motivoTxt}.' }], pergunta: 'Reduza a pena máxima a quatro anos e depois marque uma das demais hipóteses simuladas do art. 313.' }],
     tests: [
       { n: 'Art. 313, I: pena máxima de 4,5 anos admite', s: { penaMaxAnos: 4.5 }, e: { admissivel: true, cabe: true } },
       { n: 'Art. 316: 91 dias sem revisão', s: { diasSemRevisao: 91 }, e: { revisaoVencida: true }, msgs: ['m-rev'] },
       { n: 'Pena de 5 anos com dúvida de identidade: admissível pelo inciso I, não só pelo §1º', s: { penaMaxAnos: 5, duvidaIdentidade: true }, e: { soDuvida: false }, nomsgs: ['m-duvida'] },
       { n: 'Pena de 4 anos com dúvida de identidade: só pelo §1º', s: { penaMaxAnos: 4, duvidaIdentidade: true }, e: { soDuvida: true, admissivel: true }, msgs: ['m-duvida'] },
-      { n: 'Cenário padrão: cabível', s: {}, e: { cabe: true, bloqueio: 'nenhum', admissivel: true }, msgs: ['m-ok'] },
-      { n: 'Decretação de ofício trava primeiro', s: { provocacao: 'deOficio', indicios: false }, e: { bloqueio: 'provocacao', cabe: false }, msgs: ['m-prov'] },
+      { n: 'Cenário padrão: cabível', s: {}, e: { cabe: true, decisaoTxt: 'Cabível', bloqueio: 'nenhum', motivoTxt: 'Nenhum: preventiva cabível', admissivel: true }, msgs: ['m-ok'], nomsgs: ['m-prov', 'm-fumus', 'm-per', 'm-cont', 'm-fund', 'm-adm', 'm-sub', 'm-duvida', 'm-rev'] },
+      { n: 'Decretação de ofício trava primeiro', s: { provocacao: 'deOficio', indicios: false }, e: { bloqueio: 'provocacao', motivoTxt: 'Provocação ilegítima', cabe: false }, msgs: ['m-prov'], nomsgs: ['m-fumus', 'm-ok'] },
+      { n: 'Art. 313, § 1º não supre o art. 312', s: { penaMaxAnos: 4, duvidaIdentidade: true, indicios: false }, e: { soDuvida: true, admissivel: true, cabe: false, decisaoTxt: 'Não cabível', bloqueio: 'fumus', motivoTxt: 'Falta prova do crime ou indício de autoria' }, msgs: ['m-fumus'], nomsgs: ['m-duvida', 'm-ok'] },
       { n: 'Sem indício de autoria', s: { indicios: false }, e: { bloqueio: 'fumus' }, msgs: ['m-fumus'] },
-      { n: 'Sem perigo', s: { periculum: 'nenhum' }, e: { bloqueio: 'periculum', temPeric: false }, msgs: ['m-per'] },
-      { n: 'Perigo remoto', s: { contemporaneo: false }, e: { bloqueio: 'contemporaneidade' }, msgs: ['m-cont'] },
-      { n: 'Fundamentação genérica', s: { fundConcreta: false }, e: { bloqueio: 'fundamentacao' }, msgs: ['m-fund'] },
-      { n: 'Pena máxima de 4 anos não admite', s: { penaMaxAnos: 4 }, e: { bloqueio: 'admissibilidade', admissivel: false }, msgs: ['m-adm'] },
+      { n: 'Sem perigo', s: { periculum: 'nenhum' }, e: { bloqueio: 'periculum', motivoTxt: 'Falta perigo da liberdade', temPeric: false }, msgs: ['m-per'] },
+      { n: 'Perigo remoto', s: { contemporaneo: false }, e: { bloqueio: 'contemporaneidade', motivoTxt: 'Perigo não contemporâneo' }, msgs: ['m-cont'] },
+      { n: 'Fundamentação genérica', s: { fundConcreta: false }, e: { bloqueio: 'fundamentacao', motivoTxt: 'Fundamentação não concreta' }, msgs: ['m-fund'] },
+      { n: 'Pena máxima de 4 anos não admite', s: { penaMaxAnos: 4 }, e: { bloqueio: 'admissibilidade', motivoTxt: 'Nenhuma hipótese modelada do art. 313', admissivel: false }, msgs: ['m-adm'], nomsgs: ['m-duvida', 'm-ok'] },
       { n: 'Condenação anterior por doloso admite', s: { penaMaxAnos: 4, condenadoDoloso: true }, e: { cabe: true } },
       { n: 'Violência doméstica admite', s: { penaMaxAnos: 2, violDomestica: true }, e: { cabe: true } },
       { n: 'Dúvida de identidade admite, com cautela', s: { penaMaxAnos: 2, duvidaIdentidade: true }, e: { cabe: true, soDuvida: true }, msgs: ['m-duvida'] },
-      { n: 'Medidas diversas bastam', s: { medidasSuficientes: true }, e: { bloqueio: 'subsidiariedade' }, msgs: ['m-sub'] },
+      { n: 'Medidas diversas bastam', s: { medidasSuficientes: true }, e: { bloqueio: 'subsidiariedade', motivoTxt: 'Medidas diversas da prisão bastam' }, msgs: ['m-sub'] },
       { n: 'Revisão em atraso não revoga', s: { diasSemRevisao: 100 }, e: { cabe: true, revisaoVencida: true }, msgs: ['m-rev'] },
       { n: 'Revisão no prazo', s: { diasSemRevisao: 90 }, e: { revisaoVencida: false } }
     ]
