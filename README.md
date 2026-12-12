@@ -14,7 +14,7 @@ Laboratórios jurídicos para experimentar hipóteses de estudo. O LUME Lab é u
 
 **Ferramentas** · [Dosimetria](js/domain/dosimetria.js) · [Calculadoras de sucessões](js/domain/sucessao.js) · [Caso integrado](js/ui/caso-mare.js)
 
-**Projeto** · [Governança e revisão jurídica](docs/governanca.md) · [Sincronizar PC e nuvem](CONTRIBUTING.md) · [Criar módulos](docs/DSL.md) · [Histórico](docs/CHANGELOG.md) · [Segurança](SECURITY.md)
+**Projeto** · [Plano de evolução](docs/superpowers/plans/2026-12-11-evolucao.md) · [Governança e revisão jurídica](docs/governanca.md) · [Sincronizar PC e nuvem](CONTRIBUTING.md) · [Criar módulos](docs/DSL.md) · [Histórico](docs/CHANGELOG.md) · [Segurança](SECURITY.md)
 
 ## Executar localmente
 
