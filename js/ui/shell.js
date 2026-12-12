@@ -37,7 +37,7 @@
     var tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Visões do laboratório' }), panel = h('div', { class: 'panel', role: 'tabpanel', tabindex: '-1' }), strip = h('div', { class: 'strip' });
     var fam = L.registry.familiaDe(mod.id);
     var crumb = fam ? h('p', { class: 'crumb' }, (area ? area.nome : '') + ' › ', h('a', { href: '#' + fam.rota, text: fam.nome })) : h('p', { class: 'crumb', text: area ? area.nome : '' });
-    host.appendChild(h('header', { class: 'mod-head' }, crumb, h('h1', { text: mod.titulo }), h('p', { class: 'sub', text: mod.sub }), h('div', { class: 'oque' }, h('p', {}, h('strong', { text: 'O que fazer: ' }), mod.oque), h('p', { class: 'oque-dica', text: 'Mude um dado por vez e veja o que muda. Cada conclusão diz se vem da lei, de uma exceção, da jurisprudência ou de controvérsia, e a norma indicada abre o texto e a fonte.' })), h('div', { class: 'mh-row' }, L.leiSeca && L.leiSeca[mod.id] && !opts.noHow ? h('button', { type: 'button', class: 'btn ls-btn', on: { click: function () { UI.openLeiSeca(mod.id); } } }, 'Lei seca do instituto') : null,
+    host.appendChild(h('header', { class: 'mod-head' }, crumb, h('h1', { text: mod.titulo }), h('p', { class: 'sub', text: mod.sub }), opts.guia || h('div', { class: 'oque' }, h('p', {}, h('strong', { text: 'O que fazer: ' }), mod.oque), h('p', { class: 'oque-dica', text: 'Mude um dado por vez e veja o que muda. Cada conclusão diz se vem da lei, de uma exceção, da jurisprudência ou de controvérsia, e a norma indicada abre o texto e a fonte.' })), h('div', { class: 'mh-row' }, L.leiSeca && L.leiSeca[mod.id] && !opts.noHow ? h('button', { type: 'button', class: 'btn ls-btn', on: { click: function () { UI.openLeiSeca(mod.id); } } }, 'Lei seca do instituto') : null,
       mod.id === 'penal.concurso' && !opts.noHow ? h('a', { class: 'btn', href: '#penal-dosimetria', text: 'Dosar cada crime' }) : null,
       fam && fam.ferramentas && UI.pages[fam.ferramentas] && !opts.noHow ? h('a', { class: 'btn ls-btn', href: '#' + fam.ferramentas, text: UI.pages[fam.ferramentas].titulo }) : null)));
     host.appendChild(tabs); host.appendChild(strip); host.appendChild(panel);
@@ -58,7 +58,7 @@
       var ctTag = UI.contraste ? UI.contraste.tag(store) : null; if (ctTag) strip.appendChild(ctTag);
       if (r.env.indet) strip.appendChild(h('span', { class: 'tag fm', text: 'indeterminado no modelo' }));
       strip.appendChild(h('span', { class: 'sk-sp' }));
-      strip.appendChild(h('button', { type: 'button', class: 'btn ghost', on: { click: function () { store.reset(); } } }, 'Restaurar padrão'));
+      if (!opts.guia) strip.appendChild(h('button', { type: 'button', class: 'btn ghost', on: { click: function () { store.reset(); } } }, 'Restaurar padrão'));
       strip.hidden = tabId === views[0].id && views[0].type === 'simulator';
     }
     var practiceCases = false;
@@ -180,7 +180,8 @@
     clear(main);
     var mod = L.registry.byRoute(r);
     try {
-      if (mod) { UI.renderLab(mod, main); document.title = mod.titulo + ' · LUME Lab'; }
+      var visita = UI.visitaMare && UI.visitaMare(mod);
+      if (mod) { UI.renderLab(visita ? visita.store.mod : mod, main, visita); document.title = mod.titulo + ' · LUME Lab'; }
       else if (UI.pages[r]) { UI.pages[r].render(main); document.title = UI.pages[r].titulo + ' · LUME Lab'; }
       else if (arg && UI.pages[base] && UI.pages[base].aceitaArg) { UI.pages[base].render(main, arg); document.title = UI.pages[base].titulo + ' · LUME Lab'; }
       else if (r === 'home') { UI.renderHome(main); document.title = 'LUME Lab · Laboratório Jurídico Interativo'; }
@@ -196,7 +197,12 @@
     var mb = document.getElementById('menu');
     if (mb) { mb.setAttribute('aria-expanded', open ? 'true' : 'false'); mb.setAttribute('aria-label', open ? 'Fechar navegação' : 'Abrir navegação'); if (was && !open && devolverFoco) mb.focus(); }
   }
-  function focoNoTitulo() { var t = main.querySelector('h1'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } }
+  function focoNoTitulo() {
+    var retorno = main.querySelector('[data-retomar]');
+    if (retorno) { retorno.focus(); return; }
+    var t = main.querySelector('h1');
+    if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+  }
   UI.refresh = function () { if (current) { var y = G.scrollY; route(); G.scrollTo(0, y); } };
   UI.go = function (r, tab) { if (tab) { var m = L.registry.byRoute(r); if (m) UI.tabs[m.id] = tab; } if (location.hash === '#' + r) route(); else location.hash = '#' + r; };
 
