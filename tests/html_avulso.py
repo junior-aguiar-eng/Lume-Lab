@@ -306,6 +306,7 @@ class HtmlAvulso(TestCase):
         expect(linha).to_contain_text('Sem recolhimento prévio')
         expect(linha).to_contain_text('legislação tributária')
         linha.locator('.chip').first.press('Enter')
+        expect(page.locator('.dw-lit .lit-src')).to_contain_text('p. 6–7')
         expect(page.locator('.dw-sint')).to_contain_text('Já recolhido')
         expect(page.locator('.dw-sint')).to_contain_text('legislação tributária')
         page.keyboard.press('Escape')

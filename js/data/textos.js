@@ -4385,8 +4385,8 @@
     "txt": "Em caso de impugnação pelo Ministério Público ou terceiro interessado, o procedimento deverá ser submetido à apreciação do juízo competente."
    }
   ],
-  "fonte": "CNJ, texto compilado da Resolução 35/2007 em atos.cnj.jus.br (consultado em 11/12/2026)",
-  "url": "https://atos.cnj.jus.br/atos/detalhar/179",
+  "fonte": "CNJ, Resolução 35/2007, texto compilado até a Resolução 695/2026, p. 5",
+  "url": "https://atos.cnj.jus.br/files/compilado133356202608286a918e449c75c.pdf#page=5",
   "nota": "Incluído pela Resolução CNJ 571, de 26/8/2024.",
   "conf": "2026-12-11"
  },
@@ -4437,8 +4437,8 @@
     "txt": "Sempre que o tabelião tiver dúvidas quanto ao cabimento da escritura de inventário e partilha consensual, deverá suscitá-la ao juízo competente em matéria de registros públicos."
    }
   ],
-  "fonte": "CNJ, texto compilado da Resolução 35/2007 em atos.cnj.jus.br (consultado em 11/12/2026)",
-  "url": "https://atos.cnj.jus.br/atos/detalhar/179",
+  "fonte": "CNJ, Resolução 35/2007, texto compilado até a Resolução 695/2026, p. 5–6",
+  "url": "https://atos.cnj.jus.br/files/compilado133356202608286a918e449c75c.pdf#page=5",
   "nota": "Incluído pela Resolução CNJ 571, de 26/8/2024. O caput diz \"deixando\" no texto oficial.",
   "conf": "2026-12-11"
  },
@@ -4464,8 +4464,8 @@
     "txt": "Não sendo previamente recolhido o ITCMD, deverá o tabelião informar a lavratura da escritura pública de inventário e partilha ao fisco, no prazo de 5 dias, ou conforme dispuser a legislação tributária."
    }
   ],
-  "fonte": "CNJ, texto compilado da Resolução 35/2007 em atos.cnj.jus.br (consultado em 11/12/2026)",
-  "url": "https://atos.cnj.jus.br/atos/detalhar/179",
+  "fonte": "CNJ, Resolução 35/2007, texto compilado até a Resolução 695/2026, p. 6–7",
+  "url": "https://atos.cnj.jus.br/files/compilado133356202608286a918e449c75c.pdf#page=6",
   "nota": "Redação dada pela Resolução CNJ 695, de 26/8/2026; a redação anterior exigia o recolhimento dos tributos antes da escritura.",
   "conf": "2026-12-11"
  }
