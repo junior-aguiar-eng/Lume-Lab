@@ -230,6 +230,10 @@
     ],
     recall: [
       { id: 'q-via', q: 'O inventário pode ser feito em cartório?', opts: O([['sim', 'Sim'], ['nao', 'Não: deve ser judicial']]), correct: ['if', '$extraOk', 'sim', 'nao'], expl: '{viaTxt}.', b: ['cpc610', 'cnj-res35-12a', 'cnj-res35-12b'] },
+      { id: 'q-via-lei-test', leitura: 'lei', div: 'inv-testamento-escritura', par: 'q-via', q: 'O senhor Ivo deixou testamento, e o juízo do testamento autorizou a via extrajudicial. Pela letra do art. 610 do CPC, o inventário pode ser feito em cartório?',
+        opts: O([['sim', 'Sim'], ['nao', 'Não: deve ser judicial']]), correct: ['if', '$extraOk', 'sim', 'nao'], expl: '{viaTxt}: havendo testamento, o art. 610, caput, manda proceder ao inventário judicial.', b: ['cpc610'] },
+      { id: 'q-via-lei-inc', leitura: 'lei', div: 'inv-incapaz-escritura', par: 'q-via', q: 'Um herdeiro do senhor Ivo é incapaz; seu quinhão sai em parte ideal de cada bem, e o Ministério Público concorda. Pela letra do CPC e do CC, o inventário pode ser feito em cartório?',
+        opts: O([['sim', 'Sim'], ['nao', 'Não: deve ser judicial']]), correct: ['if', '$extraOk', 'sim', 'nao'], expl: '{viaTxt}: com interessado incapaz, o art. 610 do CPC exige inventário judicial, e o art. 2.016 do CC, partilha judicial.', b: ['cpc610', 'cc2016'] },
       { id: 'q-rito', q: 'Se correr em juízo, qual é o rito?', opts: O([['sumario', 'Arrolamento sumário'], ['comum', 'Arrolamento comum'], ['inventario', 'Inventário pelo procedimento comum']]), correct: '$rito', expl: '{ritoTxt}.', b: ['cpc659', 'cpc664', 'cpc665'] },
       { id: 'q-sobre', q: 'O que acontece com esses bens?', when: ['ne', '$bensApos', 'nenhum'], opts: O([['sobre', 'Vão à sobrepartilha'], ['anula', 'Anula-se a partilha'], ['perde', 'Ficam com quem os detém']]), correct: 'sobre', expl: '{sobreTxt}.', b: ['cpc669', 'cc2022'] },
       { id: 'q-ataque', q: 'Qual é a via contra a partilha?', when: ['in', '$ataque', 'vicio', 'preterido'], opts: O([['anulacao', 'Anulação em um ano'], ['rescisoria', 'Rescisória em dois anos'], ['peticao', 'Petição de herança']]),

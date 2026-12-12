@@ -709,6 +709,79 @@
       eq(L.mutanteDetectado(c), true);
       eq(L.mutantesDoModulo(M).some(function (x) { return /via\.lei\.ok/.test(x.desc); }), true, 'mutações da expressão literal');
     });
+    /* ---------- recordação ativa do contraste (C5) ---------- */
+    function recMod() {
+      var m = divMod();
+      m.recall = [
+        { id: 'q-via', q: 'Qual a via?', opts: [{ v: 'Escritura', l: 'Escritura' }, { v: 'Judicial', l: 'Judicial' }], correct: '$viaTxt' },
+        { id: 'q-via-lei', leitura: 'lei', div: 'fx-escritura', par: 'q-via', q: 'Pela letra, qual a via?', opts: [{ v: 'Escritura', l: 'Escritura' }, { v: 'Judicial', l: 'Judicial' }], correct: '$viaTxt', expl: '{viaTxt}.' }
+      ];
+      return m;
+    }
+    function avisos(m) { return L.validate(m, { cap: 50 }).warns; }
+    t('Contraste', 'recordação: contratos das perguntas de contraste', function () {
+      eq(erros(recMod()), [], 'par válido');
+      eq(avisos(recMod()), [], 'a pergunta literal aparece na varredura');
+      var m;
+      m = recMod(); m.recall[1].div = 'outra'; eq(temErro(m, /Recordação q-via-lei: divergência "outra" não declarada/), true);
+      m = recMod(); delete m.recall[1].div; eq(temErro(m, /leitura literal sem div/), true);
+      m = recMod(); m.recall[1].leitura = 'seca'; eq(temErro(m, /leitura desconhecida seca/), true);
+      m = recMod(); m.recall[1].par = 'q-x'; eq(temErro(m, /par aponta pergunta inexistente q-x/), true);
+      m = recMod(); m.recall[0].par = 'q-via-lei'; eq(temErro(m, /Recordação q-via: par só cabe na pergunta da leitura literal/), true);
+      m = recMod(); m.recall.push({ id: 'q-outra', leitura: 'lei', div: 'fx-escritura', par: 'q-via-lei', q: 'x', opts: [{ v: 'Judicial', l: 'J' }], correct: 'Judicial' });
+      eq(temErro(m, /par aponta outra pergunta da leitura literal/), true);
+    });
+    t('Contraste', 'recordação: resposta literal é conferida na leitura literal', function () {
+      function falha(m, re) { return L.validate(m, { cap: 50 }).bad.some(function (b) { return re.test(b.err); }); }
+      var m = recMod(); m.recall[1].opts = [{ v: 'Escritura', l: 'Escritura' }];
+      eq(falha(m, /recordação q-via-lei: resposta correta "Judicial" não está entre as alternativas/), true);
+      m = recMod(); m.recall[1].expl = '{naoExiste}';
+      eq(falha(m, /recordação q-via-lei: texto usa valor indefinido: naoExiste/), true);
+      m = recMod(); m.recall[1].q = 'Pela letra, {outroNaoExiste}?';
+      eq(falha(m, /texto usa valor indefinido: outroNaoExiste/), true, 'o enunciado também é conferido');
+      m = recMod(); m.recall[1].when = ['eq', '$testamento', 'nao'];
+      eq(avisos(m).some(function (w) { return /Pergunta de contraste "q-via-lei" nunca apareceu/.test(w); }), true, 'pergunta que nunca aparece');
+    });
+    t('Contraste', 'recordação: cada divergência tem par literal que contrasta em algum cenário', function () {
+      var porDiv = {};
+      L.registry.order.forEach(function (id) {
+        var m = L.registry.get(id), recall = m.recall || [];
+        if (!(m.divergencias || []).length) return;
+        var estados = L.enumerate(m, 600).states;
+        recall.filter(function (q) { return q.leitura === 'lei'; }).forEach(function (q) {
+          var par = recall.filter(function (x) { return x.id === q.par; })[0];
+          eq(!!par, true, id + '/' + q.id + ' tem par');
+          var contrasta = estados.some(function (st) {
+            var a = L.engine.run(m, st), b = L.engine.run(m, st, { leitura: 'lei' });
+            if (a.invalid || b.invalid || b.divs.indexOf(q.div) < 0) return false;
+            if (q.when !== undefined && !L.dsl.ev(q.when, b.env)) return false;
+            if (par.when !== undefined && !L.dsl.ev(par.when, a.env)) return false;
+            if (par.div !== undefined && b.divs.indexOf(par.div) < 0) return false;
+            return String(L.dsl.ev(q.correct, b.env)) !== String(L.dsl.ev(par.correct, a.env));
+          });
+          eq(contrasta, true, id + '/' + q.id + ' contrasta com ' + q.par);
+          porDiv[q.div] = 1;
+        });
+      });
+      eq(Object.keys(porDiv).sort(), Object.keys(L.divergencias).sort(), 'todas as divergências têm pergunta de contraste');
+    });
+    t('Contraste', 'recordação: respostas das duas leituras nos casos de referência', function () {
+      function resp(modId, qid, st) {
+        var m = L.registry.get(modId), q = m.recall.filter(function (x) { return x.id === qid; })[0];
+        var r = L.engine.run(m, st, q.leitura === 'lei' ? { leitura: 'lei' } : undefined);
+        return String(L.dsl.ev(q.correct, r.env));
+      }
+      var casos = [
+        ['civil.testamentaria', { forma: 'particular', testemunhas: 2 }, 'q-val-lei', 'nao', 'q-val', 'depende'],
+        ['civil.sucessaogeral', { indigno: true, infracional: true }, 'q-indig-lei', 'nao', 'q-indig', 'sim'],
+        ['civil.inventario', { testamento: 'sim' }, 'q-via-lei-test', 'nao', 'q-via', 'sim'],
+        ['civil.inventario', { incapaz: true }, 'q-via-lei-inc', 'nao', 'q-via', 'sim'],
+        ['civil.sucessoes', { regime: 'separacao_obrigatoria', causaObrig: 'maior70', afastadaVontade: true }, 'q-conc-lei', 'Não concorre', 'q-conc', 'Concorre'],
+        ['civil.sucessoes', { vinculo: 'companheiro' }, 'q-1790-lei', 'onerosos', 'q-1790-hoje', 'conjuge'],
+        ['civil.sucessoes', { vinculo: 'companheiro', filhos: 0, pais: 1 }, 'q-1790-lei', 'terco', 'q-1790-hoje', 'conjuge']
+      ];
+      casos.forEach(function (c) { eq([resp(c[0], c[2], c[1]), resp(c[0], c[4], c[1])], [c[3], c[5]], c[0] + ' ' + JSON.stringify(c[1])); });
+    });
     t('Contraste', 'índice global de divergências', function () {
       eq(Object.keys(L.divergencias).sort().map(function (k) { return k + '@' + L.divergencias[k].modulo; }),
         ['ger-ato-infracional@civil.sucessaogeral', 'inv-incapaz-escritura@civil.inventario', 'inv-testamento-escritura@civil.inventario', 'suc-companheiro-1790@civil.sucessoes', 'suc-maior70-1641@civil.sucessoes', 'test-testemunhas-minimo@civil.testamentaria'], 'divergências do piloto (C4) e da expansão (C5)');

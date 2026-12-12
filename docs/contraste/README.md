@@ -36,3 +36,18 @@ G-1 e T-1 entram com estado `pendente`. Os REsp 1.938.984 e 1.583.314 foram cada
 **Saiu do contraste:** o prazo da petição de herança (Tema 1.200), que o plano listava como `integracao`. A letra dos arts. 189, 205 e 1.784 do CC já leva ao mesmo desfecho. Também saíram T-2 e a fraude à execução, por decisão do revisor na C5.
 
 **Pré-requisitos e achados que pedem PR próprio:** o art. 1.790 do CC (S-1) foi cadastrado na C4; o tratamento da falta de assinatura do testador foi corrigido em PR próprio, conforme a [decisão de 12/12/2026](civil-testamentaria.md#achado-de-modelagem-corrigido-em-pr-próprio) (Testamentária); citar em `m-hab` a base da habitação do companheiro, já cadastrada como `l9278-7` (Sucessão legítima).
+
+## Recordação ativa do contraste (C5)
+
+Cada divergência no contraste ganhou, na recordação ativa do seu sublaboratório, uma pergunta "pela letra da lei" pareada com a pergunta de aplicação já existente ("como se aplica hoje"). O par só aparece quando a divergência dispara no cenário. O enunciado literal traz um caso fictício curto, e as alternativas são as mesmas da pergunta de aplicação, para que a diferença venha da leitura e não das opções.
+
+| Divergência | Pergunta literal | Par da aplicação |
+|---|---|---|
+| I-1 | `q-via-lei-test` · testamento com autorização do juízo, pela letra do art. 610 do CPC | `q-via` |
+| I-2 | `q-via-lei-inc` · incapaz com quinhão em parte ideal e MP de acordo, pela letra do CPC e do CC | `q-via` |
+| S-1 | `q-1790-lei` · como o companheiro sucede pela letra do art. 1.790 | `q-1790-hoje`, nova, com as mesmas alternativas |
+| S-2 | `q-conc-lei` · casamento aos 72 anos com a separação obrigatória afastada por escritura | `q-conc` |
+| G-1 | `q-indig-lei` · ato infracional análogo ao homicídio, pela letra do art. 1.814, I | `q-indig` |
+| T-1 | `q-val-lei` · testemunhas abaixo do mínimo da forma | `q-val` |
+
+Incertezas registradas: em I-2, a aplicação vem de norma administrativa (Res. CNJ 35, art. 12-A) sem precedente localizado, e o rótulo "Qual o entendimento jurisprudencial?" foi mantido por uniformidade, com a situação `controvertida` explicada no painel do resultado; em S-1, as alternativas literais resumem os incisos I a III do art. 1.790 (quota nos bens onerosos com descendentes, um terço dos onerosos com os demais parentes), sem a distinção entre filhos comuns e só do autor da herança. As perguntas seguem o estado `pendente` das divergências: o teste técnico confere as respostas nas duas leituras, e não a redação jurídica dos enunciados.

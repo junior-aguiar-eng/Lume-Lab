@@ -1,19 +1,22 @@
 # Retomada do LUME Lab
 
-**Conferência de 12/12/2026** · [main em fd98814](https://github.com/junior-aguiar-eng/Lume-Lab/commit/fd98814) · v0.2.42 · site desligado.
+**Conferência de 12/12/2026** · [main em 2945cf6](https://github.com/junior-aguiar-eng/Lume-Lab/commit/2945cf6) · v0.2.43 · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
-**Penal · v0.2.43** em revisão no [PR #27](https://github.com/junior-aguiar-eng/Lume-Lab/pull/27), de `fix/a1-penal` para `main`, sem dependências. A linha 3 de A1 limita a continuidade específica à soma e verifica as aquisições de Helena em Erro.
+**Cautelares · v0.2.44** em revisão no [PR #28](https://github.com/junior-aguiar-eng/Lume-Lab/pull/28), de `fix/a1-cautelares` para `main`.
+
+**Contraste · recordação ativa (C5)** em revisão no [PR #29](https://github.com/junior-aguiar-eng/Lume-Lab/pull/29), de `claude/contraste-recordacao-17970514815861` para `main`, sem dependências e sem mudança de versão. Cada divergência ganhou uma pergunta "pela letra da lei" pareada com a da aplicação, e a recordação sorteia cenário com divergência.
 
 ## Próxima ação
 
 1. Confira a faixa de 5 anos e 10 meses a 10 anos para dois crimes com penas de 60 meses. A validação humana da síntese do art. 71 e a conferência da tabela de frações do concurso formal seguem pendentes.
 2. Após a integração, siga a linha 4 do [plano de evolução](superpowers/plans/2026-12-11-evolucao.md). Em Cautelares, retire um pressuposto da preventiva e confira a justificativa e o retorno.
-3. Na C5 seguem abertas as perguntas de contraste na recordação ativa, a contagem na página inicial e o levantamento C0 das outras áreas.
+3. Na recordação ativa de Testamentária, ponha duas testemunhas no particular e responda o par "O que a lei diz?" e "Qual o entendimento jurisprudencial?". Na C5 seguem abertos a contagem na página inicial e o levantamento C0 das outras áreas.
 
 ## O que já entrou
 
+- **Penal** · O [PR #27](https://github.com/junior-aguiar-eng/Lume-Lab/pull/27) limitou a continuidade específica à soma das penas e verificou Concurso e Erro.
 - **Testamentária** · O [PR #26](https://github.com/junior-aguiar-eng/Lume-Lab/pull/26) distinguiu a impressão digital da falta de assinatura. A referência preserva os 91 cenários de Testamentária.
 - **Processo Civil** · O [PR #25](https://github.com/junior-aguiar-eng/Lume-Lab/pull/25) integrou Recursos e Tutelas. O desfecho na Corte Especial sobre o art. 304 aguarda conferência.
 - **Civil** · O [PR #19](https://github.com/junior-aguiar-eng/Lume-Lab/pull/19) retirou o reinício após ato tardio. O #21 aplicou o RJET e ajustou vencimentos em dias não úteis. O [#23](https://github.com/junior-aguiar-eng/Lume-Lab/pull/23) trouxe à main as explicações e o bloqueio de datas incompatíveis do #22. A validação humana das sínteses continua pendente. Gere a referência por módulo. A geração global removeria 40 cenários de Testamentária e exige revisão separada.

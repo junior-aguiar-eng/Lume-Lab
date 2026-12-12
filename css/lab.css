@@ -666,3 +666,8 @@ input:not([type]),input[inputmode]{font:inherit;color:var(--ink);background:var(
   .acoes-estudo>.btn{min-height:44px;padding:6px 8px}
   .acoes-estudo:has(>.btn:nth-child(2):last-child)>.btn{flex:0 1 auto;white-space:normal}
 }
+
+/* C5 · perguntas de contraste na recordação ativa: o par lei × aplicação fica junto, sem destaque próprio */
+.rq-lbl{display:block;margin-bottom:2px;font-size:.72rem;font-weight:600;color:var(--ink2);font-family:var(--sans)}
+.rq-par{border-left:2px dashed var(--line2);padding-left:var(--s3,10px);margin:0 0 12px}.rq-par>.rq{margin-bottom:8px}
+.rq-why{font-size:.78rem;line-height:1.4;margin:0 0 4px}
