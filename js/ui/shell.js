@@ -44,6 +44,11 @@
 
     function renderStrip() {
       clear(strip);
+      // O cadastro nominativo explica sua relação com a vocação no próprio painel.
+      if (views.some(function (v) { return v.id === tabId && v.type === 'colaterais'; })) {
+        strip.hidden = true;
+        return;
+      }
       if (practiceCases && views.some(function (v) { return v.id === tabId && v.rounds; })) {
         strip.appendChild(h('strong', { text: 'Cenário do laboratório' }));
       }

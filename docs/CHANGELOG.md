@@ -1,5 +1,12 @@
 # Registro de alterações
 
+## 0.2.35 — Da vocação ao quinhão na quarta classe
+
+- A aba Colaterais permite aproveitar a quantidade de irmãos vivos da ordem de vocação, com nomes editáveis. O estudante decide quando substituir um cadastro anterior. A simulação detalhada não modifica a árvore.
+- A matriz e o cadastro usam dois pesos por irmão bilateral e um por unilateral. Quando todos são bilaterais, o divisor mudou de N para 2N e as frações continuam iguais. O quadro individual distingue direito próprio e representação.
+- O exemplo da família de Ana parte de R$ 120 mil e permite testar, em sequência, irmãos com sobrinhos, sobrinhos por cabeça, tia e primo. O rateio preserva o total em centavos.
+- Conferência documental em 11/12/2026 pelo [Código Civil atualizado na Câmara](https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html), arts. 1.839 a 1.843 e 1.853 a 1.855. O exemplo pressupõe sucessão legítima sem classes preferenciais e considera representação por pré-morte. Revisão jurídica humana pendente.
+
 ## 0.2.34 — Navegação horizontal
 
 Os quatro institutos de Sucessões exibem apenas Lei seca do instituto e Calculadoras de sucessões no cabeçalho. A central reúne as quatro abas e preserva os links diretos. As abas dos laboratórios permanecem em uma única faixa com rolagem horizontal e navegação por teclado.

@@ -325,6 +325,17 @@
     return { familia: familia, modo: modo, fund: fund, semDescendentes: modo === 'sem_descendentes', ignorados: renunc.concat(semDesc).map(function (r) { return r.nome; }) };
   };
 
+  // A vocação informa quantidades, sem nomes nem ramos de pré-mortos.
+  S.irmaosDaVocacao = function (env) {
+    if (!env || env.classe !== 'colaterais') return [];
+    function grupo(n, bilateral) {
+      return Array.from({ length: n }, function (_, i) {
+        return { nome: 'Irmão(ã) ' + (bilateral ? 'bilateral ' : 'unilateral ') + (i + 1), bilateral: bilateral, filhos: null };
+      });
+    }
+    return grupo(env.irmaosG, true).concat(grupo(env.irmaosU, false));
+  };
+
   /* Irmãos vivos têm filhos: null. Ramos de irmãos pré-mortos têm uma lista
      de filhos aptos a suceder. tios, primos e outrosQuartoGrau são listas de nomes. */
   S.colaterais = function (inp) {
@@ -395,14 +406,14 @@
       ] };
     }
     var misto = unidades.some(function (u) { return u.bilateral === true; }) && unidades.some(function (u) { return u.bilateral === false; });
-    var pesos = unidades.map(function (u) { return misto && u.bilateral ? 2 : 1; });
+    var pesos = unidades.map(function (u) { return u.bilateral ? 2 : 1; });
     var divisor = pesos.reduce(function (s, peso) { return s + peso; }, 0);
     var dois = pesos.filter(function (peso) { return peso === 2; }).length;
     var um = unidades.length - dois;
-    var soma = misto ? dois + ' × 2 + ' + um + ' × 1 = ' + divisor : unidades.length + ' × 1 = ' + divisor;
+    var soma = misto ? dois + ' × 2 + ' + um + ' × 1 = ' + divisor : unidades.length + ' × ' + pesos[0] + ' = ' + divisor;
     fund.push(F('Divisor da herança', 'lei', bases,
       (cabeca ? 'Cada pessoa chamada conta individualmente. ' : 'Cada irmão vivo e cada ramo representado conta como uma unidade. ') +
-      (misto ? 'Havendo parentesco bilateral e unilateral, o peso é 2 para o bilateral e 1 para o unilateral. ' : 'Todas as unidades têm peso 1 neste cenário. ') +
+      (misto ? 'Havendo parentesco bilateral e unilateral, o peso é 2 para o bilateral e 1 para o unilateral. ' : 'Todas as unidades têm o mesmo peso (' + pesos[0] + '), por isso recebem partes iguais. ') +
       'Soma dos pesos: ' + soma + '.'));
     unidades.forEach(function (u, i) {
       var peso = pesos[i], tamanho = u.pessoas.length, denominador = divisor * tamanho, comum = mdc(peso, denominador);
@@ -410,7 +421,7 @@
       u.pessoas.forEach(function (p) {
         var conta = peso + '/' + divisor;
         if (ramos.includes(u)) conta += ' ÷ ' + tamanho + ' no ramo de ' + u.nome;
-        quotas.push({ nome: p.nome, vinculo: p.vinculo, num: num, den: den, conta: conta, valor: null });
+        quotas.push({ nome: p.nome, vinculo: p.vinculo, titulo: ramos.includes(u) ? 'Por representação' : 'Por direito próprio', num: num, den: den, conta: conta, valor: null });
       });
     });
     if (total !== null) {

@@ -219,6 +219,10 @@
   }
 
   var exemplosColaterais = [
+    { rotulo: 'Família de Ana · R$ 120 mil', totalTexto: '120.000,00', irmaos: [
+      { nome: 'Ana', bilateral: true, filhos: null },
+      { nome: 'Bruno', bilateral: true, filhos: ['Lia', 'Rui'] }
+    ], tios: ['Teresa'], primos: ['Paulo'] },
     { rotulo: 'Irmãos e sobrinhos por representação', irmaos: [
       { nome: 'Ana', bilateral: true, filhos: null },
       { nome: 'Bruno', bilateral: false, filhos: null },
@@ -241,7 +245,7 @@
     var exemplos = h('div', { class: 'scenario-presets', role: 'group', 'aria-label': 'Casos para simular' },
       exemplosColaterais.map(function (e) {
         return h('button', { type: 'button', class: 'btn', text: e.rotulo, on: { click: function () {
-          preencher(e, total.value);
+          preencher(e, e.totalTexto || total.value);
           apurar();
         } } });
       }));
@@ -254,7 +258,40 @@
         tios: nomes(tios), primos: nomes(primos), outrosQuartoGrau: nomes(outros), totalTexto: total.value
       };
     }
-    function mudou() { rascunhoColaterais = ler(); UI.clear(resultado); }
+    var lab = UI.stores['civil.sucessoes'];
+    var env = lab && !lab.result.invalid ? lab.result.env : null;
+    var irmaos = S.irmaosDaVocacao(env);
+    var aviso = h('p', { class: 'cs-lead' });
+    var importar = h('button', { type: 'button', class: 'btn', on: { click: function () {
+      preencher({ irmaos: irmaos }, total.value);
+      apurar();
+    } } });
+    var acao = h('div', {}, importar);
+    function mudou() {
+      var dados = ler();
+      rascunhoColaterais = dados;
+      UI.clear(resultado);
+      var vivos = dados.irmaos.filter(function (i) { return i.filhos === null; });
+      var preenchido = dados.irmaos.length || dados.tios.length || dados.primos.length || dados.outrosQuartoGrau.length;
+      var coincide = irmaos.length && vivos.length === irmaos.length &&
+        vivos.filter(function (i) { return i.bilateral === true; }).length === env.irmaosG &&
+        vivos.filter(function (i) { return i.bilateral === false; }).length === env.irmaosU;
+      acao.hidden = !irmaos.length || !!coincide;
+      importar.textContent = preenchido ? 'Substituir parentes pelos irmãos da vocação' : 'Usar irmãos da vocação';
+      if (irmaos.length) {
+        aviso.textContent = 'Vocação · bilaterais: ' + env.irmaosG + ' · unilaterais: ' + env.irmaosU + '. ' +
+          (coincide ? 'Os irmãos vivos coincidem com a vocação. ' +
+            (dados.irmaos.length > vivos.length ? 'Os ramos acrescentados alteram o divisor.' : 'Acrescente um ramo se um irmão pré-morto deixou filhos.') :
+            preenchido ? 'O cadastro difere da vocação. Substituir remove os parentes cadastrados e mantém o valor da herança.' :
+            'Use as quantidades do laboratório e edite os nomes sugeridos.');
+      } else if (env && env.classe === 'colaterais4') {
+        aviso.textContent = 'A vocação indicou outros colaterais, sem irmãos vivos. Informe os ramos de sobrinhos, tios ou parentes de 4º grau para determinar os quinhões.' +
+          (vivos.length ? ' O cadastro inclui irmãos vivos e simula outra hipótese.' : '');
+      } else {
+        aviso.textContent = env ? 'Na vocação, o resultado é “' + env.classeTxt + '”. Aqui você testa a 4ª classe separadamente.' :
+          'Cadastre os parentes ou escolha um exemplo para começar.';
+      }
+    }
     function adicionar(ramo, anterior) {
       var nome = h('input', { autocomplete: 'off', value: anterior ? anterior.nome : '' });
       var tipo = h('select', {}, opcao('', 'Selecione'), opcao('bilateral', 'Bilateral · pai e mãe em comum'), opcao('unilateral', 'Unilateral · apenas um genitor em comum'));
@@ -300,13 +337,19 @@
         'quarto-grau': 'Colaterais de 4º grau herdam por cabeça',
         'sem-colaterais': 'Nenhum colateral cadastrado é chamado'
       }[r.modo];
+      if (!r.quotas.length && env && (env.classe === 'colaterais' || env.classe === 'colaterais4')) {
+        resultado.appendChild(h('p', { class: 'cs-erro', role: 'alert',
+          text: 'A vocação indica colaterais. Cadastre os parentes para apurar a divisão individual.' }));
+        return;
+      }
       resultado.appendChild(h('h4', { text: chamada }));
       if (r.quotas.length) {
         resultado.appendChild(h('p', {}, h('strong', { text: 'Divisor em pesos · ' }), r.somaPesos));
         var comValor = r.total !== null;
-        var colunas = ['Pessoa', 'Parentesco', 'Cálculo', 'Quinhão exato', '% da herança'].concat(comValor ? ['Valor'] : []);
+        if (comValor) resultado.appendChild(h('p', { text: 'Valor individual = ' + reais(r.total) + ' × fração de cada herdeiro.' }));
+        var colunas = ['Pessoa', 'Parentesco e forma de sucessão', 'Cálculo', 'Quinhão exato', '% da herança'].concat(comValor ? ['Valor'] : []);
         var linhas = r.quotas.map(function (q) {
-          return [q.nome, q.vinculo, q.conta, fracao(q.num, q.den), U.pct(q.num / q.den)].concat(comValor ? [reais(q.valor)] : []);
+          return [q.nome, q.vinculo + ' · ' + q.titulo, q.conta, fracao(q.num, q.den), U.pct(q.num / q.den)].concat(comValor ? [reais(q.valor)] : []);
         });
         var rodape = ['Total', '', '', '1/1', '100%'].concat(comValor ? [reais(r.total)] : []);
         resultado.appendChild(h('div', { class: 'cs-tabela-col', tabindex: '0', role: 'region', 'aria-label': 'Tabela de quinhões com rolagem' },
@@ -340,6 +383,11 @@
     return h('section', { class: 'case cs-calc' },
       h('h3', { text: 'Partilha entre colaterais' }),
       h('p', { class: 'cs-lead', text: 'Simule a 4ª classe quando não houver descendentes, ascendentes, cônjuge ou companheiro com direito sucessório. O cadastro de ramos trata a representação por pré-morte.' }),
+      aviso, acao,
+      h('details', { class: 'cs-lead' },
+        h('summary', { text: 'Como comparar cenários sem perder a referência' }),
+        h('p', { text: 'O laboratório e a central compartilham o cadastro até recarregar a página. A edição limpa o resultado e preserva a vocação. Os exemplos substituem os parentes.' }),
+        h('p', { text: 'Na família de Ana, Bruno faleceu antes e deixou Lia e Rui. Remova Ana para simular a pré-morte dela sem filhos. Depois remova o ramo de Bruno e, por fim, apague o nome da tia. Recalcule a cada passo e observe quem passa a herdar.' })),
       exemplos, form);
   };
 
