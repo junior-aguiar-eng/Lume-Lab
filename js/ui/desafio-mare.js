@@ -168,6 +168,9 @@
           h('button', { class: 'btn primary', type: 'button', text: 'Aceitar desafio', on: { click: function () { mudar(1); } } }));
         return;
       }
+      area.appendChild(UI.excluir('Excluir tentativa do desafio',
+        'Apaga as diligências, as respostas e o parecer desta tentativa. As etapas guiadas continuam como estão.',
+        function () { t = nova(); mudar(0); }));
       var voltar = h('button', { class: 'btn', type: 'button', text: 'Voltar à etapa do caso', on: { click: function () {
         area.closest('.mare').querySelector('.case h2').focus();
       } } });

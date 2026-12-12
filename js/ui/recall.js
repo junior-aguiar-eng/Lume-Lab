@@ -23,7 +23,13 @@
       list.appendChild(q.card);
     });
     host.appendChild(list);
-    host.appendChild(submit);
+    var ids = questions.map(function (q) { return ctx.mod.id + ':' + round.id + ':' + q.id; });
+    var excluir = UI.excluir('Excluir respostas deste caso',
+      'Apaga as respostas e os acertos acumulados apenas deste caso prático. Você poderá respondê-lo de novo.',
+      function () { ctx.store.clearProgress(ids); renderRound(ctx, index, host, rounds).focus(); });
+    var acoes = h('div', { class: 'acoes-estudo' }, submit);
+    if (ids.some(function (id) { return ctx.store.progress[id]; })) acoes.appendChild(excluir);
+    host.appendChild(acoes);
     submit.onclick = function () {
       submit.disabled = true;
       var feedback = h('section', { class: 'case', tabindex: '-1', 'aria-label': 'Correção do caso' });
@@ -51,8 +57,8 @@
       feedback.appendChild(alternatives);
       feedback.appendChild(h('div', {}, UI.basisChips(round.basis)));
       host.appendChild(feedback);
-      host.appendChild(h('button', { type: 'button', class: 'btn', text: index + 1 < rounds.length ? 'Próximo caso' : 'Praticar novamente',
-        on: { click: function () { renderRound(ctx, (index + 1) % rounds.length, host, rounds).focus(); } } }));
+      host.appendChild(h('div', { class: 'acoes-estudo' }, h('button', { type: 'button', class: 'btn', text: index + 1 < rounds.length ? 'Próximo caso' : 'Praticar novamente',
+        on: { click: function () { renderRound(ctx, (index + 1) % rounds.length, host, rounds).focus(); } } }), excluir));
       feedback.focus();
     };
     return title;
@@ -87,10 +93,24 @@
               return h('label', { class: 'opt' + (ans !== undefined ? (isTruth ? ' is-truth' : chosen ? ' is-wrong' : '') : '') }, h('input', { type: 'radio', name: name, value: o.v, checked: chosen, disabled: ans !== undefined, on: { change: function () { answers[q.id] = o.v; store.track(mod.id + ':' + q.id, o.v === truth); } } }), h('span', { text: o.l }));
             }));
           if (ans !== undefined) card.appendChild(h('div', { class: 'rq-fb', role: 'status' }, h('strong', { text: ans === truth ? 'Correto. ' : 'Não é essa. ' }), U.tpl(q.expl || '', env), h('div', {}, UI.basisChips(q.b))));
+          if (store.progress[mod.id + ':' + q.id]) {
+            card.appendChild(UI.excluir('Excluir histórico desta questão',
+              'Apaga apenas as respostas e os acertos acumulados nesta questão. As outras questões ficam preservadas.', function () {
+                delete answers[q.id];
+                store.clearProgress([mod.id + ':' + q.id]);
+                list.querySelectorAll('fieldset')[qs.indexOf(q)].querySelector('input').focus();
+              }));
+          }
           list.appendChild(card);
         });
         var done = 0, ok = 0; Object.keys(store.progress).forEach(function (k) { if (k.indexOf(mod.id + ':') === 0 && k.indexOf(':predict') < 0) { done += store.progress[k].n; ok += store.progress[k].ok; } });
-        prog.textContent = done ? 'Seu histórico neste laboratório: ' + ok + ' acertos em ' + done + ' respostas.' : '';
+        prog.textContent = done ? 'Seu histórico neste laboratório: ' + ok + ' acertos em ' + done + (done === 1 ? ' resposta.' : ' respostas.') : '';
+        if (done) prog.append(' ', UI.excluir('Excluir histórico de recordação',
+          'Apaga os acertos e as respostas da recordação ativa deste laboratório, incluindo os casos práticos. As previsões e os cenários ficam preservados.', function () {
+            answers = {};
+            store.clearProgress(Object.keys(store.progress).filter(function (id) { return id.startsWith(mod.id + ':'); }));
+            host.querySelector('button').focus();
+          }));
       }
       ctx.sub(update); update();
     }

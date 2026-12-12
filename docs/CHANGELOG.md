@@ -1,5 +1,15 @@
 # Registro de alterações
 
+## 0.2.38 — Exclusão de testes e simulações
+
+- A comparação A/B, a dosimetria e o Caso Maré permitem excluir tentativas e cenários individualmente. As simulações de prazos podem ser descartadas mesmo pausadas.
+- A recordação e a previsão permitem excluir históricos acumulados no navegador. O diálogo explica o alcance da exclusão e abre com foco em Cancelar.
+
+## 0.2.37 — Dosimetria e prescrição por crime
+
+- O exemplo de duas condenações propõe mudar a confissão e depois uma causa de diminuição. A comparação A/B acompanha cada crime, identifica a primeira fase alterada e mostra o prazo individual, inclusive após exclusões.
+- A auditoria indica quando a segunda fase encontrou um limite legal. Os grupos de ações da calculadora ficam na horizontal, inclusive no celular.
+
 ## 0.2.36 — Caso Maré e os quatro laboratórios
 
 - O desafio opcional “A escritura das 16h” abre dentro do caso, com diligências, documentos supervenientes, revisão da minuta e espelho comentado. A tentativa é independente das três variantes.
