@@ -639,3 +639,30 @@ input:not([type]),input[inputmode]{font:inherit;color:var(--ink);background:var(
 .desafio blockquote{white-space:pre-wrap;margin:var(--s3) 0}
 .desafio .mare-linha{gap:var(--s1) var(--s3)}
 .desafio .mare-linha strong{margin-left:auto}
+
+/* Somente ações. Os grupos de campos conservam a quebra de linha. */
+.dose-grupo:has(> .btn):not(:has(label)){flex-wrap:nowrap;align-items:stretch;overflow-x:auto;padding:4px;scrollbar-width:thin}
+.dose .dose-grupo>.btn{flex:none;white-space:nowrap}
+@media(max-width:640px){
+  .dose .dose-grupo>.btn{min-height:44px;padding:6px 8px}
+  .dose .dose-grupo:has(> .btn:nth-child(2):last-child)>.btn{flex:0 1 auto;min-width:min-content;white-space:normal;overflow-wrap:normal}
+}
+@media(max-width:480px){
+  .dose-resumo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch}
+  .dose-resumo>div{grid-column:span 3}
+  .dose-resumo select,.dose-resumo .btn{grid-column:span 2;width:100%;max-width:none;min-width:0;min-height:44px}
+  .dose-resumo .dose-alerta{grid-column:1/-1}
+}
+
+/* Exclusão com escopo local e confirmação por teclado */
+.exclusao{max-width:min(28rem,94vw);border:1px solid var(--line);border-radius:var(--r);padding:var(--s4);background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.exclusao::backdrop{background:rgb(0 0 0 / .42)}
+.exclusao h2{margin:0 0 var(--s2)}
+.acoes-estudo{display:flex;flex-wrap:nowrap;gap:var(--s2);max-width:100%;padding:4px;overflow-x:auto;scrollbar-width:thin}
+.acoes-estudo>.btn{flex:none;white-space:nowrap}
+.sim-extra .ab{max-width:100%;min-width:0}
+.ab-body{overflow-x:auto}
+@media(max-width:640px){
+  .acoes-estudo>.btn{min-height:44px;padding:6px 8px}
+  .acoes-estudo:has(>.btn:nth-child(2):last-child)>.btn{flex:0 1 auto;white-space:normal}
+}

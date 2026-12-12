@@ -3,6 +3,7 @@
 Trabalhe em português brasileiro. Leia README.md, CONTRIBUTING.md e a documentação específica da área. Este projeto tem repositório, acervo e publicação independentes.
 
 - Antes de editar, confira a branch, o estado local e o objetivo da alteração. Preserve mudanças de outras pessoas.
+- Todo teste, cenário ou tentativa que o estudante criar ou guardar deve ter exclusão local e explícita com confirmação. Preserve os demais estudos e teste o cancelamento. Consulte o [guia de exclusão](docs/README.md#exclusão-de-testes-e-simulações).
 - Separe fontes em js/data, regras por área em js/modules, cálculos em js/domain e apresentação em js/ui. Use a estrutura de módulos descrita em docs/DSL.md.
 - Preserve IDs de módulos, rotas, chaves locais e semântica dos casos. Documente e teste migrações.
 - Registre incertezas jurídicas. Não marque uma fonte como conferida por inferência nem trate testes técnicos como validação editorial.

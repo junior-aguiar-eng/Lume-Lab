@@ -9,7 +9,7 @@
       h('h2', { text: 'Fontes e limites' }),
       h('p', { text: 'As simulações têm limites próprios. Abra as referências para consultar a síntese, a fonte e o estado de conferência. Algumas referências ainda aguardam revisão.' }),
       h('h2', { text: 'Dados no navegador' }),
-      h('p', { text: 'Use dados fictícios. Algumas preferências, respostas e cenários ficam neste navegador. Limpar os dados do site pode apagar o progresso.' }),
+      h('p', { text: 'Use dados fictícios. Algumas preferências, respostas e cenários ficam neste navegador. Use Excluir na própria atividade para descartar apenas o teste ou histórico indicado. Limpar os dados do site pode apagar todo o progresso.' }),
       h('a', { class: 'btn', href: '#home', text: 'Explorar os laboratórios' })));
   } };
   UI.infraOrder.push('sobre-lab');

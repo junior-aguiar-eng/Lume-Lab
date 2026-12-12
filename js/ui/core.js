@@ -39,6 +39,23 @@
     return el;
   }
   UI.h = h; UI.svg = svg; UI.clear = clear;
+  // O diálogo pertence à tela que pediu a exclusão. Sair da rota também o descarta.
+  UI.excluir = function (nome, aviso, confirmar) {
+    return h('button', { type: 'button', class: 'btn ghost', text: nome, on: { click: function (ev) {
+      var origem = ev.currentTarget;
+      var caixa = h('dialog', { class: 'exclusao', 'aria-label': nome, 'aria-describedby': 'aviso-exclusao',
+        on: { close: function () { caixa.remove(); } } },
+        h('h2', { text: nome + '?' }), h('p', { id: 'aviso-exclusao', text: aviso }),
+        h('div', { class: 'acoes-estudo' },
+          h('button', { type: 'button', class: 'btn', autofocus: true, text: 'Cancelar',
+            on: { click: function () { caixa.close(); } } }),
+          h('button', { type: 'button', class: 'btn primary', text: 'Confirmar exclusão',
+            on: { click: function () { caixa.close(); confirmar(); } } })));
+      origem.parentElement.appendChild(caixa);
+      caixa.showModal();
+    } } });
+  };
+
 
   /* ---------- proveniência ---------- */
   UI.KIND = {
