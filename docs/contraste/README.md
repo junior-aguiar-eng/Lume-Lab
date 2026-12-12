@@ -37,14 +37,14 @@ G-1 e T-1 entram com estado `pendente`. Os REsp 1.938.984 e 1.583.314 foram cada
 
 **Pré-requisitos e achados que pedem PR próprio:** o art. 1.790 do CC (S-1) foi cadastrado na C4; o tratamento da falta de assinatura do testador foi corrigido em PR próprio, conforme a [decisão de 12/12/2026](civil-testamentaria.md#achado-de-modelagem-corrigido-em-pr-próprio) (Testamentária); citar em `m-hab` a base da habitação do companheiro, já cadastrada como `l9278-7` (Sucessão legítima).
 
-## C0 civil · propostas para revisão em 12/12/2026
+## C0 civil · decisão do mantenedor em 12/12/2026
 
-| Laboratório | Proposta | Questão para o revisor |
+| Laboratório | Escopo aprovado | Orientação para implementação |
 |---|---|---|
-| [Invalidade](civil-invalidade.md) | Fora do contraste no recorte atual | Delimitar a anulação por fraude contra credores diante da Súmula 195 e do REsp 2.258.979/SC. |
-| [Prescrição Civil](civil-prescricao.md) | PCIV-1 · `restricao` · `pendente` | Comparar o triênio da leitura ampla do art. 206, § 3º, V, com o decênio contratual na ausência de prazo específico. |
+| [Invalidade](civil-invalidade.md) | INV-1 · `restricao` · `pendente` | Comparar anulação e reversão ao acervo (CC, arts. 165 e 171, II, e CPC, art. 790, VI) com ineficácia perante a credora até o limite do crédito. A Súmula 195 fica fora. Aprofundar o termo inicial imobiliário em separado antes de alterar qualquer cálculo. |
+| [Prescrição Civil](civil-prescricao.md) | PCIV-1 · `restricao` · `pendente` | Usar a legenda “leitura ampla do texto, afastada pelo STJ” para o triênio do art. 206, § 3º, V. Ressalvar prazo específico ao aplicar o decênio contratual. |
 
-As propostas ainda não integram o motor, as perguntas pareadas ou a contagem de divergências conferidas.
+A aprovação de escopo preserva o estado `pendente` das fontes e sínteses. As duas divergências ainda não integram o motor, as perguntas pareadas ou a contagem de divergências conferidas.
 
 ## Recordação ativa do contraste (C5)
 
