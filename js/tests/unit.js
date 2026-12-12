@@ -384,6 +384,23 @@
       });
       eq(comSuspensao > 30, true, 'a grade precisa exercitar a suspensão: ' + comSuspensao);
     });
+    t('Sucessão', 'prazos: petição de herança anterior a 2003 segue o art. 2.028 no laboratório e na calculadora', function () {
+      var ref = '2026-12-11', inv = L.registry.get('civil.inventario');
+      var grade = [ /* [óbito, último dia, regra] */
+        ['1983-01-11', '2003-01-11', 'antigo'], ['1990-12-31', '2010-12-31', 'antigo'], ['1993-01-10', '2013-01-10', 'antigo'],
+        ['1993-01-11', '2013-01-11', 'novo'], ['1993-01-12', '2013-01-11', 'novo'], ['2002-12-31', '2013-01-11', 'novo'],
+        ['2003-01-10', '2013-01-11', 'novo'], ['2003-01-11', '2013-01-11', ''], ['2003-01-12', '2013-01-12', '']
+      ];
+      grade.forEach(function (g) {
+        var r = L.engine.run(inv, { ataque: 'preterido', dataObito: g[0], dataAcao: ref }, { strict: true });
+        eq(r.env.pet_last, g[1], 'laboratório em ' + g[0]); eq(r.env.pet_transicao, g[2], 'regra em ' + g[0]); eq(r.env.pet_diasRjet, 0, 'sem RJET em ' + g[0]);
+        eq(pz(S.prazos({ datas: { obito: g[0] }, referencia: ref }), 'peticao-heranca').fim, g[1], 'calculadora em ' + g[0]);
+        eq(L.cc2028.aplicar(g[0], { y: 10 }, 20).regra, g[2]);
+      });
+      eq(L.calc.prazoSuc({ start: '1993-01-10', term: { y: 1 }, ref: ref }).transicao, '', 'sem prazo antigo, sem transição');
+      eq(L.calc.prazoSuc({ start: '2020-03-15', term: { m: 2 }, ref: ref, regime: 'art16', antigo: 20 }).last, '2020-12-30', 'art. 16 ignora a transição');
+      eq(L.calc.prazoSuc({ start: '2012-01-10', term: { y: 10 }, ref: ref, antigo: 20 }).last, '2022-05-31', 'RJET preservado depois de 2003');
+    });
     t('Sucessão', 'prazos: fatos futuros e adiamento até os 16 anos não estão em curso', function () {
       var r = S.prazos({ datas: { obito: '2020-01-10', cessao: '2027-01-01' }, referencia: '2026-12-11', nascimentoTitular: '2016-08-10' });
       eq(pz(r, 'preferencia').estado, 'nao-iniciado'); eq(pz(r, 'preferencia').fim, undefined);

@@ -88,6 +88,18 @@
   }
   L.rjet = { inicio: RJET_INI, fim: RJET_FIM, aplicar: rjet };
 
+  /* CC 2.028: prazo reduzido pelo CC/2002 e termo inicial anterior a 11/1/2003 (vigência; art. 2.044 e Lei 810/1949).
+     Mais da metade do prazo antigo já transcorrida em 11/1/2003 (metade completada antes dessa data): vale o prazo antigo, contado do termo inicial.
+     Metade exata ou menos: o prazo novo corre por inteiro a partir de 11/1/2003 (STJ, AgInt no AREsp 479.648; ver docs/AUDITORIA-CC2028.md).
+     regra: '' (sem transição), 'antigo' ou 'novo'. inicio: termo inicial efetivo, para a suspensão de 2020. */
+  var CC2002 = '2003-01-11';
+  function cc2028(inicio, termoNovo, anosAntigo) {
+    if (!anosAntigo || inicio >= CC2002) return { fim: U.addTerm(inicio, termoNovo), regra: '', inicio: inicio };
+    if (U.addTerm(inicio, { y: anosAntigo / 2 }) < CC2002) return { fim: U.addTerm(inicio, { y: anosAntigo }), regra: 'antigo', inicio: inicio };
+    return { fim: U.addTerm(CC2002, termoNovo), regra: 'novo', inicio: CC2002 };
+  }
+  L.cc2028 = { vigencia: CC2002, aplicar: cc2028 };
+
   /* Só o vencimento é prorrogado. A contagem material continua em dias corridos. */
   function vencimentoCivil(data) {
     function feriado(d) {
@@ -117,19 +129,21 @@
   /* Prazos sucessórios: dias corridos, como em span civil, com o regime emergencial da Lei 14.010/2020.
      regime 'art3' (padrão): prescrição e decadência suspensas de 12/6 a 30/10/2020 (art. 3º, caput e § 2º).
      regime 'art16': prazo do art. 611 do CPC; sucessão aberta de 1º/2/2020 em diante conta de 30/10/2020 (art. 16).
+     antigo: aplica a transição do art. 2.028 antes da suspensão; transicao informa a regra usada.
      O vencimento em fim de semana não é prorrogado, como na calculadora de prazos de Sucessões. */
-  C.prazoSuc = function (a) { /* {start, term, ref, regime} */
-    var semRjet = U.addTerm(a.start, a.term), last = semRjet, dias = 0, dilatado = false;
+  C.prazoSuc = function (a) { /* {start, term, ref, regime, antigo (anos do CC/1916, se o CC/2002 reduziu o prazo)} */
+    var t = cc2028(a.start, a.term, a.regime === 'art16' ? 0 : a.antigo);
+    var semRjet = t.fim, last = semRjet, dias = 0, dilatado = false;
     if (a.regime === 'art16') {
       dilatado = a.start >= '2020-02-01' && a.start < RJET_FIM;
       if (dilatado) last = U.addTerm(RJET_FIM, a.term);
     } else {
-      var r = rjet(a.start, semRjet); last = r.fim; dias = r.dias;
+      var r = rjet(t.inicio, semRjet); last = r.fim; dias = r.dias;
     }
     var restam = U.diffDays(a.ref, last);
-    return { last: last, over: restam < 0, restam: restam, semRjet: semRjet, diasRjet: dias, dilatado: dilatado };
+    return { last: last, over: restam < 0, restam: restam, semRjet: semRjet, diasRjet: dias, dilatado: dilatado, transicao: t.regra };
   };
-  M.prazoSuc = { provides: ['last', 'over', 'restam', 'semRjet', 'diasRjet', 'dilatado'] };
+  M.prazoSuc = { provides: ['last', 'over', 'restam', 'semRjet', 'diasRjet', 'dilatado', 'transicao'] };
 
   C.prescCivil = function (a, e) {
     var T = a.meses ? { m: a.meses } : { y: a.anos }, ref = e.referencia, dec = a.natureza === 'decadencia', bars = [];

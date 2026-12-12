@@ -1,6 +1,6 @@
 # Retomada do LUME Lab
 
-**Conferência de 12/12/2026** · [main em 9c5a42c](https://github.com/junior-aguiar-eng/Lume-Lab/commit/9c5a42c) · v0.2.46 · site desligado.
+**Conferência de 12/12/2026** · [main em 0f5e8c8](https://github.com/junior-aguiar-eng/Lume-Lab/commit/0f5e8c8) · v0.2.47 · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
@@ -31,7 +31,8 @@ Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/
 ## Pendências e limites
 
 - A revisão humana da síntese do art. 15 da Resolução CNJ 35 continua pendente. Conferir prova de pagamento, comunicação ao fisco e ressalva de prazo tributário. No contraste, I-1, I-2, S-1, S-2, G-1 e T-1 seguem `pendente` até a conferência das fontes; as questões abertas estão nos [levantamentos](contraste/README.md).
-- **RJET nos prazos sucessórios · em revisão.** O [PR #36](https://github.com/junior-aguiar-eng/Lume-Lab/pull/36), de `claude/rjet-sucessoes-17970592082516`, leva a v0.2.47 para `main`, sem dependências. Ele aplica os arts. 3º e 16 da Lei 14.010/2020 em Sucessão em Geral, Testamentária e Inventário, com as mesmas datas da calculadora de prazos. Continuam pendentes: a prorrogação do vencimento em fim de semana nesses laboratórios e na calculadora (CC, art. 132, § 1º), que a Civil já faz; a intimação eletrônica em dia não útil em Recursos (Lei 11.419/2006, art. 5º, § 2º); a regra de transição do CC, art. 2.028, na petição de herança do Inventário; e a eventual incidência da lei sobre o prazo da rescisória.
+- **RJET nos prazos sucessórios.** O PR #36 levou a v0.2.47 para `main`.
+- **Art. 2.028 na petição de herança · em revisão.** O PR desta etapa leva a v0.2.48 e unifica a transição do CC/1916 em `L.cc2028`, usada pela calculadora e pelo Inventário. A auditoria e as pendências editoriais estão em [AUDITORIA-CC2028.md](AUDITORIA-CC2028.md). Continuam pendentes: a prorrogação do vencimento em fim de semana nos laboratórios sucessórios e na calculadora (CC, art. 132, § 1º); a intimação eletrônica em dia não útil em Recursos (Lei 11.419/2006, art. 5º, § 2º); a eventual incidência da Lei 14.010 sobre o prazo da rescisória; e os prazos de outros laboratórios para fatos anteriores a 2003.
 - Preserve a separação do LUME e o funcionamento offline. A publicação exige autorização própria. Consulte [decisões](DECISOES.md), [roteiro](ROADMAP.md) e [histórico](CHANGELOG.md).
 
 Ao encerrar a etapa, atualize a revisão, a versão, o que entrou, os PRs com destino e dependências, os testes, as pendências e a próxima ação. Mantenha este arquivo curto.
