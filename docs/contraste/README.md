@@ -6,7 +6,7 @@ Resultados da fase C0 do [plano de contraste](../superpowers/plans/2026-12-12-co
 
 Em 12/12/2026, o mantenedor aprovou para o piloto **I-1, I-2, S-1 e S-2**. As quatro entram com estado `pendente`: a aprovação define o escopo do piloto e não confere as fontes nem as sínteses. I-3, I-4 e S-3 não foram aprovadas para o piloto. G-1, T-1 e T-2 ficam para a C5.
 
-Continuam pendentes a conferência da modulação dos Temas 809 e 1.236 e a ficha do art. 1.790 do CC.
+Os acórdãos de mérito dos Temas 809, 498 e 1.236 foram conferidos em 12/12/2026. A ficha do art. 1.790 do CC continua pendente.
 
 ## Decisão do revisor para a expansão (C5)
 
@@ -26,7 +26,7 @@ G-1 e T-1 entram com estado `pendente`. Os REsp 1.938.984 e 1.583.314 foram cada
 | [Sucessão em geral](civil-sucessaogeral.md) | G-1 · Ato infracional análogo ao homicídio (CC 1.814, I × REsp 1.943.848) | `ampliacao` · **no contraste (C5)** |
 | [Sucessão legítima](civil-sucessoes.md) | S-1 · Companheiro (CC 1.790 × Temas 809 e 498) | `inconstitucional` · **no piloto** |
 | | S-2 · Maior de 70 anos (CC 1.641, II × Tema 1.236) | `interpretacao-conforme` · **no piloto** |
-| | S-3 · Base da concorrência na comunhão parcial (CC 1.829, I × REsp 1.368.123) | `integracao`, com dúvida |
+| | S-3 · Base da concorrência na comunhão parcial (CC 1.829, I × REsp 1.368.123) | `integracao` · **no contraste (C5)** |
 | [Sucessão testamentária](civil-testamentaria.md) | T-1 · Testemunhas abaixo do mínimo (CC 1.876 e 166, IV × REsp 1.633.254) | `ampliacao` · **no contraste (C5)** |
 | | T-2 · Descendente superveniente com prole anterior (CC 1.973 × REsp 1.169.639) | fora: o laboratório adota a leitura do STJ |
 | [Inventário](civil-inventario.md) | I-1 · Escritura com testamento (CPC 610 × REsp 1.808.767 e Res. CNJ 35, art. 12-B) | `ampliacao` · **no piloto** |
@@ -59,6 +59,7 @@ Cada divergência no contraste ganhou, na recordação ativa do seu sublaborató
 | I-3 | `q-ordem-lei` · viúva internada e filho que administra os bens | `q-ordem` |
 | I-4 | `q-ataque-lei` · filha não citada na partilha julgada | `q-ataque` |
 | S-1 | `q-1790-lei` · como o companheiro sucede pela letra do art. 1.790 | `q-1790-hoje`, nova, com as mesmas alternativas |
+| S-3 | `q-base-lei` · base da concorrência na comunhão parcial | `q-base` |
 | S-2 | `q-conc-lei` · casamento aos 72 anos com a separação obrigatória afastada por escritura | `q-conc` |
 | G-1 | `q-indig-lei` · ato infracional análogo ao homicídio, pela letra do art. 1.814, I | `q-indig` |
 | T-1 | `q-val-lei` · testemunhas abaixo do mínimo da forma | `q-val` |
@@ -69,4 +70,4 @@ O rótulo “Como se aplica na prática?” abrange a norma administrativa do CN
 
 ## Contagem na página inicial (C5)
 
-A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "10 pontos em que lei e aplicação divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: hoje, as dez estão `pendente`, nenhuma conferida.
+A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "11 pontos em que lei e aplicação divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: hoje, as onze estão `pendente`, nenhuma conferida.

@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## 0.2.52 — Sucessão legítima
+
+- Os painéis dos Temas 809, 498 e 1.236 indicam o alcance temporal conferido nos acórdãos de mérito. S-3 compara a lacuna do art. 1.829, I, com a concorrência sobre bens particulares. O quinhão permanece quantificado só na aplicação.
+
 ## 0.2.51 — Revisão de Inventário e partilha
 
 - I-1 reúne precedentes das duas Turmas de direito privado. I-2 identifica a fonte administrativa do CNJ. Os painéis e a recordação perguntam “Como se aplica na prática?”.
