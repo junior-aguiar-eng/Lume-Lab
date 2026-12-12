@@ -15,14 +15,21 @@
       })));
   }
 
-  function renderResults(host, res, env, masked) {
+  /* ct: contraste do cenário (UI.contraste.alvos) e painéis abertos nesta visita; null quando não há divergência disparada. */
+  function renderResults(host, res, env, masked, ct) {
     clear(host);
+    var usados = {};
+    function pn(id) { if (!ct || !ct.by[id]) return null; usados[id] = 1; return UI.contraste.painel(ct.by[id], ct.divs, ct.abertos); }
     var kp = res.filter(function (r) { return r.def.type === 'kpi' && !r.hidden; }), rows = res.filter(function (r) { return r.def.type === 'row' && !r.hidden; }), ds = res.filter(function (r) { return r.def.type === 'dist' && !r.hidden; });
     if (masked) { host.appendChild(h('div', { class: 'masked', text: 'Resultado oculto até você registrar a previsão.' })); return; }
     var nCond = res.filter(function (r) { return r.cond; }).length;
     if (env.indet) host.appendChild(h('div', { class: 'indet', role: 'note' }, h('strong', { text: 'Resultado indeterminado no modelo. ' }), 'A questão depende de controvérsia ou de fato que o laboratório não decide. Aparece uma faixa, e não um número.'));
-    if (kp.length) host.appendChild(h('div', { class: 'kpis' }, kp.map(function (r) { return h('div', { class: 'kpi' + (r.cond ? ' cond' : ''), 'data-res': r.id }, h('span', { class: 'kl', text: r.def.label }), h('span', { class: 'kv', text: UI.fmtResult(r) }), r.cond ? h('span', { class: 'kcond' }, h('strong', { text: 'Condicional: ' }), r.def.cond) : null); })));
-    if (rows.length) host.appendChild(h('dl', { class: 'rows' }, rows.map(function (r) { return [h('dt', { text: r.def.label }), h('dd', { 'data-res': r.id, text: UI.fmtResult(r) })]; })));
+    if (kp.length) host.appendChild(h('div', { class: 'kpis' }, kp.map(function (r) { return h('div', { class: 'kpi' + (r.cond ? ' cond' : ''), 'data-res': r.id }, h('span', { class: 'kl', text: r.def.label }), h('span', { class: 'kv', text: UI.fmtResult(r) }), r.cond ? h('span', { class: 'kcond' }, h('strong', { text: 'Condicional: ' }), r.def.cond) : null, pn(r.id)); })));
+    var dl = rows.length ? host.appendChild(h('dl', { class: 'rows' }, rows.map(function (r) { return [h('dt', { text: r.def.label }), h('dd', { 'data-res': r.id }, UI.fmtResult(r), pn(r.id))]; }))) : null;
+    /* resultado que só a leitura literal mostra: entra como linha, sem valor na aplicação */
+    var solo = ct ? Object.keys(ct.by).filter(function (id) { return !usados[id]; }) : [];
+    if (solo.length && !dl) dl = host.appendChild(h('dl', { class: 'rows' }));
+    solo.forEach(function (id) { dl.appendChild(h('dt', { class: 'ct-solo', text: ct.by[id].label })); dl.appendChild(h('dd', { class: 'ct-solo', 'data-res': id }, h('span', { class: 'muted', text: 'não se aplica neste cenário' }), pn(id))); });
     ds.forEach(function (r) { var n = renderDist(r, env); if (n) host.appendChild(n); });
     if (nCond && !env.indet) host.appendChild(h('p', { class: 'muted cond-note', text: 'Resultado marcado como condicional: decorre de premissas que você afirmou (fato provado, valoração do juiz). O modelo não decide se elas estão presentes no caso real.' }));
   }
@@ -38,7 +45,7 @@
     render: function (ctx) {
       var store = ctx.store, mod = ctx.mod, host = ctx.host;
       var ctls = {}, ctlHost = h('div', { class: 'ctls' }), resHost = h('div', { class: 'results', 'aria-live': 'polite' }), diffHost = h('div', { class: 'diff' }), msgHost = h('ul', { class: 'msgs' }), filterHost = h('div', { class: 'filters', role: 'group', 'aria-label': 'Filtrar fundamentos por tipo' });
-      var predOn = false, pred = null, sensOn = false, hidden = {};
+      var predOn = false, pred = null, sensOn = false, hidden = {}, ctAbertos = {};
       mod.vars.forEach(function (v) { var c = UI.control(v, store); ctls[v.id] = c; ctlHost.appendChild(c.el); });
 
       /* barra de ações */
@@ -155,7 +162,9 @@
         } else { mod.vars.forEach(function (v) { ctls[v.id].mark(null); }); sensList.hidden = true; }
         /* previsão */
         var masked = predToggle ? renderPred(r) : false;
-        renderResults(resHost, r.results, env, masked);
+        var ct = UI.contraste && !masked ? UI.contraste.alvos(store) : null;
+        if (ct) ct.abertos = ctAbertos;
+        renderResults(resHost, r.results, env, masked, ct);
         /* o que mudou */
         clear(diffHost);
         if (!masked) {
@@ -173,6 +182,8 @@
             filterHost.appendChild(h('label', { class: 'fchip k-' + k }, h('input', { type: 'checkbox', checked: !hidden[k], on: { change: function (e) { hidden[k] = !e.target.checked; update(); } } }), UI.KIND[k].g + ' ' + UI.KIND[k].l + ' (' + counts[k] + ')'));
           });
           var shown = r.msgs.filter(function (m) { return !hidden[m.k]; });
+          var ctAviso = ct ? UI.contraste.aviso(store, ['juris', 'controversia'].filter(function (k) { return hidden[k] && counts[k]; }), resHost) : null;
+          if (ctAviso) msgHost.appendChild(ctAviso);
           if (!shown.length) msgHost.appendChild(h('li', { class: 'muted', text: 'Nenhum fundamento para exibir neste cenário.' }));
           shown.forEach(function (m) { msgHost.appendChild(msgCard(m)); });
         }

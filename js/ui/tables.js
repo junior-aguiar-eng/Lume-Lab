@@ -15,6 +15,9 @@
       function update() {
         var env = store.result.env, act = {};
         cfg.items.forEach(function (i) { act[i.id] = i.a === undefined ? false : !!L.dsl.ev(i.a, env); });
+        /* contraste: coluna que só a aplicação (ou só a letra da lei) aciona no cenário atual */
+        var lit = UI.contraste ? UI.contraste.envLei(store) : null, ctLado = {};
+        if (lit) cfg.items.forEach(function (i) { if (i.a === undefined) return; var b = !!UI.contraste.ev(i.a, lit); if (b !== act[i.id]) ctLado[i.id] = act[i.id] ? 'aplicacao' : 'lei'; });
         var rows = cfg.rows.filter(function (r) { if (!only) return true; var vals = cfg.items.map(function (i) { return r.v[i.id] || ''; }); return vals.some(function (x) { return x !== vals[0]; }); });
         count.textContent = only ? rows.length + ' de ' + cfg.rows.length + ' aspectos têm diferenças entre as colunas.' : cfg.rows.length + ' aspectos em comparação.';
         clear(tbl);
@@ -26,7 +29,7 @@
                 tbl.querySelector('[data-item="' + i.id + '"]').focus({ preventScroll: true });
               } } }) : i.label;
             return h('th', { scope: 'col', class: act[i.id] ? 'on' : '' }, label,
-              act[i.id] ? h('span', { class: 'tag now', text: 'cenário atual' }) : null);
+              act[i.id] ? h('span', { class: 'tag now', text: 'cenário atual' }) : null, ctLado[i.id] ? UI.contraste.marca(ctLado[i.id]) : null);
           }), h('th', { scope: 'col', text: 'Base' }))),
           h('tbody', {}, rows.length ? rows.map(function (r) {
             return h('tr', {}, h('th', { scope: 'row', text: r.l }), cfg.items.map(function (i) { return h('td', { class: act[i.id] ? 'on' : '', text: r.v[i.id] || '—' }); }), h('td', {}, UI.basisChips(r.b)));

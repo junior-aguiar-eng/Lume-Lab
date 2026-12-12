@@ -293,15 +293,16 @@
   };
 
   UI.scenarioResult = function (ctx, cfg) {
-    var box = h('section', { class: 'scenario-result', 'aria-label': cfg.title || 'Resultado do cenário' });
+    var box = h('section', { class: 'scenario-result', 'aria-label': cfg.title || 'Resultado do cenário' }), ctAbertos = {};
     function update() {
-      var r = ctx.store.result, env = r.env;
+      var r = ctx.store.result, env = r.env, ct = UI.contraste ? UI.contraste.alvos(ctx.store) : null;
       clear(box);
       box.appendChild(h('h3', { text: cfg.title || 'Resultado do cenário' }));
       (cfg.results || []).forEach(function (id) {
         var item = r.results.find(function (x) { return x.id === id && !x.hidden; });
         if (item) box.appendChild(h('p', {}, h('strong', { text: item.def.label + ' · ' }), UI.fmtResult(item),
           item.cond ? h('small', { class: 'scenario-condition', text: item.def.cond }) : null));
+        if (item && ct && ct.by[id]) box.appendChild(UI.contraste.painel(ct.by[id], ct.divs, ctAbertos));
       });
       var steps = cfg.memory && env[cfg.memory];
       if (steps && steps.length) box.appendChild(h('ol', { class: 'scenario-steps' }, steps.map(function (s) {
