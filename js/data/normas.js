@@ -209,7 +209,7 @@
     l9099: ['Planalto — Lei 9.099/1995', 'https://www.planalto.gov.br/ccivil_03/leis/l9099.htm'],
     l9278: ['Planalto — Lei 9.278/1996', 'https://www.planalto.gov.br/ccivil_03/leis/l9278.htm'],
     cdc: ['Planalto — CDC compilado', 'https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm'],
-    l15160: ['Planalto — Lei 15.160/2025; Câmara — publicação original', 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15160.htm'],
+    l15160: ['Planalto — Lei 15.160/2025; normas.leg.br — publicação original e texto por dispositivo', 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15160.htm'],
     stj: ['STJ — Súmulas (SCON)', 'https://scon.stj.jus.br/SCON/sumstj/'],
     stf: ['STF — Aplicação das Súmulas', 'https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp']
   };
@@ -358,20 +358,30 @@
   conf('stj2025626', ['stj-resp2025626']);
   conf('stj1760966', ['stj-resp1760966']);
   /* Fontes oficiais consultadas para as fichas usadas nos casos práticos. */
-  F.camaraCF = ['Câmara dos Deputados — Constituição Federal, art. 220, § 6º', 'https://www2.camara.leg.br/legin/fed/consti/1988/constituicao-1988-5-outubro-1988-322142-publicacaooriginal-1-pl.html'];
-  F.camaraCC = ['Câmara dos Deputados — Código Civil atualizado', 'https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html'];
-  F.camaraCPC = ['Câmara dos Deputados — Código de Processo Civil atualizado', 'https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html'];
-  F.camaraCP = ['Câmara dos Deputados — Código Penal atualizado', 'https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html'];
-  F.camaraCPP = ['Câmara dos Deputados — Código de Processo Penal atualizado', 'https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-3689-3-outubro-1941-322206-normaatualizada-pe.html'];
-  F.camaraAmbiental = ['Câmara dos Deputados — Lei 9.605/1998 atualizada', 'https://www2.camara.leg.br/legin/fed/lei/1998/lei-9605-12-fevereiro-1998-365397-normaatualizada-pl.html'];
-  F.camara8112 = ['Câmara dos Deputados — Lei 8.112/1990, art. 238', 'https://www2.camara.leg.br/legin/fed/lei/1990/lei-8112-11-dezembro-1990-322161-publicacaooriginal-1-pl.html'];
-  conf('camara8112', ['l8112-238']);
-  conf('camaraCF', ['cf220-6']);
-  conf('camaraCC', ['cc3', 'cc4', 'cc151', 'cc1659', 'cc1660']);
-  conf('camaraCPC', ['cpc949']);
-  conf('camaraCP', ['cp10', 'cp180-3']);
-  conf('camaraCPP', ['cpp282', 'cpp310', 'cpp312', 'cpp319']);
-  conf('camaraAmbiental', ['lei9605-art34']);
+  /* v0.2.19 (11/12/2026): estas fichas eram conferidas nas páginas da Câmara dos Deputados. Passaram ao normas.leg.br, a mesma fonte do gerador
+     de textos: texto por dispositivo (CC, CPC e CF) ou compilação vigente que o próprio normas.leg.br serve (CP, CPP e Leis 8.112 e 9.605). */
+  (function () {
+    var D19 = '2026-12-11', NL = 'normas.leg.br (Congresso Nacional), ';
+    var FN = {
+      cc: [NL + 'Código Civil, texto por dispositivo, versão vigente em 11/12/2026', 'https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406'],
+      cpc: [NL + 'Código de Processo Civil, texto por dispositivo, versão vigente em 11/12/2026', 'https://normas.leg.br/?urn=urn:lex:br:federal:lei:2015-03-16;13105'],
+      cf: [NL + 'Constituição Federal, texto por dispositivo, versão vigente em 11/12/2026', 'https://normas.leg.br/?urn=urn:lex:br:federal:constituicao:1988-10-05;1988'],
+      cp: [NL + 'Código Penal, compilação vigente mantida pela Câmara dos Deputados, consultada em 11/12/2026', 'https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1940-12-07;2848'],
+      cpp: [NL + 'Código de Processo Penal, compilação vigente mantida pela Câmara dos Deputados, consultada em 11/12/2026', 'https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1941-10-03;3689'],
+      l8112: [NL + 'Lei 8.112/1990, compilação vigente mantida pela Câmara dos Deputados, consultada em 11/12/2026', 'https://normas.leg.br/?urn=urn:lex:br:federal:lei:1990-12-11;8112'],
+      l9605: [NL + 'Lei 9.605/1998, compilação vigente mantida pela Câmara dos Deputados, consultada em 11/12/2026', 'https://normas.leg.br/?urn=urn:lex:br:federal:lei:1998-02-12;9605']
+    };
+    function confNL(f, ids) { ids.forEach(function (id) { var x = N[id]; if (!x) throw new Error('norma inexistente: ' + id); x.st = 'conferida'; x.conf = D19; x.fonte = FN[f][0]; x.url = FN[f][1]; }); }
+    confNL('cc', ['cc3', 'cc4', 'cc151', 'cc1659', 'cc1660']);
+    confNL('cpc', ['cpc949']);
+    confNL('cf', ['cf220-6']);
+    confNL('cp', ['cp10', 'cp180-3']);
+    confNL('cpp', ['cpp282', 'cpp310', 'cpp312', 'cpp319']);
+    confNL('l8112', ['l8112-238']);
+    confNL('l9605', ['lei9605-art34']);
+    N.cpp310.sint = 'Em até 24 horas da prisão, o juiz promove audiência de custódia por videoconferência em tempo real (redação da Lei 15.358/2026; presencial só por força maior, § 13) e decide fundamentadamente pelo relaxamento, pela conversão ou pela liberdade provisória. O perigo para a instrução ou para a prova recomenda a conversão (§ 5º, VI). O § 6º exige decisão fundamentada, com exame das circunstâncias dos §§ 2º e 5º e dos critérios do art. 312, § 3º.';
+    N.cpp310.ref = 'CPP, art. 310';
+  })();
   /* ---- v0.2.13 · normas das calculadoras de legítima, situação dos herdeiros e prazos sucessórios ----
      Conferidas em 11/12/2026: leis federais pelo texto por dispositivo do normas.leg.br (o mesmo usado na lei seca);
      Lei 14.010/2020 pelo Planalto; súmulas do STF pelo portal do STF; acórdãos do STJ pelo espelho oficial no Portal de Dados Abertos do STJ. */
@@ -565,10 +575,11 @@
     cpc('cpc669', 'art. 669', 'Sujeitam-se à sobrepartilha os bens sonegados, os descobertos após a partilha, os litigiosos ou de liquidação difícil ou morosa e os situados em lugar remoto.');
     function cnj(id, ref, sint) {
       n(id, ref, 'lei', sint, 'conferida'); N[id].conf = D17;
-      N[id].fonte = 'CNJ, Resolução 571/2024 (texto oficial em atos.cnj.jus.br), que alterou a Resolução 35/2007'; N[id].url = 'https://atos.cnj.jus.br/files/original2309432024083066d251371bc21.pdf';
+      N[id].fonte = 'CNJ, texto compilado da Resolução 35/2007 em atos.cnj.jus.br (consultado em 11/12/2026)'; N[id].url = 'https://atos.cnj.jus.br/atos/detalhar/179';
     }
     cnj('cnj-res35-12a', 'Resolução CNJ 35/2007, art. 12-A (Res. 571/2024)', 'Admite inventário por escritura com interessado menor ou incapaz se o quinhão ou a meação dele forem pagos em parte ideal de cada bem, sem ato de disposição sobre esses bens, e se o Ministério Público se manifestar a favor, condição de eficácia; impugnação leva ao juízo.');
     cnj('cnj-res35-12b', 'Resolução CNJ 35/2007, art. 12-B (Res. 571/2024)', 'Admite inventário por escritura com testamento se todos estiverem assistidos por advogado, houver autorização expressa do juízo sucessório na ação de abertura e cumprimento, por sentença transitada, e todos forem capazes e concordes, observado o art. 12-A se houver incapaz; vedada se o testamento reconhecer filho ou contiver declaração irrevogável.');
+    cnj('cnj-res35-15', 'Resolução CNJ 35/2007, art. 15 (Res. 695/2026)', 'A escritura de inventário e partilha não depende da prova do prévio recolhimento do ITCMD; as partes declaram ciência da obrigação tributária, e o tabelião comunica o fisco em cinco dias se o imposto não foi recolhido.');
     function stj(id, ref, sint, orgao, reg, pub) {
       n(id, ref, 'juris', sint, 'conferida'); N[id].conf = D17; N[id].url = IT + reg + '&dt_publicacao=' + pub;
       N[id].fonte = 'STJ, Portal de Dados Abertos, espelho do acórdão (' + orgao + '), registro ' + reg.slice(0, 4) + '/' + reg.slice(4, 11) + '-' + reg.slice(11) + ', publicação ' + pub;

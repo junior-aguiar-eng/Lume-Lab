@@ -118,7 +118,7 @@
       ['Explicação explorável', 'Texto com variáveis embutidas', A, 'Microcasos com controles dentro da frase e desfecho em linha.'],
       ['Arrastar parâmetro em gráfico', 'Calculadoras gráficas', A, 'Marcos da linha do tempo arrastáveis, também por teclado.'],
       ['Pontos, sequências, ranking', 'Gamificação', D, 'Superficial para o objetivo e contrária ao pedido. A recompensa é entender a causalidade.'],
-      ['Painel “como funciona”', 'Artefato de referência fornecido', B, 'Bloco “Como explorar este laboratório” no topo de cada página.']
+      ['Painel “como funciona”', 'Artefato de referência fornecido', B, 'Quadro “O que fazer” no topo de cada página, com a orientação geral, e dica própria no topo de cada visão.']
     ].map(function (r) { return [r[0], r[1], h('span', { class: 'pill ' + (r[2] === A ? 'st-ok' : r[2] === B ? 'st-int' : 'st-moot'), text: r[2] }), r[3]]; })));
   });
 

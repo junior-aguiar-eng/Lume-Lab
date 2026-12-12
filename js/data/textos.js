@@ -3573,6 +3573,735 @@
   "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2015-03-16;13105",
   "conf": "2026-12-11"
  },
+ "cc:3": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 3º",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art3",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "São absolutamente incapazes de exercer pessoalmente os atos da vida civil os menores de 16 (dezesseis) anos.",
+    "hist": [
+     {
+      "data": "2002-01-10",
+      "tipo": "redação original",
+      "txt": "São absolutamente incapazes de exercer pessoalmente os atos da vida civil:",
+      "por": null
+     },
+     {
+      "data": "2015-07-06",
+      "tipo": "nova redação",
+      "txt": "São absolutamente incapazes de exercer pessoalmente os atos da vida civil os menores de 16 (dezesseis) anos.",
+      "por": "Lei nº 13.146 de 06/07/2015"
+     }
+    ],
+    "desde": "2015-07-06"
+   },
+   {
+    "id": "cpt_inc1",
+    "rot": "I –",
+    "txt": "(Revogado)",
+    "hist": [
+     {
+      "data": "2002-01-10",
+      "tipo": "redação original",
+      "txt": "os menores de dezesseis anos;",
+      "por": null
+     },
+     {
+      "data": "2015-07-06",
+      "tipo": "revogação",
+      "txt": "(Revogado)",
+      "por": "Lei nº 13.146 de 06/07/2015"
+     }
+    ],
+    "desde": "2015-07-06"
+   },
+   {
+    "id": "cpt_inc2",
+    "rot": "II –",
+    "txt": "(Revogado)",
+    "hist": [
+     {
+      "data": "2002-01-10",
+      "tipo": "redação original",
+      "txt": "os que, por enfermidade ou deficiência mental, não tiverem o necessário discernimento para a prática desses atos;",
+      "por": null
+     },
+     {
+      "data": "2015-07-06",
+      "tipo": "revogação",
+      "txt": "(Revogado)",
+      "por": "Lei nº 13.146 de 06/07/2015"
+     }
+    ],
+    "desde": "2015-07-06"
+   },
+   {
+    "id": "cpt_inc3",
+    "rot": "III –",
+    "txt": "(Revogado)",
+    "hist": [
+     {
+      "data": "2002-01-10",
+      "tipo": "redação original",
+      "txt": "os que, mesmo por causa transitória, não puderem exprimir sua vontade.",
+      "por": null
+     },
+     {
+      "data": "2015-07-06",
+      "tipo": "revogação",
+      "txt": "(Revogado)",
+      "por": "Lei nº 13.146 de 06/07/2015"
+     }
+    ],
+    "desde": "2015-07-06"
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 11/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-11"
+ },
+ "cc:4": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 4º",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art4",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "São incapazes, relativamente a certos atos ou à maneira de os exercer:",
+    "hist": [
+     {
+      "data": "2002-01-10",
+      "tipo": "redação original",
+      "txt": "São incapazes, relativamente a certos atos, ou à maneira de os exercer:",
+      "por": null
+     },
+     {
+      "data": "2015-07-06",
+      "tipo": "nova redação",
+      "txt": "São incapazes, relativamente a certos atos ou à maneira de os exercer:",
+      "por": "Lei nº 13.146 de 06/07/2015"
+     }
+    ],
+    "desde": "2015-07-06"
+   },
+   {
+    "id": "cpt_inc1",
+    "rot": "I –",
+    "txt": "os maiores de dezesseis e menores de dezoito anos;"
+   },
+   {
+    "id": "cpt_inc2",
+    "rot": "II –",
+    "txt": "os ébrios habituais e os viciados em tóxico;",
+    "hist": [
+     {
+      "data": "2002-01-10",
+      "tipo": "redação original",
+      "txt": "os ébrios habituais, os viciados em tóxicos, e os que, por deficiência mental, tenham o discernimento reduzido;",
+      "por": null
+     },
+     {
+      "data": "2015-07-06",
+      "tipo": "nova redação",
+      "txt": "os ébrios habituais e os viciados em tóxico;",
+      "por": "Lei nº 13.146 de 06/07/2015"
+     }
+    ],
+    "desde": "2015-07-06"
+   },
+   {
+    "id": "cpt_inc3",
+    "rot": "III –",
+    "txt": "aqueles que, por causa transitória ou permanente, não puderem exprimir sua vontade;",
+    "hist": [
+     {
+      "data": "2002-01-10",
+      "tipo": "redação original",
+      "txt": "os excepcionais, sem desenvolvimento mental completo;",
+      "por": null
+     },
+     {
+      "data": "2015-07-06",
+      "tipo": "nova redação",
+      "txt": "aqueles que, por causa transitória ou permanente, não puderem exprimir sua vontade;",
+      "por": "Lei nº 13.146 de 06/07/2015"
+     }
+    ],
+    "desde": "2015-07-06"
+   },
+   {
+    "id": "cpt_inc4",
+    "rot": "IV –",
+    "txt": "os pródigos."
+   },
+   {
+    "id": "par1u",
+    "rot": "Parágrafo único.",
+    "txt": "A capacidade dos indígenas será regulada por legislação especial.",
+    "hist": [
+     {
+      "data": "2002-01-10",
+      "tipo": "redação original",
+      "txt": "A capacidade dos índios será regulada por legislação especial.",
+      "por": null
+     },
+     {
+      "data": "2015-07-06",
+      "tipo": "nova redação",
+      "txt": "A capacidade dos indígenas será regulada por legislação especial.",
+      "por": "Lei nº 13.146 de 06/07/2015"
+     }
+    ],
+    "desde": "2015-07-06"
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 11/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-11"
+ },
+ "cc:151": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 151",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art151",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "A coação, para viciar a declaração da vontade, há de ser tal que incuta ao paciente fundado temor de dano iminente e considerável à sua pessoa, à sua família, ou aos seus bens."
+   },
+   {
+    "id": "par1u",
+    "rot": "Parágrafo único.",
+    "txt": "Se disser respeito a pessoa não pertencente à família do paciente, o juiz, com base nas circunstâncias, decidirá se houve coação."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 11/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-11"
+ },
+ "cpc:949": {
+  "dip": "Código de Processo Civil",
+  "sigla": "CPC",
+  "rot": "Art. 949",
+  "urn": "urn:lex:br:federal:lei:2015-03-16;13105!art949",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Se a arguição for:"
+   },
+   {
+    "id": "cpt_inc1",
+    "rot": "I –",
+    "txt": "rejeitada, prosseguirá o julgamento;"
+   },
+   {
+    "id": "cpt_inc2",
+    "rot": "II –",
+    "txt": "acolhida, a questão será submetida ao plenário do tribunal ou ao seu órgão especial, onde houver."
+   },
+   {
+    "id": "par1u",
+    "rot": "Parágrafo único.",
+    "txt": "Os órgãos fracionários dos tribunais não submeterão ao plenário ou ao órgão especial a arguição de inconstitucionalidade quando já houver pronunciamento destes ou do plenário do Supremo Tribunal Federal sobre a questão."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 11/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2015-03-16;13105",
+  "conf": "2026-12-11"
+ },
+ "cf:220-6": {
+  "dip": "Constituição Federal",
+  "sigla": "CF",
+  "rot": "Art. 220, § 6º",
+  "urn": "urn:lex:br:federal:constituicao:1988-10-05;1988!art220_par6",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "A publicação de veículo impresso de comunicação independe de licença de autoridade."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 11/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:constituicao:1988-10-05;1988",
+  "conf": "2026-12-11"
+ },
+ "cp:10": {
+  "dip": "Código Penal",
+  "sigla": "CP",
+  "rot": "Art. 10",
+  "urn": "urn:lex:br:federal:decreto.lei:1940-12-07;2848!art10",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "O dia do começo inclui-se no cômputo do prazo. Contam-se os dias, os meses e os anos pelo calendário comum."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 11/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1940-12-07;2848",
+  "conf": "2026-12-11",
+  "nota": "Redação vigente, segundo a compilação: Lei 7.209/1984 (caput)."
+ },
+ "cp:180": {
+  "dip": "Código Penal",
+  "sigla": "CP",
+  "rot": "Art. 180",
+  "urn": "urn:lex:br:federal:decreto.lei:1940-12-07;2848!art180",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Adquirir, receber, transportar, conduzir ou ocultar, em proveito próprio ou alheio, coisa que sabe ser produto de crime, ou influir para que terceiro, de boa-fé, a adquira, receba ou oculte:"
+   },
+   {
+    "id": "pena",
+    "rot": "Pena –",
+    "txt": "reclusão, de 2 (dois) a 6 (seis) anos, e multa."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "Adquirir, receber, transportar, conduzir, ocultar, ter em depósito, desmontar, montar, remontar, vender, expor à venda, ou de qualquer forma utilizar, em proveito próprio ou alheio, no exercício de atividade comercial ou industrial, coisa que deve saber ser produto de crime:"
+   },
+   {
+    "id": "pena3",
+    "rot": "Pena –",
+    "txt": "reclusão, de três a oito anos, e multa."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Equipara-se à atividade comercial, para efeito do parágrafo anterior, qualquer forma de comércio irregular ou clandestino, inclusive o exercido em residência."
+   },
+   {
+    "id": "par3",
+    "rot": "§ 3º",
+    "txt": "Adquirir ou receber coisa que, por sua natureza ou pela desproporção entre o valor e o preço, ou pela condição de quem a oferece, deve presumir-se obtida por meio criminoso:"
+   },
+   {
+    "id": "pena6",
+    "rot": "Pena –",
+    "txt": "detenção, de um mês a um ano, ou multa, ou ambas as penas."
+   },
+   {
+    "id": "par4",
+    "rot": "§ 4º",
+    "txt": "A receptação é punível, ainda que desconhecido ou isento de pena o autor do crime de que proveio a coisa."
+   },
+   {
+    "id": "par5",
+    "rot": "§ 5º",
+    "txt": "(Revogado)"
+   },
+   {
+    "id": "par6",
+    "rot": "§ 6º",
+    "txt": "Tratando-se de bens do patrimônio da União, de Estado, do Distrito Federal, de Município ou de autarquia, fundação pública, empresa pública, sociedade de economia mista ou empresa concessionária de serviços públicos, aplica-se em dobro a pena prevista no caput deste artigo."
+   },
+   {
+    "id": "par7",
+    "rot": "§ 7º",
+    "txt": "Se a receptação for de fios, cabos ou equipamentos utilizados para fornecimento ou transmissão de energia elétrica ou de telefonia, transferência de dados, ou de cargas transportadas em modais logísticos ferroviários ou metroviários, aplica-se em dobro a pena prevista no caput ou no § 1º deste artigo, conforme o caso."
+   },
+   {
+    "id": "par8",
+    "rot": "§ 8º",
+    "txt": "Se os crimes previstos neste artigo são cometidos por integrante de organização criminosa ultraviolenta, grupo paramilitar ou milícia privada, no contexto da atuação ou para a consecução das condutas previstas no art. 2º da lei que institui o marco legal do combate ao crime organizado no Brasil, aumenta-se a respectiva pena em 2/3 (dois terços)."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 11/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1940-12-07;2848",
+  "conf": "2026-12-11",
+  "nota": "Redação vigente, segundo a compilação: Lei 15.358/2026 (§ 8º); Lei 15.358/2026 (revogou § 5º); Lei 15.397/2026 (pena do caput); Lei 15.181/2025 (§ 7º); Lei 13.531/2017 (§ 6º); Lei 9.426/1996 (caput, § 1º, § 2º, § 3º, § 4º)."
+ },
+ "cpp:282": {
+  "dip": "Código de Processo Penal",
+  "sigla": "CPP",
+  "rot": "Art. 282",
+  "urn": "urn:lex:br:federal:decreto.lei:1941-10-03;3689!art282",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "As medidas cautelares previstas neste Título deverão ser aplicadas observando-se a:"
+   },
+   {
+    "id": "i",
+    "rot": "I –",
+    "txt": "necessidade para aplicação da lei penal, para a investigação ou a instrução criminal e, nos casos expressamente previstos, para evitar a prática de infrações penais;"
+   },
+   {
+    "id": "ii",
+    "rot": "II –",
+    "txt": "adequação da medida à gravidade do crime, circunstâncias do fato e condições pessoais do indiciado ou acusado."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "As medidas cautelares poderão ser aplicadas isolada ou cumulativamente."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "As medidas cautelares serão decretadas pelo juiz a requerimento das partes ou, quando no curso da investigação criminal, por representação da autoridade policial ou mediante requerimento do Ministério Público."
+   },
+   {
+    "id": "par3",
+    "rot": "§ 3º",
+    "txt": "Ressalvados os casos de urgência ou de perigo de ineficácia da medida, o juiz, ao receber o pedido de medida cautelar, determinará a intimação da parte contrária, para se manifestar no prazo de 5 (cinco) dias, acompanhada de cópia do requerimento e das peças necessárias, permanecendo os autos em juízo, e os casos de urgência ou de perigo deverão ser justificados e fundamentados em decisão que contenha elementos do caso concreto que justifiquem essa medida excepcional."
+   },
+   {
+    "id": "par4",
+    "rot": "§ 4º",
+    "txt": "No caso de descumprimento de qualquer das obrigações impostas, o juiz, mediante requerimento do Ministério Público, de seu assistente ou do querelante, poderá substituir a medida, impor outra em cumulação, ou, em último caso, decretar a prisão preventiva, nos termos do parágrafo único do art. 312 deste Código."
+   },
+   {
+    "id": "par5",
+    "rot": "§ 5º",
+    "txt": "O juiz poderá, de ofício ou a pedido das partes, revogar a medida cautelar ou substituí-la quando verificar a falta de motivo para que subsista, bem como voltar a decretá-la, se sobrevierem razões que a justifiquem."
+   },
+   {
+    "id": "par6",
+    "rot": "§ 6º",
+    "txt": "A prisão preventiva somente será determinada quando não for cabível a sua substituição por outra medida cautelar, observado o art. 319 deste Código, e o não cabimento da substituição por outra medida cautelar deverá ser justificado de forma fundamentada nos elementos presentes do caso concreto, de forma individualizada."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 11/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1941-10-03;3689",
+  "conf": "2026-12-11",
+  "nota": "Redação vigente, segundo a compilação: Lei 13.964/2019 (§ 2º, § 3º, § 4º, § 5º, § 6º); Lei 12.403/2011 (caput, I, II, § 1º)."
+ },
+ "cpp:310": {
+  "dip": "Código de Processo Penal",
+  "sigla": "CPP",
+  "rot": "Art. 310",
+  "urn": "urn:lex:br:federal:decreto.lei:1941-10-03;3689!art310",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Após receber o auto de prisão em flagrante, no prazo máximo de até 24 (vinte e quatro) horas após a realização da prisão, o juiz deverá promover, por meio de videoconferência em tempo real, audiência de custódia com a presença do acusado, seu advogado constituído ou membro da Defensoria Pública e o membro do Ministério Público, e, nessa audiência, o juiz deverá, fundamentadamente:"
+   },
+   {
+    "id": "i",
+    "rot": "I –",
+    "txt": "relaxar a prisão ilegal; ou"
+   },
+   {
+    "id": "ii",
+    "rot": "II –",
+    "txt": "converter a prisão em flagrante em preventiva, quando presentes os requisitos constantes do art. 312 deste Código, e se revelarem inadequadas ou insuficientes as medidas cautelares diversas da prisão; ou"
+   },
+   {
+    "id": "iii",
+    "rot": "III –",
+    "txt": "conceder liberdade provisória, com ou sem fiança."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "Se o juiz verificar, pelo auto de prisão em flagrante, que o agente praticou o fato em qualquer das condições constantes dos incisos I, II ou III do caput do art. 23 do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), poderá, fundamentadamente, conceder ao acusado liberdade provisória, mediante termo de comparecimento obrigatório a todos os atos processuais, sob pena de revogação."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Se o juiz verificar que o agente é reincidente ou que integra organização criminosa armada ou milícia, ou que porta arma de fogo de uso restrito, deverá denegar a liberdade provisória, com ou sem medidas cautelares."
+   },
+   {
+    "id": "par3",
+    "rot": "§ 3º",
+    "txt": "A autoridade que deu causa, sem motivação idônea, à não realização da audiência de custódia no prazo estabelecido no caput deste artigo responderá administrativa, civil e penalmente pela omissão."
+   },
+   {
+    "id": "par4",
+    "rot": "§ 4º",
+    "txt": "Transcorridas 24 (vinte e quatro) horas após o decurso do prazo estabelecido no caput deste artigo, a não realização de audiência de custódia sem motivação idônea ensejará também a ilegalidade da prisão, a ser relaxada pela autoridade competente, sem prejuízo da possibilidade de imediata decretação de prisão preventiva."
+   },
+   {
+    "id": "par5",
+    "rot": "§ 5º",
+    "txt": "São circunstâncias que, sem prejuízo de outras, recomendam a conversão da prisão em flagrante em preventiva:"
+   },
+   {
+    "id": "i9",
+    "rot": "I –",
+    "txt": "haver provas que indiquem a prática reiterada de infrações penais pelo agente;"
+   },
+   {
+    "id": "ii10",
+    "rot": "II –",
+    "txt": "ter a infração penal sido praticada com violência ou grave ameaça contra a pessoa;"
+   },
+   {
+    "id": "iii11",
+    "rot": "III –",
+    "txt": "ter o agente já sido liberado em prévia audiência de custódia por outra infração penal, salvo se por ela tiver sido absolvido posteriormente;"
+   },
+   {
+    "id": "iv",
+    "rot": "IV –",
+    "txt": "ter o agente praticado a infração penal na pendência de inquérito ou ação penal;"
+   },
+   {
+    "id": "v",
+    "rot": "V –",
+    "txt": "ter havido fuga ou haver perigo de fuga; ou"
+   },
+   {
+    "id": "vi",
+    "rot": "VI –",
+    "txt": "haver perigo de perturbação da tramitação e do decurso do inquérito ou da instrução criminal, bem como perigo para a coleta, a conservação ou a incolumidade da prova."
+   },
+   {
+    "id": "par6",
+    "rot": "§ 6º",
+    "txt": "A decisão de que trata o caput deste artigo deve ser motivada e fundamentada, sendo obrigatório o exame, pelo juiz, das circunstâncias previstas nos §§ 2º e 5º deste artigo e dos critérios de periculosidade previstos no § 3º do art. 312."
+   },
+   {
+    "id": "par7",
+    "rot": "§ 7º",
+    "txt": "Antes do início da audiência de custódia, deverá a serventia judicial conferir os processos criminais a que responde o acusado e, constatada pendência de citação em qualquer deles, informar ao juiz, que certificará a ocorrência e procederá a citação pessoal do acusado, comunicando de imediato o juízo competente."
+   },
+   {
+    "id": "par8",
+    "rot": "§ 8º",
+    "txt": "Na audiência de custódia por videoconferência, serão facultados todos os mecanismos para intervenção da defesa técnica e do Ministério Público, que poderão suscitar questões de ordem."
+   },
+   {
+    "id": "par9",
+    "rot": "§ 9º",
+    "txt": "Será garantido o direito de entrevista prévia, reservada e inviolável entre o preso e o seu defensor, presencialmente, por videoconferência ou por qualquer outro meio de comunicação."
+   },
+   {
+    "id": "par10",
+    "rot": "§ 10.",
+    "txt": "Deverá ser assegurada privacidade ao preso na sala em que se realizar a videoconferência, devendo permanecer sozinho durante a realização de sua oitiva, ressalvada a possibilidade de presença física de seu defensor no ambiente."
+   },
+   {
+    "id": "par11",
+    "rot": "§ 11.",
+    "txt": "No caso de qualquer falha no sistema de comunicações cuja causa seja atribuível ao tribunal, por questões internas ou decorrente dos provedores de serviço que o tribunal tenha contratado, é obrigatória a repetição completa da audiência, sem convalescer qualquer ato incompleto."
+   },
+   {
+    "id": "par12",
+    "rot": "§ 12.",
+    "txt": "Todos os estabelecimentos prisionais terão salas próprias, com disponibilização de mecanismos de videoconferência estáveis, para a realização das audiências de custódia."
+   },
+   {
+    "id": "par13",
+    "rot": "§ 13.",
+    "txt": "Em situações excepcionais decorrentes de força maior, poderá a audiência de custódia ser realizada presencialmente, mediante decisão justificada do juiz competente, vedada a hipótese se o ato se revelar demasiadamente custoso ou trouxer excessivo risco à segurança social ou à segurança física do detido."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 11/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1941-10-03;3689",
+  "conf": "2026-12-11",
+  "nota": "Redação vigente, segundo a compilação: Lei 15.358/2026 (caput, § 7º, § 8º, § 9º, § 10, § 11, § 12, § 13); Lei 15.272/2025 (§ 5º, § 6º); Lei 13.964/2019 (§ 1º, § 2º, § 3º, § 4º); Lei 12.403/2011 (I, II, III)."
+ },
+ "cpp:312": {
+  "dip": "Código de Processo Penal",
+  "sigla": "CPP",
+  "rot": "Art. 312",
+  "urn": "urn:lex:br:federal:decreto.lei:1941-10-03;3689!art312",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "A prisão preventiva poderá ser decretada como garantia da ordem pública, da ordem econômica, por conveniência da instrução criminal ou para assegurar a aplicação da lei penal, quando houver prova da existência do crime e indício suficiente de autoria e de perigo gerado pelo estado de liberdade do imputado."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "A prisão preventiva também poderá ser decretada em caso de descumprimento de qualquer das obrigações impostas por força de outras medidas cautelares (art. 282, § 4º)."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "A decisão que decretar a prisão preventiva deve ser motivada e fundamentada em receio de perigo e existência concreta de fatos novos ou contemporâneos que justifiquem a aplicação da medida adotada."
+   },
+   {
+    "id": "par3",
+    "rot": "§ 3º",
+    "txt": "Devem ser considerados na aferição da periculosidade do agente, geradora de riscos à ordem pública:"
+   },
+   {
+    "id": "i",
+    "rot": "I –",
+    "txt": "o modus operandi , inclusive quanto ao uso reiterado de violência ou grave ameaça à pessoa ou quanto à premeditação do agente para a prática delituosa;"
+   },
+   {
+    "id": "ii",
+    "rot": "II –",
+    "txt": "a participação em organização criminosa;"
+   },
+   {
+    "id": "iii",
+    "rot": "III –",
+    "txt": "a natureza, a quantidade e a variedade de drogas, armas ou munições apreendidas; ou"
+   },
+   {
+    "id": "iv",
+    "rot": "IV –",
+    "txt": "o fundado receio de reiteração delitiva, inclusive à vista da existência de outros inquéritos e ações penais em curso."
+   },
+   {
+    "id": "par4",
+    "rot": "§ 4º",
+    "txt": "É incabível a decretação da prisão preventiva com base em alegações de gravidade abstrata do delito, devendo ser concretamente demonstrados a periculosidade do agente e seu risco à ordem pública, à ordem econômica, à regularidade da instrução criminal e à aplicação da lei penal, conforme o caso."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 11/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1941-10-03;3689",
+  "conf": "2026-12-11",
+  "nota": "Redação vigente, segundo a compilação: Lei 15.272/2025 (§ 3º, § 4º); Lei 13.964/2019 (caput, § 1º, § 2º)."
+ },
+ "cpp:319": {
+  "dip": "Código de Processo Penal",
+  "sigla": "CPP",
+  "rot": "Art. 319",
+  "urn": "urn:lex:br:federal:decreto.lei:1941-10-03;3689!art319",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "São medidas cautelares diversas da prisão:"
+   },
+   {
+    "id": "i",
+    "rot": "I –",
+    "txt": "comparecimento periódico em juízo, no prazo e nas condições fixadas pelo juiz, para informar e justificar atividades;"
+   },
+   {
+    "id": "ii",
+    "rot": "II –",
+    "txt": "proibição de acesso ou frequência a determinados lugares quando, por circunstâncias relacionadas ao fato, deva o indiciado ou acusado permanecer distante desses locais para evitar o risco de novas infrações;"
+   },
+   {
+    "id": "iii",
+    "rot": "III –",
+    "txt": "proibição de manter contato com pessoa determinada quando, por circunstâncias relacionadas ao fato, deva o indiciado ou acusado dela permanecer distante;"
+   },
+   {
+    "id": "iv",
+    "rot": "IV –",
+    "txt": "proibição de ausentar-se da Comarca quando a permanência seja conveniente ou necessária para a investigação ou instrução;"
+   },
+   {
+    "id": "v",
+    "rot": "V –",
+    "txt": "recolhimento domiciliar no período noturno e nos dias de folga quando o investigado ou acusado tenha residência e trabalho fixos;"
+   },
+   {
+    "id": "vi",
+    "rot": "VI –",
+    "txt": "suspensão do exercício de função pública ou de atividade de natureza econômica ou financeira quando houver justo receio de sua utilização para a prática de infrações penais;"
+   },
+   {
+    "id": "vii",
+    "rot": "VII –",
+    "txt": "internação provisória do acusado nas hipóteses de crimes praticados com violência ou grave ameaça, quando os peritos concluírem ser inimputável ou semi-imputável (art. 26 do Código Penal) e houver risco de reiteração;"
+   },
+   {
+    "id": "viii",
+    "rot": "VIII –",
+    "txt": "fiança, nas infrações que a admitem, para assegurar o comparecimento a atos do processo, evitar a obstrução do seu andamento ou em caso de resistência injustificada à ordem judicial;"
+   },
+   {
+    "id": "ix",
+    "rot": "IX –",
+    "txt": "monitoração eletrônica."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "(Revogado)"
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "(Revogado)"
+   },
+   {
+    "id": "par3",
+    "rot": "§ 3º",
+    "txt": "(Revogado)"
+   },
+   {
+    "id": "par4",
+    "rot": "§ 4º",
+    "txt": "A fiança será aplicada de acordo com as disposições do Capítulo VI deste Título, podendo ser cumulada com outras medidas cautelares."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 11/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1941-10-03;3689",
+  "conf": "2026-12-11",
+  "nota": "Redação vigente, segundo a compilação: Lei 12.403/2011 (caput, I, II, III, IV, V, VI, VII, VIII, IX, § 4º); Lei 12.403/2011 (revogou § 1º, § 2º, § 3º)."
+ },
+ "l8112:238": {
+  "dip": "Lei 8.112/1990",
+  "sigla": "Lei 8.112/1990",
+  "rot": "Art. 238",
+  "urn": "urn:lex:br:federal:lei:1990-12-11;8112!art238",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Os prazos previstos nesta Lei serão contados em dias corridos, excluindo-se o dia do começo e incluindo-se o do vencimento, ficando prorrogado, para o primeiro dia útil seguinte, o prazo vencido em dia em que não haja expediente."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 11/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1990-12-11;8112",
+  "conf": "2026-12-11"
+ },
+ "l9605:34": {
+  "dip": "Lei 9.605/1998",
+  "sigla": "Lei 9.605/1998",
+  "rot": "Art. 34",
+  "urn": "urn:lex:br:federal:lei:1998-02-12;9605!art34",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Pescar em período no qual a pesca seja proibida ou em lugares interditados por órgão competente:"
+   },
+   {
+    "id": "pena",
+    "rot": "Pena –",
+    "txt": "detenção de um ano a três anos ou multa, ou ambas as penas cumulativamente."
+   },
+   {
+    "id": "par1u",
+    "rot": "Parágrafo único.",
+    "txt": "Incorre nas mesmas penas quem:"
+   },
+   {
+    "id": "i",
+    "rot": "I –",
+    "txt": "pesca espécies que devam ser preservadas ou espécimes com tamanhos inferiores aos permitidos;"
+   },
+   {
+    "id": "ii",
+    "rot": "II –",
+    "txt": "pesca quantidades superiores às permitidas, ou mediante a utilização de aparelhos, petrechos, técnicas e métodos não permitidos;"
+   },
+   {
+    "id": "iii",
+    "rot": "III –",
+    "txt": "transporta, comercializa, beneficia ou industrializa espécimes provenientes da coleta, apanha e pesca proibidas."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 11/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1998-02-12;9605",
+  "conf": "2026-12-11"
+ },
  "l9278:7": {
   "dip": "Lei 9.278/1996",
   "rot": "Art. 7º",
@@ -3623,9 +4352,125 @@
   "fonte": "STF, extrato de ata do ARE 1.309.642 de 1º/2/2024 (Plenário, unanimidade); autenticação pelo código 53E6-CDB9-8E68-B257",
   "url": "http://www.stf.jus.br/portal/autenticacao/autenticarDocumento.asp",
   "conf": "2026-12-11"
+ },
+ "res35:12-A": {
+  "dip": "Resolução CNJ 35/2007",
+  "sigla": "Res. CNJ 35/2007",
+  "rot": "Art. 12-A",
+  "urn": null,
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "O inventário poderá ser realizado por escritura pública, ainda que inclua interessado menor ou incapaz, desde que o pagamento do seu quinhão hereditário ou de sua meação ocorra em parte ideal em cada um dos bens inventariados e haja manifestação favorável do Ministério Público."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "Na hipótese do caput deste artigo é vedada a prática de atos de disposição relativos aos bens ou direitos do interessado menor ou incapaz."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Havendo nascituro do autor da herança, para a lavratura nos termos do caput, aguardar-se-á o registro de seu nascimento com a indicação da parentalidade, ou a comprovação de não ter nascido com vida."
+   },
+   {
+    "id": "par3",
+    "rot": "§ 3º",
+    "txt": "A eficácia da escritura pública do inventário com interessado menor ou incapaz dependerá da manifestação favorável do Ministério Público, devendo o tabelião de notas encaminhar o expediente ao respectivo representante."
+   },
+   {
+    "id": "par4",
+    "rot": "§ 4º",
+    "txt": "Em caso de impugnação pelo Ministério Público ou terceiro interessado, o procedimento deverá ser submetido à apreciação do juízo competente."
+   }
+  ],
+  "fonte": "CNJ, texto compilado da Resolução 35/2007 em atos.cnj.jus.br (consultado em 11/12/2026)",
+  "url": "https://atos.cnj.jus.br/atos/detalhar/179",
+  "nota": "Incluído pela Resolução CNJ 571, de 26/8/2024.",
+  "conf": "2026-12-11"
+ },
+ "res35:12-B": {
+  "dip": "Resolução CNJ 35/2007",
+  "sigla": "Res. CNJ 35/2007",
+  "rot": "Art. 12-B",
+  "urn": null,
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "É autorizado o inventário e a partilha consensuais promovidos extrajudicialmente por escritura pública, ainda que o autor da herança tenha deixando testamento, desde que obedecidos os seguintes requisitos:"
+   },
+   {
+    "id": "cpt_inc1",
+    "rot": "I –",
+    "txt": "os interessados estejam todos representados por advogado devidamente habilitado;"
+   },
+   {
+    "id": "cpt_inc2",
+    "rot": "II –",
+    "txt": "exista expressa autorização do juízo sucessório competente em ação de abertura e cumprimento de testamento válido e eficaz, em sentença transitada em julgado;"
+   },
+   {
+    "id": "cpt_inc3",
+    "rot": "III –",
+    "txt": "todos os interessados sejam capazes e concordes;"
+   },
+   {
+    "id": "cpt_inc4",
+    "rot": "IV –",
+    "txt": "no caso de haver interessados menores ou incapazes, sejam também observadas as exigências do art. 12-A desta Resolução;"
+   },
+   {
+    "id": "cpt_inc5",
+    "rot": "V –",
+    "txt": "nos casos de testamento invalidado, revogado, rompido ou caduco, a invalidade ou ineficácia tenha sido reconhecida por sentença judicial transitada em julgado na ação de abertura e cumprimento de testamento."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "Formulado o pedido de escritura pública de inventário e partilha nas hipóteses deste artigo, deve ser apresentada, junto com o pedido, a certidão do testamento e, constatada a existência de disposição reconhecendo filho ou qualquer outra declaração irrevogável, a lavratura de escritura pública de inventário e partilha ficará vedada e o inventário deverá ser feito obrigatoriamente pela via judicial."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Sempre que o tabelião tiver dúvidas quanto ao cabimento da escritura de inventário e partilha consensual, deverá suscitá-la ao juízo competente em matéria de registros públicos."
+   }
+  ],
+  "fonte": "CNJ, texto compilado da Resolução 35/2007 em atos.cnj.jus.br (consultado em 11/12/2026)",
+  "url": "https://atos.cnj.jus.br/atos/detalhar/179",
+  "nota": "Incluído pela Resolução CNJ 571, de 26/8/2024. O caput diz \"deixando\" no texto oficial.",
+  "conf": "2026-12-11"
+ },
+ "res35:15": {
+  "dip": "Resolução CNJ 35/2007",
+  "sigla": "Res. CNJ 35/2007",
+  "rot": "Art. 15",
+  "urn": null,
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "A lavratura das escrituras públicas de inventário e partilha não se condiciona à comprovação do prévio recolhimento do Imposto sobre Transmissão Causa Mortis e Doação (ITCMD)."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "O tabelião consignará na escritura a declaração das partes, devidamente orientadas pelo(s) seu(s) advogado(s) assistente(s), quanto à ciência da obrigação tributária principal e acessória, e sobre a apuração e recolhimento do ITCMD conforme a legislação estadual ou distrital aplicável, mencionando eventuais isenções ou não incidências."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Não sendo previamente recolhido o ITCMD, deverá o tabelião informar a lavratura da escritura pública de inventário e partilha ao fisco, no prazo de 5 dias, ou conforme dispuser a legislação tributária."
+   }
+  ],
+  "fonte": "CNJ, texto compilado da Resolução 35/2007 em atos.cnj.jus.br (consultado em 11/12/2026)",
+  "url": "https://atos.cnj.jus.br/atos/detalhar/179",
+  "nota": "Redação dada pela Resolução CNJ 695, de 26/8/2026; a redação anterior exigia o recolhimento dos tributos antes da escritura.",
+  "conf": "2026-12-11"
  }
 };
-  L.normaTexto = {"cc1815a":["cc:1815-A"],"cc1800":["cc:1800"],"cc8":["cc:8"],"cc132":["cc:132"],"cc198":["cc:198"],"cc205":["cc:205"],"cc208":["cc:208"],"cc544":["cc:544"],"cc549":["cc:549"],"cc1792":["cc:1792"],"cc1795":["cc:1795"],"cc1796":["cc:1796"],"cc1804":["cc:1804"],"cc1806":["cc:1806"],"cc1807":["cc:1807"],"cc1810":["cc:1810"],"cc1811":["cc:1811"],"cc1813":["cc:1813"],"cc1814":["cc:1814"],"cc1815":["cc:1815"],"cc1816":["cc:1816"],"cc1820":["cc:1820"],"cc1824":["cc:1824"],"cc1847":["cc:1847"],"cc1849":["cc:1849"],"cc1850":["cc:1850"],"cc1854":["cc:1854"],"cc1857":["cc:1857"],"cc1859":["cc:1859"],"cc1909":["cc:1909"],"cc1961":["cc:1961"],"cc1964":["cc:1964"],"cc1965":["cc:1965"],"cc1966":["cc:1966"],"cc1967":["cc:1967"],"cc1992":["cc:1992"],"cc1994":["cc:1994"],"cc1996":["cc:1996"],"cc2002":["cc:2002"],"cc2003":["cc:2003"],"cc2004":["cc:2004"],"cc2005":["cc:2005"],"cc2006":["cc:2006"],"cc2007":["cc:2007"],"cc2010":["cc:2010"],"cc2011":["cc:2011"],"cc2012":["cc:2012"],"cc2027":["cc:2027"],"cc2028":["cc:2028"],"cpc611":["cpc:611"],"cpc615":["cpc:615"],"cpc628":["cpc:628"],"cpc639":["cpc:639"],"cpc640":["cpc:640"],"cpc657":["cpc:657"],"cpc658":["cpc:658"],"cpc668":["cpc:668"],"cpc736":["cpc:736"],"cpc975":["cpc:975"],"cc1848":["cc:1848"],"cc1860":["cc:1860"],"cc1861":["cc:1861"],"cc1864":["cc:1864"],"cc1865":["cc:1865"],"cc1868":["cc:1868"],"cc1875":["cc:1875"],"cc1876":["cc:1876"],"cc1877":["cc:1877"],"cc1878":["cc:1878"],"cc1879":["cc:1879"],"cc1962":["cc:1962"],"cc1963":["cc:1963"],"cc1968":["cc:1968"],"cc1973":["cc:1973"],"cc1974":["cc:1974"],"cc1975":["cc:1975"],"cc2":["cc:2"],"cc80":["cc:80"],"cc166":["cc:166"],"cc1784":["cc:1784"],"cc1785":["cc:1785"],"cc1787":["cc:1787"],"cc1793":["cc:1793"],"cc1794":["cc:1794"],"cc1798":["cc:1798"],"cc1799":["cc:1799"],"cc1805":["cc:1805"],"cc1808":["cc:1808"],"cc1809":["cc:1809"],"cc1812":["cc:1812"],"cc1817":["cc:1817"],"cc1818":["cc:1818"],"cpc792":["cpc:792"],"cc2016":["cc:2016"],"cc2017":["cc:2017"],"cc2019":["cc:2019"],"cc2021":["cc:2021"],"cc2022":["cc:2022"],"cpc612":["cpc:612"],"cpc617":["cpc:617"],"cpc642":["cpc:642"],"cpc654":["cpc:654"],"cpc659":["cpc:659"],"cpc662":["cpc:662"],"cpc664":["cpc:664"],"cpc665":["cpc:665"],"cpc669":["cpc:669"],"cf5-xxx":["cf:5-xxx"],"cf226-3":["cf:226-3"],"cc1641":["cc:1641"],"cc1822":["cc:1822"],"cpc610":["cpc:610"],"l9278-7":["l9278:7"],"cc1845":["cc:1845"],"cc1846":["cc:1846"],"stf-t809":["tese:809"],"stf-t498":["tese:809"],"stf-t1236":["tese:1236"],"cc1829":["cc:1829"],"cc1830":["cc:1830"],"cc1831":["cc:1831"],"cc1832":["cc:1832"],"cc1833":["cc:1833"],"cc1835":["cc:1835"],"cc1836":["cc:1836"],"cc1837":["cc:1837"],"cc1838":["cc:1838"],"cc1839":["cc:1839"],"cc1840":["cc:1840"],"cc1841":["cc:1841"],"cc1844":["cc:1844"],"cc1851":["cc:1851"],"cc1852":["cc:1852"],"cc1855":["cc:1855"],"cc1842":["cc:1842"],"cc1843":["cc:1843"],"cc1853":["cc:1853"]};
+  L.normaTexto = {"cc1815a": ["cc:1815-A"], "cc1800": ["cc:1800"], "cc8": ["cc:8"], "cc132": ["cc:132"], "cc198": ["cc:198"], "cc205": ["cc:205"], "cc208": ["cc:208"], "cc544": ["cc:544"], "cc549": ["cc:549"], "cc1792": ["cc:1792"], "cc1795": ["cc:1795"], "cc1796": ["cc:1796"], "cc1804": ["cc:1804"], "cc1806": ["cc:1806"], "cc1807": ["cc:1807"], "cc1810": ["cc:1810"], "cc1811": ["cc:1811"], "cc1813": ["cc:1813"], "cc1814": ["cc:1814"], "cc1815": ["cc:1815"], "cc1816": ["cc:1816"], "cc1820": ["cc:1820"], "cc1824": ["cc:1824"], "cc1847": ["cc:1847"], "cc1849": ["cc:1849"], "cc1850": ["cc:1850"], "cc1854": ["cc:1854"], "cc1857": ["cc:1857"], "cc1859": ["cc:1859"], "cc1909": ["cc:1909"], "cc1961": ["cc:1961"], "cc1964": ["cc:1964"], "cc1965": ["cc:1965"], "cc1966": ["cc:1966"], "cc1967": ["cc:1967"], "cc1992": ["cc:1992"], "cc1994": ["cc:1994"], "cc1996": ["cc:1996"], "cc2002": ["cc:2002"], "cc2003": ["cc:2003"], "cc2004": ["cc:2004"], "cc2005": ["cc:2005"], "cc2006": ["cc:2006"], "cc2007": ["cc:2007"], "cc2010": ["cc:2010"], "cc2011": ["cc:2011"], "cc2012": ["cc:2012"], "cc2027": ["cc:2027"], "cc2028": ["cc:2028"], "cpc611": ["cpc:611"], "cpc615": ["cpc:615"], "cpc628": ["cpc:628"], "cpc639": ["cpc:639"], "cpc640": ["cpc:640"], "cpc657": ["cpc:657"], "cpc658": ["cpc:658"], "cpc668": ["cpc:668"], "cpc736": ["cpc:736"], "cpc975": ["cpc:975"], "cc1848": ["cc:1848"], "cc1860": ["cc:1860"], "cc1861": ["cc:1861"], "cc1864": ["cc:1864"], "cc1865": ["cc:1865"], "cc1868": ["cc:1868"], "cc1875": ["cc:1875"], "cc1876": ["cc:1876"], "cc1877": ["cc:1877"], "cc1878": ["cc:1878"], "cc1879": ["cc:1879"], "cc1962": ["cc:1962"], "cc1963": ["cc:1963"], "cc1968": ["cc:1968"], "cc1973": ["cc:1973"], "cc1974": ["cc:1974"], "cc1975": ["cc:1975"], "cc2": ["cc:2"], "cc80": ["cc:80"], "cc166": ["cc:166"], "cc1784": ["cc:1784"], "cc1785": ["cc:1785"], "cc1787": ["cc:1787"], "cc1793": ["cc:1793"], "cc1794": ["cc:1794"], "cc1798": ["cc:1798"], "cc1799": ["cc:1799"], "cc1805": ["cc:1805"], "cc1808": ["cc:1808"], "cc1809": ["cc:1809"], "cc1812": ["cc:1812"], "cc1817": ["cc:1817"], "cc1818": ["cc:1818"], "cpc792": ["cpc:792"], "cc2016": ["cc:2016"], "cc2017": ["cc:2017"], "cc2019": ["cc:2019"], "cc2021": ["cc:2021"], "cc2022": ["cc:2022"], "cpc612": ["cpc:612"], "cpc617": ["cpc:617"], "cpc642": ["cpc:642"], "cpc654": ["cpc:654"], "cpc659": ["cpc:659"], "cpc662": ["cpc:662"], "cpc664": ["cpc:664"], "cpc665": ["cpc:665"], "cpc669": ["cpc:669"], "cc3": ["cc:3"], "cc4": ["cc:4"], "cc151": ["cc:151"], "cpc949": ["cpc:949"], "cf220-6": ["cf:220-6"], "cp10": ["cp:10"], "cp180-3": ["cp:180"], "cpp282": ["cpp:282"], "cpp310": ["cpp:310"], "cpp312": ["cpp:312"], "cpp319": ["cpp:319"], "l8112-238": ["l8112:238"], "lei9605-art34": ["l9605:34"], "cnj-res35-12a": ["res35:12-A"], "cnj-res35-12b": ["res35:12-B"], "cnj-res35-15": ["res35:15"], "cf5-xxx": ["cf:5-xxx"], "cf226-3": ["cf:226-3"], "cc1641": ["cc:1641"], "cc1822": ["cc:1822"], "cpc610": ["cpc:610"], "l9278-7": ["l9278:7"], "cc1845": ["cc:1845"], "cc1846": ["cc:1846"], "stf-t809": ["tese:809"], "stf-t498": ["tese:809"], "stf-t1236": ["tese:1236"], "cc1829": ["cc:1829"], "cc1830": ["cc:1830"], "cc1831": ["cc:1831"], "cc1832": ["cc:1832"], "cc1833": ["cc:1833"], "cc1835": ["cc:1835"], "cc1836": ["cc:1836"], "cc1837": ["cc:1837"], "cc1838": ["cc:1838"], "cc1839": ["cc:1839"], "cc1840": ["cc:1840"], "cc1841": ["cc:1841"], "cc1842": ["cc:1842"], "cc1843": ["cc:1843"], "cc1844": ["cc:1844"], "cc1851": ["cc:1851"], "cc1852": ["cc:1852"], "cc1853": ["cc:1853"], "cc1855": ["cc:1855"]};
   L.leiSeca = {
  "civil.inventario": {
   "titulo": "Lei seca do instituto: inventário e partilha",
@@ -3688,6 +4533,14 @@
     "itens": [
      "cc:1992",
      "cc:205"
+    ]
+   },
+   {
+    "t": "Resolução CNJ 35/2007 · Inventário por escritura",
+    "itens": [
+     "res35:12-A",
+     "res35:12-B",
+     "res35:15"
     ]
    }
   ]
