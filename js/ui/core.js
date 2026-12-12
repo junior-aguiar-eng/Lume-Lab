@@ -47,7 +47,7 @@
   };
   UI.STATUS = {
     pendente: { l: 'a validar', g: '○', d: 'Redigida pelo laboratório e ainda não conferida em fonte oficial ou por editor. Trate como hipótese de trabalho.' },
-    conferida: { l: 'conferida', g: '◐', d: 'Conferida em fonte pública consultada em 10/12/2026. Ainda sem validação editorial.' },
+    conferida: { l: 'conferida', g: '◐', d: 'Conferida em fonte pública. Ainda sem validação editorial.' },
     validada: { l: 'validada', g: '●', d: 'Validada por editor responsável.' },
     'sem-base': { l: 'sem base', g: '–', d: 'A mensagem não aponta norma.' }
   };
