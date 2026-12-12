@@ -1,4 +1,4 @@
-# LUME Lab v0.2.35
+# LUME Lab v0.2.36
 
 Em Direito Penal, a calculadora de dosimetria fica em `#penal-dosimetria`. A lógica está em `js/domain/dosimetria.js` e a interface em `js/ui/dosimetria.js`. O cálculo é pedagógico e adota 30 dias por mês. As extensões dose-*.js tratam do histórico, das fases, do regime e da prescrição por crime. A linha do tempo pressupõe consumação como termo inicial, causas suspensivas previamente delimitadas e fatos desde 06/05/2010. A parte executória é restrita ao recorte indicado na tela. Não abrange a liquidação da execução nem leis especiais.
 
@@ -12,6 +12,12 @@ Projeto independente de estudo jurídico interativo. Catorze laboratórios em ci
 - **Inventário e partilha** trata dos procedimentos e dos ritos. A árvore da via extrajudicial e o quadro de ritos compartilham os fatos editados.
 
 Cada instituto oferece um único acesso às abas Partilha, Legítima, Prazos e Colaterais na central **Calculadoras de sucessões** (`#sucessoes-calculadoras`).
+
+### O arquivo da Maré
+
+Abra `#sucessoes-caso` e responda à pergunta da etapa. O link de exploração abre o laboratório com os fatos relevantes daquela variante. **Restaurar fatos do caso** desfaz as alterações da visita. **Voltar ao caso** leva à resposta e à explicação. As três tentativas são independentes e duram até recarregar ou fechar a aba.
+
+A visita é temporária. Os demais campos, como datas auxiliares, servem para experimentar o simulador. Na compra do estúdio, o legado representa 53⅓% da herança. O simulador de percentuais inteiros usa 53% para ilustrar a redução. A conta em reais do caso preserva o excesso exato de R$ 15 mil.
 
 ## Regenerar os vínculos normativos
 

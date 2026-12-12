@@ -46,6 +46,10 @@ class Site(unittest.TestCase):
                     expect(page.locator('.dw-close')).to_be_visible()
                     expect(page.locator('.dw-ed')).to_have_count(0)
                     page.keyboard.press('Escape')
+                    page.locator('.mare-retorno a[href="#civil-sucessaogeral"]').press('Enter')
+                    expect(page.locator('.mare-guia')).to_contain_text('Bento aceitou por escrito')
+                    page.get_by_role('link', name='Voltar ao caso').press('Enter')
+                    expect(page.locator('.mare-retorno')).to_be_focused()
                     page.get_by_text('Próxima etapa').press('Enter')
                     page.locator('.mare .opt').nth(2).press('Enter')
                     for art in ('1.659', '1.660'):

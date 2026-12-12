@@ -483,6 +483,10 @@ input:not([type]),input[inputmode]{font:inherit;color:var(--ink);background:var(
 
 /* Caso integrado de Sucessões */
 .mare{max-width:900px}
+.mare-guia .mare-acoes{margin-bottom:0}
+.mare-guia .btn{white-space:normal;text-align:center}
+.mare-acoes small{font-variant-numeric:tabular-nums;opacity:.85}
+.mare-retorno:focus{outline:2px solid var(--accent);outline-offset:4px;scroll-margin-block:5rem}
 .mare-acoes,.mare-ficha,.mare-linha{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
 .mare-ficha{padding:var(--s4);border-radius:var(--r);background:var(--accent-soft);gap:var(--s4)}
 .mare-ficha>div{flex:1 1 150px}

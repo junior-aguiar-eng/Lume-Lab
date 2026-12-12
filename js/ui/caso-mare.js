@@ -10,6 +10,100 @@
   function botao(texto, acao, classe) {
     return h('button', { type: 'button', class: classe || 'btn', text: texto, on: { click: acao } });
   }
+  // A visita usa as rotas existentes e só nasce do link da resposta.
+  var visita = null, retomar = false;
+  UI.progressoMare = function () {
+    var t = tentativas[atual];
+    return t ? 'Retomar · ' + cenarios[atual] + ' · Etapa ' + (t.passo + 1) + ' de 4' : '';
+  };
+
+  function explorar(i) {
+    var id = fam.modulos[i];
+    return h('a', { href: '#' + L.registry.route(id), text: 'Explorar o sublaboratório desta etapa',
+      on: { click: function (ev) {
+        if (!ev.ctrlKey && !ev.metaKey && !ev.shiftKey && !ev.altKey && ev.button === 0) {
+          visita = { mod: id, cenario: atual, passo: i };
+        }
+      } } });
+  }
+
+  function recorte(id, c) {
+    switch (id) {
+      case 'civil.sucessaogeral':
+        return {
+          dados: { dataObito: '2025-03-12', ato: c.renuncia ? 'renuncia' : 'aceita_expressa', forma: 'escritura' },
+          dica: c.renuncia ? 'Bento renunciou por escritura. Troque a forma por documento particular e confira a eficácia do ato.' :
+            'Bento aceitou por escrito. Compare com a hipótese em que apenas guardou os negativos.'
+        };
+      case 'civil.sucessoes':
+        return {
+          dados: { vinculo: 'casado', regime: 'comunhao_parcial', filhos: c.n, origemFilhos: 'comuns', pctPart: c.comum ? 0 : 50 },
+          dica: (c.comum ? 'O estúdio comprado integra a comunhão. Não há bens particulares.' :
+            'O estúdio herdado representa 50% da herança.') +
+            (c.renuncia ? ' Apenas Clara entra na divisão entre filhos.' : ' Clara e Bento participam da divisão.') +
+            ' Observe a concorrência de Raul. As frações antecedem o pagamento do legado.'
+        };
+      case 'civil.testamentaria':
+        return {
+          dados: { forma: 'publico', tipoDisp: 'legado', herdeiros: 'desc', conjuge: !c.comum,
+            pct: Math.round(100 * (c.valores[3] + c.corte) / c.heranca), registro: '2025-03-12' },
+          dica: c.comum ? 'R$ 240 mil de R$ 450 mil correspondem a 53⅓%. O controle aceita números inteiros e simula 53%. No caso, o limite é R$ 225 mil e a redução exata é de ' + reais(c.corte) + '.' :
+            'O legado de R$ 240 mil equivale a 40% dos R$ 600 mil. Aumente o percentual acima de 50% e observe o excesso.'
+        };
+      case 'civil.inventario':
+        return {
+          dados: { dataObito: '2025-03-12', consenso: true, advogado: true, incapaz: false, testamento: 'sim', autorizacao: true },
+          dica: 'O juízo autorizou a escritura. Retire a autorização e observe qual via permanece disponível. Os valores da partilha continuam iguais.'
+        };
+    }
+  }
+
+  UI.visitaMare = function (mod) {
+    var v = visita;
+    visita = null;
+    if (!mod) return null;
+    if (!v) v = G.history.state && G.history.state.mare;
+    var t = tentativas[atual];
+    if (!v || v.mod !== mod.id || v.cenario !== atual || !t || t.passo !== v.passo || t.respostas[t.passo] === undefined) return null;
+    // Permite avançar novamente pelo histórico, sem persistir respostas ou dados pessoais.
+    try { G.history.replaceState(Object.assign({}, G.history.state, { mare: v }), ''); } catch (e) { /* arquivo local sem acesso ao histórico */ }
+    var exemplo = recorte(mod.id, L.suc.casoMare(atual));
+    // Inicializar com os fatos evita atribuir uma alteração ao estudante ao entrar.
+    var variaveis = mod.vars.map(function (campo) {
+      return Object.hasOwn(exemplo.dados, campo.id) ? Object.assign({}, campo, { def: exemplo.dados[campo.id] }) : campo;
+    });
+    var estudo = Object.assign({}, mod, { vars: variaveis, casoMare: true });
+    var store = L.createStore(estudo, { persist: false });
+    var inicial = store.result.env;
+    var estado = h('span', { class: 'muted', role: 'status' });
+    var restaurar = botao('Restaurar fatos do caso', function () {
+      store.reset();
+    });
+    function atualizar() {
+      var mudou = store.result.invalid || mod.vars.some(function (campo) {
+        return store.value(campo.id) !== inicial[campo.id];
+      });
+      estado.textContent = mudou ? 'Simulação alterada. A resposta do caso foi preservada.' :
+        'Somente os fatos desta etapa foram reproduzidos. Os demais campos são ilustrativos. As alterações são descartadas ao sair.';
+      restaurar.disabled = !mudou;
+    }
+    atualizar();
+    UI.onDisposePage(store.subscribe(atualizar));
+    // A consulta de normas usa o cenário em exibição. Ao sair, devolver o estudo livre.
+    var anterior = UI.stores[mod.id], aba = UI.tabs[mod.id];
+    UI.stores[mod.id] = store;
+    UI.onDisposePage(function () {
+      if (anterior) UI.stores[mod.id] = anterior; else delete UI.stores[mod.id];
+      if (aba) UI.tabs[mod.id] = aba; else delete UI.tabs[mod.id];
+      retomar = G.location.hash === '#' + fam.caso;
+    });
+    var guia = h('aside', { class: 'mare-guia oque', 'aria-label': 'Exploração do caso Maré' },
+      h('strong', { text: 'O arquivo da Maré · Etapa ' + (v.passo + 1) + ' de 4 · ' + cenarios[atual] }),
+      h('p', { text: exemplo.dica }), estado,
+      h('div', { class: 'mare-acoes' }, h('a', { class: 'btn primary', href: '#' + fam.caso, text: 'Voltar ao caso' }), restaurar));
+    return { guia: guia, store: store, tab: 'lab' };
+  };
+
   function escritura(autorizacao) {
     return L.engine.run(L.registry.get('civil.inventario'), {
       consenso: true, advogado: true, incapaz: false, testamento: 'sim', autorizacao: autorizacao
@@ -107,6 +201,11 @@
         return h('div', { class: 'mare-acoes' }, Object.keys(cenarios).map(function (id) {
           var b = botao(cenarios[id], function () { mudar(id); }, id === atual ? 'btn on' : 'btn');
           b.setAttribute('aria-pressed', String(id === atual));
+          var tentativa = tentativas[id];
+          if (tentativa) {
+            var feitas = tentativa.respostas.filter(function (r) { return r !== undefined; }).length;
+            b.appendChild(h('small', { text: feitas + '/4', 'aria-label': feitas + ' de 4 respondidas' }));
+          }
           return b;
         }));
       }
@@ -141,12 +240,12 @@
           h('h3', { text: resposta === e.certa ? 'Você acertou.' : 'Reveja a premissa.' }),
           resposta !== e.certa ? h('p', { text: e.motivos[resposta] }) : null,
           h('p', { text: e.regra }), UI.basisChips(e.bases),
-          h('p', {}, h('a', { href: '#' + L.registry.route(fam.modulos[i]), text: 'Explorar o sublaboratório desta etapa' })));
+          h('p', {}, explorar(i)));
         bloco.appendChild(retorno);
         if (i === 3) {
           retorno.appendChild(h('details', {}, h('summary', { text: 'E se a autorização ainda não tivesse sido concedida?' }),
             h('p', { text: escritura(false) ? 'Escritura admitida.' : 'A família ainda não poderia lavrar a escritura. Poderia seguir em juízo ou aguardar a autorização expressa com trânsito em julgado. Os valores da partilha seriam os mesmos.' })));
-          page.append(partilha(c), variantes());
+          page.appendChild(partilha(c));
         }
       }
       bloco.appendChild(h('div', { class: 'mare-acoes' },
@@ -161,5 +260,9 @@
       }
     }
     desenhar();
+    if (retomar) {
+      retomar = false;
+      page.querySelector('.mare-retorno').setAttribute('data-retomar', '');
+    }
   } };
 })(window);

@@ -1,5 +1,11 @@
 # Registro de alterações
 
+## 0.2.36 — Caso Maré e os quatro laboratórios
+
+- Cada etapa abre uma simulação temporária com os fatos da variante escolhida. Ao sair, o laboratório recupera os dados e a aba do estudo livre.
+- O cartão de Sucessões indica onde retomar. Cada variante mostra seu próprio progresso. O retorno por teclado leva à explicação da resposta.
+- Na compra do estúdio, a ficha diferencia a aproximação de 53% no controle inteiro dos 53⅓% do legado real do caso. Os cálculos da partilha permanecem os mesmos.
+
 ## 0.2.35 — Da vocação ao quinhão na quarta classe
 
 - A aba Colaterais permite aproveitar a quantidade de irmãos vivos da ordem de vocação, com nomes editáveis. O estudante decide quando substituir um cadastro anterior. A simulação detalhada não modifica a árvore.
