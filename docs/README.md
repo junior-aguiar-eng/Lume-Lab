@@ -1,8 +1,14 @@
-# LUME Lab v0.2.36
+# LUME Lab v0.2.37
 
 Em Direito Penal, a calculadora de dosimetria fica em `#penal-dosimetria`. A lógica está em `js/domain/dosimetria.js` e a interface em `js/ui/dosimetria.js`. O cálculo é pedagógico e adota 30 dias por mês. As extensões dose-*.js tratam do histórico, das fases, do regime e da prescrição por crime. A linha do tempo pressupõe consumação como termo inicial, causas suspensivas previamente delimitadas e fatos desde 06/05/2010. A parte executória é restrita ao recorte indicado na tela. Não abrange a liquidação da execução nem leis especiais.
 
 Projeto independente de estudo jurídico interativo. Catorze laboratórios em cinco áreas (Sucessões reúne quatro sublaboratórios e as calculadoras), motor de regras declarativo, base normativa com status de conferência e quatro camadas de teste.
+
+## Comparar penas e prazos
+
+Em **Duas condenações**, os dois registros pertencem ao histórico de Júlia. Há um único crime em julgamento. Duplique a ficha para testar um segundo fato independente. Guarde A, mude só a confissão do crime 2 e compare as três fases. Atualize A antes de experimentar uma diminuição. Cada ficha mantém a correspondência com A mesmo quando muda de posição. Escolher outro exemplo ou recarregar a página encerra a comparação.
+
+O prazo individual considera a primeira contagem superada ou, se nenhuma venceu, o último trecho. O último dia ainda cabe no prazo. A partir do dia seguinte o modelo indica superação. Os testes de `tests/dose_prazos.js` confrontam os trechos da pretensão punitiva com `#penal-prescricao` usando os mesmos marcos e penas representáveis nas duas telas. O laboratório usa meios anos e trata a suspensão por edital. A calculadora recebe períodos já delimitados, aceita marcos adicionais e inclui um recorte executório. Não arredonde a pena para forçar equivalência entre telas.
 
 ## Estudar Sucessões
 
