@@ -1,10 +1,10 @@
 """Contraste entre lei e jurisprudência no HTML avulso, em Chromium com rede bloqueada.
 
-Nenhum módulo registrado declara divergência antes da fase C4. O teste injeta, só na memória da página,
-uma divergência de exemplo em Inventário (escritura com testamento) e confere a interface: sinal discreto,
-painel recolhido, filtro de fundamentos, faixa das demais visões, matriz, árvore, lei seca, ficha da norma,
-teclado e 375 px.
-A divergência injetada não é classificação jurídica: serve apenas ao teste técnico.
+Piloto da C4: as divergências aprovadas em Inventário (I-1 testamento, I-2 incapaz) e em Sucessão legítima
+(S-1 companheiro, S-2 maior de 70) aparecem no resultado, nas demais visões, na lei seca e na ficha da norma.
+O teste confere comportamento programado: sinal discreto, painel recolhido, filtro de fundamentos, faixa,
+matriz, árvore, retorno ao laboratório, teclado e 375 px. Não valida a classificação jurídica, que segue
+pendente de conferência editorial (governança).
 Gere o HTML antes. Passe seu caminho em LUME_HTML para testar a cópia de entrega.
 """
 import os
@@ -13,18 +13,18 @@ from unittest import TestCase
 
 from playwright.sync_api import expect, sync_playwright
 
-INJETAR = """(situacao) => {
+INV, SUC = 'civil.inventario', 'civil.sucessoes'
+CENARIO = "([id, s]) => window.LUME.ui.storeFor(window.LUME.registry.get(id)).setMany(s)"
+TESTAMENTO = {'consenso': True, 'advogado': True, 'testamento': 'sim', 'autorizacao': True, 'incapaz': False}
+INCAPAZ = {'consenso': True, 'advogado': True, 'testamento': 'nao', 'incapaz': True, 'parteIdeal': True, 'mpFavor': True}
+COMPANHEIRO = {'vinculo': 'companheiro', 'filhos': 0, 'irmaosG': 1}
+MAIOR70 = {'vinculo': 'casado', 'regime': 'separacao_obrigatoria', 'causaObrig': 'maior70', 'afastadaVontade': True, 'filhos': 2}
+# Situação sem caso real no piloto: troca, só na memória da página, a situação de I-1 para conferir o texto da integração.
+INTEGRACAO = """() => {
   const L = window.LUME, mod = L.registry.get('civil.inventario');
-  mod.divergencias = [{ id: 'teste-escritura', situacao, lei: ['cpc610'], aplicacao: ['stj-resp1808767', 'cnj-res35-12b'],
-    textos: ['cpc:610'], porque: 'Divergência de exemplo, só para o teste.', st: 'pendente' }];
-  const via = mod.rules.find(r => r.id === 'via');
-  via.div = 'teste-escritura';
-  via.lei = { testOk: ['eq', '$testamento', 'nao'] };
-  L.indexarDivergencias(mod, L.divergencias);
+  mod.divergencias.find(d => d.id === 'inv-testamento-escritura').situacao = 'integracao';
   delete L.ui.stores[mod.id];
 }"""
-CENARIO = "s => window.LUME.ui.storeFor(window.LUME.registry.get('civil.inventario')).setMany(s)"
-DIVERGE = {'consenso': True, 'advogado': True, 'testamento': 'sim', 'autorizacao': True, 'incapaz': False}
 
 
 class ContrasteUI(TestCase):
@@ -38,7 +38,7 @@ class ContrasteUI(TestCase):
         cls.browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
         cls.addClassCleanup(cls.browser.close)
 
-    def abrir(self, largura, situacao='ampliacao', injetar=True):
+    def abrir(self, largura, modulo=INV, antes=None):
         context = self.browser.new_context(offline=True, viewport={'width': largura, 'height': 950})
         self.addCleanup(context.close)
         page = context.new_page()
@@ -55,24 +55,25 @@ class ContrasteUI(TestCase):
         self.addCleanup(lambda: self.assertEqual(erros, []))
         self.addCleanup(lambda: self.assertEqual(externos, []))
         page.goto(self.url)
-        if injetar:
-            page.evaluate(INJETAR, situacao)
-        page.evaluate("location.hash = '#civil-inventario'")
-        expect(page.locator('.kpi[data-res="via"]')).to_be_visible()
+        if antes:
+            page.evaluate(antes)
+        page.evaluate('r => { location.hash = "#" + r; }', modulo.replace('.', '-'))
+        expect(page.locator('.results .kpi').first).to_be_visible()
         return page
 
-    def test_sem_divergencia_nada_aparece(self):
-        page = self.abrir(1280, injetar=False)
-        page.evaluate(CENARIO, DIVERGE)
+    def cenario(self, page, modulo, estado):
+        page.evaluate(CENARIO, [modulo, estado])
+
+    def test_cenario_padrao_nao_mostra_sinal(self):
+        page = self.abrir(1280)
         expect(page.locator('.kpi[data-res="via"] .kv')).to_contain_text('Escritura')
         expect(page.locator('details.contraste')).to_have_count(0)
         page.get_by_role('tab', name='Escritura, arrolamentos e inventário').click()
         expect(page.locator('.tag.ct')).to_have_count(0)
 
-    def test_sinal_painel_recolhido_e_teclado(self):
+    def test_i1_sinal_painel_recolhido_e_teclado(self):
         page = self.abrir(1280)
-        expect(page.locator('details.contraste')).to_have_count(0)
-        page.evaluate(CENARIO, DIVERGE)
+        self.cenario(page, INV, TESTAMENTO)
         kpi = page.locator('.kpi[data-res="via"]')
         painel = kpi.locator('details.contraste')
         expect(painel).to_have_count(1)
@@ -83,31 +84,31 @@ class ContrasteUI(TestCase):
         resumo.focus()
         page.keyboard.press('Enter')
         expect(painel).to_have_attribute('open', '')
-        perguntas = painel.locator('.ct-q > strong').all_inner_texts()
-        self.assertEqual(perguntas, ['O que a lei diz?', 'Qual o entendimento jurisprudencial?'])
+        self.assertEqual(painel.locator('.ct-q > strong').all_inner_texts(), ['O que a lei diz?', 'Qual o entendimento jurisprudencial?'])
         expect(painel.locator('.ct-lei')).to_contain_text('Via judicial obrigatória')
         expect(painel.locator('.ct-lei .chip')).to_contain_text('610')
         expect(painel.locator('.ct-apl')).to_contain_text('Escritura')
-        expect(painel.locator('.ct-apl .chip')).to_have_count(2)
+        expect(painel.locator('.ct-apl .chip').filter(has_text='1.808.767')).to_have_count(1)
+        expect(painel.locator('.ct-apl .chip').filter(has_text='Resolução CNJ 35')).to_have_count(1)
         expect(painel.locator('.ct-why')).to_contain_text('a aplicação amplia a letra')
         expect(painel.locator('.ct-why .tag.st')).to_contain_text('a validar')
         # resultado que só a letra mostra (inventariante do processo judicial) entra como linha sem valor
         solo = page.locator('dd.ct-solo')
         expect(solo).to_contain_text('não se aplica neste cenário')
         expect(solo.locator('details.contraste')).not_to_have_attribute('open', '')
-        # muda dado irrelevante para a divergência: o painel continua aberto nesta visita
-        page.evaluate(CENARIO, {'valorSM': 900})
+        # dado irrelevante para a divergência: o painel continua aberto nesta visita
+        self.cenario(page, INV, {'valorSM': 900})
         expect(kpi.locator('details.contraste')).to_have_attribute('open', '')
         kpi.locator('details.contraste summary').focus()
         page.keyboard.press('Enter')
         expect(kpi.locator('details.contraste')).not_to_have_attribute('open', '')
-        # o cenário que não dispara a divergência apaga o sinal
-        page.evaluate(CENARIO, {'testamento': 'nao'})
+        # sem testamento, a divergência não dispara e o sinal some
+        self.cenario(page, INV, {'testamento': 'nao'})
         expect(page.locator('details.contraste')).to_have_count(0)
 
     def test_filtro_de_fundamentos_leva_ao_contraste(self):
         page = self.abrir(1280)
-        page.evaluate(CENARIO, DIVERGE)
+        self.cenario(page, INV, TESTAMENTO)
         expect(page.locator('.ct-aviso')).to_have_count(0)
         page.locator('label.fchip.k-juris input').uncheck()
         aviso = page.locator('.ct-aviso')
@@ -119,7 +120,7 @@ class ContrasteUI(TestCase):
 
     def test_faixa_matriz_e_arvore_marcam_o_que_vem_da_aplicacao(self):
         page = self.abrir(1280)
-        page.evaluate(CENARIO, DIVERGE)
+        self.cenario(page, INV, TESTAMENTO)
         page.get_by_role('tab', name='Escritura, arrolamentos e inventário').click()
         expect(page.locator('.strip .tag.ct')).to_contain_text('lei e jurisprudência divergem')
         expect(page.locator('.strip .tag.ct .sr')).to_contain_text('Via judicial obrigatória')
@@ -132,29 +133,51 @@ class ContrasteUI(TestCase):
         expect(page.locator('.gnode.ct-lei[data-id="e-test"]')).to_have_count(1)
         expect(page.locator('.gnode.ct[data-id="n0"]')).to_have_count(0)
         self.assertIn('só pela jurisprudência', page.locator('.gnode[data-id="e-escr"]').get_attribute('aria-label'))
-        # no resumo do cenário das demais visões, o mesmo painel recolhido
         expect(page.locator('.scenario-result details.contraste').first).not_to_have_attribute('open', '')
 
-    def test_situacoes_inconstitucional_integracao_e_controvertida(self):
-        for situacao, esperado in (
-                ('inconstitucional', 'declarado inconstitucional'),
-                ('integracao', 'A lei não resolve expressamente'),
-                ('controvertida', 'Não há entendimento consolidado')):
-            with self.subTest(situacao=situacao):
-                page = self.abrir(1280, situacao)
-                page.evaluate(CENARIO, DIVERGE)
-                painel = page.locator('.kpi[data-res="via"] details.contraste')
-                painel.locator('summary').click()
-                expect(painel).to_contain_text(esperado)
-                riscado = painel.locator('.ct-lei s')
-                if situacao == 'inconstitucional':
-                    expect(riscado).to_have_text('Via judicial obrigatória')
-                else:
-                    expect(riscado).to_have_count(0)
+    def test_i2_controvertida_nomeia_a_resolucao(self):
+        page = self.abrir(1280)
+        self.cenario(page, INV, INCAPAZ)
+        painel = page.locator('.kpi[data-res="via"] details.contraste')
+        painel.locator('summary').click()
+        expect(painel.locator('.ct-apl')).to_contain_text('Não há entendimento consolidado')
+        expect(painel.locator('.ct-apl .chip')).to_contain_text('Resolução CNJ 35')
+        expect(painel.locator('.ct-lei .chip').filter(has_text='2.016')).to_have_count(1)
+        expect(painel.locator('.ct-why')).to_contain_text('norma administrativa')
+        expect(painel.locator('.ct-lei s')).to_have_count(0)
+
+    def test_s1_inconstitucional_risca_a_letra(self):
+        page = self.abrir(1280, SUC)
+        self.cenario(page, SUC, COMPANHEIRO)
+        kpi = page.locator('.kpi[data-res="classeTxt"]')
+        expect(kpi.locator('.kv')).to_contain_text('3ª classe')
+        painel = kpi.locator('details.contraste')
+        painel.locator('summary').click()
+        expect(painel.locator('.ct-lei s')).to_contain_text('art. 1.790, III')
+        expect(painel.locator('.ct-lei')).to_contain_text('Não se aplica')
+        expect(painel.locator('.ct-apl .chip').filter(has_text='Tema 809')).to_have_count(1)
+        expect(page.locator('.kpi[data-res="concorreTxt"] details.contraste')).to_have_count(1)
+
+    def test_s2_interpretacao_conforme(self):
+        page = self.abrir(1280, SUC)
+        self.cenario(page, SUC, MAIOR70)
+        painel = page.locator('.kpi[data-res="concorreTxt"] details.contraste')
+        painel.locator('summary').click()
+        expect(painel.locator('.ct-lei')).to_contain_text('Não concorre')
+        expect(painel.locator('.ct-apl')).to_contain_text('Concorre')
+        expect(painel.locator('.ct-apl .chip').filter(has_text='Tema 1.236')).to_have_count(1)
+        expect(painel.locator('.ct-why')).to_contain_text('interpretação conforme')
+
+    def test_integracao_diz_que_a_lei_nao_resolve(self):
+        page = self.abrir(1280, antes=INTEGRACAO)
+        self.cenario(page, INV, TESTAMENTO)
+        painel = page.locator('.kpi[data-res="via"] details.contraste')
+        painel.locator('summary').click()
+        expect(painel.locator('.ct-lei')).to_contain_text('A lei não resolve expressamente')
 
     def test_tela_estreita(self):
         page = self.abrir(375)
-        page.evaluate(CENARIO, DIVERGE)
+        self.cenario(page, INV, TESTAMENTO)
         painel = page.locator('.kpi[data-res="via"] details.contraste')
         painel.locator('summary').click()
         expect(painel.locator('.ct-body')).to_be_visible()
@@ -162,59 +185,62 @@ class ContrasteUI(TestCase):
         caixa = painel.bounding_box()
         self.assertLessEqual(caixa['x'] + caixa['width'], 375)
 
-    def test_lei_seca_mostra_o_entendimento_no_artigo(self):
+    def test_lei_seca_do_inventario_e_retorno_ao_laboratorio(self):
         page = self.abrir(1280)
         page.get_by_role('button', name='Lei seca do instituto').click()
         art = page.locator('.drawer article.lit[data-k="cpc:610"]')
         expect(art).to_be_visible()
         quadro = art.locator('details.ct-lit')
-        expect(quadro).to_have_count(1)
         expect(quadro).not_to_have_attribute('open', '')
         resumo = quadro.locator('summary')
         expect(resumo).to_contain_text('Qual o entendimento jurisprudencial?')
         expect(resumo).to_contain_text('a aplicação amplia a letra')
+        expect(resumo).to_contain_text('questão controvertida')
         resumo.focus()
         page.keyboard.press('Enter')
         expect(quadro).to_have_attribute('open', '')
+        expect(quadro.locator('.ct-item')).to_have_count(2)
         expect(quadro.locator('.chip').filter(has_text='1.808.767')).to_have_count(1)
-        expect(quadro.locator('.chip').filter(has_text='Resolução CNJ 35')).to_have_count(1)
-        expect(quadro.locator('.tag.st')).to_contain_text('a validar')
-        # a linha antiga "Interpretado por" não se repete no artigo com quadro, e nenhum precedente aparece duas vezes
+        expect(quadro.locator('.tag.st').first).to_contain_text('a validar')
         expect(art.locator('.lit-i')).to_have_count(0)
         chips = quadro.locator('.chip').all_inner_texts()
         self.assertEqual(len(chips), len(set(chips)))
-        # artigo sem divergência não ganha quadro
-        expect(page.locator('.drawer article.lit:not([data-k="cpc:610"]) details.ct-lit')).to_have_count(0)
-        # o link leva ao laboratório que usa a divergência
-        quadro.locator('a.ct-mod').click()
+        expect(page.locator('.drawer article.lit[data-k="cc:2016"] details.ct-lit')).to_have_count(1)
+        expect(page.locator('.drawer article.lit[data-k="cpc:617"] details.ct-lit')).to_have_count(0)
+        quadro.locator('a.ct-mod').first.click()
         expect(page.locator('.drawer')).to_be_hidden()
         self.assertEqual(page.evaluate('location.hash'), '#civil-inventario')
+        expect(page.locator('.kpi[data-res="via"]')).to_be_visible()
+
+    def test_lei_seca_da_sucessao_legitima(self):
+        page = self.abrir(1280, SUC)
+        page.get_by_role('button', name='Lei seca do instituto').click()
+        q1790 = page.locator('.drawer article.lit[data-k="cc:1790"] details.ct-lit')
+        expect(q1790.locator('summary')).to_contain_text('declarado inconstitucional')
+        q1790.locator('summary').click()
+        expect(q1790).to_contain_text('Este texto não se aplica')
+        q1641 = page.locator('.drawer article.lit[data-k="cc:1641"] details.ct-lit')
+        expect(q1641.locator('summary')).to_contain_text('interpretação conforme')
+        expect(page.locator('.drawer article.lit[data-k="cc:1829"] details.ct-lit')).to_have_count(0)
 
     def test_lei_seca_sem_divergencia_fica_como_antes(self):
-        page = self.abrir(1280, injetar=False)
+        page = self.abrir(1280, 'civil.testamentaria')
         page.get_by_role('button', name='Lei seca do instituto').click()
-        expect(page.locator('.drawer article.lit[data-k="cpc:610"]')).to_be_visible()
+        expect(page.locator('.drawer article.lit').first).to_be_visible()
         expect(page.locator('.drawer details.ct-lit')).to_have_count(0)
-
-    def test_inconstitucional_avisa_no_artigo(self):
-        page = self.abrir(1280, 'inconstitucional')
-        page.get_by_role('button', name='Lei seca do instituto').click()
-        quadro = page.locator('.drawer article.lit[data-k="cpc:610"] details.ct-lit')
-        expect(quadro.locator('summary')).to_contain_text('declarado inconstitucional')
-        quadro.locator('summary').click()
-        expect(quadro).to_contain_text('Este texto não se aplica')
 
     def test_ficha_da_norma_lista_os_papeis(self):
         page = self.abrir(1280)
-        for norma, papel in (('cpc610', 'Como leitura literal'), ('stj-resp1808767', 'Como aplicação')):
+        for norma, papel, div, lab in (('cpc610', 'Como leitura literal', 'inv-testamento-escritura', 'Inventário'),
+                                       ('stj-resp1808767', 'Como aplicação', 'inv-testamento-escritura', 'Inventário'),
+                                       ('cc1790', 'Como leitura literal', 'suc-companheiro-1790', 'Sucessão legítima')):
             with self.subTest(norma=norma):
                 page.evaluate('id => window.LUME.ui.openNorma(id)', norma)
                 secao = page.locator('.drawer .dw-ct')
                 expect(secao).to_contain_text('Contraste entre lei e jurisprudência')
                 expect(secao.locator('h4')).to_have_count(1)
                 expect(secao.locator('h4')).to_contain_text(papel)
-                expect(secao.locator('li[data-div="teste-escritura"]')).to_contain_text('a aplicação amplia a letra')
-                expect(secao.locator('a.ct-mod')).to_contain_text('Inventário')
+                expect(secao.locator('li[data-div="%s"] a.ct-mod' % div)).to_contain_text(lab)
         page.evaluate("id => window.LUME.ui.openNorma(id)", 'cc1829')
         expect(page.locator('.drawer .dw-ct')).to_have_count(0)
 
