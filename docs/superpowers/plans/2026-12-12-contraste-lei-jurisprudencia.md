@@ -84,6 +84,8 @@ Pode correr em paralelo a S1, porque não altera arquivos de código.
 - [ ] Para cada divergência confirmada, registrar dispositivo, precedente ou ato, situação, razão, vigência, modulação e resultado esperado nas duas leituras para um caso fictício.
 - [ ] Marcar como `pendente` tudo o que não tiver fonte oficial consultada. Registrar incertezas, como o alcance do art. 12-A da Resolução CNJ 35 diante do art. 610 do CPC.
 
+Levantamentos feitos: [civil-inventario](../../contraste/civil-inventario.md) e [civil-sucessoes](../../contraste/civil-sucessoes.md), aguardando o revisor jurídico.
+
 **Aceite** — Os quatro sublaboratórios de Sucessões estão levantados, com as divergências separadas das interpretações que não mudam o desfecho. O revisor jurídico registra no PR a decisão sobre cada classificação.
 
 ### C1 · Motor e contratos
