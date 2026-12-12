@@ -418,6 +418,22 @@
       eq(pz(S.prazos({ datas: { obito: '2002-06-01' }, referencia: '2026-12-11' }), 'peticao-heranca').fim, '2013-01-11');
       eq(pz(S.prazos({ datas: { obito: '2003-06-01' }, referencia: '2026-12-11' }), 'peticao-heranca').fim, '2013-06-01');
     });
+    t('Sucessão', 'art. 2.028: o resumo mostra a duração e o início efetivos nas três pretensões', function () {
+      [
+        ['1991-06-01', '20 anos', '1991-06-01', '2011-06-01'],
+        ['1993-01-11', '10 anos', '2003-01-11', '2013-01-11'],
+        ['1995-07-28', '10 anos', '2003-01-11', '2013-01-11'],
+        ['2003-01-11', '10 anos', '2003-01-11', '2013-01-11'],
+        ['2015-06-10', '10 anos', '2015-06-10', '2025-10-29']
+      ].forEach(function (g) {
+        var datas = { obito: g[0], encerramentoInventario: g[0], registroDoacao: g[0] };
+        var r = S.prazos({ datas: datas, referencia: '2026-12-12' });
+        ['peticao-heranca', 'sonegados', 'inoficiosa'].forEach(function (id) {
+          var p = pz(r, id), caso = id + ' em ' + g[0];
+          eq(p.rotulo, g[1], caso); eq(p.inicio, g[2], caso); eq(p.fim, g[3], caso);
+        });
+      });
+    });
     t('Sucessão', 'prazos: todas as normas citadas existem na base', function () {
       S.CATALOGO.forEach(function (c) { c.normas.forEach(function (id) { if (!L.normas[id]) throw new Error(c.id + ' cita norma inexistente ' + id); }); });
     });

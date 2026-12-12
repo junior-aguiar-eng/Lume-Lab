@@ -3,7 +3,7 @@
 (function (G) {
   'use strict';
   var L = G.LUME = G.LUME || {};
-  L.version = '0.2.48';
+  L.version = '0.2.49';
   L.calc = L.calc || {};
   L.calcMeta = L.calcMeta || {};
   L.normas = L.normas || {};
