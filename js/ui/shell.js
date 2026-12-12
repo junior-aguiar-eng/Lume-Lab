@@ -35,13 +35,9 @@
     if (!views.some(function (v) { return v.id === tabId; })) tabId = views[0].id;
     var area = L.registry.areas.filter(function (a) { return a.id === mod.area; })[0];
     var tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Visões do laboratório' }), panel = h('div', { class: 'panel', role: 'tabpanel', tabindex: '-1' }), strip = h('div', { class: 'strip' });
-    var how = h('details', { class: 'how' }, h('summary', { text: 'Como explorar este laboratório' }),
-      h('ol', {}, h('li', { text: 'Mude uma variável por vez. O que depende dela muda na hora.' }), h('li', { text: 'Leia os fundamentos: cada um diz se é regra legal, exceção, jurisprudência, doutrina ou simplificação.' }),
-        h('li', { text: 'Abra a norma indicada para ver a síntese e o estado de validação.' }),
-        views.filter(function (v, i, a) { return VIEW_HELP[v.type] && a.map(function (x) { return x.type; }).indexOf(v.type) === i && v.type !== 'simulator'; }).map(function (v) { return h('li', { text: v.rounds ? 'Na recordação ativa, leia o caso e responda sobre o desfecho e o fundamento antes de conferir.' : VIEW_HELP[v.type] }); })));
     var fam = L.registry.familiaDe(mod.id);
     var crumb = fam ? h('p', { class: 'crumb' }, (area ? area.nome : '') + ' › ', h('a', { href: '#' + fam.rota, text: fam.nome })) : h('p', { class: 'crumb', text: area ? area.nome : '' });
-    host.appendChild(h('header', { class: 'mod-head' }, crumb, h('h1', { text: mod.titulo }), h('p', { class: 'sub', text: mod.sub }), h('p', { class: 'oque' }, h('strong', { text: 'O que fazer: ' }), mod.oque), h('div', { class: 'mh-row' }, opts.noHow ? null : how, L.leiSeca && L.leiSeca[mod.id] && !opts.noHow ? h('button', { type: 'button', class: 'btn ls-btn', on: { click: function () { UI.openLeiSeca(mod.id); } } }, 'Lei seca do instituto') : null,
+    host.appendChild(h('header', { class: 'mod-head' }, crumb, h('h1', { text: mod.titulo }), h('p', { class: 'sub', text: mod.sub }), h('div', { class: 'oque' }, h('p', {}, h('strong', { text: 'O que fazer: ' }), mod.oque), h('p', { class: 'oque-dica', text: 'Mude um dado por vez e veja o que muda. Cada conclusão diz se vem da lei, de uma exceção, da jurisprudência ou de controvérsia, e a norma indicada abre o texto e a fonte.' })), h('div', { class: 'mh-row' }, L.leiSeca && L.leiSeca[mod.id] && !opts.noHow ? h('button', { type: 'button', class: 'btn ls-btn', on: { click: function () { UI.openLeiSeca(mod.id); } } }, 'Lei seca do instituto') : null,
       mod.id === 'penal.concurso' && !opts.noHow ? h('a', { class: 'btn', href: '#penal-dosimetria', text: 'Dosar cada crime' }) : null,
       fam && fam.ferramentas && UI.pages[fam.ferramentas] && !opts.noHow ? h('a', { class: 'btn ls-btn', href: '#' + fam.ferramentas, text: UI.pages[fam.ferramentas].titulo }) : null),
       fam && !opts.noHow && UI.atalhosDoInstituto ? UI.atalhosDoInstituto(mod) : null));
@@ -72,6 +68,8 @@
       if (!comp) panel.appendChild(h('p', { class: 'muted', text: 'Componente não disponível: ' + view.type }));
       else {
         if (view.type !== 'simulator' && view.title) panel.appendChild(h('h2', { class: 'view-t', text: view.title }));
+        var dica = view.rounds ? 'Na recordação ativa, escolha entre o cenário do laboratório e os casos práticos, e responda antes de abrir o fundamento.' : VIEW_HELP[view.type];
+        if (dica) panel.appendChild(h('p', { class: 'view-hint', text: dica }));
         if (view.rounds) {
           var mode = h('select', { 'aria-label': 'Modo de recordação', on: { change: function () {
             practiceCases = mode.value === 'cases';
@@ -202,35 +200,121 @@
     'civil.sucessoes': 'Quem herda, e com quanto fica o cônjuge?', 'civil.prescricao': 'A pretensão ainda pode ser exigida?', 'civil.invalidade': 'O negócio é nulo ou anulável, e até quando?',
     'pc.tutelas': 'Cabe tutela provisória, e ela se estabiliza?', 'pc.recursos': 'Qual é o recurso, e quando vence o prazo?',
     'penal.concurso': 'Como se somam as penas de vários crimes?', 'penal.prescricao': 'A pretensão punitiva já prescreveu?', 'penal.erro': 'O erro exclui o dolo ou a culpabilidade?',
-    'pp.cautelares': 'Cabe prisão preventiva neste caso?', 'ca.controle': 'Qual ação de controle cabe, e quem pode propor?', 'ca.pad': 'A punição disciplinar ainda é possível?'
+    'pp.cautelares': 'Cabe prisão preventiva neste caso?', 'ca.controle': 'Qual ação de controle cabe, e quem pode propor?', 'ca.pad': 'A punição disciplinar ainda é possível?',
+    'civil.sucessaogeral': 'Quem pode herdar, como aceita ou renuncia e quando é excluído?', 'civil.testamentaria': 'O testamento vale, e até onde vai a vontade do testador?',
+    'civil.inventario': 'O inventário pode ir ao cartório, e como se desfaz a partilha?'
   };
   var DEMO = { mod: 'civil.sucessoes', state: { vinculo: 'casado', regime: 'separacao_obrigatoria', causaObrig: 'maior70', afastadaVontade: false, filhos: 2 },
     caso: { id: 'demo', titulo: 'Tema 1.236 do STF em um caso', partes: ['Carlos casou-se com Helena aos 72 anos, no regime da separação obrigatória. Ele morreu e deixou ', { v: 'filhos' }, ' filhos. Em vida, os dois afastaram aquele regime por escritura pública: ', { v: 'afastadaVontade' }, '. Helena concorre com os filhos? ', { t: '{concorreTxt}' }, '. Quinhão dela: ', { t: '{conjShare|frac}' }, '.'], pergunta: 'Ligue e desligue a escritura pública, ou mude o número de filhos, e veja o desfecho mudar.' } };
 
+  var FERRAMENTA = {
+    simulator: 'Variáveis do caso, resultado com fundamentos, cenários A e B e previsão antes da resposta.',
+    tree: 'O caminho de decisão passo a passo, com o ramo do caso destacado.',
+    timeline: 'Prazos e marcos em escala, com o dia exato de vencimento.',
+    comparison: 'Institutos lado a lado, com a coluna do caso em destaque.',
+    combiner: 'Todas as combinações de fatos numa grade, para ver o padrão de uma vez.',
+    organogram: 'A estrutura do instituto em hierarquia.',
+    map: 'A rede de normas que se remetem, limitam ou excepcionam.',
+    recall: 'Casos práticos e perguntas sobre o cenário, com correção comentada.',
+    microcase: 'Casos curtos com os fatos editáveis dentro do próprio texto.'
+  };
+  var NATUREZA = {
+    lei: 'O que o texto legal diz.', excecao: 'Quando a própria lei abre uma saída.', juris: 'Como os tribunais leem a regra, com o precedente.',
+    controversia: 'Onde a resposta depende de interpretação ainda disputada.', doutrina: 'Posição de doutrina, sem pretensão de verdade única.', simpl: 'O recorte que o modelo fez para caber no laboratório.'
+  };
+  function prioridade(m) { var foco = (m.b || []).some(function (id) { return id === 'stf-t1236' || id === 'cc1641'; }) ? -10 : 0; return foco + { juris: 0, excecao: 1, controversia: 2, lei: 3, doutrina: 4, simpl: 5 }[m.k]; }
+
   UI.renderHome = function (host) {
     var mods = L.registry.order.map(L.registry.get, L.registry);
-    var mechs = {}, totalRules = 0, totalCases = 0;
-    mods.forEach(function (m) { (m.views || []).forEach(function (v) { (mechs[m.id] = mechs[m.id] || {})[v.type] = 1; }); totalRules += (m.rules || []).length; totalCases += (m.tests || []).length; });
-    var ids = Object.keys(L.normas || {}), conf = ids.filter(function (k) { return L.normas[k].st !== 'pendente'; }), comUrl = conf.filter(function (k) { return !!L.normas[k].url; });
-    var demoSec;
+    var mechs = {}, usoMec = {}, totalRules = 0, totalCases = 0;
+    mods.forEach(function (m) {
+      (m.views || []).forEach(function (v) { (mechs[m.id] = mechs[m.id] || {})[v.type] = 1; });
+      Object.keys(mechs[m.id] || {}).forEach(function (t) { usoMec[t] = (usoMec[t] || 0) + 1; });
+      totalRules += (m.rules || []).length; totalCases += (m.tests || []).length;
+    });
+    var ids = Object.keys(L.normas || {}), conf = ids.filter(function (k) { return L.normas[k].st !== 'pendente'; });
+    var nTextos = Object.keys(L.textos || {}).length, nLeiSeca = Object.keys(L.leiSeca || {}).length;
+    var areas = L.registry.areas.filter(function (a) { return mods.some(function (m) { return m.area === a.id; }); });
+    var fam = (L.registry.familias || [])[0];
+    var demoSec, labsSec;
+    function irLabs(e) { if (e) e.preventDefault(); labsSec.scrollIntoView({ behavior: 'smooth', block: 'start' }); var a = labsSec.querySelector('a'); if (a) a.focus({ preventScroll: true }); }
+
     var page = h('div', { class: 'page home' },
-      h('header', { class: 'hero' },
-        h('p', { class: 'eyebrow', text: 'Para quem se prepara para a magistratura e o ENAM' }),
-        h('h1', { text: 'Estude a lei mudando os fatos' }),
-        h('p', { class: 'lead', text: 'Troque um fato do caso e veja na hora o que muda no resultado, e por quê. Cada conclusão mostra se vem da lei, de uma exceção, da jurisprudência ou da doutrina, com a fonte indicada.' }),
-        h('div', { class: 'actions' },
-          h('a', { class: 'btn primary', href: '#civil-sucessoes', text: 'Experimentar um laboratório' }),
-          h('button', { type: 'button', class: 'btn', on: { click: function () { if (demoSec) { demoSec.scrollIntoView({ behavior: 'smooth', block: 'start' }); var f = demoSec.querySelector('input, select'); if (f) f.focus({ preventScroll: true }); } } } }, 'Ver um exemplo agora'))),
-      demoSec = h('section', { class: 'demo', 'aria-labelledby': 'demo-t' }, h('h2', { id: 'demo-t', text: 'Um exemplo em dez segundos' }), h('div', { class: 'demo-in' })),
-      h('section', { class: 'steps', 'aria-labelledby': 'como-t' }, h('h2', { class: 'sr', id: 'como-t', text: 'Como funciona' }), [['1', 'Mude um fato', 'O regime de bens, a data de um ato, a idade do réu ou o número de crimes.'], ['2', 'Observe a consequência', 'O resultado, a linha do tempo, a árvore e o mapa de normas se ajustam juntos.'], ['3', 'Confira o fundamento', 'Cada afirmação diz sua natureza e mostra a norma, com a fonte e a data da conferência.']].map(function (x) { return h('div', { class: 'step' }, h('span', { class: 'num', text: x[0] }), h('div', {}, h('h3', { text: x[1] }), h('p', { text: x[2] }))); })),
-      h('section', { class: 'trust', 'aria-labelledby': 'trust-t' }, h('h2', { id: 'trust-t', text: 'Rastreável do começo ao fim' }),
-        h('p', { class: 'trust-lead', text: 'O diferencial não é dar a resposta. É mostrar de onde ela vem. Cada fundamento indica a norma que o sustenta, e cada norma informa se foi conferida, quando e em qual fonte.' }),
+      /* 1. abertura com o produto funcionando */
+      h('section', { class: 'hm-hero', 'aria-labelledby': 'hm-h1' },
+        h('div', { class: 'hm-copy hero' },
+          h('p', { class: 'eyebrow', text: 'Laboratório jurídico interativo · Magistratura e ENAM' }),
+          h('h1', { id: 'hm-h1', text: 'Mude o fato. Veja o direito responder.' }),
+          h('p', { class: 'lead', text: 'Laboratórios que simulam institutos jurídicos de verdade. Você altera um dado do caso e vê, na hora, o resultado, o caminho da decisão e o fundamento, com a natureza de cada afirmação e a fonte oficial conferida.' }),
+          h('div', { class: 'actions' },
+            h('a', { class: 'btn primary lg', href: fam ? '#' + fam.rota : '#civil-sucessoes', text: 'Começar por Sucessões' }),
+            h('a', { class: 'btn lg', href: '#hm-labs', on: { click: irLabs }, text: 'Ver os ' + mods.length + ' laboratórios' })),
+          h('ul', { class: 'hm-proof' },
+            h('li', {}, h('strong', { text: mods.length + ' laboratórios' }), ' em ' + areas.length + ' áreas'),
+            h('li', {}, h('strong', { text: conf.length + ' normas' }), ' conferidas em fonte oficial'),
+            h('li', {}, h('strong', { text: 'Sem cadastro' }), ', direto no navegador'))),
+        demoSec = h('section', { class: 'hm-product demo', 'aria-labelledby': 'demo-t' },
+          h('div', { class: 'hm-bar' }, h('span', { class: 'hm-live', text: 'Ao vivo' }), h('h2', { id: 'demo-t', text: 'Experimente: Tema 1.236 do STF' })),
+          h('div', { class: 'demo-in' }),
+          h('div', { class: 'hm-fund' }, h('p', { class: 'hm-k', text: 'Fundamentos deste cenário' }), h('ul', { class: 'msgs hm-msgs' })),
+          h('p', { class: 'demo-go' }, h('a', { href: '#civil-sucessoes', text: 'Abrir o laboratório completo de Sucessão legítima' })))),
+
+      /* 2. números verificáveis */
+      h('section', { class: 'hm-band trust', 'aria-labelledby': 'trust-t' },
+        h('h2', { class: 'sr', id: 'trust-t', text: 'O LUME Lab em números' }),
         h('ul', { class: 'stats' },
-          [[mods.length, 'laboratórios interativos'], [conf.length + ' de ' + ids.length, 'normas conferidas em fonte'], [comUrl.length, 'com link para a fonte oficial'], [totalCases, 'casos jurídicos testados automaticamente']].map(function (x) { return h('li', {}, h('strong', { text: String(x[0]) }), h('span', { text: x[1] })); }))),
-      h('section', { class: 'labs', 'aria-labelledby': 'labs-t' }, h('h2', { id: 'labs-t', text: 'Os laboratórios' }),
-        L.registry.areas.map(function (a) {
-          var ms = mods.filter(function (m) { return m.area === a.id; }); if (!ms.length) return null;
-          return h('div', { class: 'area' }, h('h3', { class: 'area-t', text: a.nome }), h('ul', { class: 'labcards' }, a.id === 'penal' ? h('li', {}, h('a', { href: '#penal-dosimetria', class: 'labcard tool' },
+          [[mods.length, 'laboratórios interativos'], [conf.length + ' de ' + ids.length, 'normas conferidas em fonte oficial'], [totalCases, 'casos jurídicos testados automaticamente'], [nTextos, 'dispositivos com texto literal vigente']]
+            .map(function (x) { return h('li', {}, h('strong', { text: String(x[0]) }), h('span', { text: x[1] })); })),
+        h('p', { class: 'hm-src' }, 'Fontes: normas.leg.br (Congresso Nacional), Planalto, Câmara dos Deputados, STF, STJ (Portal de Dados Abertos), CJF e CNJ. Cada norma informa a fonte e a data da conferência.')),
+
+      /* 3. como se estuda */
+      h('section', { class: 'hm-sec hm-how', 'aria-labelledby': 'como-t' },
+        h('div', { class: 'hm-head' }, h('p', { class: 'eyebrow', text: 'Método' }), h('h2', { id: 'como-t', text: 'Do fato à norma em três movimentos' })),
+        h('ol', { class: 'hm-steps' }, [
+          ['Mude um fato', 'O regime de bens, a data de um ato, a idade do testador, o número de crimes. Cada variável é um dado que a lei considera relevante.'],
+          ['Observe a consequência', 'Resultado, linha do tempo, árvore de decisão e mapa de normas se ajustam juntos, e o laboratório marca o que mudou.'],
+          ['Confira o fundamento', 'Cada afirmação mostra se vem da lei, de exceção, de jurisprudência ou de controvérsia, e abre o texto literal da norma.']
+        ].map(function (x, i) { return h('li', { class: 'hm-step' }, h('span', { class: 'num', 'aria-hidden': 'true', text: String(i + 1) }), h('h3', { text: x[0] }), h('p', { text: x[1] })); }))),
+
+      /* 4. proveniência */
+      h('section', { class: 'hm-sec hm-prov', 'aria-labelledby': 'prov-t' },
+        h('div', { class: 'hm-prov-txt' },
+          h('p', { class: 'eyebrow', text: 'Rastreabilidade' }),
+          h('h2', { id: 'prov-t', text: 'Cada resposta diz de onde vem' }),
+          h('p', { text: 'O diferencial não é dar a resposta, é mostrar a origem dela. O laboratório separa o que é texto de lei do que é leitura dos tribunais ou ponto ainda em disputa, e nunca apresenta uma controvérsia como conclusão fechada.' }),
+          h('p', { class: 'muted', text: 'Cada norma também traz seu estado: a validar, conferida em fonte oficial ou validada por editor.' }),
+          h('div', { class: 'hm-status' }, ['pendente', 'conferida', 'validada'].map(function (st) { return UI.statusTag(st); }))),
+        h('ul', { class: 'hm-kinds' }, Object.keys(UI.KIND).map(function (k) { return h('li', { class: 'k-' + k }, UI.kindTag(k), h('span', { text: NATUREZA[k] })); }))),
+
+      /* 5. ferramentas */
+      h('section', { class: 'hm-sec', 'aria-labelledby': 'tools-t' },
+        h('div', { class: 'hm-head' }, h('p', { class: 'eyebrow', text: 'Ferramentas' }), h('h2', { id: 'tools-t', text: 'Um instituto, várias formas de enxergar' }),
+          h('p', { class: 'hm-sub', text: 'Cada laboratório combina as visões que fazem sentido para o instituto. Todas leem o mesmo cenário.' })),
+        h('ul', { class: 'hm-tools' },
+          Object.keys(FERRAMENTA).filter(function (t) { return usoMec[t]; }).sort(function (a, b) { return usoMec[b] - usoMec[a]; }).map(function (t) {
+            return h('li', {}, h('h3', { text: t === 'simulator' ? 'Simulador' : (VIEW_NAME[t] === 'Árvore' ? 'Árvore de decisão' : VIEW_NAME[t] === 'Recordação' ? 'Recordação ativa' : VIEW_NAME[t]) }), h('p', { text: FERRAMENTA[t] }), h('span', { class: 'hm-n', text: 'em ' + usoMec[t] + (usoMec[t] === 1 ? ' laboratório' : ' laboratórios') }));
+          }).concat(nLeiSeca ? [h('li', {}, h('h3', { text: 'Lei seca do instituto' }), h('p', { text: 'Os artigos que o laboratório usa, em texto literal vigente, com o histórico de redação quando houver.' }), h('span', { class: 'hm-n', text: 'em ' + nLeiSeca + ' laboratórios' }))] : []))),
+
+      /* 6. destaque: família de Sucessões */
+      fam ? h('section', { class: 'hm-flag', 'aria-labelledby': 'flag-t' },
+        h('div', { class: 'hm-flag-txt' },
+          h('p', { class: 'eyebrow', text: 'Em destaque' }),
+          h('h2', { id: 'flag-t', text: 'Sucessões, do óbito à partilha' }),
+          h('p', { text: 'A família mais completa do LUME Lab: ' + fam.modulos.length + ' sublaboratórios, ' + (UI.calcSucessoes || []).length + ' calculadoras' + (fam.caso && UI.pages[fam.caso] ? ' e um caso integrado' : '') + ' cobrem quem herda, quanto cabe a cada um, o que o testamento pode dispor e como se faz e se desfaz a partilha.' }),
+          h('a', { class: 'btn primary', href: '#' + fam.rota, text: 'Conhecer a família Sucessões' })),
+        h('ul', { class: 'hm-flag-list' }, fam.modulos.map(function (id) {
+          var m = L.registry.get(id); if (!m) return null;
+          return h('li', {}, h('a', { href: '#' + L.registry.route(id) }, h('strong', { text: m.titulo }), h('span', { text: PERGUNTA[id] || m.sub })));
+        }).concat(fam.ferramentas && UI.pages[fam.ferramentas] ? [h('li', { class: 'tool' }, h('a', { href: '#' + fam.ferramentas }, h('strong', { text: UI.pages[fam.ferramentas].titulo }), h('span', { text: (UI.calcSucessoes || []).map(function (c) { return c.nome; }).join(' · ') })))] : [])
+          .concat(fam.caso && UI.pages[fam.caso] ? [h('li', { class: 'tool' }, h('a', { href: '#' + fam.caso }, h('strong', { text: 'Caso integrado: ' + UI.pages[fam.caso].titulo }), h('span', { text: 'Quatro etapas e duas variações sobre um mesmo testamento' })))] : []))) : null,
+
+      /* 7. catálogo */
+      labsSec = h('section', { class: 'hm-sec labs', id: 'hm-labs', 'aria-labelledby': 'labs-t', tabindex: '-1' },
+        h('div', { class: 'hm-head' }, h('p', { class: 'eyebrow', text: 'Catálogo' }), h('h2', { id: 'labs-t', text: 'Os laboratórios' }),
+          h('p', { class: 'hm-sub', text: mods.length + ' laboratórios em ' + areas.length + ' áreas, organizados pela pergunta que cada um responde.' })),
+        areas.map(function (a) {
+          var ms = mods.filter(function (m) { return m.area === a.id; });
+          return h('div', { class: 'area' }, h('h3', { class: 'area-t' }, a.nome, h('span', { class: 'area-n', text: String(ms.length) })), h('ul', { class: 'labcards' }, a.id === 'penal' ? h('li', {}, h('a', { href: '#penal-dosimetria', class: 'labcard tool' },
             h('span', { class: 'lc-q', text: 'Como cada fase altera a pena e o regime inicial?' }),
             h('span', { class: 'lc-t', text: 'Dosimetria da pena' }), h('span', { class: 'lc-d', text: 'Cálculo trifásico · Concurso · Comparação A/B' }))) : null, ms.map(function (m) {
             return h('li', {}, h('a', { href: '#' + L.registry.route(m.id), class: 'labcard' },
@@ -241,18 +325,32 @@
               h('span', { class: 'lc-t', text: UI.pages[f.ferramentas].titulo }), h('span', { class: 'lc-m' }, (UI.calcSucessoes || []).map(function (c) { return h('span', { class: 'mech', text: c.nome }); }))));
           }))));
         })),
+
+      /* 8. chamada final */
+      h('section', { class: 'hm-cta', 'aria-labelledby': 'cta-t' },
+        h('h2', { id: 'cta-t', text: 'Escolha um instituto e teste um caso' }),
+        h('p', { text: 'Sem cadastro e sem instalação. O progresso fica salvo neste navegador.' }),
+        h('div', { class: 'actions' }, h('a', { class: 'btn primary lg', href: fam ? '#' + fam.rota : '#civil-sucessoes', text: 'Começar por Sucessões' }), h('a', { class: 'btn lg', href: '#hm-labs', on: { click: irLabs }, text: 'Ver o catálogo' }))),
       h('p', { class: 'muted foot-note' }, 'Material de estudo. As sínteses das normas são paráfrases pedagógicas; antes de citar lei ou precedente, confira a fonte indicada em cada norma. ' + totalRules + ' regras declarativas, ' + L.registry.order.length + ' laboratórios, versão ' + L.version + '.'));
     host.appendChild(page);
+
     /* demonstração: loja própria, sem persistência, para não alterar o laboratório do usuário */
-    var dm = L.registry.get(DEMO.mod);
+    var dm = L.registry.get(DEMO.mod), din = demoSec.querySelector('.demo-in'), msgsHost = demoSec.querySelector('.hm-msgs');
     if (dm && UI.components.microcase) {
       var st = L.createStore(dm, { persist: false }), list = [];
       Object.keys(DEMO.state).forEach(function (k) { st.set(k, DEMO.state[k]); });
       var shell = Object.create(dm); shell.cases = [DEMO.caso];
-      try { UI.components.microcase.render(UI.makeCtx(demoSec.querySelector('.demo-in'), shell, st, { type: 'microcase' }, list)); } catch (e) { demoSec.querySelector('.demo-in').appendChild(h('p', { class: 'muted', text: 'Exemplo indisponível.' })); }
+      try { UI.components.microcase.render(UI.makeCtx(din, shell, st, { type: 'microcase' }, list)); } catch (e) { din.appendChild(h('p', { class: 'muted', text: 'Exemplo indisponível.' })); }
+      var fund = function (s) {
+        UI.clear(msgsHost);
+        var ms = ((s && s.result && s.result.msgs) || []).slice().sort(function (a, b) { return prioridade(a) - prioridade(b); }).slice(0, 2);
+        ms.forEach(function (m) {
+          msgsHost.appendChild(h('li', { class: 'msg k-' + m.k }, h('div', { class: 'msg-h' }, UI.kindTag(m.k)), h('h3', { class: 'msg-t', text: m.t }), UI.basisChips(m.b)));
+        });
+      };
+      list.push(st.subscribe(fund)); fund(st);
       disposers.push(function () { list.forEach(function (f) { try { f(); } catch (e) { /* ignora */ } }); });
-      demoSec.querySelector('.demo-in').appendChild(h('p', { class: 'demo-go' }, h('a', { href: '#civil-sucessoes', text: 'Abrir o laboratório completo de Sucessão legítima' })));
-    }
+    } else demoSec.hidden = true;
   };
 
   UI.boot = function () {
