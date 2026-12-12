@@ -12,4 +12,5 @@ Indique a rota, um cenário fictício e o resultado observável. Inclua as verif
 - [ ] Executei `npm run verify` ou registrei o impedimento.
 - [ ] Se alterei regra jurídica, indiquei fonte oficial, data, vigência, exceções e caso de regressão.
 - [ ] Se alterei a interface, conferi teclado, celular e HTML offline.
+- [ ] Se alterei ações, conferi os botões da mesma tarefa lado a lado no desktop e no celular, sem rolagem da página na horizontal.
 - [ ] Preservei rotas, identificadores e progresso ou documentei e testei a migração.
