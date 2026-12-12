@@ -145,7 +145,7 @@
   n('stj-sum659', 'STJ, Súmula 659 (3ª Seção, 2023)', 'sumula', 'A fração de aumento do crime continuado é fixada pelo número de delitos: 1/6 para dois, 1/5 para três, 1/4 para quatro, 1/3 para cinco, 1/2 para seis e 2/3 para sete ou mais infrações.');
   n('cp69', 'CP, art. 69', 'lei', 'Concurso material: somam-se as penas de crimes de ações ou omissões distintas.');
   n('cp70', 'CP, art. 70', 'lei', 'Concurso formal: pena do crime mais grave aumentada de um sexto até metade; desígnios autônomos, penas somadas; cúmulo material benéfico quando mais favorável ao réu.');
-  n('cp71', 'CP, art. 71', 'lei', 'Crime continuado: pena de um só crime aumentada de um sexto a dois terços; em crimes dolosos com violência ou grave ameaça contra vítimas diferentes, até o triplo.');
+  n('cp71', 'CP, art. 71', 'lei', 'Crime continuado: pena de um só crime aumentada de um sexto a dois terços; em crimes dolosos com violência ou grave ameaça contra vítimas diferentes, até o triplo, respeitada a soma das penas (art. 70, parágrafo único) e o limite de cumprimento (art. 75).');
   n('cp75', 'CP, art. 75', 'lei', 'O tempo de cumprimento das penas privativas de liberdade não pode ser superior a 40 anos.');
   n('cp119', 'CP, art. 119', 'lei', 'No concurso de crimes, a extinção da punibilidade incide sobre a pena de cada um, isoladamente.');
   n('juris-fracoes', 'Parâmetros jurisprudenciais de exasperação no concurso formal', 'juris', 'No concurso formal próprio, a jurisprudência gradua o aumento pelo número de crimes (2: 1/6; 3: 1/5; 4: 1/4; 5: 1/3; 6 ou mais: 1/2). Não há enunciado sumulado para o concurso formal; para o crime continuado, ver a Súmula 659 do STJ.', 'pendente', 'Conferir tribunal e precedente de referência antes de citar.');
@@ -233,6 +233,9 @@
   conf('l15160', ['lei15160']);
   conf('stj', ['stj-sum195', 'stj-sum220', 'stj-sum243', 'stj-sum415', 'stj-sum438', 'stj-sum659']);
   conf('stf', ['stf-sum497', 'stf-sum723', 'sv10']);
+  N.cp71.conf = '2026-12-12';
+  N.cp71.fonte = 'Câmara dos Deputados — Código Penal atualizado';
+  N.cp71.url = 'https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html';
   N.cpc1070.conf = '2026-12-12';
   N.cpc1070.fonte = 'Câmara dos Deputados — Código de Processo Civil atualizado';
   N.cpc1070.url = 'https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html';

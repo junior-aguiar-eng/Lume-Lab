@@ -82,7 +82,7 @@
       {
         id: 'final', set: {
           penaMin: ['if', ['in', '$especie', 'material', 'formal_improprio'], '$soma', ['if', ['eq', '$especie', 'formal_proprio'], ['min', '$exasFormal', '$soma'], ['if', '$especifico', ['div', ['mul', '$penaGrave', 70], 60], ['div', ['mul', '$penaGrave', ['add', 60, '$frac60Cont']], 60]]]],
-          penaMax: ['if', '$indet', ['mul', '$penaGrave', 3], '$penaMin'],
+          penaMax: ['if', '$indet', ['min', ['mul', '$penaGrave', 3], '$soma'], '$penaMin'],
           penaFinal: '$penaMin',
           limite40: ['gt', '$penaMax', 480],
           minTotal: ['if', ['in', '$especie', 'material', 'formal_improprio'], ['mul', '$nCrimes', '$penaMinima'], ['div', ['mul', '$penaMinima', 70], 60]],
@@ -92,9 +92,9 @@
       { id: 'm-mat', when: ['eq', '$especie', 'material'], say: [{ k: 'lei', t: 'Cúmulo material', x: 'Várias ações ou omissões e vários crimes: as penas se somam. Total: {soma|meses}.', b: ['cp69'] }] },
       { id: 'm-formal', when: ['eq', '$especie', 'formal_proprio'], say: [{ k: 'lei', t: 'Exasperação', x: 'Uma só ação ou omissão e vários crimes, sem desígnios autônomos: aplica-se a pena do mais grave aumentada de um sexto até metade. Aumento aplicado: {fracFormal|frac}.', b: ['cp70'] }, { k: 'juris', tone: 'warn', t: 'Gradação do aumento', x: 'No concurso formal, graduar a fração pelo número de crimes é prática jurisprudencial, sem enunciado sumulado. A tabela do laboratório (2: 1/6; 3: 1/5; 4: 1/4; 5: 1/3; 6 ou mais: 1/2) reproduz essa prática e segue a validar.', b: ['juris-fracoes'] }] },
       { id: 'm-ben', when: '$cumuloBenefico', say: [{ k: 'lei', tone: 'alert', t: 'Cúmulo material benéfico', x: 'A soma ({soma|meses}) é menor que a pena exasperada ({exasFormal|meses}). A regra do art. 70, parágrafo único, impede que o concurso formal prejudique o réu.', b: ['cp70'] }] },
-      { id: 'm-imp', when: ['eq', '$especie', 'formal_improprio'], say: [{ k: 'lei', t: 'Desígnios autônomos', x: 'Quando a ação única nasce de desígnios autônomos, as penas se somam, como no concurso material.', b: ['cp70'] }] },
+      { id: 'm-imp', when: ['eq', '$especie', 'formal_improprio'], say: [{ k: 'lei', t: 'Desígnios autônomos', x: 'Se a ação ou omissão é dolosa e os crimes resultam de desígnios autônomos, as penas se somam, como no concurso material.', b: ['cp70'] }] },
       { id: 'm-cont', when: ['and', ['eq', '$especie', 'continuado'], ['not', '$especifico']], say: [{ k: 'lei', t: 'Continuidade delitiva', x: 'Crimes da mesma espécie, em condições de tempo, lugar e modo de execução semelhantes, são tratados como um só, com aumento de um sexto a dois terços. Aumento aplicado: {fracCont|frac}.', b: ['cp71'] }, { k: 'juris', t: 'Fração pelo número de infrações', x: 'A Súmula 659 do STJ fixa o aumento conforme o número de delitos: 1/6 para dois, 1/5 para três, 1/4 para quatro, 1/3 para cinco, 1/2 para seis e 2/3 para sete ou mais.', b: ['stj-sum659'] }] },
-      { id: 'm-esp', when: '$especifico', say: [{ k: 'lei', tone: 'alert', fm: true, t: 'Continuidade específica: faixa', x: 'Em crimes dolosos com violência ou grave ameaça contra vítimas diferentes, o juiz pode aumentar até o triplo. A lei não fixa a fração dentro da faixa: o resultado vai de {penaMin|meses} a {penaMax|meses}.', b: ['cp71'] }] },
+      { id: 'm-esp', when: '$especifico', say: [{ k: 'lei', tone: 'alert', fm: true, t: 'Continuidade específica: faixa', x: 'Em crimes dolosos com violência ou grave ameaça contra vítimas diferentes, o juiz avalia as circunstâncias do caso e pode elevar a pena até o triplo, sem ultrapassar a soma das penas ({soma|meses}). O laboratório considera penas iguais e usa o aumento de um sexto como ponto de partida didático. A faixa vai de {penaMin|meses} a {penaMax|meses}.', b: ['cp71', 'cp70'] }] },
       { id: 'm-497', when: ['eq', '$especie', 'continuado'], say: [{ k: 'juris', t: 'Prescrição na continuidade', x: 'Para a prescrição, não se computa o acréscimo da continuação: usa-se a pena imposta na sentença.', b: ['stf-sum497'] }] },
       { id: 'm-119', say: [{ k: 'lei', t: 'Extinção da punibilidade no concurso', x: 'A extinção da punibilidade, a prescrição inclusive, incide sobre a pena de cada crime isoladamente, e não sobre a pena resultante do concurso.', b: ['cp119'] }] },
       { id: 'm-40', when: '$limite40', say: [{ k: 'lei', tone: 'warn', t: 'Limite de 40 anos', x: 'O cumprimento das penas privativas de liberdade não pode ultrapassar 40 anos, ainda que a soma seja maior.', b: ['cp75'] }] },
@@ -107,12 +107,13 @@
       { id: 'penaMax', label: 'Máximo da faixa', expr: '$penaMax', fmt: 'meses', type: 'kpi', hideWhen: ['not', '$indet'] },
       { id: 'soma', label: 'Soma das penas (referência)', expr: '$soma', fmt: 'meses', type: 'row' },
       { id: 'sursis', label: 'Suspensão do processo em tese cabível', expr: '$sursis', fmt: 'bool', type: 'row' },
-      { id: 'lim40', label: 'Excede o limite de 40 anos', expr: '$limite40', fmt: 'bool', type: 'row' }
+      { id: 'lim40', label: 'Pena ou máximo da faixa acima de 40 anos', expr: '$limite40', fmt: 'bool', type: 'row' }
     ],
     key: ['penaFinal', 'penaMin', 'penaMax', 'sursis'],
     invariants: [
       { id: 'faixa', t: 'Mínimo não excede o máximo', expr: ['le', '$penaMin', '$penaMax'] },
       { id: 'maior', t: 'A pena resultante nunca é menor que a do crime mais grave', expr: ['ge', '$penaMin', '$penaGrave'] },
+      { id: 'especifico-teto', t: 'Na continuidade específica, o máximo não supera a soma', when: '$indet', expr: ['le', '$penaMax', '$soma'] },
       { id: 'formal-teto', t: 'O concurso formal próprio nunca supera a soma', when: ['eq', '$especie', 'formal_proprio'], expr: ['le', '$penaMin', '$soma'] }
     ],
     views: [
@@ -168,6 +169,9 @@
       { n: 'Formal impróprio soma', s: { especie: 'formal_improprio', nCrimes: 2, penaGrave: 60, penaDemais: 36 }, e: { penaFinal: 96 } },
       { n: 'Continuado: 3 crimes, 1/5', s: { especie: 'continuado', nCrimes: 3, penaGrave: 60 }, e: { penaFinal: 72, indet: false }, msgs: ['m-cont', 'm-497'] },
       { n: 'Continuado: 7 ou mais, 2/3', s: { especie: 'continuado', nCrimes: 8, penaGrave: 60 }, e: { penaFinal: 100 } },
+      { n: 'Específico com dois crimes: a soma limita o triplo', s: { especie: 'continuado', nCrimes: 2, penaGrave: 60, especifico: true }, e: { indet: true, penaMin: 70, penaMax: 120, soma: 120 }, msgs: ['m-esp'], nomsgs: ['m-cont'] },
+      { n: 'Específico com dois crimes: a soma afasta o alerta de cumprimento', s: { especie: 'continuado', nCrimes: 2, penaGrave: 180, especifico: true }, e: { penaMax: 360, limite40: false }, nomsgs: ['m-40'] },
+      { n: 'Específico com quatro crimes: o triplo limita a faixa antes da soma', s: { especie: 'continuado', nCrimes: 4, penaGrave: 180, especifico: true }, e: { penaMax: 540, soma: 720, limite40: true }, msgs: ['m-40'] },
       { n: 'Continuado específico: faixa até o triplo', s: { especie: 'continuado', nCrimes: 3, penaGrave: 60, especifico: true }, e: { indet: true, penaMin: 70, penaMax: 180 }, msgs: ['m-esp'] },
       { n: 'Limite de 40 anos', s: { especie: 'material', nCrimes: 8, penaGrave: 300, penaDemais: 300 }, e: { limite40: true }, msgs: ['m-40'] },
       { n: 'Suspensão: formal com mínimo de 6 meses cabe', s: { especie: 'formal_proprio', penaMinima: 6 }, e: { sursis: true } },
