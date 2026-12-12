@@ -3,7 +3,7 @@
 (function (G) {
   'use strict';
   var L = G.LUME = G.LUME || {};
-  L.version = '0.2.40';
+  L.version = '0.2.41';
   L.calc = L.calc || {};
   L.calcMeta = L.calcMeta || {};
   L.normas = L.normas || {};
@@ -256,6 +256,11 @@
           var use = visible[v.id] && has(state, v.id), val = use ? state[v.id] : v.def;
           var bad = checkInput(v, val);
           if (bad) errors.push({ kind: use ? 'entrada' : 'config', var: v.id, label: v.label, msg: bad });
+          else if (!errors.length && visible[v.id] && v.notBefore && visible[v.notBefore] && val < env[v.notBefore]) {
+            var anterior = mod.vars.find(function (item) { return item.id === v.notBefore; });
+            errors.push({ kind: use || has(state, v.notBefore) ? 'entrada' : 'config', var: v.id, label: v.label,
+              msg: 'Resultado inconclusivo. Informe uma data igual ou posterior a “' + anterior.label + '” (' + U.fmtDate(env[v.notBefore]) + ')' });
+          }
           env[v.id] = val;
         }
         if (errors.length) { if (opts.strict && errors.some(function (e) { return e.kind === 'config'; })) throw LumeError('config', errors.map(function (e) { return e.var + ': ' + e.msg; }).join('; ')); return failed(env, visible, errors); }
@@ -509,11 +514,12 @@
       if (known[v.id]) errors.push('Variável duplicada: ' + v.id);
       if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(v.id)) errors.push('Identificador inválido de variável: ' + v.id);
       if (v.showWhen) { chk(v.showWhen, 'showWhen de ' + v.id); var r0 = U.refs(v.showWhen); for (var k0 in r0) if (!known[k0]) errors.push('showWhen de "' + v.id + '" usa "' + k0 + '" antes de declarada'); }
+      if (v.notBefore && (v.type !== 'date' || known[v.notBefore] !== 'date')) errors.push('notBefore de "' + v.id + '" exige duas datas e referência já declarada');
       var bad = checkInput(v, v.def); if (bad) errors.push('Padrão de "' + v.id + '": ' + bad);
       if ((v.type === 'int' || v.type === 'num') && !(v.min <= v.max)) errors.push('Limites de "' + v.id + '" ausentes ou invertidos');
       if (v.type === 'select') { var seen = {}; v.options.forEach(function (op) { if (seen[op.v]) errors.push('Opção repetida em "' + v.id + '": ' + op.v); seen[op.v] = 1; }); }
       (v.probe || []).forEach(function (pv) { var pb = checkInput(v, pv); if (pb) errors.push('Valor de sondagem de "' + v.id + '": ' + pb); });
-      known[v.id] = 1; always[v.id] = 1;
+      known[v.id] = v.type; always[v.id] = 1;
     });
     /* divergências entre lei e jurisprudência (contraste) */
     var divIds = {}, divUsed = {}, SIT = {}, DST = { pendente: 1, conferida: 1, validada: 1 };
