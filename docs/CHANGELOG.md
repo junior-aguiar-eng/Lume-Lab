@@ -1,5 +1,11 @@
 # Registro de alterações
 
+## 0.2.41 — Fundamentos e ordem das datas em Civil
+
+- A prescrição distingue interrupção e eventual renúncia após a consumação. O laboratório explicita os requisitos da retroação judicial e separa a data de reinício.
+- A invalidade detalha o erro substancial, a atuação do Ministério Público e do juiz, os terceiros de boa-fé e os limites patrimoniais da declaração de nulidade.
+- Uma consulta anterior à celebração ou ao termo inicial, uma cessação anterior ao negócio ou uma suspensão com fim anterior ao início impedem a conclusão. Corrigir a data preserva as demais entradas.
+
 ## 0.2.40 — Prazos de prescrição e anulação
 
 - Os dois laboratórios de Civil aplicam o art. 3º da Lei 14.010/2020 e mostram a suspensão na memória de cálculo. A prescrição distingue o tempo suspenso em cada trecho sem duplicar pausas coincidentes.
