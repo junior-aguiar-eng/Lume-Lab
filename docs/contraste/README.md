@@ -41,7 +41,7 @@ G-1 e T-1 entram com estado `pendente`. Os REsp 1.938.984 e 1.583.314 foram cada
 
 | Laboratório | Proposta | Questão para o revisor |
 |---|---|---|
-| [Invalidade](civil-invalidade.md) | Fora do contraste no recorte atual | Delimitar a anulação por fraude contra credores diante da Súmula 195 e do REsp 2.258.979/SC. |
+| [Invalidade](civil-invalidade.md) | INV-1 · `restricao` · `pendente` | Comparar anulação e reversão ao acervo com ineficácia perante a credora até o limite do crédito. A Súmula 195 fica fora. Examinar o termo inicial imobiliário em separado. |
 | [Prescrição Civil](civil-prescricao.md) | PCIV-1 · `restricao` · `pendente` | Comparar o triênio da leitura ampla do art. 206, § 3º, V, com o decênio contratual na ausência de prazo específico. |
 
 As propostas ainda não integram o motor, as perguntas pareadas ou a contagem de divergências conferidas.

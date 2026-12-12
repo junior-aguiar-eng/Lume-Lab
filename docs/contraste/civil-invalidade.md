@@ -1,36 +1,48 @@
 # Contraste · civil.invalidade
 
-Levantamento C0 de 12/12/2026 · [Módulo de Invalidade](../../js/modules/civil/invalidade.js) · [Critério do plano](../superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md#princípios)
+Revisão do levantamento C0 de 12/12/2026 · [Módulo de Invalidade](../../js/modules/civil/invalidade.js) · [Critério do plano](../superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md#princípios)
 
-**Proposta ao revisor: nenhuma divergência calculável no recorte atual.** A Súmula 195 trata da via processual. O laboratório classifica o vício e calcula a decadência. Não recebe a espécie de ação nem decide se um bem pode permanecer penhorado.
+**INV-1 · ineficácia relativa na ação pauliana · proposta de `restricao` · `pendente`.** O [levantamento inicial](https://github.com/junior-aguiar-eng/Lume-Lab/pull/33) examinou a via processual e deixou de comparar os efeitos materiais da procedência. Há diferença de desfecho. A lei qualifica o negócio como anulável. Uma linha das duas Turmas de Direito Privado do STJ preserva o negócio entre as partes e restringe a sua eficácia perante o credor vencedor, até o limite do crédito.
 
-## Regras examinadas
+## INV-1 · A mesma doação em duas leituras
 
-| Regra | Leitura dos dispositivos | Aplicação e proposta |
+Em 10/03/2023, o devedor doou seu único imóvel penhorável, avaliado em R$ 300 mil. Escritura e registro ocorreram no mesmo dia. A doação foi efetiva e provocou insolvência. Ana e Bia já eram credoras quirografárias, cada uma por R$ 80 mil. Só Ana propõe a pauliana contra doador e donatário. Não houve confirmação, nova alienação ou simulação. Considere provados os requisitos da fraude e compare a procedência do pedido.
+
+| Questão | Texto do CC e do CPC | Linha da ineficácia relativa |
 |---|---|---|
-| `classe`, `m-anul`, `m-prazo` e `m-fraude` (`juris`) | O CC, arts. 158 a 161, 171, II, e 178, II, prevê anulabilidade por fraude contra credores e quatro anos desde a realização do negócio. O CPC, art. 790, VI, menciona expressamente ação autônoma. | A Súmula 195 afasta a anulação por esse fundamento nos embargos de terceiro. Mesmo resultado material. Manter fora do contraste e revisar a mensagem processual. |
-| `m-sim` e `m-nulo` | A simulação é causa de nulidade no CC atual, arts. 167 a 169. O juiz deve pronunciá-la quando provada, ao conhecer do negócio ou dos seus efeitos. | O reconhecimento incidental de simulação provada é compatível com a letra. Preservam-se o negócio dissimulado válido e os direitos de terceiros de boa-fé. |
-| `m-efeitos` (`doutrina`) | O art. 182 manda restituir as partes ao estado anterior ou indenizar pelo equivalente. | O debate temporal da sentença não gera uma segunda saída no motor. Excluir. |
+| Qualificação | Negócio anulável por fraude contra credores (CC, arts. 158 e 171, II). | A doação subsiste entre as partes. O ato é inoponível a Ana para satisfação de seu crédito. |
+| Alcance da sentença | Anulado o negócio, a vantagem reverte em proveito do acervo sobre o qual se efetua o concurso (art. 165). O CPC, art. 790, VI, preserva a expressão “anulada” em ação autônoma. | O imóvel responde pela dívida perante Ana até R$ 80 mil, sem recomposição geral do acervo por essa sentença. Bia não aproveita automaticamente o título de Ana. |
+| Prazo para ajuizar | Quatro anos pelo art. 178, II. Na consulta de 12/12/2026, o prazo ainda corre. | A mudança de eficácia não autoriza afastar o quadriênio. No exemplo, a data de referência para a contagem coincide nas duas leituras. |
 
-A única mensagem marcada como `juris` é `m-fraude`. Não há mensagem `controversia` nem exceção de origem infralegal. A confirmação, a conversão substancial e a pausa legal de 2020 decorrem da legislação. A estimativa de dias úteis é uma limitação do calendário.
+O art. 165 é específico quanto à destinação da vantagem. O art. 177 traz a regra geral sobre quem pode alegar a anulabilidade e quem dela se beneficia. A reversão ao acervo não garante pagamento a todos nem dispensa a anterioridade do crédito para propor a ação (art. 158, § 2º). O exemplo não pressupõe concurso já instaurado, preferência de Ana sobre outros credores ou adjudicação de parte do imóvel.
 
-## Caso de controle · doação efetiva
+## Peso dos precedentes
 
-Em 10/03/2023, um devedor doou efetivamente o único bem penhorável e ficou insolvente. Uma credora quirografária anterior pretende anular a doação. Considere provados os pressupostos, sem confirmação do negócio. Consulta em 12/12/2026.
+1. **Doação e limite subjetivo.** No [REsp 971.884/PR](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=200701780294&dt_publicacao=16/02/2012), Terceira Turma, rel. Min. Sidnei Beneti, j. 22/03/2011, DJe 16/02/2012, o item 16 do voto retificado adota os fundamentos do voto-vista da Min. Nancy Andrighi. O item 17 declara as doações ineficazes apenas diante da credora e no limite do débito. O voto-vista confronta expressamente o art. 113 do CC/1916, aplicável aos fatos, com o art. 165 do CC/2002. É o precedente mais próximo do exemplo. O [REsp 506.312/MS](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=200300325449&dt_publicacao=31/08/2006), Primeira Turma, j. 15/08/2006, distingue propriedade e responsabilidade patrimonial.
+2. **Alienações sucessivas.** No [REsp 1.100.525/RS](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=200802351775&dt_publicacao=23/04/2013), Quarta Turma, rel. Min. Luis Felipe Salomão, j. 16/04/2013, DJe 23/04/2013, o item 1 da ementa limita a ineficácia ao débito perante o autor. Os itens 2 e 3 invocam o art. 158 do CC/1916, correspondente ao atual art. 182, para a indenização por equivalente quando o bem está com terceiro de boa-fé. A analogia aproveita uma solução restitutória da anulação sem impor o desfazimento geral do negócio.
+3. **Reiteração e limite do caso.** O [AgInt no REsp 1.561.103/SP](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=201501222835&dt_publicacao=03/08/2020), Quarta Turma, mesmo relator, j. 29/06/2020, DJe 03/08/2020, reitera a fórmula no item 2. O voto rejeita a reversão automática do art. 165 naquele contexto de subaquisição. Determinou-se novo exame da apelação para esclarecer a má-fé. A classe e a UF constam da primeira página do acórdão.
+4. **Contrapesos.** O CC mantém os arts. 165, 171, II, 177 e 182, e o CPC/2015 manteve a linguagem anulatória. O [AgInt nos EDcl no AREsp 2.445.107/SP](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202302761371&dt_publicacao=27/06/2024), Quarta Turma, rel. Min. Raul Araújo, j. 10/06/2024, usa “anulabilidade”, mas decide a anterioridade do crédito. Não enfrenta diretamente o alcance da sentença perante outros credores.
 
-| Leitura | Resultado |
-|---|---|
-| CC, arts. 158, 171, II, e 178, II | Negócio anulável. Ainda cabe a ação, com último dia estimado em 10/03/2027. |
-| Aplicação observada em `#civil-invalidade` | Com `defeito=fraude`, `dataNegocio=2023-03-10`, `confirmado=false` e `referencia=2026-12-12`, o motor retornou anulabilidade e o mesmo limite. Disparou `m-fraude`. |
+Proponho `restricao` pelo alcance pessoal e quantitativo do provimento. A mudança de plano jurídico, da validade para a eficácia, deve aparecer por extenso. Não identifiquei nesses julgados tese repetitiva, cancelamento dos dispositivos ou modulação temporal. A aplicação da linha aos fatos do CC/2002 exige decisão editorial expressa, sobretudo porque os precedentes mais antigos examinaram o Código anterior.
 
-Se o donatário opuser embargos de terceiro à constrição, surge a questão processual do CPC, arts. 674 e 790, VI. O teste separado com `defeito=simulacao` retornou nulidade, sem limite para a declaração. A segunda execução muda o fato. Não serve como leitura literal da primeira. A ausência de prazo declaratório não resolve eventuais pretensões patrimoniais.
+## Decadência · distinguir a duração e o termo inicial
 
-## Ponto para revisão · alcance da Súmula 195
+O [AgInt no AREsp 2.206.778/SP](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202202857174&dt_publicacao=05/10/2023), Quarta Turma, rel. Min. Maria Isabel Gallotti, j. 02/10/2023, DJe 05/10/2023, aplica o quadriênio do art. 178, II. Embora a ementa mencione venda por fiador, o voto examina **doação imobiliária**. Manteve o registro como marco, com incidência das Súmulas 7 e 83, e ressalvou que a ciência anterior alegada exigia prova. O acórdão não resolve conjuntamente todas as consequências da teoria da ineficácia relativa.
 
-- A [Súmula 195 do STJ e seus precedentes](https://www.stj.jus.br/docs_internet/revista/eletronica/stj-revista-sumulas-2010_14_capSumula195.pdf), Corte Especial, 01/10/1997, DJ 09/10/1997, refere-se ao CC de 1916. Sua formulação veda **anular** o ato por fraude contra credores nos embargos. Hoje o art. 790, VI, do CPC reforça a exigência de ação autônoma para a hipótese ali descrita.
-- No [REsp 2.258.979/SC](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202600530064&dt_publicacao=08/10/2026), Quarta Turma, rel. Min. João Otávio de Noronha, julgado em 06/10/2026, publicado em 08/10/2026, o STJ conheceu parcialmente do recurso e negou provimento. A tese 5 da ementa inclui simulação **ou** fraude contra credores. O voto relata que a origem aplicou os arts. 158 e 159, mas fundamenta o conhecimento de ofício na nulidade por simulação, com referência ao REsp 1.927.496/SP. O acórdão ainda aplica as Súmulas 518 e 83 em pontos distintos.
-- Essa tensão exige cautela. O julgado não declara cancelada a Súmula 195. Não identifiquei modulação no acórdão. Não generalizar o conhecimento de ofício para toda fraude contra credores nem confundir com fraude à execução (CPC, art. 792).
+**Achado para revisão separada.** Com escritura em 10/03/2023, registro em 12/04/2023 e sem prova de ciência anterior, a consulta em 15/03/2027 produz respostas opostas. Pela celebração, o limite foi 10/03/2027. Pelo registro, será 12/04/2027. O motor usa apenas `dataNegocio`, rotulada “Data da celebração”. Repeti o cálculo com cada data isoladamente. A segunda execução é um controle aritmético. O módulo não distingue escritura, registro e ciência prévia. Não generalizar o marco registral para outros bens.
 
-**Decisão solicitada.** Manter o caso fora do contraste e, em revisão própria, limitar a primeira frase de `m-fraude` à anulação em ação pauliana? Sugestão para discussão — “Em embargos de terceiro, não se anula o negócio por fraude contra credores (Súmula 195). Se houver simulação provada, examine a nulidade pelos arts. 167 e 168 do CC.”
+## Impacto no laboratório
 
-Fontes legislativas consultadas em 12/12/2026 — [CC vigente, Lei 10.406/2002](https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html) e [CPC vigente, Lei 13.105/2015](https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html). Pesquisa auxiliar no ForgeLex e leitura dos documentos oficiais vinculados. Parecer preliminar, sem mudança no cadastro de fontes.
+- `classe` e `sintese` exibem hoje anulabilidade para `defeito=fraude`. Em `#civil-invalidade`, com `dataNegocio=2023-03-10` e `confirmado=false`, o motor indicou ação disponível em 12/12/2026 e 10/03/2027, e decadência em 11/03/2027. A ineficácia relativa é uma proposta de leitura jurídica, ainda sem implementação.
+- `relogio` depende de `anulavel`. Em `derivados`, negar essa condição conduz à saída de nulidade sem prazo. Antes de implementar INV-1, separar a natureza do provimento da contagem e revisar `m-anul`, `m-prazo`, `m-conf`, `m-efeitos`, legitimidade e confirmação. O laboratório não recebe valores dos créditos nem identifica os credores. Os valores ilustram o alcance da decisão.
+- `m-efeitos` menciona a discussão doutrinária sobre a eficácia temporal da anulação. Esse debate é distinto do alcance subjetivo da pauliana. A confirmação, a conversão substancial e a pausa de 2020 decorrem da legislação. Não há outra mensagem `juris`, `controversia` ou exceção infralegal além da questão processual abaixo.
+
+## Embargos de terceiro · fora de INV-1
+
+A [Súmula 195 do STJ](https://www.stj.jus.br/docs_internet/revista/eletronica/stj-revista-sumulas-2010_14_capSumula195.pdf) veda anular o ato por fraude contra credores em embargos de terceiro. A mensagem `m-fraude` trata da via processual, que o módulo não recebe como entrada. Não confundir fraude contra credores com fraude à execução (CPC, art. 792).
+
+O [REsp 2.258.979/SC](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202600530064&dt_publicacao=08/10/2026), Quarta Turma, rel. Min. João Otávio de Noronha, j. 06/10/2026, aplica na tese 5 a Súmula 83 por considerar o acórdão recorrido alinhado à jurisprudência. A ementa reúne simulação e fraude como nulidade de ordem pública. Os precedentes invocados nesse ponto versam sobre **simulação**, nulidade cognoscível de ofício nos termos dos arts. 167 a 169. Estender essa qualificação à fraude contraria os arts. 171, II, e 177. Excluir esse acórdão da fundamentação da leitura aplicada. Ele tampouco decide a extensão patrimonial da sentença pauliana.
+
+**Decisão solicitada ao revisor.** Aprovar INV-1 com a linha da ineficácia relativa e a ressalva sobre os textos legais? Tratar separadamente o marco registral antes de alterar qualquer cálculo?
+
+Fontes consultadas em 12/12/2026 — [CC vigente](https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html), [CPC vigente](https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html) e inteiros teores oficiais vinculados, localizados com apoio do ForgeLex. Sem alteração de código ou de estado de curadoria.
