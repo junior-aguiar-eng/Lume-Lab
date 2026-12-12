@@ -39,7 +39,7 @@ class PartilhaPorRamo(unittest.TestCase):
         self.addCleanup(self.page.close)
         self.page.route("https://**/*", lambda route: route.abort())
         self.page.goto(self.url)
-        expect(self.page.get_by_role("heading", name="Calcular partilha na sucessão legítima")).to_be_visible()
+        expect(self.page.get_by_role("heading", name="Partilha com descendentes")).to_be_visible()
         self.form = self.page.locator(".consulta-partilha")
         self.form.get_by_label("Informar família por ramo").check()
         self.ramos = self.form.locator("fieldset.ramo")
