@@ -84,6 +84,12 @@
       { id: 'dataCessao', label: 'Data da cessão', type: 'date', def: '2026-08-01', showWhen: ['and', ['eq', '$cessao', 'quota'], '$estranho', ['not', '$avisados'], ['not', ['in', '$ato', 'renuncia', 'cessao_coerdeiros', 'renuncia_favor']]] },
       { id: 'referencia', label: 'Data de referência (hoje)', type: 'date', def: '2026-12-11' }
     ],
+    /* Contraste entre lei e jurisprudência (C5). G-1 aprovada pelo mantenedor em 12/12/2026, com estado pendente até a conferência das fontes. */
+    divergencias: [
+      { id: 'ger-ato-infracional', situacao: 'ampliacao', lei: ['cc1814'], aplicacao: ['stj-resp1943848', 'stj-resp1938984'], textos: ['cc:1814'],
+        porque: 'Pela letra, o art. 1.814, I, exige homicídio doloso, e ato infracional não é crime. A 3ª Turma do STJ exclui o herdeiro adolescente que matou os pais por interpretação teleológica, sem abandonar a taxatividade do rol: não cria hipótese por analogia (REsp 1.943.848). O REsp 1.938.984, do mesmo dia, registra a controvérsia doutrinária sobre o rol e sobre o modo de interpretá-lo. É entendimento de Turma, sem julgamento da 2ª Seção.',
+        st: 'pendente' }
+    ],
     rules: [
       {
         id: 'legitimacao', set: {
@@ -127,6 +133,8 @@
           mpIlegitimo: ['and', ['eq', '$acao', 'mp'], ['ne', '$causa', 'homicidio']]
         }
       },
+      { id: 'contraste-infracional', div: 'ger-ato-infracional', set: { causaLegal: '$causaLegal' },
+        lei: { causaLegal: ['and', '$causaLegal', ['not', ['and', ['eq', '$causa', 'homicidio'], '$infracional']]] } },
       { id: 'prazo-exclusao', when: ['and', '$indAtivo', '$causaLegal'], call: 'span', out: 'exc', with: { start: '$dataObito', term: ['lit', { y: 4 }], ref: ['if', ['eq', '$acao', 'nao'], '$referencia', '$dataAcao'], mode: 'civil' } },
       {
         id: 'indignidade-res', set: {
@@ -277,6 +285,10 @@
       { id: 'c3', titulo: 'O herdeiro indigno', partes: ['Um dos filhos praticou: ', { v: 'causa' }, '. Condenação penal transitada: ', { v: 'condenacao' }, '. Ação de exclusão: ', { v: 'acao' }, '. Perdão: ', { v: 'reabil' }, '. ', { t: '{indTxt}.' }], pergunta: 'Quando a exclusão independe de ação civil?' }
     ],
     tests: [
+      { n: 'Contraste G-1: ato infracional, pela letra não há exclusão', s: { indigno: true, infracional: true }, e: { causaLegal: true, excluido: true, indTxt: 'Excluído, se a causa for provada na ação' },
+        lei: { causaLegal: false, excluido: false, indTxt: 'Não há exclusão: o ato não está no rol legal' } },
+      { n: 'Contraste G-1: homicídio por imputável, as leituras coincidem', s: { indigno: true }, e: { causaLegal: true }, lei: { causaLegal: true, excluido: true } },
+      { n: 'Contraste G-1: só o homicídio entra na leitura literal do ato infracional', s: { indigno: true, causa: 'calunia', infracional: true }, e: { causaLegal: true }, lei: { causaLegal: true } },
       { n: 'Padrão: pessoa nascida que age como herdeira aceita tacitamente', s: {}, e: { legit: true, aceitou: true, atoTxt: 'Aceitação tácita: transmissão definitiva' }, msgs: ['m-saisine', 'm-aceita', 'm-tacita', 'm-dividas'], nomsgs: ['m-renuncia', 'm-interpelacao'] },
       { n: 'Aceitação expressa', s: { ato: 'aceita_expressa' }, e: { aceitou: true }, msgs: ['m-aceita'], nomsgs: ['m-tacita'] },
       { n: 'Nascituro que nasce com vida sucede', s: { sujeito: 'nascituro' }, e: { legit: true }, msgs: ['m-nascituro'] },
