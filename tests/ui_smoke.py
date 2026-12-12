@@ -407,7 +407,7 @@ with sync_playwright() as p:
     check('sessenta' in h and 'Lei nº 12.344' in h, 'lei seca: histórico do art. 1.641, II, incompleto')
     q.locator('.drawer .lit[data-k="cc:1839"] a.remis[data-k="cc:1830"]').click(); q.wait_for_timeout(700)
     check(q.evaluate("document.activeElement && document.activeElement.getAttribute('data-k')") == 'cc:1830', 'lei seca: remissão ao art. 1.830 não levou ao dispositivo')
-    check('Tema 809' in q.inner_text('.drawer .lit[data-k="cc:1829"] .lit-i'), 'lei seca: art. 1.829 deveria indicar o Tema 809 como intérprete')
+    check('Tema 809' in q.text_content('.drawer .lit[data-k="cc:1829"] .ct-lit'), 'lei seca: art. 1.829 deveria indicar o Tema 809 como intérprete')
     check(q.locator('.drawer .lit[data-k="cc:1790"] .lit-nota').count() == 1, 'lei seca: art. 1.790 sem o aviso de inconstitucionalidade')
     q.evaluate("LUME.ui.stores['civil.sucessoes'].set('vinculo', 'companheiro')"); q.click('.ls-btn'); q.wait_for_timeout(300)
     check(q.locator('.drawer .lit.cit[data-k="tese:809"]').count() == 1, 'lei seca: companheiro deveria realçar a tese do Tema 809')
