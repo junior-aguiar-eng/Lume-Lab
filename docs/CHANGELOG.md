@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## 0.2.53 — Habitação do companheiro
+
+- A mensagem de habitação em Sucessão legítima cita o art. 7º, parágrafo único, da Lei 9.278/1996 na união estável e o art. 1.831 do CC no casamento. Os quinhões permanecem iguais.
+
 ## 0.2.52 — Sucessão legítima
 
 - Os painéis dos Temas 809, 498 e 1.236 indicam o alcance temporal conferido nos acórdãos de mérito. S-3 compara a lacuna do art. 1.829, I, com a concorrência sobre bens particulares. O quinhão permanece quantificado só na aplicação.

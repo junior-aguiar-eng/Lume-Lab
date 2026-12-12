@@ -14,9 +14,11 @@ O [PR #41](https://github.com/junior-aguiar-eng/Lume-Lab/pull/41) integrou I-1 a
 
 **C5 em revisão · v0.2.52** · [Sucessão legítima](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afeat%2Fc5-sucessao-legitima) parte da main, sem dependências. S-1 e S-2 trazem os limites temporais conferidos no STF. S-3 inclui o contraste da base na comunhão parcial. Consulte os [casos e fontes](contraste/civil-sucessoes.md) e os resultados de `npm run verify` no PR.
 
+**Habitação · v0.2.53** · O [PR de habitação](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fhabitacao-companheiro) depende do [PR #42](https://github.com/junior-aguiar-eng/Lume-Lab/pull/42). Teste de fundamento por vínculo e verificação completa no PR. Após integrar a base, confira o destino e o diff antes do próximo merge.
+
 ## Próxima ação
 
-1. Corrigir a habitação do companheiro em PR próprio e implementar [PCIV-1](contraste/civil-prescricao.md) como `restricao`, com a legenda “leitura ampla do texto, afastada pelo STJ” e ressalva dos prazos específicos. Recursos e Tutelas formam o próximo par de levantamentos C0.
+1. Implementar [PCIV-1](contraste/civil-prescricao.md) como `restricao`, com a legenda “leitura ampla do texto, afastada pelo STJ” e ressalva dos prazos específicos. Recursos e Tutelas formam o próximo par de levantamentos C0.
 2. Conferir fontes e enunciados das onze divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 
 ## O que já entrou
