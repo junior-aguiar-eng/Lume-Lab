@@ -352,7 +352,7 @@ with sync_playwright() as p:
     q.on('pageerror', lambda e: erros_console.append('pageerror ' + str(e)))
     q.on('console', lambda m: erros_console.append(m.text) if m.type == 'error' else None)
     q.goto(INDEX + '#home'); q.evaluate("localStorage.clear()"); q.reload(); q.wait_for_timeout(400)
-    check(q.locator('.labcard:not(.tool)').count() == 14 and q.locator('.labcard.tool').count() == 1, 'início: deveria haver 14 cartões de laboratório e 1 de calculadoras')
+    check(q.locator('.labcard:not(.tool)').count() == 14 and q.locator('.labcard.tool').count() == 2, 'início: deveria haver 14 cartões de laboratório e 2 de ferramentas (calculadoras e dosimetria)')
     nums = q.locator('.stats strong').all_inner_texts()
     esperado = q.evaluate("(()=>{var ids=Object.keys(LUME.normas),c=ids.filter(k=>LUME.normas[k].st!=='pendente');return [String(LUME.registry.order.length), c.length+' de '+ids.length, String(LUME.registry.order.reduce((a,id)=>a+(LUME.registry.get(id).tests||[]).length,0)), String(Object.keys(LUME.textos).length)]})()")
     check(nums == esperado, 'início: números de credibilidade não batem com a base: %s x %s' % (nums, esperado))
