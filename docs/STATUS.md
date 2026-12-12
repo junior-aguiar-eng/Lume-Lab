@@ -4,16 +4,21 @@
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
-**C0 civil · revisão jurídica pendente.** O [PR de docs/c0-invalidade-prescricao](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Fc0-invalidade-prescricao) segue para `main`, sem dependências. A pesquisa não altera código, fontes cadastradas ou versão.
+**A1 · aceite técnico concluído.** O [PR #30](https://github.com/junior-aguiar-eng/Lume-Lab/pull/30) integrou Controle e PAD e reuniu as evidências dos 14 laboratórios. O [registro de encerramento](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Fa1-encerramento) segue de `docs/a1-encerramento` para `main`, sem dependências.
 
-## Próxima ação
+## Ponto de partida do #31
 
-1. Decidir se [PCIV-1](contraste/civil-prescricao.md) entra como restrição do triênio e se [Invalidade](contraste/civil-invalidade.md) fica fora do contraste. Revisar a ressalva dos prazos especiais e o alcance da Súmula 195. Registrar a decisão no PR antes de implementar.
-2. O próximo levantamento C0 na ordem de A1 cobre Recursos e Tutelas. Em [C5](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md#c5--expansão-e-treino), seguem abertas a conferência das seis divergências de Sucessões e a contagem apenas das conferidas na página inicial.
+1. Em [C5](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md#c5--expansão-e-treino), conferir as fontes das seis divergências de Sucessões. A contagem na página inicial deve excluir as pendentes. Testar também o caso de nenhuma divergência conferida.
+2. Para expandir o contraste, iniciar o levantamento C0 de Invalidade e Prescrição Civil, sem alterar o código. Comparar a leitura literal com a aplicação no mesmo caso fictício e registrar fontes, vigência, modulação e dúvidas nos [levantamentos](contraste/README.md).
+
+## Próxima ação · C0 civil
+
+O [PR #31](https://github.com/junior-aguiar-eng/Lume-Lab/pull/31) já entrou na `main`. O levantamento do item 2 está no [PR #33](https://github.com/junior-aguiar-eng/Lume-Lab/pull/33), de `docs/c0-invalidade-prescricao` para `main`, sem dependências. O [PR #32](https://github.com/junior-aguiar-eng/Lume-Lab/pull/32) trata da página inicial em paralelo.
+
+Decidir se [PCIV-1](contraste/civil-prescricao.md) entra como restrição do triênio e se [Invalidade](contraste/civil-invalidade.md) fica fora do contraste. Revisar a ressalva dos prazos especiais e o alcance da Súmula 195. Registrar a decisão jurídica no PR antes de implementar. Recursos e Tutelas formam o próximo par para levantamento.
 
 ## O que já entrou
 
-- **A1** · O [PR #30](https://github.com/junior-aguiar-eng/Lume-Lab/pull/30) reuniu as evidências dos 14 laboratórios e o [PR #31](https://github.com/junior-aguiar-eng/Lume-Lab/pull/31) registrou o aceite técnico.
 - **Controle e PAD** · A ADPF usa fundamentos próprios e o PAD bloqueia cronologias inválidas. A síntese da Lei 9.882 aguarda validação humana. Os vencimentos do PAD federal são nominais.
 - **C5** · O [PR #29](https://github.com/junior-aguiar-eng/Lume-Lab/pull/29) integrou as perguntas pareadas de lei e aplicação na recordação ativa.
 - **Processo Penal** · O [PR #28](https://github.com/junior-aguiar-eng/Lume-Lab/pull/28) distinguiu admissibilidade e cabimento da preventiva e verificou o art. 312. A síntese do art. 313 aguarda validação humana. Os incisos V e VI estão fora da simulação.

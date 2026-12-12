@@ -14,7 +14,7 @@ O [PR #30](https://github.com/junior-aguiar-eng/Lume-Lab/pull/30) concluiu a ver
 Restam duas entregas na [C5](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md#c5--expansão-e-treino).
 
 - Contar na página inicial apenas as divergências conferidas. As seis implementadas em Sucessões ainda aguardam conferência.
-- Estender o contraste às demais áreas na ordem de A1. Os levantamentos C0 de [Invalidade](contraste/civil-invalidade.md) e [Prescrição Civil](contraste/civil-prescricao.md) aguardam decisão jurídica. Recursos e Tutelas formam o próximo par. Cada divergência aprovada exige testes das duas leituras e evidência da revisão no PR.
+- Estender o contraste às demais áreas na ordem de A1. Começar pelo levantamento jurídico C0 de Invalidade e Prescrição Civil. Registrar se a leitura literal muda o desfecho e submeter as divergências à revisão antes de implementá-las. Cada divergência aprovada exige testes das duas leituras e evidência da revisão no PR.
 
 ## Como organizar as conversas
 
