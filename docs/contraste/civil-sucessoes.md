@@ -102,7 +102,7 @@ Uma regra entra no contraste se a letra do dispositivo levar a um desfecho difer
 
 ## Achados incidentais (não corrigidos nesta fase)
 
-1. **Habitação do companheiro.** `m-hab` dispara para cônjuge e companheiro (`conjDireito`), mas cita só o art. 1.831, que fala em cônjuge. A base do companheiro (Lei 9.278/1996, art. 7º, parágrafo único, e a jurisprudência que estende o art. 1.831 à união estável) não está cadastrada. Não muda resultado calculado, então não é divergência; é lacuna de fundamento a conferir.
+1. **Habitação do companheiro.** `m-hab` dispara para cônjuge e companheiro (`conjDireito`), mas cita só o art. 1.831, que fala em cônjuge. A base do companheiro já está cadastrada e conferida (`l9278-7`, Lei 9.278/1996, art. 7º, parágrafo único) e aparece no mapa do laboratório, mas a mensagem não a cita. A jurisprudência que estende o art. 1.831 à união estável não está cadastrada. Não muda resultado calculado, então não é divergência; é ajuste de fundamento.
 2. **URL do Enunciado 270.** A fonte `cjf270` aponta para `cjf.jus.br/enunciados/enunciado/531`. O número pode ser só o identificador interno do portal, que não segue a numeração dos enunciados. Conferir se a página é de fato o Enunciado 270 antes de usá-lo em C3.
 3. **Tema 1.236 e regime escolhido.** Ver a simplificação descrita em S-2.
 
@@ -112,4 +112,4 @@ Uma regra entra no contraste se a letra do dispositivo levar a um desfecho difer
 2. S-1 e S-2: a modulação de cada tema deve aparecer no painel? Se sim, depois de conferida em qual documento?
 3. S-2: confirma `interpretacao-conforme` e a nota sobre o regime escolhido na escritura?
 4. S-3: a base da concorrência na comunhão parcial é integração ou interpretação sem divergência?
-5. Achado 1: autoriza cadastrar a base da habitação do companheiro em PR próprio?
+5. Achado 1: autoriza acrescentar `l9278-7` às bases de `m-hab` em PR próprio?
