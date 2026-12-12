@@ -2,7 +2,7 @@
 
 > **Fase C0** do [plano de contraste](../superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md). Levantamento jurídico, sem alteração de código. Data: 12/12/2026.
 >
-> **Estado:** todas as divergências abaixo estão `pendente`. Cada classificação depende da decisão do revisor jurídico, registrada no PR. As conferências citadas são as que já constam de `js/data/normas.js`, com a data registrada lá; nenhuma fonte foi marcada como conferida neste levantamento.
+> **Estado:** todas as divergências abaixo estão `pendente`. Em 12/12/2026, o mantenedor aprovou S-1 e S-2 para o piloto (C4); as demais não entraram. A aprovação define o escopo e não confere as fontes ([decisão](README.md#decisão-do-revisor-para-o-piloto-c4)). As conferências citadas são as que já constam de `js/data/normas.js`, com a data registrada lá; nenhuma fonte foi marcada como conferida neste levantamento.
 >
 > **Pesquisa auxiliar:** o índice do STJ consultado pelo ForgeLex (espelhos de acórdãos dos Dados Abertos do STJ, com hash da fonte oficial) serviu só para localizar e cruzar precedentes. Isso não substitui a conferência editorial. O índice não cobre o STF.
 

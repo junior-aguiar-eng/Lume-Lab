@@ -141,8 +141,10 @@ Inventário e Sucessão legítima, porque concentram as situações mais distint
 | civil/inventario.js | Escritura com testamento (`ampliacao`); escritura com incapaz (`controvertida`); prazo da petição de herança do herdeiro preterido (`integracao`) |
 | civil/sucessoes.js | Companheiro como cônjuge (`inconstitucional`); afastamento da separação obrigatória do maior de 70 anos (`interpretacao-conforme`) |
 
-- [ ] Implementar só as divergências aprovadas em C0, uma por commit, cada uma com o teste das duas leituras.
-- [ ] Em `tests/html_avulso.py`, abrir o contraste nos dois módulos e verificar texto, situação e retorno ao resultado.
+- [x] Implementar só as divergências aprovadas em C0, cada uma com o teste das duas leituras. Aprovadas em 12/12/2026: I-1, I-2, S-1 e S-2. Os commits seguem por módulo, porque I-1 e I-2 dividem a regra da via, e S-1 e S-2, o mesmo módulo.
+- [x] Abrir o contraste nos dois módulos e verificar texto, situação e retorno ao resultado. Feito em `tests/contraste_ui.py`, que já roda no `npm run verify` sem rede, em vez de `tests/html_avulso.py`.
+
+Notas de implementação: em Inventário, `testOk` e `incOk` passaram a regras próprias (`via-testamento` e `via-incapaz`), porque cada regra se liga a uma só divergência; os valores e a ordem não mudaram. S-1 mostra a leitura do art. 1.790 só em texto, na regra `contraste-1790`, sem recalcular a partilha. A referência de regressão não foi regenerada.
 
 **Aceite** — As cinco divergências, ou as que C0 aprovar, aparecem no resultado e na lei seca, e os percursos existentes não mudam.
 
