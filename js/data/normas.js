@@ -172,7 +172,7 @@
   n('cpp310', 'CPP, art. 310', 'lei', 'Na audiência de custódia o juiz aprecia o relaxamento, a conversão ou a liberdade provisória. O perigo para a instrução ou para a prova é circunstância que recomenda a conversão (§ 5º, VI). O § 6º exige decisão fundamentada, com exame das circunstâncias dos §§ 2º e 5º e dos critérios do art. 312, § 3º.');
   n('cpp311', 'CPP, art. 311', 'lei', 'A preventiva é decretada pelo juiz a requerimento do MP, do querelante ou do assistente, ou por representação da autoridade policial.');
   n('cpp312', 'CPP, art. 312', 'lei', 'Preventiva: prova da existência do crime, indício suficiente de autoria e perigo gerado pela liberdade, para garantia da ordem pública ou econômica, instrução ou aplicação da lei penal; o descumprimento de cautelar pode justificar a prisão (§ 1º), que exige fatos concretos novos ou contemporâneos (§ 2º).');
-  n('cpp313', 'CPP, art. 313', 'lei', 'Admissibilidade: crime doloso com pena máxima superior a quatro anos; condenação anterior transitada por crime doloso (ressalvado o art. 64, I, do CP); violência doméstica e familiar, para garantir medidas protetivas; dúvida sobre a identidade civil (§1º). É vedada a preventiva para antecipar pena ou como decorrência imediata da investigação ou da denúncia (§2º).');
+  n('cpp313', 'CPP, art. 313', 'lei', 'Exige os requisitos do art. 312. Abrange crime doloso com pena privativa de liberdade máxima superior a quatro anos (I), condenação definitiva por outro crime doloso com a ressalva do art. 64, I, do CP (II), violência doméstica e familiar contra as pessoas indicadas no inciso III para garantir medidas protetivas de urgência e dúvida ou elementos insuficientes sobre a identidade civil (§ 1º). O inciso V trata de crime cometido por integrante de organização criminosa ultraviolenta, grupo paramilitar ou milícia privada no contexto da atuação ou para a consecução das condutas previstas no art. 2º da Lei 15.358/2026. O VI abrange crimes contra a dignidade sexual de criança ou adolescente ou os dos arts. 240 a 241-D e 244-A do ECA. O § 2º veda antecipar a pena ou prender como efeito imediato da investigação ou da apresentação ou recebimento da denúncia.');
   n('cpp315', 'CPP, art. 315', 'lei', 'A decisão que decreta, substitui ou denega a preventiva será sempre motivada e fundamentada.');
   n('cpp316', 'CPP, art. 316, parágrafo único', 'lei', 'Decretada a preventiva, o órgão emissor revisará a necessidade da manutenção a cada 90 dias, em decisão fundamentada.');
   n('cpp319', 'CPP, art. 319', 'lei', 'Rol de medidas cautelares diversas da prisão.');
@@ -233,6 +233,9 @@
   conf('l15160', ['lei15160']);
   conf('stj', ['stj-sum195', 'stj-sum220', 'stj-sum243', 'stj-sum415', 'stj-sum438', 'stj-sum659']);
   conf('stf', ['stf-sum497', 'stf-sum723', 'sv10']);
+  N.cpp313.conf = '2026-12-12';
+  N.cpp313.fonte = 'Câmara dos Deputados — Código de Processo Penal atualizado';
+  N.cpp313.url = 'https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-3689-3-outubro-1941-322206-normaatualizada-pe.html';
   N.cp71.conf = '2026-12-12';
   N.cp71.fonte = 'Câmara dos Deputados — Código Penal atualizado';
   N.cp71.url = 'https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html';
