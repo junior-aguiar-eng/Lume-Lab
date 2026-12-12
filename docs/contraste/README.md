@@ -37,6 +37,15 @@ G-1 e T-1 entram com estado `pendente`. Os REsp 1.938.984 e 1.583.314 foram cada
 
 **Pré-requisitos e achados que pedem PR próprio:** o art. 1.790 do CC (S-1) foi cadastrado na C4; o tratamento da falta de assinatura do testador foi corrigido em PR próprio, conforme a [decisão de 12/12/2026](civil-testamentaria.md#achado-de-modelagem-corrigido-em-pr-próprio) (Testamentária); citar em `m-hab` a base da habitação do companheiro, já cadastrada como `l9278-7` (Sucessão legítima).
 
+## C0 civil · propostas para revisão em 12/12/2026
+
+| Laboratório | Proposta | Questão para o revisor |
+|---|---|---|
+| [Invalidade](civil-invalidade.md) | Fora do contraste no recorte atual | Delimitar a anulação por fraude contra credores diante da Súmula 195 e do REsp 2.258.979/SC. |
+| [Prescrição Civil](civil-prescricao.md) | PCIV-1 · `restricao` · `pendente` | Comparar o triênio da leitura ampla do art. 206, § 3º, V, com o decênio contratual na ausência de prazo específico. |
+
+As propostas ainda não integram o motor, as perguntas pareadas ou a contagem de divergências conferidas.
+
 ## Recordação ativa do contraste (C5)
 
 Cada divergência no contraste ganhou, na recordação ativa do seu sublaboratório, uma pergunta "pela letra da lei" pareada com a pergunta de aplicação já existente ("como se aplica hoje"). O par só aparece quando a divergência dispara no cenário. O enunciado literal traz um caso fictício curto, e as alternativas são as mesmas da pergunta de aplicação, para que a diferença venha da leitura e não das opções.
