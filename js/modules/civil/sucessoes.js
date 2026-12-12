@@ -225,9 +225,19 @@
       { id: 'irmaosU', label: 'Irmãos unilaterais', type: 'int', def: 0, min: 0, max: 3, showWhen: semAsc },
       { id: 'outrosColaterais', label: 'Há outros colaterais até o 4º grau', type: 'bool', def: false, showWhen: ['and', semAsc, ['eq', ['add', '$irmaosG', '$irmaosU'], 0]] }
     ],
+    /* Contraste entre lei e jurisprudência (C4): aprovadas pelo mantenedor em 12/12/2026 a partir de docs/contraste/civil-sucessoes.md.
+       Estado pendente até a conferência editorial. A modulação dos Temas 809 e 1.236 não aparece até ser conferida no acórdão. */
+    divergencias: [
+      { id: 'suc-companheiro-1790', situacao: 'inconstitucional', lei: ['cc1790'], aplicacao: ['stf-t809', 'stf-t498'], textos: ['cc:1790'],
+        porque: 'O art. 1.790 do CC dava ao companheiro regime próprio, restrito aos bens adquiridos onerosamente na união. O STF declarou inconstitucional a distinção entre cônjuge e companheiro e manda aplicar a ambos o art. 1.829.',
+        st: 'pendente' },
+      { id: 'suc-maior70-1641', situacao: 'interpretacao-conforme', lei: ['cc1641'], aplicacao: ['stf-t1236'], textos: ['cc:1641'],
+        porque: 'Pela letra do art. 1.641, II, o maior de 70 anos casa sob separação obrigatória, e o cônjuge não concorre com descendentes (art. 1.829, I). O STF admite afastar esse regime por escritura pública. O laboratório passa a tratar o casal como em separação convencional, embora a escritura possa escolher outro regime.',
+        st: 'pendente' }
+    ],
     rules: [
       {
-        id: 'base', set: {
+        id: 'base', div: 'suc-maior70-1641', lei: { regimeEf: '$regime' }, set: {
           temConj: ['in', '$vinculo', 'casado', 'companheiro'],
           conjSepFato: ['and', ['eq', '$vinculo', 'casado'], '$separadoFato2'],
           conjDireito: ['and', '$temConj', ['or', ['not', '$conjSepFato'], '$semCulpa']],
@@ -252,6 +262,15 @@
           disponivel: ['if', '$herdNec', 0.5, 1]
         }
       },
+      /* Contraste S-1: a aplicação mantém os textos do art. 1.829 (Temas 809 e 498). A leitura literal do art. 1.790, declarado
+         inconstitucional, só troca os textos, sem recalcular a partilha (docs/contraste/civil-sucessoes.md). */
+      { id: 'contraste-1790', div: 'suc-companheiro-1790',
+        when: ['and', ['eq', '$vinculo', 'companheiro'], ['or', '$temDesc', ['gt', '$ascTotal', 0], ['gt', ['add', '$irmaosG', '$irmaosU'], 0], '$outrosColaterais']],
+        set: { concorreTxt: '$concorreTxt', classeTxt: '$classeTxt' },
+        lei: {
+          concorreTxt: ['if', '$temDesc', 'Concorre só nos bens adquiridos onerosamente na união (art. 1.790, I e II)', 'Concorre com um terço dos bens adquiridos onerosamente na união (art. 1.790, III)'],
+          classeTxt: ['if', ['eq', '$classe', 'conjuge'], ['if', ['gt', ['add', '$irmaosG', '$irmaosU'], 0], '4ª classe: irmãos, em concorrência com o companheiro (art. 1.790, III)', '4ª classe: colaterais, em concorrência com o companheiro (art. 1.790, III)'], '$classeTxt']
+        } },
       { id: 'm-desc', when: ['eq', '$classe', 'descendentes'], say: [{ k: 'lei', t: 'Descendentes são chamados primeiro', x: 'A 1ª classe exclui as demais. Entre descendentes, o grau mais próximo exclui o mais remoto, salvo representação.', b: ['cc1829', 'cc1833'] }] },
       { id: 'm-netos-res', when: ['and', '$concDesc', ['eq', '$filhos', 0], ['ge', '$netosChamados', 4]], say: [{ k: 'simpl', tone: 'alert', fm: true, t: 'Reserva de ¼ com netos: fora do modelo', x: 'Com quatro ou mais netos, o art. 1.832 garantiria ao cônjuge ao menos ¼ se ele for ascendente dos netos. O laboratório não pergunta essa ascendência e mostra a quota por cabeça ({conjShare|frac}). Se o cônjuge for avó ou avô de todos eles, o quinhão correto é ¼.', b: ['cc1832'] }] },
       { id: 'm-netos', when: ['and', ['eq', '$classe', 'descendentes'], ['eq', '$filhos', 0], ['gt', '$netosChamados', 0]], say: [{ k: 'lei', t: 'Netos herdam por cabeça', x: 'Sem filhos vivos, os netos do mesmo grau herdam por direito próprio e dividem sua parcela igualmente, inclusive quando cadastrados por ramo.', b: ['cc1833', 'cc1835'] }] },
@@ -455,6 +474,15 @@
       }
     ],
     tests: [
+      { n: 'Contraste S-2: maior de 70 com separação afastada concorre só pela aplicação', s: { regime: 'separacao_obrigatoria', causaObrig: 'maior70', afastadaVontade: true },
+        e: { regimeEf: 'separacao_convencional', concDesc: true, concorreTxt: 'Concorre' }, lei: { regimeEf: 'separacao_obrigatoria', concDesc: false, concorreTxt: 'Não concorre' } },
+      { n: 'Contraste S-1: companheiro com irmãos herda tudo pela aplicação; pelo art. 1.790, concorreria', s: { vinculo: 'companheiro', filhos: 0, irmaosG: 1 },
+        e: { classe: 'conjuge', classeTxt: '3ª classe: cônjuge ou companheiro', concorreTxt: 'Não concorre' },
+        lei: { classeTxt: '4ª classe: irmãos, em concorrência com o companheiro (art. 1.790, III)', concorreTxt: 'Concorre com um terço dos bens adquiridos onerosamente na união (art. 1.790, III)' } },
+      { n: 'Contraste S-1: companheiro só com colaterais além dos irmãos', s: { vinculo: 'companheiro', filhos: 0, outrosColaterais: true },
+        e: { classeTxt: '3ª classe: cônjuge ou companheiro' }, lei: { classeTxt: '4ª classe: colaterais, em concorrência com o companheiro (art. 1.790, III)' } },
+      { n: 'Contraste S-1: companheiro com filhos comuns concorre por outra base pelo art. 1.790', s: { vinculo: 'companheiro' },
+        e: { concorreTxt: 'Concorre' }, lei: { classeTxt: '1ª classe: descendentes', concorreTxt: 'Concorre só nos bens adquiridos onerosamente na união (art. 1.790, I e II)' } },
       { n: 'v0.2.1 · Um filho com cônjuge: duas cabeças na quota (texto mostra 1 descendente)', s: { regime: 'separacao_convencional', filhos: 1 }, e: { cabecas: 1, conjShare: 0.5 }, msgs: ['m-quota'] },
       { n: 'v0.2.1 · Cônjuge com filho premorto representado: indeterminado e sinalizado', s: { regime: 'separacao_convencional', filhos: 1, premortos: 1 }, e: { indet: true }, msgs: ['m-reprc'] },
       { n: 'v0.2.1 · Um único neto, sem filhos: descendentes (mutante temDesc)', s: { vinculo: 'solteiro', filhos: 0, netos: 1 }, e: { classe: 'descendentes', temDesc: true }, shares: { n1: 1 }, msgs: ['m-netos'] },
