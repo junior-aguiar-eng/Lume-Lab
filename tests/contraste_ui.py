@@ -402,3 +402,30 @@ class ContrasteUI(TestCase):
                     expect(page.locator('.rq-par fieldset[data-q="q-indig"]')).to_be_visible()
                     self.assertIn('ger-ato-infracional', page.evaluate("id => window.LUME.ui.stores[id].resultLei.divs", GER))
                 self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), largura)
+
+    # C5 · contagem das divergências na página inicial (apresenta a ferramenta, sem métricas de conferência)
+    def inicio(self, page):
+        page.evaluate('() => { location.hash = "#home"; }')
+        expect(page.locator('.hm-band .stats')).to_be_visible()
+        return page.locator('.hm-band .stats li.stat-ct')
+
+    def test_inicio_apresenta_o_contraste(self):
+        for largura in (1280, 375):
+            with self.subTest(largura=largura):
+                page = self.abrir(largura)
+                stat = self.inicio(page)
+                expect(stat.locator('strong')).to_have_text('6')
+                expect(stat.locator('span')).to_have_text('pontos em que lei e tribunais divergem')
+                for bastidor in ('conferid', 'testados automaticamente', 'regras declarativas', 'a validar', 'sublaboratório', 'modelo fez', 'paráfrase'):
+                    expect(page.locator('.home')).not_to_contain_text(bastidor)
+                self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), largura)
+                if largura == 1280:  # os quatro números ficam na mesma linha
+                    topos = {round(li.bounding_box()['y']) for li in page.locator('.hm-band .stats li').all()}
+                    self.assertEqual(len(topos), 1)
+
+    def test_inicio_sem_divergencias_omite_o_numero(self):
+        page = self.abrir(1280)
+        page.evaluate('() => { for (const k of Object.keys(window.LUME.divergencias)) delete window.LUME.divergencias[k]; }')
+        self.inicio(page)
+        expect(page.locator('.hm-band .stats li')).to_have_count(3)
+        expect(page.locator('.hm-band .stats li.stat-ct')).to_have_count(0)

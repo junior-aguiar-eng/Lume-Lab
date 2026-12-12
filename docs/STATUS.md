@@ -1,18 +1,19 @@
 # Retomada do LUME Lab
 
-**Conferência de 12/12/2026** · [main em 2369ea8](https://github.com/junior-aguiar-eng/Lume-Lab/commit/2369ea8) · v0.2.45 · site desligado.
+**Conferência de 12/12/2026** · [main em e00a04d](https://github.com/junior-aguiar-eng/Lume-Lab/commit/e00a04d) · v0.2.45 · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
-**A1 · aceite técnico concluído.** O [PR #30](https://github.com/junior-aguiar-eng/Lume-Lab/pull/30) integrou Controle e PAD e reuniu as evidências dos 14 laboratórios. O [registro de encerramento](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Fa1-encerramento) segue de `docs/a1-encerramento` para `main`, sem dependências.
+**Página inicial e contagem do contraste (C5)** em revisão no [PR #32](https://github.com/junior-aguiar-eng/Lume-Lab/pull/32), de `claude/contraste-contagem-179705262021135` para `main`, sem dependências e sem mudança de versão. A página inicial foi reescrita para apresentar o produto e as ferramentas; a faixa de números traz os 6 pontos em que lei e tribunais divergem. Métricas de conferência e de testes saíram da vitrine, por decisão registrada em [DECISOES](DECISOES.md#experiência-de-estudo).
 
 ## Próxima ação
 
-1. Em [C5](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md#c5--expansão-e-treino), conferir as fontes das seis divergências de Sucessões. A contagem na página inicial deve excluir as pendentes. Testar também o caso de nenhuma divergência conferida.
+1. Em [C5](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md#c5--expansão-e-treino), conferir as fontes das seis divergências de Sucessões e a redação dos enunciados "pela letra da lei" da recordação ativa. Por decisão do mantenedor, a página inicial mostra o total de divergências como recurso da ferramenta, sem estado de conferência; o estado fica nos [levantamentos](contraste/README.md).
 2. Para expandir o contraste, iniciar o levantamento C0 de Invalidade e Prescrição Civil, sem alterar o código. Comparar a leitura literal com a aplicação no mesmo caso fictício e registrar fontes, vigência, modulação e dúvidas nos [levantamentos](contraste/README.md).
 
 ## O que já entrou
 
+- **A1 · aceite técnico** · O [PR #30](https://github.com/junior-aguiar-eng/Lume-Lab/pull/30) integrou Controle e PAD e reuniu as evidências dos 14 laboratórios; o [PR #31](https://github.com/junior-aguiar-eng/Lume-Lab/pull/31) registrou o encerramento.
 - **Controle e PAD** · A ADPF usa fundamentos próprios e o PAD bloqueia cronologias inválidas. A síntese da Lei 9.882 aguarda validação humana. Os vencimentos do PAD federal são nominais.
 - **C5** · O [PR #29](https://github.com/junior-aguiar-eng/Lume-Lab/pull/29) integrou as perguntas pareadas de lei e aplicação na recordação ativa.
 - **Processo Penal** · O [PR #28](https://github.com/junior-aguiar-eng/Lume-Lab/pull/28) distinguiu admissibilidade e cabimento da preventiva e verificou o art. 312. A síntese do art. 313 aguarda validação humana. Os incisos V e VI estão fora da simulação.
