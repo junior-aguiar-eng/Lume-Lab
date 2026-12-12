@@ -80,11 +80,11 @@ Se a leitura literal falhar, o erro aparece só no contraste e não bloqueia a a
 
 Pode correr em paralelo a S1, porque não altera arquivos de código.
 
-- [ ] Em cada módulo, listar as regras com fundamento `juris`, `controversia` ou `excecao` vindo de ato infralegal. Para cada uma, responder: a letra da lei daria o mesmo resultado? Registrar a resposta em `docs/contraste/<área>-<instituto>.md`.
-- [ ] Para cada divergência confirmada, registrar dispositivo, precedente ou ato, situação, razão, vigência, modulação e resultado esperado nas duas leituras para um caso fictício.
-- [ ] Marcar como `pendente` tudo o que não tiver fonte oficial consultada. Registrar incertezas, como o alcance do art. 12-A da Resolução CNJ 35 diante do art. 610 do CPC.
+- [x] Em cada módulo, listar as regras com fundamento `juris`, `controversia` ou `excecao` vindo de ato infralegal. Para cada uma, responder: a letra da lei daria o mesmo resultado? Registrar a resposta em `docs/contraste/<área>-<instituto>.md`.
+- [x] Para cada divergência confirmada, registrar dispositivo, precedente ou ato, situação, razão, vigência, modulação e resultado esperado nas duas leituras para um caso fictício.
+- [x] Marcar como `pendente` tudo o que não tiver fonte oficial consultada. Registrar incertezas, como o alcance do art. 12-A da Resolução CNJ 35 diante do art. 610 do CPC.
 
-Levantamentos feitos: [civil-inventario](../../contraste/civil-inventario.md) e [civil-sucessoes](../../contraste/civil-sucessoes.md), aguardando o revisor jurídico.
+Levantamentos feitos nos quatro sublaboratórios, aguardando o revisor jurídico: [civil-sucessaogeral](../../contraste/civil-sucessaogeral.md), [civil-sucessoes](../../contraste/civil-sucessoes.md), [civil-testamentaria](../../contraste/civil-testamentaria.md) e [civil-inventario](../../contraste/civil-inventario.md).
 
 **Aceite** — Os quatro sublaboratórios de Sucessões estão levantados, com as divergências separadas das interpretações que não mudam o desfecho. O revisor jurídico registra no PR a decisão sobre cada classificação.
 
@@ -92,16 +92,18 @@ Levantamentos feitos: [civil-inventario](../../contraste/civil-inventario.md) e 
 
 Depende de C0 para o piloto. Pode começar após S1, para não colidir com mudanças em `js/modules/civil/sucessoes.js`.
 
-- [ ] Em `js/kernel.js`, implementar `leitura` em `L.engine.run`, `divergencias[]`, `div` e `lei`, e o cálculo duplo no store.
-- [ ] Em `js/tests/unit.js`, verificar que:
+- [x] Em `js/kernel.js`, implementar `leitura` em `L.engine.run`, `divergencias[]`, `div` e `lei`, e o cálculo duplo no store.
+- [x] Em `js/tests/unit.js`, verificar que:
   - cada `div` aponta para uma divergência declarada;
   - cada divergência referencia normas e textos existentes;
   - as chaves de `lei` existem em `set`;
   - a leitura padrão é idêntica à de hoje, comparada com a referência.
-- [ ] Exigir que cada divergência tenha um caso de teste em que as duas leituras diferem: `tests[].lei` com os valores esperados da leitura literal. Acrescentar um mutante em `js/tests/mutation.js` que remove a substituição e precisa ser detectado.
-- [ ] Documentar os campos nas seções 6 e 11 de `docs/DSL.md`.
+- [x] Exigir que cada divergência tenha um caso de teste em que as duas leituras diferem: `tests[].lei` com os valores esperados da leitura literal. Acrescentar um mutante em `js/tests/mutation.js` que remove a substituição e precisa ser detectado.
+- [x] Documentar os campos nas seções 6 e 11 de `docs/DSL.md`.
 
 **Aceite** — `npm run verify` passa sem regenerar a referência. Um módulo sem divergências tem o mesmo custo de execução de hoje.
+
+Motor e contratos entregues sem divergência real em módulo: os testes usam um módulo de exemplo fora do registro. A primeira divergência entra em C4, depois da decisão do revisor sobre a C0.
 
 ### C2 · Contraste no resultado
 
