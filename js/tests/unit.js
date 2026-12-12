@@ -600,6 +600,108 @@
     var r = dose({}, s);
     eq([r.total, r.exasperada], [1440, 2160]);
   });
+  /* ---------- contraste entre lei e jurisprudência (fase C1) ----------
+     Módulo de exemplo, fora do registro: valida o motor e os contratos, não uma classificação jurídica. */
+  (function () {
+    function divMod() {
+      return {
+        id: 'teste.contraste',
+        vars: [
+          { id: 'testamento', label: 'Testamento', type: 'select', def: 'nao', options: [{ v: 'nao', l: 'Não' }, { v: 'sim', l: 'Sim' }] },
+          { id: 'autorizacao', label: 'Autorização', type: 'bool', def: true }
+        ],
+        divergencias: [{ id: 'fx-escritura', situacao: 'ampliacao', lei: ['cpc610'], aplicacao: ['stj-resp1808767'], textos: ['cpc:610'], porque: 'Exemplo técnico.', st: 'pendente' }],
+        rules: [
+          { id: 'via', div: 'fx-escritura', set: { ok: ['or', ['eq', '$testamento', 'nao'], '$autorizacao'] }, lei: { ok: ['eq', '$testamento', 'nao'] } },
+          { id: 'textos', set: { viaTxt: ['if', '$ok', 'Escritura', 'Judicial'] } }
+        ],
+        results: [{ id: 'via', label: 'Via', expr: '$viaTxt', type: 'kpi' }],
+        tests: [{ n: 'testamento autorizado', s: { testamento: 'sim' }, e: { viaTxt: 'Escritura' }, lei: { viaTxt: 'Judicial' } }]
+      };
+    }
+    function erros(m) { return L.validate(m, { cap: 50 }).errors; }
+    function temErro(m, re) { return erros(m).some(function (e) { return re.test(e); }); }
+    t('Contraste', 'leitura literal substitui só as chaves marcadas', function () {
+      var M = divMod(), a = L.engine.run(M, { testamento: 'sim' }), b = L.engine.run(M, { testamento: 'sim' }, { leitura: 'lei' });
+      eq([a.env.viaTxt, a.leitura, a.divs], ['Escritura', 'aplicacao', []]);
+      eq([b.env.viaTxt, b.leitura, b.divs], ['Judicial', 'lei', ['fx-escritura']]);
+      eq(L.engine.run(M, { testamento: 'sim' }, { leitura: 'aplicacao' }).env.viaTxt, 'Escritura');
+    });
+    t('Contraste', 'divergência só dispara quando a substituição muda o valor', function () {
+      var b = L.engine.run(divMod(), { testamento: 'nao' }, { leitura: 'lei' });
+      eq([b.env.viaTxt, b.divs], ['Escritura', []]);
+    });
+    t('Contraste', 'leitura desconhecida é erro de configuração', function () { throws(function () { L.engine.run(divMod(), {}, { leitura: 'seca' }); }, 'config'); });
+    t('Contraste', 'sem divergências, as duas leituras coincidem em todos os módulos', function () {
+      L.registry.order.forEach(function (id) {
+        var m = L.registry.get(id);
+        eq(!!(m.divergencias && m.divergencias.length), false, id + ' declara divergências: troque este teste pelos casos tests[].lei');
+        L.enumerate(m, 25).states.forEach(function (st) {
+          var a = L.engine.run(m, st), b = L.engine.run(m, st, { leitura: 'lei' });
+          eq(JSON.stringify([b.env, b.msgs, b.results.map(function (r) { return [r.value, r.hidden]; }), b.divs]), JSON.stringify([a.env, a.msgs, a.results.map(function (r) { return [r.value, r.hidden]; }), []]), id);
+        });
+      });
+    });
+    t('Contraste', 'store calcula as duas leituras só com divergências', function () {
+      var st = L.createStore(divMod(), { persist: false });
+      eq([st.contraste.ok, st.contraste.res, st.contraste.divs], [true, [], []], 'cenário sem diferença');
+      st.set('testamento', 'sim');
+      var c = st.contraste;
+      eq([st.result.env.viaTxt, st.resultLei.env.viaTxt], ['Escritura', 'Judicial']);
+      eq(c.res.map(function (x) { return [x.id, x.aplicacao, x.lei, x.semResposta]; }), [['via', 'Escritura', 'Judicial', false]]);
+      eq(c.divs.map(function (d) { return [d.id, d.situacao]; }), [['fx-escritura', 'ampliacao']]);
+      var sm = L.createStore(MINI, { persist: false });
+      eq([sm.resultLei, sm.contraste], [null, null]);
+    });
+    t('Contraste', 'integração: a leitura literal pode não ter resposta', function () {
+      var M = divMod(); M.divergencias[0].situacao = 'integracao'; M.rules[1].set.viaTxt = ['if', ['eq', '$ok', null], null, ['if', '$ok', 'Escritura', 'Judicial']]; M.rules[0].lei.ok = null;
+      var st = L.createStore(M, { persist: false });
+      eq(st.contraste.res.map(function (x) { return [x.lei, x.semResposta]; }), [[null, true]]);
+    });
+    t('Contraste', 'falha da leitura literal não bloqueia a aplicação', function () {
+      var M = divMod(); M.rules[0].lei.ok = ['gt', ['div', 1, 0], 0];
+      var st = L.createStore(M, { persist: false });
+      eq([st.result.ok, st.result.env.viaTxt, st.contraste.ok, st.contraste.erro[0].kind], [true, 'Escritura', false, 'motor']);
+    });
+    t('Contraste', 'contratos do validador', function () {
+      eq(erros(divMod()), [], 'módulo de exemplo válido');
+      var m;
+      m = divMod(); m.rules[0].div = 'outra'; eq(temErro(m, /divergência "outra" não declarada/), true);
+      m = divMod(); m.rules[0].lei = { inexistente: true }; eq(temErro(m, /lei\.inexistente não existe em set/), true);
+      m = divMod(); delete m.rules[0].div; eq(temErro(m, /lei sem div/), true);
+      m = divMod(); m.rules[0].lei.ok = ['eq', '$naoDeclarada', 1]; eq(temErro(m, /lei\.ok usa "naoDeclarada" indefinida/), true);
+      m = divMod(); delete m.rules[0].div; delete m.rules[0].lei; eq(temErro(m, /nenhuma regra a usa/), true);
+      m = divMod(); m.divergencias[0].situacao = 'revogada'; eq(temErro(m, /situação inválida/), true);
+      m = divMod(); m.divergencias[0].st = 'aprovada'; eq(temErro(m, /estado inválido/), true);
+      m = divMod(); m.divergencias[0].aplicacao = ['norma-que-nao-existe']; eq(temErro(m, /norma "norma-que-nao-existe" inexistente/), true);
+      m = divMod(); m.divergencias[0].textos = ['cpc:99999']; eq(temErro(m, /texto literal "cpc:99999" inexistente/), true);
+      m = divMod(); m.divergencias[0].porque = ''; eq(temErro(m, /falta a razão/), true);
+      m = divMod(); m.divergencias.push(JSON.parse(JSON.stringify(m.divergencias[0]))); eq(temErro(m, /Divergência duplicada/), true);
+    });
+    t('Contraste', 'cada divergência exige caso em que as duas leituras diferem', function () {
+      var m = divMod(); delete m.tests[0].lei; eq(temErro(m, /falta caso de teste/), true);
+      m = divMod(); m.tests[0].s = { testamento: 'nao' }; m.tests[0].e = { viaTxt: 'Escritura' }; m.tests[0].lei = { viaTxt: 'Escritura' };
+      eq(temErro(m, /falta caso de teste/), true, 'caso em que a divergência não dispara');
+    });
+    t('Contraste', 'casos verificam a leitura literal', function () {
+      eq(L.runCases(divMod())[0].ok, true);
+      var m = divMod(); m.tests[0].lei.viaTxt = 'Escritura';
+      eq(L.runCases(m)[0].fails, ['leitura literal · viaTxt: esperado "Escritura", obtido "Judicial"']);
+    });
+    t('Contraste', 'retirar a leitura literal é mutante detectado', function () {
+      var M = divMod(), mu = L.mutantesDoModulo(M).filter(function (x) { return /remove a leitura literal/.test(x.desc); });
+      eq(mu.length, 1);
+      var c = JSON.parse(JSON.stringify(M)); mu[0].apply(c);
+      eq(L.mutanteDetectado(c), true);
+      eq(L.mutantesDoModulo(M).some(function (x) { return /via\.lei\.ok/.test(x.desc); }), true, 'mutações da expressão literal');
+    });
+    t('Contraste', 'índice global de divergências', function () {
+      eq(Object.keys(L.divergencias), [], 'nenhum módulo registrado declara divergência ainda');
+      var idx = L.indexarDivergencias(divMod(), {});
+      eq([idx['fx-escritura'].modulo, idx['fx-escritura'].situacao], ['teste.contraste', 'ampliacao']);
+      throws(function () { L.indexarDivergencias(divMod(), idx); }, undefined, /Divergência duplicada/);
+    });
+  })();
   L.unitSuite = function () {
     var out = [];
     T.forEach(function (x) { try { x.fn(); out.push({ g: x.g, n: x.n, ok: true }); } catch (e) { out.push({ g: x.g, n: x.n, ok: false, err: e.message }); } });

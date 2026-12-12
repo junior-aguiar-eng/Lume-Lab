@@ -73,11 +73,15 @@ Variável oculta (`showWhen` falso) usa o padrão `def`, e um valor guardado inv
 
 ## 4. Motor
 
-`L.engine.run(mod, state, { strict })`:
+`L.engine.run(mod, state, { strict, leitura })`:
 
 1. calcula visibilidade e entradas em ordem de declaração;
 2. executa as regras em ordem: `when` → `call`/`with`/`out` → `set` → `say`;
 3. avalia os resultados; resultado com `hideWhen` verdadeiro não é avaliado (valor `null`).
+
+Com `leitura: 'lei'`, cada regra que declara `lei` usa essas expressões no lugar das chaves correspondentes de `set` (leitura literal; seção 6.1). O resultado traz `leitura` (`'aplicacao'` ou `'lei'`) e `divs`, a lista das divergências cuja substituição mudou algum valor no cenário. Sem a opção, ou com `leitura: 'aplicacao'`, o motor se comporta como antes; outro valor é erro de configuração.
+
+O store (`L.createStore`) só executa a leitura literal quando o módulo declara `divergencias`. `store.result` continua sendo a aplicação; `store.resultLei` traz a leitura literal, e `store.contraste` (calculado por `L.contraste(mod, aplicacao, lei)`) devolve `{ ok, res, divs }`: `res` lista os resultados que diferem (`id`, `label`, `fmt`, `aplicacao`, `lei`, `ocultoAplicacao`, `ocultoLei`, `semResposta`), e `divs`, as declarações das divergências disparadas. Se a leitura literal falhar, `contraste.ok` é falso e o erro fica em `contraste.erro`, sem afetar a aplicação. Em módulo sem divergências, `resultLei` e `contraste` são `null`.
 
 Erro de configuração ou de cálculo vira `{ invalid: true, errors: [{ kind: 'motor', where, msg }] }`. Desde a v0.2.12, data calculada fora de 1900–2199 vira `kind: 'limite'` (consequência do cenário, não defeito), e a falha de `showWhen` causada por entrada já recusada não é registrada: a variável dependente fica oculta e só o erro de entrada aparece. Com `strict: true` (usado nos testes), o erro é relançado.
 
@@ -122,17 +126,44 @@ Valores em centavos (inteiros) e rateio pelo maior resto, sem perda de centavo. 
 |---|---|
 | `id`, `area`, `titulo`, `sub`, `oque` | identificação e instrução de uma linha |
 | `vars[]` | `id`, `label`, `type`, `def`, `options`, `min`, `max`, `step`, `probe`, `showWhen`, `help` |
-| `rules[]` | `id`, `when`, `call`, `with`, `out`, `set`, `say[{k, tone, t, x, b, fm, when}]` |
+| `rules[]` | `id`, `when`, `call`, `with`, `out`, `set`, `say[{k, tone, t, x, b, fm, when}]`, `div`, `lei` (seção 6.1) |
 | `results[]` | `id`, `label`, `type` (`kpi`, `row`, `dist`), `expr` ou `var`, `fmt`, `hideWhen`, `cond` (texto da premissa valorativa) e `condWhen` (quando o resultado é condicional; sem ele, sempre) |
 | `key`, `predict` | resultados-chave; pergunta de previsão |
 | `invariants[]` | `id`, `t`, `when`, `expr` |
 | `views[]` | `simulator`, `timeline`, `tree`, `combiner`, `comparison`, `organogram`, `map`, `recall`, `microcase` |
 | `recall[]`, `cases[]` | perguntas (`correct` deve dar um dos `opts`) e microcasos (`{t}` só com nomes existentes no ambiente) |
-| `tests[]` | `n`, `s`, `e`, `shares`, `msgs`, `nomsgs`, `invalid` |
+| `divergencias[]` | `id`, `situacao`, `lei[]`, `aplicacao[]`, `textos[]`, `porque`, `st` (seção 6.1) |
+| `tests[]` | `n`, `s`, `e`, `shares`, `msgs`, `nomsgs`, `invalid`, `lei` (valores esperados na leitura literal) |
 
 Natureza do resultado: **determinado** (padrão); **condicional** (`cond`: depende de premissa que o aluno afirma e que, no caso real, exige prova ou juízo do julgador); **controvertido** (mensagem `controversia`, com a corrente escolhida declarada); **indeterminado** (`indet: true` no ambiente; o modelo mostra faixa ou aviso, nunca número).
 
 Proveniência (`say.k`): `lei`, `excecao`, `juris`, `doutrina`, `controversia`, `simpl`. `fm: true` marca hipótese fora do modelo. O ambiente expõe `indet: true` quando o resultado é juridicamente indeterminado.
+
+### 6.1 Contraste entre lei e jurisprudência
+
+Registra as regras em que a letra do dispositivo levaria a desfecho diferente do aplicado, conforme o [plano de contraste](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md) e os levantamentos em `docs/contraste/`. Só entram divergências aprovadas pelo revisor jurídico; interpretação que não muda o desfecho não é divergência.
+
+```js
+divergencias: [{
+  id: 'inv-testamento-escritura',    // minúsculas e hífen; único em todo o acervo
+  situacao: 'ampliacao',             // inconstitucional | interpretacao-conforme | ampliacao | restricao | integracao | controvertida
+  lei: ['cpc610'],                   // normas da leitura literal
+  aplicacao: ['stj-resp1808767'],    // normas que produzem o desfecho aplicado
+  textos: ['cpc:610'],               // dispositivos de L.textos afetados (opcional)
+  porque: 'Síntese da razão da diferença.',
+  st: 'pendente'                     // pendente | conferida | validada, com o mesmo sentido da seção 10
+}],
+rules: [{ id: 'via', div: 'inv-testamento-escritura',
+  set: { testOk: ['or', ['eq', '$testamento', 'nao'], ['and', ['eq', '$testamento', 'sim'], '$autorizacao']] },
+  lei: { testOk: ['eq', '$testamento', 'nao'] } }],
+tests: [{ n: 'testamento autorizado', s: { testamento: 'sim' }, e: { testOk: true }, lei: { testOk: false } }]
+```
+
+- `div` liga a regra a uma divergência declarada; `lei` substitui chaves de `set` só na leitura literal. As demais chaves e as regras seguintes recebem o valor substituído normalmente.
+- Na `integracao`, uma chave de `lei` pode valer `null`: a leitura literal não tem resposta, e as expressões seguintes devem tratar esse valor.
+- O validador exige: `div` declarada; `lei` só com `div` e só com chaves existentes em `set`; expressões de `lei` com variáveis já definidas; situação, estado, normas e textos existentes; cada divergência usada por alguma regra; e, para cada divergência, ao menos um caso com `lei` em que ela dispara e as duas leituras diferem. A varredura executa também a leitura literal.
+- O teste de mutação retira a substituição e altera as expressões de `lei`; os casos com `lei` precisam detectar esses mutantes.
+- Um teste técnico verde não torna a divergência `conferida` nem `validada` (seção 10).
 
 ## 7. Convenções de identificação
 
@@ -182,5 +213,7 @@ Regras: nada é marcado `validada` por automação; texto doutrinário e orienta
 - `L.textos[chave]` — um dispositivo (`cc:1829`, `cf:5-xxx`, `tese:809`): `dip`, `sigla`, `rot`, `urn`, `partes[{id, rot, txt, hist?, desde?}]`, `fonte`, `url`, `conf`, `nota?`. `hist` lista as versões em ordem de data (`data`, `tipo`, `txt`, `por`); a última é a vigente e igual a `txt`.
 - `L.normaTexto[idDaNorma]` — liga um registro da base normativa aos dispositivos que têm texto literal.
 - `L.leiSeca[idDoMódulo]` — `titulo`, `criterio` e `blocos[{t, itens[chave]}]`: o recorte de leitura do instituto.
+
+`L.divergencias[id]` reúne, no registro, as divergências declaradas pelos módulos (seção 6.1), com o campo `modulo` de origem, para que a lei seca mostre o entendimento jurisprudencial de cada dispositivo. Identificador repetido entre módulos impede o registro.
 
 A síntese da base (`L.normas[id].sint`) continua sendo paráfrase pedagógica e nunca substitui nem se mistura com o texto literal. O realce “no cenário atual” vem das normas citadas pelas mensagens disparadas, e “interpretado por” vem das ligações `interpreta` do mapa do laboratório.

@@ -1,7 +1,8 @@
 /* LUME Lab — teste de mutação.
    Pergunta: se alguém alterar uma regra ou um cálculo por engano, os casos de teste percebem?
    1) Mutantes de configuração: troca de comparador (gt↔ge, lt↔le, eq↔ne), and↔or, retirada de 'not',
-      deslocamento de limiares numéricos e de valores de tabelas 'map', inversão de ramos de 'if'.
+      deslocamento de limiares numéricos e de valores de tabelas 'map', inversão de ramos de 'if';
+      nas regras com leitura literal (lei), também a retirada da substituição e mutações das expressões de lei.
    2) Mutantes de cálculo: alterações textuais pontuais no código de js/domain/calc.js (fronteiras, frações, prazos).
    Um mutante é "detectado" quando ao menos um caso de teste do módulo falha ou lança erro.
    Sobreviventes não são necessariamente defeitos: podem ser equivalentes ou apontar caso de teste faltante. */
@@ -45,6 +46,11 @@
     (mod.rules || []).forEach(function (r, ri) {
       if (r.when !== undefined) mutateExpr(r.when, r.id + '.when').forEach(function (s) { list.push({ desc: s.desc, apply: function (m) { m.rules[ri].when = s.expr; } }); });
       if (r.set) Object.keys(r.set).forEach(function (k) { mutateExpr(r.set[k], r.id + '.set.' + k).forEach(function (s) { list.push({ desc: s.desc, apply: function (m) { m.rules[ri].set[k] = s.expr; } }); }); });
+      /* contraste: retirar a leitura literal precisa ser percebido pelos casos com tests[].lei */
+      if (r.lei) {
+        list.push({ desc: r.id + ': remove a leitura literal (lei)', apply: function (m) { delete m.rules[ri].lei; } });
+        Object.keys(r.lei).forEach(function (k) { if (r.lei[k] !== null) mutateExpr(r.lei[k], r.id + '.lei.' + k).forEach(function (s) { list.push({ desc: s.desc, apply: function (m) { m.rules[ri].lei[k] = s.expr; } }); }); });
+      }
     });
     return list;
   }
@@ -113,6 +119,8 @@
     return { total: total, killed: killed, killedRef: killedRef, porModulo: porModulo, calc: calc };
   };
   L.mutationCalcList = CALC;
+  L.mutantesDoModulo = moduleMutants;
+  L.mutanteDetectado = killedBy;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ---------- Regressão de referência ----------

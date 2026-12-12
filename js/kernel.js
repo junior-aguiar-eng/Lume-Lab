@@ -235,9 +235,13 @@
     return { ok: false, invalid: true, errors: errors, env: env, visible: visible, fired: [], msgs: [], results: [] };
   }
   L.engine = {
-    /* run(mod, state[, {strict}]) — com strict, erros de configuração/motor são relançados (uso em testes). */
+    /* run(mod, state[, {strict, leitura}]) — com strict, erros de configuração/motor são relançados (uso em testes).
+       Com leitura: 'lei', as regras com `lei` usam essas expressões no lugar das chaves de `set` (leitura literal);
+       `divs` lista as divergências cuja substituição mudou algum valor no cenário. Sem a opção, nada muda. */
     run: function (mod, state, opts) {
       state = state || {}; opts = opts || {};
+      if (opts.leitura !== undefined && opts.leitura !== 'lei' && opts.leitura !== 'aplicacao') throw LumeError('config', 'Leitura desconhecida: ' + opts.leitura);
+      var literal = opts.leitura === 'lei', divs = [];
       var env = {}, visible = {}, i, k, v, fired = [], msgs = [], errors = [], cur = 'variáveis';
       try {
         for (i = 0; i < mod.vars.length; i++) {
@@ -268,7 +272,16 @@
               env[pre + k] = out[k];
             }
           }
-          if (r.set) for (k in r.set) if (has(r.set, k)) { cur = 'regra ' + r.id + ', set.' + k; env[k] = ev(r.set[k], env); }
+          if (r.set) for (k in r.set) if (has(r.set, k)) {
+            cur = 'regra ' + r.id + ', set.' + k;
+            if (literal && r.lei && has(r.lei, k)) {
+              cur = 'regra ' + r.id + ', lei.' + k;
+              var lv = r.lei[k] === null ? null : ev(r.lei[k], env), av;
+              try { av = ev(r.set[k], env); } catch (e3) { if (!e3 || e3.name !== 'LumeError') throw e3; av = undefined; }
+              if (r.div && JSON.stringify(lv) !== JSON.stringify(av) && divs.indexOf(r.div) < 0) divs.push(r.div);
+              env[k] = lv;
+            } else env[k] = ev(r.set[k], env);
+          }
           fired.push(r.id);
           (r.say || []).forEach(function (s, j) {
             cur = 'regra ' + r.id + ', mensagem ' + j;
@@ -287,7 +300,7 @@
           var cond = !hide && d.cond ? (d.condWhen === undefined || bool(ev(d.condWhen, env), d.condWhen)) : false;
           return { id: d.id, def: d, value: val, hidden: hide, cond: cond };
         });
-        return { ok: true, invalid: false, errors: [], env: env, visible: visible, fired: fired, msgs: msgs, results: results };
+        return { ok: true, invalid: false, errors: [], env: env, visible: visible, fired: fired, msgs: msgs, results: results, leitura: literal ? 'lei' : 'aplicacao', divs: divs };
       } catch (e) {
         if (opts.strict || !e || e.name !== 'LumeError') throw e;
         /* v0.2.12: data calculada fora de 1900–2199 decorre do cenário escolhido (limite do domínio), não de defeito do motor. */
@@ -298,22 +311,49 @@
     ev: ev
   };
 
+  /* ---------- contraste entre lei e jurisprudência ----------
+     Compara a aplicação (leitura padrão) com a leitura literal. Devolve null se a aplicação for inválida;
+     se só a leitura literal falhar, o erro fica no contraste e a aplicação segue intacta. */
+  L.SITUACOES = ['inconstitucional', 'interpretacao-conforme', 'ampliacao', 'restricao', 'integracao', 'controvertida'];
+  L.contraste = function (mod, apl, lei) {
+    if (!apl || apl.invalid) return null;
+    var decl = {}; (mod.divergencias || []).forEach(function (d) { decl[d.id] = d; });
+    var divs = ((lei && lei.divs) || []).map(function (id) { return decl[id]; }).filter(Boolean);
+    if (!lei || lei.invalid) return { ok: false, erro: lei ? lei.errors : [{ kind: 'motor', msg: 'leitura literal ausente' }], res: [], divs: divs };
+    var res = [];
+    apl.results.forEach(function (r, i) {
+      var q = lei.results[i], a = r.hidden ? null : r.value, b = q.hidden ? null : q.value;
+      if (r.hidden === q.hidden && JSON.stringify(a) === JSON.stringify(b)) return;
+      res.push({ id: r.id, label: r.def.label, fmt: r.def.fmt, aplicacao: a, lei: b, ocultoAplicacao: r.hidden, ocultoLei: q.hidden, semResposta: !q.hidden && b === null });
+    });
+    return { ok: true, res: res, divs: divs };
+  };
+
   /* ---------- store ---------- */
   L.createStore = function (mod, opts) {
     opts = opts || {};
     var key = 'lume.lab.' + mod.id, state = {}, subs = [], last, prev = null, snaps = { A: null, B: null }, progress = {}, ls = null;
+    var temDiv = !!(mod.divergencias && mod.divergencias.length), lastLei = null, contraste = null;
     try { ls = opts.persist !== false && typeof localStorage !== 'undefined' ? localStorage : null; } catch (e) { ls = null; }
     function load() {
       if (!ls) return;
       try { var raw = ls.getItem(key); if (raw) { var o = JSON.parse(raw); state = o.state || {}; progress = o.progress || {}; } } catch (e) { /* ignora */ }
     }
     function save() { if (!ls) return; try { ls.setItem(key, JSON.stringify({ state: state, progress: progress })); } catch (e) { /* ignora */ } }
-    function compute() { prev = last; last = L.engine.run(mod, state); }
+    function compute() {
+      prev = last; last = L.engine.run(mod, state);
+      if (!temDiv) return; /* módulo sem divergências: uma só execução, como antes */
+      try { lastLei = L.engine.run(mod, state, { leitura: 'lei' }); }
+      catch (e) { lastLei = { ok: false, invalid: true, errors: [{ kind: 'motor', where: 'leitura literal', msg: String(e && e.message || e) }], env: {}, visible: {}, fired: [], msgs: [], results: [], divs: [] }; }
+      contraste = L.contraste(mod, last, lastLei);
+    }
     function emit() { save(); subs.slice().forEach(function (f) { f(s); }); }
     var s = {
       mod: mod,
       get state() { return state; },
       get result() { return last; },
+      get resultLei() { return lastLei; },
+      get contraste() { return contraste; },
       get prev() { return prev; },
       get progress() { return progress; },
       get snaps() { return snaps; },
@@ -336,7 +376,7 @@
       loadSnap: function (slot) { if (snaps[slot]) { state = U.clone(snaps[slot].state); compute(); emit(); } },
       subscribe: function (f) { subs.push(f); return function () { subs = subs.filter(function (g) { return g !== f; }); }; },
       track: function (id, ok) { var p = progress[id] || (progress[id] = { ok: 0, n: 0 }); p.n++; if (ok) p.ok++; emit(); },
-      run: function (st) { return L.engine.run(mod, st); },
+      run: function (st, o) { return L.engine.run(mod, st, o); },
       diff: function () {
         if (!prev || prev.invalid || last.invalid) return { res: [], added: [], removed: [], invalid: !!last.invalid };
         var res = [];
@@ -362,6 +402,15 @@
   };
 
   /* ---------- registro ---------- */
+  /* Índice global das divergências (para a lei seca): id → cópia da declaração com o módulo de origem. */
+  L.divergencias = {};
+  L.indexarDivergencias = function (mod, idx) {
+    (mod.divergencias || []).forEach(function (d) {
+      if (has(idx, d.id)) throw new Error('Divergência duplicada: ' + d.id + ' (' + idx[d.id].modulo + ' e ' + mod.id + ')');
+      var c = { modulo: mod.id }; for (var k in d) if (has(d, k)) c[k] = d[k]; idx[d.id] = c;
+    });
+    return idx;
+  };
   L.registry = {
     modules: {}, order: [],
     areas: [
@@ -376,6 +425,7 @@
     familiaDe: function (modId) { for (var i = 0; i < this.familias.length; i++) if (this.familias[i].modulos.indexOf(modId) >= 0) return this.familias[i]; return null; },
     register: function (mod) {
       if (this.modules[mod.id]) throw new Error('Módulo duplicado: ' + mod.id);
+      L.indexarDivergencias(mod, L.divergencias);
       this.modules[mod.id] = mod; this.order.push(mod.id); return mod;
     },
     get: function (id) { return this.modules[id]; },
@@ -461,9 +511,32 @@
       (v.probe || []).forEach(function (pv) { var pb = checkInput(v, pv); if (pb) errors.push('Valor de sondagem de "' + v.id + '": ' + pb); });
       known[v.id] = 1; always[v.id] = 1;
     });
+    /* divergências entre lei e jurisprudência (contraste) */
+    var divIds = {}, divUsed = {}, SIT = {}, DST = { pendente: 1, conferida: 1, validada: 1 };
+    L.SITUACOES.forEach(function (x) { SIT[x] = 1; });
+    (mod.divergencias || []).forEach(function (d, i) {
+      var w = 'Divergência ' + (d && d.id || '#' + i);
+      if (!d || typeof d.id !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id)) { errors.push(w + ': identificador inválido'); return; }
+      if (divIds[d.id]) errors.push('Divergência duplicada: ' + d.id); divIds[d.id] = 1;
+      if (!SIT[d.situacao]) errors.push(w + ': situação inválida "' + d.situacao + '"');
+      if (!DST[d.st]) errors.push(w + ': estado inválido "' + d.st + '"');
+      if (typeof d.porque !== 'string' || !d.porque.trim()) errors.push(w + ': falta a razão (porque)');
+      ['lei', 'aplicacao'].forEach(function (c) {
+        if (!Array.isArray(d[c]) || !d[c].length) errors.push(w + ': ' + c + ' sem normas');
+        else d[c].forEach(function (n) { if (!L.normas[n]) errors.push(w + ': norma "' + n + '" inexistente em ' + c); });
+      });
+      if (d.textos !== undefined && !Array.isArray(d.textos)) errors.push(w + ': textos deve ser lista');
+      (Array.isArray(d.textos) ? d.textos : []).forEach(function (tx) { if (!L.textos || !L.textos[tx]) errors.push(w + ': texto literal "' + tx + '" inexistente'); });
+    });
     var provides = {}, ruleIds = {};
     (mod.rules || []).forEach(function (r) {
       if (ruleIds[r.id]) errors.push('Regra duplicada: ' + r.id); ruleIds[r.id] = 1;
+      if (r.div !== undefined) { if (!divIds[r.div]) errors.push('Regra ' + r.id + ': divergência "' + r.div + '" não declarada'); else divUsed[r.div] = 1; if (r.lei === undefined) warns.push('Regra ' + r.id + ': marcada com div sem leitura literal (lei); o contraste não dispara'); }
+      if (r.lei !== undefined) {
+        if (r.div === undefined) errors.push('Regra ' + r.id + ': lei sem div');
+        if (!r.lei || typeof r.lei !== 'object' || Array.isArray(r.lei)) errors.push('Regra ' + r.id + ': lei deve ser objeto');
+        else for (var lk in r.lei) if (has(r.lei, lk) && (!r.set || !has(r.set, lk))) errors.push('Regra ' + r.id + ': lei.' + lk + ' não existe em set');
+      }
       var scope = U.clone(known); for (var p in provides) scope[p] = 1;
       var rf = {};
       if (r.when !== undefined) { chk(r.when, 'Regra ' + r.id + '.when'); U.refs(r.when, rf); unguarded(r.when, 'Regra ' + r.id + '.when', always); }
@@ -479,6 +552,10 @@
       if (r.set) for (var sk in r.set) {
         chk(r.set[sk], 'Regra ' + r.id + '.set.' + sk);
         var r1 = U.refs(r.set[sk]); for (var k1 in r1) if (!scope[k1]) errors.push('Regra ' + r.id + ': set.' + sk + ' usa "' + k1 + '" indefinida');
+        if (r.lei && typeof r.lei === 'object' && has(r.lei, sk) && r.lei[sk] !== null) {
+          chk(r.lei[sk], 'Regra ' + r.id + '.lei.' + sk);
+          var rl = U.refs(r.lei[sk]); for (var kl in rl) if (!scope[kl]) errors.push('Regra ' + r.id + ': lei.' + sk + ' usa "' + kl + '" indefinida');
+        }
         if (known[sk]) errors.push('Regra ' + r.id + ' sobrescreve a variável de entrada "' + sk + '"');
         provides[sk] = 1; scope[sk] = 1; defs.push(sk);
       }
@@ -491,6 +568,7 @@
         else s.b.forEach(function (nid) { if (!L.normas[nid]) errors.push('Regra ' + r.id + '/say' + j + ': norma "' + nid + '" inexistente'); });
       });
     });
+    Object.keys(divIds).forEach(function (id) { if (!divUsed[id]) errors.push('Divergência ' + id + ': nenhuma regra a usa (div)'); });
     (mod.results || []).forEach(function (d) {
       var f = {}; if (d.expr !== undefined) { chk(d.expr, 'Resultado ' + d.id); U.refs(d.expr, f); } if (d.hideWhen !== undefined) { chk(d.hideWhen, 'Resultado ' + d.id + '.hideWhen'); U.refs(d.hideWhen, f); } if (d.var) f[d.var] = 1;
       for (var k3 in f) if (!known[k3] && !provides[k3]) errors.push('Resultado ' + d.id + ': "' + k3 + '" indefinida');
@@ -503,7 +581,7 @@
     (mod.views || []).forEach(function (vw) { if (vw.rows && vw.rows.var !== undefined && !known[vw.rows.var]) errors.push('Visão ' + vw.id + ': linha usa variável inexistente ' + vw.rows.var); if (vw.cols && vw.cols.var !== undefined && !known[vw.cols.var]) errors.push('Visão ' + vw.id + ': coluna usa variável inexistente ' + vw.cols.var); });
     /* varredura estrita */
     var en = enumerate(mod, o.cap || 6000), bad = [], inv = [], indet = 0, fm = 0, firedAny = {}, msgAny = {}, resShown = {};
-    var invs = mod.invariants || [];
+    var invs = mod.invariants || [], temDivs = Object.keys(divIds).length > 0;
     en.states.forEach(function (st) {
       try {
         var r = L.engine.run(mod, st, { strict: true });
@@ -518,6 +596,7 @@
           if (!ev(iv.expr, r.env) && inv.length < 8) inv.push({ id: iv.id, t: iv.t, state: st });
         });
         vx.forEach(function (it) { try { evalView(it, r.env); } catch (e2) { e2.message = it.where + ': ' + e2.message; throw e2; } });
+        if (temDivs) { try { L.engine.run(mod, st, { strict: true, leitura: 'lei' }); } catch (e4) { e4.message = 'leitura literal: ' + e4.message; throw e4; } }
       } catch (e) { if (bad.length < 5) bad.push({ err: String(e.message), state: st }); else bad.n = (bad.n || 5) + 1; }
     });
     var never = (mod.rules || []).filter(function (r) { return r.when !== undefined && !firedAny[r.id]; }).map(function (r) { return r.id; });
@@ -528,6 +607,17 @@
     var cond = (mod.rules || []).filter(function (r) { return r.when !== undefined; });
     var testedCond = cond.filter(function (r) { return tested[r.id]; }).length, msgRules = (mod.rules || []).filter(function (r) { return (r.say || []).length; });
     var assertedMsgs = {}; (mod.tests || []).forEach(function (t) { (t.msgs || []).forEach(function (m) { assertedMsgs[m] = 1; }); (t.nomsgs || []).forEach(function (m) { assertedMsgs[m] = 1; }); });
+    /* cada divergência precisa de um caso (tests[].lei) em que ela dispara e as duas leituras diferem */
+    Object.keys(divIds).forEach(function (id) {
+      var ok = (mod.tests || []).some(function (t) {
+        if (!t.lei || t.invalid) return false;
+        try {
+          var a = L.engine.run(mod, t.s || {}, { strict: true }), b = L.engine.run(mod, t.s || {}, { strict: true, leitura: 'lei' });
+          return !a.invalid && !b.invalid && b.divs.indexOf(id) >= 0 && Object.keys(t.lei).some(function (k) { return JSON.stringify(a.env[k]) !== JSON.stringify(b.env[k]); });
+        } catch (e) { return false; }
+      });
+      if (!ok) errors.push('Divergência ' + id + ': falta caso de teste (tests[].lei) em que ela dispara e as duas leituras diferem');
+    });
     /* base normativa */
     var cnt = { validada: 0, conferida: 0, pendente: 0, 'sem-base': 0 }, ids = {};
     (mod.rules || []).forEach(function (r) { (r.say || []).forEach(function (s) { (s.b || []).forEach(function (n) { ids[n] = 1; }); }); });
@@ -587,6 +677,16 @@
       }
       if (t.msgs) t.msgs.forEach(function (rid) { if (!r.msgs.some(function (m) { return m.rule === rid; })) fails.push('mensagem da regra ' + rid + ' ausente'); });
       if (t.nomsgs) t.nomsgs.forEach(function (rid) { if (r.msgs.some(function (m) { return m.rule === rid; })) fails.push('mensagem da regra ' + rid + ' não deveria aparecer'); });
+      if (t.lei) { /* valores esperados na leitura literal (contraste entre lei e jurisprudência) */
+        var rl;
+        try { rl = L.engine.run(mod, t.s || {}, { strict: true, leitura: 'lei' }); } catch (e) { rl = null; fails.push('leitura literal: exceção: ' + e.message); }
+        if (rl && rl.invalid) fails.push('leitura literal: entrada recusada');
+        else if (rl) for (var kl in t.lei) if (has(t.lei, kl)) {
+          var gl = rl.env[kl], xl = t.lei[kl];
+          var okl = typeof xl === 'number' && typeof gl === 'number' ? Math.abs(gl - xl) < 1e-9 : gl === xl;
+          if (!okl) fails.push('leitura literal · ' + kl + ': esperado ' + JSON.stringify(xl) + ', obtido ' + JSON.stringify(gl));
+        }
+      }
       out.push({ n: t.n, ok: !fails.length, fails: fails });
     });
     return out;

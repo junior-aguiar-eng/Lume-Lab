@@ -92,16 +92,18 @@ Levantamentos feitos: [civil-inventario](../../contraste/civil-inventario.md) e 
 
 Depende de C0 para o piloto. Pode começar após S1, para não colidir com mudanças em `js/modules/civil/sucessoes.js`.
 
-- [ ] Em `js/kernel.js`, implementar `leitura` em `L.engine.run`, `divergencias[]`, `div` e `lei`, e o cálculo duplo no store.
-- [ ] Em `js/tests/unit.js`, verificar que:
+- [x] Em `js/kernel.js`, implementar `leitura` em `L.engine.run`, `divergencias[]`, `div` e `lei`, e o cálculo duplo no store.
+- [x] Em `js/tests/unit.js`, verificar que:
   - cada `div` aponta para uma divergência declarada;
   - cada divergência referencia normas e textos existentes;
   - as chaves de `lei` existem em `set`;
   - a leitura padrão é idêntica à de hoje, comparada com a referência.
-- [ ] Exigir que cada divergência tenha um caso de teste em que as duas leituras diferem: `tests[].lei` com os valores esperados da leitura literal. Acrescentar um mutante em `js/tests/mutation.js` que remove a substituição e precisa ser detectado.
-- [ ] Documentar os campos nas seções 6 e 11 de `docs/DSL.md`.
+- [x] Exigir que cada divergência tenha um caso de teste em que as duas leituras diferem: `tests[].lei` com os valores esperados da leitura literal. Acrescentar um mutante em `js/tests/mutation.js` que remove a substituição e precisa ser detectado.
+- [x] Documentar os campos nas seções 6 e 11 de `docs/DSL.md`.
 
 **Aceite** — `npm run verify` passa sem regenerar a referência. Um módulo sem divergências tem o mesmo custo de execução de hoje.
+
+Motor e contratos entregues sem divergência real em módulo: os testes usam um módulo de exemplo fora do registro. A primeira divergência entra em C4, depois da decisão do revisor sobre a C0.
 
 ### C2 · Contraste no resultado
 
