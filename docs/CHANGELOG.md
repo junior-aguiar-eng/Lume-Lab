@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.42 — Recursos e Tutelas
+
+- O agravo de instrumento contra decisão sobre tutela provisória indica o prazo comum do art. 1.003, § 5º, do CPC. A ficha do art. 1.070 esclarece que ele trata de decisões unipessoais em tribunal. Os prazos calculados permanecem iguais.
+- Ao comparar as correntes sobre contestação sem agravo, a tela identifica a pendência de conferência da Corte Especial. O aviso de indeterminação também se aplica a resultados qualitativos.
+
 ## 0.2.41 — Fundamentos e ordem das datas em Civil
 
 - A prescrição distingue interrupção e eventual renúncia após a consumação. O laboratório explicita os requisitos da retroação judicial e separa a data de reinício.

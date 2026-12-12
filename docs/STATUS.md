@@ -4,6 +4,8 @@
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
+**Processo Civil · v0.2.42** em revisão no [PR #25](https://github.com/junior-aguiar-eng/Lume-Lab/pull/25), de `fix/a1-processo-civil` para `main`, sem dependências. Confira o fundamento do agravo e as duas correntes sobre contestação. O desfecho na Corte Especial sobre o art. 304 aguarda conferência. Após a integração, avance à linha 3, variando a espécie de concurso e comparando as duas aquisições de Helena em Erro.
+
 ## Próxima ação
 
 1. **A1.2 · v0.2.41** foi integrada à `main` no [PR #23](https://github.com/junior-aguiar-eng/Lume-Lab/pull/23). O [#22](https://github.com/junior-aguiar-eng/Lume-Lab/pull/22) entrou em `fix/a1-1-prazos-civis` depois da integração do [#21](https://github.com/junior-aguiar-eng/Lume-Lab/pull/21). Confira na main a versão e o bloqueio da consulta anterior ao termo inicial. A revisão humana das sínteses permanece pendente.
@@ -12,11 +14,11 @@ Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/
 
 ## O que já entrou
 
-- **Civil** · O [PR #19](https://github.com/junior-aguiar-eng/Lume-Lab/pull/19) retirou o reinício após ato tardio. O #21 aplicou o RJET e ajustou vencimentos em dias não úteis. Gere a referência por módulo. A geração global removeria 40 cenários de Testamentária e exige revisão separada.
+- **Civil** · O [PR #19](https://github.com/junior-aguiar-eng/Lume-Lab/pull/19) retirou o reinício após ato tardio. O #21 aplicou o RJET e ajustou vencimentos em dias não úteis. O [#23](https://github.com/junior-aguiar-eng/Lume-Lab/pull/23) trouxe à main as explicações e o bloqueio de datas incompatíveis do #22. A validação humana das sínteses continua pendente. Gere a referência por módulo. A geração global removeria 40 cenários de Testamentária e exige revisão separada.
 - **Sucessões** · [S1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/9) liga a vocação à partilha. [S2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/10) conecta o Caso Maré aos quatro laboratórios e inclui o desafio. O [PR #13](https://github.com/junior-aguiar-eng/Lume-Lab/pull/13) registra o padrão horizontal.
 - **P1 e exclusão de testes** · O [PR #16](https://github.com/junior-aguiar-eng/Lume-Lab/pull/16) entrou na branch do [PR #15](https://github.com/junior-aguiar-eng/Lume-Lab/pull/15). A integração do #15 levou à main a comparação de fases e prazos por crime e a exclusão de cenários e tentativas. O título do #15 menciona 0.2.37. Os arquivos integrados já indicam 0.2.38.
 - **Contraste** · C0 levantou as divergências. [C1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/11) implementou a leitura literal, [C2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/14) levou o contraste à interface e [C3](https://github.com/junior-aguiar-eng/Lume-Lab/pull/18), à lei seca e à ficha da norma. O [piloto C4](https://github.com/junior-aguiar-eng/Lume-Lab/pull/20) entrou na main.
-- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/48930905100) passou na revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
+- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/48931660329) passou na revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
 
 ## Pendências e limites
 

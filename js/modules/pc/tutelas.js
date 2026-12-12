@@ -94,7 +94,7 @@
       { id: 'resultado', label: 'Resultado', expr: '$resultado', type: 'kpi', cond: 'probabilidade do direito, perigo de dano e irreversibilidade são juízos do julgador, aqui tomados como premissas.', condWhen: ['ne', '$natureza', 'evidencia'] },
       { id: 'motivo', label: 'Fundamento', expr: '$motivo', type: 'row' },
       { id: 'liminar', label: 'Cabe decidir liminarmente', expr: ['if', ['eq', '$natureza', 'evidencia'], '$liminarEv', '$concedida'], fmt: 'bool', type: 'row' },
-      { id: 'estab', label: 'Estabilização (art. 304)', expr: '$estabTxt', type: 'kpi', cond: 'com contestação e sem agravo, o resultado segue a corrente que você escolheu; o STJ ainda não uniformizou o ponto.', condWhen: ['and', '$estavelPossivel', ['eq', '$reacao', 'contestacao']] }
+      { id: 'estab', label: 'Estabilização (art. 304)', expr: '$estabTxt', type: 'kpi', cond: 'com contestação e sem agravo, a estabilização depende da corrente escolhida. O desfecho na Corte Especial do STJ ainda aguarda conferência no acervo.', condWhen: ['and', '$estavelPossivel', ['eq', '$reacao', 'contestacao']] }
     ],
     key: ['resultado', 'estab'],
     predict: { result: 'estab', pergunta: 'Neste cenário, a decisão se estabiliza?' },
