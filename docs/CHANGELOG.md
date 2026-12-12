@@ -2,7 +2,7 @@
 
 ## 0.2.34 — Navegação horizontal
 
-Os atalhos de Sucessões compartilham a mesma linha quando há espaço. Em telas pequenas, ficam em duas colunas. As abas dos laboratórios permanecem em uma única faixa com rolagem horizontal e navegação por teclado.
+Os quatro institutos de Sucessões exibem apenas Lei seca do instituto e Calculadoras de sucessões no cabeçalho. A central reúne as quatro abas e preserva os links diretos. As abas dos laboratórios permanecem em uma única faixa com rolagem horizontal e navegação por teclado.
 
 ## 0.2.33 — Conferência documental do ITCMD
 

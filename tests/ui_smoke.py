@@ -338,7 +338,7 @@ with sync_playwright() as p:
     resposta = exercicios.first.locator('input[type=radio]').first
     resposta.check()
     check(q.locator('dialog.calculator-drawer').count() == 0, 'Microcasos: as calculadoras com valores saíram do diálogo (v0.2.14)')
-    check(q.locator('.cs-atalho a').get_attribute('href') == '#sucessoes-calculadoras/partilha', 'Microcasos: atalho para a página das calculadoras')
+    check(q.locator('#main a[href^="#sucessoes-calculadoras"]').count() == 1, 'Microcasos: apenas o acesso do cabeçalho')
     maria.locator('[data-var=pctPart] input').fill('100')
     pedro.locator('[data-var=pais] input').fill('0')
     check('1/3' in maria.locator('.dyn').inner_text(), 'Maria: dois filhos e acervo particular dão um terço ao marido')
@@ -364,7 +364,7 @@ with sync_playwright() as p:
     check('1/4' in q.inner_text('.demo .case-text'), 'início: três filhos deveriam dar 1/4 (quota por cabeça)')
     check(q.evaluate("Object.keys(localStorage).filter(k=>k.indexOf('civil.sucessoes')>=0).length") == 0, 'início: o exemplo gravou estado no laboratório de Sucessão')
     check('Separação obrigatória afastada' in q.inner_text('.hm-msgs'), 'início: fundamentos do exemplo deveriam acompanhar a escritura pública (Tema 1.236)')
-    check(q.locator('.hm-flag-list a').count() == len(q.evaluate("LUME.registry.familias[0].modulos")) + 2, 'início: destaque de Sucessões deveria listar os sublaboratórios, as calculadoras e o caso integrado')
+    check(q.locator('.hm-flag-list a').count() == len(q.evaluate("LUME.registry.familias[0].modulos")) + 1, 'início: destaque de Sucessões deveria listar os sublaboratórios e o caso integrado')
     q.click('.hm-hero a[href="#hm-labs"]'); q.wait_for_timeout(1500)
     check(q.evaluate("location.hash") in ('', '#home') and q.evaluate("document.getElementById('hm-labs').getBoundingClientRect().top") < 200, 'início: botão do catálogo deveria rolar até os laboratórios sem trocar de rota')
     q.click('.labcard[href="#penal-prescricao"]'); q.wait_for_timeout(400)

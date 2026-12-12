@@ -26,7 +26,7 @@
   ];
   var editorFamilia = { groups: gruposFamilia, presets: exemplosFamilia };
   var memoria = { title: 'Como se chega aos quinhões',
-    link: { text: 'Calcular quinhões na 4ª classe', href: '#sucessoes-calculadoras/colaterais', when: ['in', '$classe', 'colaterais', 'colaterais4'] }, results: ['classeTxt', 'faixa'], memory: 'memoriaPartilha', shares: true,
+    results: ['classeTxt', 'faixa'], memory: 'memoriaPartilha', shares: true,
     rules: ['m-sepfato', 'm-sepfato-exc', 'm-t1236', 'm-hib', 'm-hib1', 'm-netos-res'] };
   var quotaDesc = { expr: '$conjShare', fmt: 'frac', zeroWhen: ['not', '$concDesc'], indetWhen: '$indet' };
   var quotaSobrevivente = { expr: '$conjShare', fmt: 'frac', indetWhen: '$indet' };
@@ -203,7 +203,6 @@
 
   L.registry.register({
     id: 'civil.sucessoes', area: 'civil', titulo: 'Sucessão legítima',
-    calculadoras: ['colaterais', 'partilha'],
     sub: 'Quem herda, em que proporção e por quê',
     oque: 'Monte a família do falecido e troque o regime de bens. Observe a classe chamada, se o cônjuge concorre e o quinhão de cada um.',
     vars: [
@@ -429,7 +428,7 @@
       },
       { id: 'col4', type: 'colaterais', title: '4ª classe · Colaterais' },
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [inventarioLoja(false), inventarioPais(true), inventarioLoja(true), inventarioPais(false)] },
-      { id: 'cases', type: 'microcase', title: 'Microcasos', calculatorDrawer: true, caseGroups: [
+      { id: 'cases', type: 'microcase', title: 'Microcasos', caseGroups: [
         [inventarioMaria(true), inventarioMaria(false)], [inventarioPedro(true), inventarioPedro(false)],
         [inventarioHelena(true), inventarioHelena(false)], [inventarioFiliacao(false), inventarioFiliacao(true)],
         [inventarioIrmaos(false), inventarioIrmaos(true)]

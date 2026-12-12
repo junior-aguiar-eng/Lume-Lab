@@ -39,8 +39,7 @@
     var crumb = fam ? h('p', { class: 'crumb' }, (area ? area.nome : '') + ' › ', h('a', { href: '#' + fam.rota, text: fam.nome })) : h('p', { class: 'crumb', text: area ? area.nome : '' });
     host.appendChild(h('header', { class: 'mod-head' }, crumb, h('h1', { text: mod.titulo }), h('p', { class: 'sub', text: mod.sub }), h('div', { class: 'oque' }, h('p', {}, h('strong', { text: 'O que fazer: ' }), mod.oque), h('p', { class: 'oque-dica', text: 'Mude um dado por vez e veja o que muda. Cada conclusão diz se vem da lei, de uma exceção, da jurisprudência ou de controvérsia, e a norma indicada abre o texto e a fonte.' })), h('div', { class: 'mh-row' }, L.leiSeca && L.leiSeca[mod.id] && !opts.noHow ? h('button', { type: 'button', class: 'btn ls-btn', on: { click: function () { UI.openLeiSeca(mod.id); } } }, 'Lei seca do instituto') : null,
       mod.id === 'penal.concurso' && !opts.noHow ? h('a', { class: 'btn', href: '#penal-dosimetria', text: 'Dosar cada crime' }) : null,
-      fam && fam.ferramentas && UI.pages[fam.ferramentas] && !opts.noHow ? h('a', { class: 'btn ls-btn', href: '#' + fam.ferramentas, text: UI.pages[fam.ferramentas].titulo }) : null,
-      fam && !opts.noHow && UI.atalhosDoInstituto ? UI.atalhosDoInstituto(mod) : null)));
+      fam && fam.ferramentas && UI.pages[fam.ferramentas] && !opts.noHow ? h('a', { class: 'btn ls-btn', href: '#' + fam.ferramentas, text: UI.pages[fam.ferramentas].titulo }) : null)));
     host.appendChild(tabs); host.appendChild(strip); host.appendChild(panel);
 
     function renderStrip() {
@@ -305,8 +304,7 @@
         h('ul', { class: 'hm-flag-list' }, fam.modulos.map(function (id) {
           var m = L.registry.get(id); if (!m) return null;
           return h('li', {}, h('a', { href: '#' + L.registry.route(id) }, h('strong', { text: m.titulo }), h('span', { text: PERGUNTA[id] || m.sub })));
-        }).concat(fam.ferramentas && UI.pages[fam.ferramentas] ? [h('li', { class: 'tool' }, h('a', { href: '#' + fam.ferramentas }, h('strong', { text: UI.pages[fam.ferramentas].titulo }), h('span', { text: (UI.calcSucessoes || []).map(function (c) { return c.nome; }).join(' · ') })))] : [])
-          .concat(fam.caso && UI.pages[fam.caso] ? [h('li', { class: 'tool' }, h('a', { href: '#' + fam.caso }, h('strong', { text: 'Caso integrado: ' + UI.pages[fam.caso].titulo }), h('span', { text: 'Quatro etapas e duas variações sobre um mesmo testamento' })))] : []))) : null,
+        }).concat(fam.caso && UI.pages[fam.caso] ? [h('li', { class: 'tool' }, h('a', { href: '#' + fam.caso }, h('strong', { text: 'Caso integrado: ' + UI.pages[fam.caso].titulo }), h('span', { text: 'Quatro etapas e duas variações sobre um mesmo testamento' })))] : []))) : null,
 
       /* 7. catálogo */
       labsSec = h('section', { class: 'hm-sec labs', id: 'hm-labs', 'aria-labelledby': 'labs-t', tabindex: '-1' },
