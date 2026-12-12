@@ -35,4 +35,4 @@ G-1 e T-1 entram com estado `pendente`. Os REsp 1.938.984 e 1.583.314 foram cada
 
 **Saiu do contraste:** o prazo da petição de herança (Tema 1.200), que o plano listava como `integracao`. A letra dos arts. 189, 205 e 1.784 do CC já leva ao mesmo desfecho. Também saíram T-2 e a fraude à execução, por decisão do revisor na C5.
 
-**Pré-requisitos e achados que pedem PR próprio:** o art. 1.790 do CC (S-1) foi cadastrado na C4; rever o tratamento da falta de assinatura do testador, que hoje estende a qualquer caso a solução que o STJ deu à impressão digital (Testamentária; correção autorizada em 12/12/2026, em PR próprio); citar em `m-hab` a base da habitação do companheiro, já cadastrada como `l9278-7` (Sucessão legítima).
+**Pré-requisitos e achados que pedem PR próprio:** o art. 1.790 do CC (S-1) foi cadastrado na C4; o tratamento da falta de assinatura do testador foi corrigido em PR próprio, conforme a [decisão de 12/12/2026](civil-testamentaria.md#achado-de-modelagem-corrigido-em-pr-próprio) (Testamentária); citar em `m-hab` a base da habitação do companheiro, já cadastrada como `l9278-7` (Sucessão legítima).
