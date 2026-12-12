@@ -4,11 +4,11 @@
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
-**C0 civil · revisão jurídica pendente.** O [PR #33](https://github.com/junior-aguiar-eng/Lume-Lab/pull/33) integrou os levantamentos iniciais. A [revisão de docs/c0-pauliana](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Fc0-pauliana) segue para `main`, sem dependências. Inclui a ineficácia relativa e a confirmação expressa da ausência de efeitos prospectivos no precedente contratual.
+**C0 civil · escopo aprovado pelo mantenedor em 12/12/2026.** O [PR #33](https://github.com/junior-aguiar-eng/Lume-Lab/pull/33) integrou os levantamentos iniciais. O [PR #34](https://github.com/junior-aguiar-eng/Lume-Lab/pull/34) (`docs/c0-pauliana`) segue para `main`, sem dependências. Inclui a ineficácia relativa e a confirmação expressa da ausência de efeitos prospectivos no precedente contratual.
 
 ## Próxima ação
 
-1. Registrar a decisão sobre [INV-1](contraste/civil-invalidade.md) e [PCIV-1](contraste/civil-prescricao.md) antes de implementar. Examinar em separado o termo inicial da pauliana quando escritura e registro não coincidem. Preservar a ressalva dos prazos contratuais especiais. Recursos e Tutelas formam o próximo par para levantamento.
+1. Concluir a revisão separada do termo inicial da pauliana imobiliária antes de alterar qualquer cálculo. [INV-1](contraste/civil-invalidade.md) e [PCIV-1](contraste/civil-prescricao.md) foram aprovadas como `restricao` e aguardam implementação em C5, com curadoria `pendente`. Preservar a ressalva dos prazos contratuais especiais. Recursos e Tutelas formam o próximo par para levantamento.
 2. Em C5, conferir as fontes das seis divergências de Sucessões e os enunciados da leitura literal na recordação ativa. O estado de conferência fica nos [levantamentos](contraste/README.md).
 
 ## O que já entrou
