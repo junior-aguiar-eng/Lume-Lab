@@ -9,6 +9,64 @@ SITE = ROOT / 'dist' / 'site'
 
 
 class Site(unittest.TestCase):
+    def conferir_penal(self, page, base):
+        page.goto(base + '#penal-concurso')
+        especie = page.get_by_label('Espécie de concurso')
+        pena = page.locator('[data-res=penaFinal] .kv')
+        motivos = page.locator('.msgs')
+        expect(pena).to_have_text('6 anos')
+        expect(motivos).to_contain_text('sem desígnios autônomos')
+        especie.select_option('formal_improprio')
+        expect(pena).to_have_text('11 anos')
+        expect(motivos).to_contain_text('os crimes resultam de desígnios autônomos')
+        especie.select_option('continuado')
+        page.get_by_label('Número de crimes', exact=True).press('ArrowDown')
+        page.get_by_role('switch', name='Dolosos com violência').press('Space')
+        expect(page.locator('.results .indet')).to_be_visible()
+        expect(pena).not_to_be_visible()
+        expect(page.locator('[data-res=penaMin] .kv')).to_have_text('5 anos, 10 meses')
+        expect(page.locator('[data-res=penaMax] .kv')).to_have_text('10 anos')
+        faixa = motivos.locator('.msg').filter(has_text='Continuidade específica')
+        expect(faixa).to_contain_text('sem ultrapassar a soma')
+        expect(faixa).to_contain_text('CP, art. 70')
+        expect(faixa).to_contain_text('CP, art. 71')
+        page.get_by_role('button', name='Restaurar padrão').press('Enter')
+        expect(pena).to_have_text('6 anos')
+        expect(especie).to_have_value('formal_proprio')
+
+        page.goto(base + '#penal-erro')
+        resultado = page.locator('[data-res=consequencia] .kv')
+        evitavel = page.get_by_role('switch', name='O erro era evitável')
+        expect(resultado).to_have_text('Fato atípico')
+        evitavel.press('Space')
+        expect(resultado).to_have_text('Responde por crime culposo')
+        expect(motivos).to_contain_text('a lei prevê a modalidade culposa')
+        evitavel.press('Space')
+        expect(resultado).to_have_text('Fato atípico')
+        page.get_by_role('tab', name='Recordação ativa').press('Enter')
+        page.get_by_label('Modo de recordação').select_option('cases')
+        casos = [
+            ('camera-preco-regular', 'atipico', 'atipico', 'A aquisição é atípica'),
+            ('pesca-consulta', 'reducao', 'evitavel', 'examinar a diminuição'),
+            ('camera-preco-vil', 'culpa', 'culpa', 'Cabe reconhecer receptação culposa'),
+            ('pesca-informacao-oficial', 'isencao', 'inevitavel', 'isentar Lia de pena'),
+        ]
+        for indice, (caso, desfecho, fundamento, conclusao) in enumerate(casos):
+            if indice:
+                page.get_by_role('button', name='Próximo caso').press('Enter')
+            if caso.startswith('camera-'):
+                preco = 'um décimo do valor' if caso == 'camera-preco-vil' else 'avaliação de mercado'
+                expect(page.locator('.case-text')).to_contain_text(preco)
+            page.locator(f'input[name="{caso}-desfecho"][value="{desfecho}"]').press('Space')
+            page.locator(f'input[name="{caso}-fundamento"][value="{fundamento}"]').press('Space')
+            page.get_by_role('button', name='Conferir respostas').press('Enter')
+            correcao = page.get_by_role('region', name='Correção do caso')
+            expect(correcao).to_contain_text('Desfecho correto.')
+            expect(correcao).to_contain_text('Fundamento correto.')
+            expect(correcao).to_contain_text(conclusao)
+        page.get_by_role('tab', name='Laboratório').press('Enter')
+        expect(resultado).to_have_text('Fato atípico')
+
     def conferir_recursos(self, page, base):
         page.goto(base + '#pc-recursos')
         decisao = page.get_by_label('Decisão a impugnar')
@@ -187,6 +245,7 @@ class Site(unittest.TestCase):
                     self.conferir_civil(page, base)
                     self.conferir_recursos(page, base)
                     self.conferir_tutelas(page, base)
+                    self.conferir_penal(page, base)
                     page.goto(base + '#home')
                     page.locator('.hero a[href="#sucessoes"]').press('Enter')
                     expect(page.locator('.fam h1')).to_have_text('Sucessões')

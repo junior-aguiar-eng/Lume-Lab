@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.43 — Concurso de crimes e Erro
+
+- Na continuidade específica, o máximo da faixa respeita a soma das penas e o triplo. Duas penas de cinco anos admitem até dez anos no modelo. O alerta de cumprimento considera o máximo corrigido.
+- Os testes de interface comparam as duas espécies de concurso formal e verificam os desfechos e fundamentos dos casos de Helena e Lia.
+
 ## 0.2.42 — Recursos e Tutelas
 
 - O agravo de instrumento contra decisão sobre tutela provisória indica o prazo comum do art. 1.003, § 5º, do CPC. A ficha do art. 1.070 esclarece que ele trata de decisões unipessoais em tribunal. Os prazos calculados permanecem iguais.
