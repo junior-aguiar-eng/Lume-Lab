@@ -1,5 +1,19 @@
 # Registro de alterações
 
+## 0.2.48 — Petição de herança e art. 2.028 do CC
+
+- A transição do art. 2.028 do CC passou para uma função única, `L.cc2028`, em `js/domain/calc.js`. A calculadora de Sucessões e o `prazoSuc` dos laboratórios usam essa mesma função.
+- No Inventário, a petição de herança de sucessão aberta antes de 11/01/2003 deixou de usar dez anos contados do óbito. Há dois casos:
+  - se mais da metade dos vinte anos do CC/1916 já tinha passado em 11/01/2003, vale o prazo antigo;
+  - se não, os dez anos contam de 11/01/2003.
+- A mensagem do prazo e o resultado indicam a regra aplicada. O RJET continua igual para sucessões posteriores a 2003, e o art. 16 não recebe a transição.
+- Exemplos:
+  - óbito em 10/01/1993: o prazo termina em 10/01/2013;
+  - óbito em 11/01/1993: termina em 11/01/2013, porque a metade exata não basta;
+  - óbito em 10/01/2003: termina em 11/01/2013.
+- A referência ganhou oito cenários e não mudou os anteriores. Estudos gravados mantêm as entradas; só as sucessões anteriores a 2003 passam a mostrar o prazo corrigido.
+- A auditoria jurídica está em [AUDITORIA-CC2028.md](AUDITORIA-CC2028.md), com pontos pendentes de validação editorial.
+
 ## 0.2.47 — Prazos sucessórios e Lei 14.010/2020
 
 - Sucessão em Geral, Testamentária e Inventário passam a aplicar a suspensão de 12/06 a 30/10/2020 do art. 3º da Lei 14.010/2020, que alcança também a decadência (§ 2º). A mudança vale para a exclusão por indignidade, a habilitação dos credores do renunciante, a preferência do coerdeiro, a prova da deserdação, a impugnação da validade do testamento, a anulação da partilha amigável e a petição de herança. Antes, só a calculadora de prazos de Sucessões aplicava a suspensão. Agora as datas coincidem.

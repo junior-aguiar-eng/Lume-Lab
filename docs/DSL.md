@@ -101,7 +101,7 @@ Uma calculadora é `L.calc[nome] = function (args, env, mod) { return { … } }`
 |---|---|
 | `span` | `last`, `over`, `restam` |
 | `prazoCivil` | `calendario`, `last`, `over`, `diasRjet`, `especial` |
-| `prazoSuc` | `last`, `over`, `restam`, `semRjet`, `diasRjet`, `dilatado` |
+| `prazoSuc` | `last`, `over`, `restam`, `semRjet`, `diasRjet`, `dilatado`, `transicao` |
 | `prescPenal` | `tlBars`, `tlMarks`, `prescrita`, `segPrescrita`, `termoAbs`, `termoCon`, `usaConcreta`, `metade`, `etaria`, `ordemOk`, `limite`, `termoTxt`, `pausa` |
 | `prescCivil` | `tlBars`, `tlMarks`, `prescrita`, `limite`, `restam`, `efInt`, `efSusp`, `intTarde`, `pausa`, `termoTxt`, `interrompeNaoAplica`, `suspNaoAplica`, `intAntes`, `ordemOk` |
 | `padClock` | `tlBars`, `tlMarks`, `prescrita`, `limite`, `termoTxt`, `seg140`, `ordemOk` |
@@ -111,7 +111,7 @@ Uma calculadora é `L.calc[nome] = function (args, env, mod) { return { … } }`
 
 Domínio temporal: 1900-01-01 a 2199-12-31 (`U.MIN_DATE`, `U.MAX_DATE`). `U.dn` e `U.fromDn` recusam datas fora dele; `U.addDays` exige número inteiro de dias; `U.addTerm` exige anos, meses e dias inteiros e recusa (erro `data`) o prazo cujo ano intermediário, antes do ajuste em dias, sai do domínio. `U.wd(data)` e `U.wdn(número de dia)` devolvem o dia da semana sempre em 0–6 (0 = domingo), inclusive antes de 1970. O intervalo cobre qualquer fato ou prazo útil nos laboratórios e evita a interpretação de anos 0–99 pelo calendário nativo.
 
-Convenções de tempo: `U.addTerm` aplica o art. 132, §3º, do CC (dia de igual número ou o imediato); o modo `penal` de `span` inclui o dia do começo (CP, art. 10); dias úteis excluem sábados, domingos e o recesso de 20/12 a 20/01 (CPC, arts. 219 e 220), sem feriados. `prazoSuc` conta em dias corridos, como `span` civil, e aplica a Lei 14.010/2020: no regime padrão, soma os dias de 12/6 a 30/10/2020 em que o prazo corria (art. 3º, inclusive decadência); com `regime: 'art16'`, conta o prazo do art. 611 do CPC de 30/10/2020 para sucessões abertas de 1º/2/2020 em diante. Não prorroga o vencimento em fim de semana, ao contrário de `prazoCivil`.
+Convenções de tempo: `U.addTerm` aplica o art. 132, §3º, do CC (dia de igual número ou o imediato); o modo `penal` de `span` inclui o dia do começo (CP, art. 10); dias úteis excluem sábados, domingos e o recesso de 20/12 a 20/01 (CPC, arts. 219 e 220), sem feriados. `prazoSuc` conta em dias corridos, como `span` civil, e aplica a Lei 14.010/2020: no regime padrão, soma os dias de 12/6 a 30/10/2020 em que o prazo corria (art. 3º, inclusive decadência); com `regime: 'art16'`, conta o prazo do art. 611 do CPC de 30/10/2020 para sucessões abertas de 1º/2/2020 em diante. Com `antigo` (anos do CC/1916), aplica antes a transição do art. 2.028 por meio de `L.cc2028`, a mesma função da calculadora de Sucessões: `transicao` vale `antigo`, `novo` ou vazio. Não prorroga o vencimento em fim de semana, ao contrário de `prazoCivil`.
 
 
 ### 5.1 Calculadoras de sucessão (v0.2.13)

@@ -515,9 +515,9 @@
       if (c.cc1916 && inicio < CC2002) {
         /* CC 2.028: prazo reduzido pelo CC/2002 — vale o da lei anterior se, em 11/1/2003, já havia passado mais da metade dele;
            senão, o novo prazo corre por inteiro a partir da vigência do CC/2002. */
-        var meio = U.addTerm(inicio, { y: c.cc1916 / 2 });
-        if (meio < CC2002) { fim = U.addTerm(inicio, { y: c.cc1916 }); notas.push('Termo inicial anterior ao CC/2002 e mais da metade do prazo de ' + c.cc1916 + ' anos do CC/1916 já transcorrida em 11/1/2003: vale o prazo antigo (art. 2.028).'); }
-        else { fim = termo(CC2002, c.t); notas.push('Termo inicial anterior ao CC/2002, sem metade do prazo de ' + c.cc1916 + ' anos transcorrida: o prazo de dez anos conta da vigência do CC/2002, 11/1/2003 (art. 2.028).'); }
+        var tr = L.cc2028.aplicar(inicio, c.t, c.cc1916); fim = tr.fim;
+        if (tr.regra === 'antigo') notas.push('Termo inicial anterior ao CC/2002 e mais da metade do prazo de ' + c.cc1916 + ' anos do CC/1916 já transcorrida em 11/1/2003: vale o prazo antigo (art. 2.028).');
+        else notas.push('Termo inicial anterior ao CC/2002, sem que mais da metade do prazo de ' + c.cc1916 + ' anos tivesse transcorrido: o prazo de dez anos conta da vigência do CC/2002, 11/1/2003 (art. 2.028).');
       }
       if (c.id === 'inventario-abertura' || c.id === 'inventario-fim') {
         /* Lei 14.010/2020, art. 16: sucessões abertas a partir de 1º/2/2020 têm o termo inicial dilatado para 30/10/2020;
