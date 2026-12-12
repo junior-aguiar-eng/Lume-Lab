@@ -16,7 +16,7 @@
     var p = UI.page(host, 'Arquitetura técnica', 'O que o jurista decide fica em configuração e em dados. O que o computador desenha fica nos componentes. Os dois só se encontram pelo motor.');
     var layers = [
       ['Apresentação e interação', 'Roteador, abas, gaveta de norma, estilos.', ['index.html', 'js/ui/shell.js', 'js/ui/core.js', 'css/lab.css']],
-      ['Biblioteca de componentes', 'Simulador, árvore, linha do tempo, comparação, combinador, organograma, mapa, recordação, microcaso. Cada um recebe o módulo e o estado, e não conhece nenhuma regra jurídica.', ['js/ui/simulator.js', 'js/ui/graph.js', 'js/ui/timeline.js', 'js/ui/tables.js', 'js/ui/recall.js']],
+      ['Biblioteca de componentes', 'Simulador, árvore, linha do tempo, comparação, combinador, organograma, mapa, recordação, microcaso. Cada um recebe o módulo e o estado, e não conhece nenhuma regra jurídica.', ['js/ui/simulator.js', 'js/ui/contraste.js', 'js/ui/graph.js', 'js/ui/timeline.js', 'js/ui/tables.js', 'js/ui/recall.js']],
       ['Motor de regras jurídicas', 'Linguagem declarativa de expressões e regras em ordem. Calcula resultados e mensagens a partir de variáveis. Roda no navegador e no Node.', ['js/kernel.js']],
       ['Calculadoras de domínio', 'Aritmética e contagem de tempo, chamadas por nome pelas regras. Não decidem questão jurídica.', ['js/domain/calc.js']],
       ['Dados normativos e referências', 'Cada norma ou julgado tem id, referência, síntese, tipo e status de validação.', ['js/data/normas.js']],

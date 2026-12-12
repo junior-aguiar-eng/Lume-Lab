@@ -72,6 +72,31 @@
     else host.append(wrap, alt, info);
     var byId = {}; nodes.forEach(function (n) { byId[n.id] = n; });
 
+    /* contraste: nós acionados (ou no caminho) pela leitura literal, para marcar o ramo que só existe pela aplicação */
+    function acionadosLei(env) {
+      var on = {};
+      if (mode !== 'path') { nodes.forEach(function (n) { if (n.a !== undefined && UI.contraste.ev(n.a, env)) on[n.id] = 1; }); return on; }
+      var hasParent = {}, q, act = edgeEls.map(function (x) { return x.e.w === undefined ? true : !!UI.contraste.ev(x.e.w, env); });
+      edges.forEach(function (e) { hasParent[e.t] = 1; });
+      q = nodes.filter(function (n) { return !hasParent[n.id]; }).map(function (n) { return n.id; });
+      q.forEach(function (id) { on[id] = 1; });
+      while (q.length) { var cur = q.shift(); edgeEls.forEach(function (x, k) { if (x.e.f === cur && act[k] && !on[x.e.t]) { on[x.e.t] = 1; q.push(x.e.t); } }); }
+      return on;
+    }
+    function marcarContraste(isOn) {
+      var lit = UI.contraste ? UI.contraste.envLei(store) : null, so = [];
+      if (!lit) return;
+      var litOn = acionadosLei(lit);
+      nodes.forEach(function (n) {
+        var a = !!isOn(n), b = !!litOn[n.id]; if (a === b || (mode !== 'path' && n.a === undefined)) return;
+        var lado = a ? 'aplicacao' : 'lei', el = nodeEls[n.id];
+        el.classList.add('ct', 'ct-' + lado);
+        el.setAttribute('aria-label', el.getAttribute('aria-label') + (a ? ' — só pela jurisprudência' : ' — pela letra da lei'));
+        if (a) so.push(n.label);
+      });
+      if (so.length) alt.textContent += ' Só pela jurisprudência: ' + so.join('; ') + '.';
+    }
+
     function update() {
       var env = store.result.env, active = {}, onPath = {}, i;
       edgeEls.forEach(function (x) { active[edgeEls.indexOf(x)] = x.e.w === undefined ? true : !!L.dsl.ev(x.e.w, env); });
@@ -104,6 +129,7 @@
           })));
         }
         alt.textContent = 'Caminho do cenário atual: ' + visited.map(function (n) { return n.label; }).join(' → ') + '.';
+        marcarContraste(function (n) { return onPath[n.id]; });
       } else {
         nodes.forEach(function (n) {
           var on = n.a === undefined ? null : !!L.dsl.ev(n.a, env);
@@ -112,6 +138,7 @@
         });
         var act = nodes.filter(function (n) { return n.a !== undefined && L.dsl.ev(n.a, env); }).map(function (n) { return n.label; });
         alt.textContent = act.length ? 'Acionados no cenário atual: ' + act.join('; ') + '.' : 'Nenhum nó acionado no cenário atual.';
+        marcarContraste(function (n) { return n.a !== undefined && L.dsl.ev(n.a, env); });
         edgeEls.forEach(function (x) { var on = x.e.f && byId[x.e.t] && byId[x.e.t].a !== undefined && !!L.dsl.ev(byId[x.e.t].a, env); x.path.setAttribute('class', 'gedge' + (on ? ' on' : '')); });
         if (!sel) sel = nodes[0].id;
       }

@@ -107,16 +107,18 @@ Motor e contratos entregues sem divergência real em módulo: os testes usam um 
 
 ### C2 · Contraste no resultado
 
-- [ ] Em `js/ui/simulator.js`, marcar o resultado que diverge com um sinal discreto ("⚖ lei e jurisprudência divergem"), no mesmo lugar e no mesmo formato em todos os resultados. O sinal abre um painel recolhido com duas perguntas, sempre nesta ordem:
+- [x] Em `js/ui/simulator.js`, marcar o resultado que diverge com um sinal discreto ("⚖ lei e jurisprudência divergem"), no mesmo lugar e no mesmo formato em todos os resultados. O sinal abre um painel recolhido com duas perguntas, sempre nesta ordem:
   - **O que a lei diz?** O desfecho pela letra do dispositivo, com o artigo citado. Na situação `integracao`, "A lei não resolve expressamente".
   - **Qual o entendimento jurisprudencial?** O desfecho aplicado, com o precedente. Quando a diferença vier também de ato normativo, como a Resolução CNJ 35, citá-lo pelo nome. Na situação `controvertida`, dizer que não há entendimento consolidado e qual corrente o laboratório adota.
   - Uma linha com a razão da diferença, a situação do dispositivo e o estado da divergência.
-- [ ] Na situação `inconstitucional`, mostrar a leitura literal riscada, com o aviso de que não se aplica.
-- [ ] Corrigir o filtro de fundamentos. Se o estudante esconder a jurisprudência enquanto o resultado depende dela, exibir um aviso que leve ao contraste.
-- [ ] Levar o rótulo para a faixa de resultados das demais visões (`renderStrip`, em `js/ui/shell.js`).
-- [ ] Em comparação e árvore, marcar o ramo ou a coluna que só existe pela aplicação.
+- [x] Na situação `inconstitucional`, mostrar a leitura literal riscada, com o aviso de que não se aplica.
+- [x] Corrigir o filtro de fundamentos. Se o estudante esconder a jurisprudência enquanto o resultado depende dela, exibir um aviso que leve ao contraste.
+- [x] Levar o rótulo para a faixa de resultados das demais visões (`renderStrip`, em `js/ui/shell.js`).
+- [x] Em comparação e árvore, marcar o ramo ou a coluna que só existe pela aplicação.
 
 **Diretriz visual** — O contraste é discreto e consistente. O resultado continua protagonista. O sinal usa o mesmo peso tipográfico das marcas existentes (como `cond`), não tem cor de alerta e não desloca o layout. O painel abre recolhido em toda visita, cabe em poucas linhas e não repete o texto dos fundamentos. Fica visível só quando a divergência foi disparada pelo cenário atual.
+
+Interface entregue em `js/ui/contraste.js`, com ganchos no simulador, na faixa (`renderStrip`), no resumo do cenário, na comparação e na árvore. Resultado que só a letra mostra entra como linha "não se aplica neste cenário". `tests/contraste_ui.py` injeta, só na memória da página, uma divergência de exemplo em Inventário e cobre teclado, 375 px e HTML avulso sem rede. A parte do aceite que depende do piloto fica para C4, quando entrar a primeira divergência aprovada.
 
 **Aceite** — No piloto, o estudante identifica em qualquer visão quando o desfecho depende de jurisprudência, sem que o painel concorra com o resultado. A verificação cobre teclado, 375 px e HTML avulso sem rede.
 
