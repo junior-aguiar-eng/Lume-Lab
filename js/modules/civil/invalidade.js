@@ -68,7 +68,7 @@
     oque: 'Escolha o vício e veja a espécie de invalidade, a legitimidade, a possibilidade de confirmação e o prazo. Mude as datas para encostar no último dia.',
     vars: [
       { id: 'defeito', label: 'Vício do negócio', type: 'select', def: 'erro', options: D.map(function (d) { return { v: d[0], l: d[1] }; }) },
-      { id: 'dataNegocio', label: 'Data da celebração', type: 'date', def: '2022-05-10' },
+      { id: 'dataNegocio', label: 'Data da celebração', type: 'date', def: '2022-05-10', probe: ['2022-05-10', '2019-03-15'] },
       { id: 'dataCessacao', label: 'Data em que cessou a coação ou a incapacidade', type: 'date', def: '2023-02-01', showWhen: ['in', '$defeito', 'coacao', 'incapaz_rel'] },
       { id: 'confirmado', label: 'Foi confirmado pelas partes', type: 'bool', def: false, showWhen: ['in', '$defeito'].concat(anul) },
       { id: 'conversao', label: 'Contém os requisitos de outro negócio', type: 'bool', def: false, showWhen: ['in', '$defeito'].concat(nulos) },
@@ -83,9 +83,10 @@
           termoInicialTxt: ['map', '$defeito', { coacao: 'Cessação da coação', incapaz_rel: 'Cessação da incapacidade' }, 'Celebração do negócio']
         }
       },
-      { id: 'relogio', when: '$anulavel', call: 'span', out: 'dec', with: { start: '$inicioPrazo', term: ['lit', { y: 4 }], ref: '$referencia', mode: 'civil' } },
+      { id: 'relogio', when: '$anulavel', call: 'prazoCivil', out: 'dec', with: { start: '$inicioPrazo', term: ['lit', { y: 4 }], ref: '$referencia' } },
       {
         id: 'derivados', set: {
+          diasRjet: ['if', '$anulavel', '$dec_diasRjet', 0],
           decaiu: ['and', '$anulavel', ['not', '$confirmado'], '$dec_over'],
           situacao: ['if', ['not', '$anulavel'], 'Nulo: pode ser declarado a qualquer tempo', ['if', '$confirmado', 'Sanado pela confirmação', ['if', '$decaiu', 'Anulabilidade decaída', 'Anulável: ainda cabe a ação']]],
           legitimidade: ['if', '$anulavel', 'Somente os interessados; o juiz não conhece de ofício', 'Qualquer interessado, o Ministério Público e o juiz de ofício'],
@@ -93,6 +94,8 @@
           efeitoTempo: ['if', '$anulavel', 'Convalesce com o decurso do prazo decadencial', 'Não convalesce pelo decurso do tempo']
         }
       },
+      { id: 'm-rjet', when: ['and', ['and', '$anulavel', ['not', '$confirmado']], ['gt', '$diasRjet', 0]], say: [{ k: 'lei', t: 'Suspensão extraordinária de 2020', x: 'De 12/06 a 30/10/2020, o RJET impediu ou suspendeu a contagem, inclusive na decadência. Dias acrescentados sem duplicar causas específicas: {dec_diasRjet|int}.', b: ['l14010-3'] }] },
+      { id: 'm-calendario', when: ['and', '$anulavel', ['not', '$confirmado']], say: [{ k: 'simpl', t: 'Último dia para ajuizar', x: 'Data pelo calendário após as pausas: {dec_calendario|date}. Vencimento estimado: {dec_last|date}. Só o vencimento passa ao próximo dia útil. Consideramos fins de semana e feriados nacionais fixos desde 2003. Confira feriados locais, móveis e dias sem expediente no tribunal.', b: ['cc132', 'cpc216', 'feriados-fixos'] }] },
       { id: 'm-nulo', when: ['not', '$anulavel'], say: [{ k: 'lei', t: 'Nulidade', x: 'A nulidade pode ser alegada por qualquer interessado ou pelo Ministério Público e deve ser pronunciada de ofício. O negócio não se confirma nem convalesce com o tempo.', b: ['cc168', 'cc169'] }] },
       { id: 'm-sim', when: ['eq', '$defeito', 'simulacao'], say: [{ k: 'lei', t: 'Simulação', x: 'O negócio simulado é nulo; subsiste o dissimulado, se válido na substância e na forma.', b: ['cc167'] }] },
       { id: 'm-conv', when: ['and', ['not', '$anulavel'], '$conversao'], say: [{ k: 'lei', t: 'Conversão substancial', x: 'O negócio nulo que contiver os requisitos de outro subsiste como este, se as partes o teriam querido.', b: ['cc170'] }] },
@@ -162,6 +165,9 @@
     ],
     cases: [{ id: 'c1', titulo: 'O mesmo fato, vícios diferentes', partes: ['O negócio foi celebrado em ', { v: 'dataNegocio' }, ' com vício de ', { v: 'defeito' }, '. ', { t: '{especieTxt}. {situacao}.' }], pergunta: 'Troque o vício e observe o que muda: legitimidade, prazo e confirmação.' }],
     tests: [
+      { n: 'Domingo prorroga o vencimento para segunda', s: { referencia: '2026-05-11' }, e: { dec_calendario: '2026-05-10', dec_last: '2026-05-11', decaiu: false } },
+      { n: 'Terça após prorrogação já é tardia', s: { referencia: '2026-05-12' }, e: { decaiu: true } },
+      { n: 'RJET no prazo de anulação', s: { dataNegocio: '2019-03-15' }, e: { dec_last: '2023-08-03', dec_diasRjet: 141 }, msgs: ['m-rjet'] },
       { n: 'v0.2.1 · Coação: termo inicial é a cessação da coação', s: { defeito: 'coacao' }, e: { termoInicialTxt: 'Cessação da coação' } },
       { n: 'v0.2.1 · Incapacidade relativa: termo inicial é a cessação da incapacidade', s: { defeito: 'incapaz_rel' }, e: { termoInicialTxt: 'Cessação da incapacidade' } },
       { n: 'Absolutamente incapaz: nulidade (art. 166, I)', s: { defeito: 'incapaz_abs' }, e: { especie: 'nulo', anulavel: false, confirmavel: 'Não' }, msgs: ['m-nulo'], nomsgs: ['m-anul', 'm-prazo'] },
@@ -172,9 +178,9 @@
       { n: 'Nulo: legitimidade ampla e conhecimento de ofício (art. 168)', s: { defeito: 'forma' }, e: { legitimidade: 'Qualquer interessado, o Ministério Público e o juiz de ofício', efeitoTempo: 'Não convalesce pelo decurso do tempo' } },
       { n: 'Anulável: só interessados, sem conhecimento de ofício (art. 177)', s: { defeito: 'dolo' }, e: { legitimidade: 'Somente os interessados; o juiz não conhece de ofício', efeitoTempo: 'Convalesce com o decurso do prazo decadencial' } },
       { n: 'Anulável ainda no prazo', s: { defeito: 'coacao', dataCessacao: '2023-02-01' }, e: { situacao: 'Anulável: ainda cabe a ação' } },
-      { n: 'Erro: prazo conta da celebração e já decaiu', s: { defeito: 'erro', dataNegocio: '2022-05-10' }, e: { especie: 'anulavel', decaiu: true, dec_last: '2026-05-10' }, msgs: ['m-anul', 'm-prazo'] },
+      { n: 'Erro: prazo conta da celebração e já decaiu', s: { defeito: 'erro', dataNegocio: '2022-05-10' }, e: { especie: 'anulavel', decaiu: true, dec_last: '2026-05-11' }, msgs: ['m-anul', 'm-prazo'] },
       { n: 'Coação: prazo conta da cessação', s: { defeito: 'coacao', dataNegocio: '2020-01-01', dataCessacao: '2023-02-01' }, e: { decaiu: false, dec_last: '2027-02-01' } },
-      { n: 'Incapaz relativo: prazo da cessação da incapacidade', s: { defeito: 'incapaz_rel', dataCessacao: '2024-12-10' }, e: { decaiu: false, dec_last: '2028-12-10' } },
+      { n: 'Incapaz relativo: prazo da cessação da incapacidade', s: { defeito: 'incapaz_rel', dataCessacao: '2024-12-10' }, e: { decaiu: false, dec_last: '2028-12-11' } },
       { n: 'Último dia ainda vale', s: { defeito: 'dolo', dataNegocio: '2022-12-10', referencia: '2026-12-10' }, e: { decaiu: false } },
       { n: 'Dia seguinte decai', s: { defeito: 'dolo', dataNegocio: '2022-12-10', referencia: '2026-12-11' }, e: { decaiu: true } },
       { n: 'Nulidade não decai', s: { defeito: 'simulacao', dataNegocio: '1990-01-01' }, e: { especie: 'nulo', decaiu: false }, msgs: ['m-nulo', 'm-sim'] },

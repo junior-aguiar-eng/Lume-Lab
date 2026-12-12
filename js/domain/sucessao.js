@@ -435,13 +435,7 @@
   /* ================================================================
      4. PRAZOS SUCESSÓRIOS
      ================================================================ */
-  var RJET_INI = '2020-06-12', RJET_FIM = '2020-10-30';     /* Lei 14.010/2020, art. 3º: vigência na publicação (DOU 12/6/2020) até 30/10/2020 */
-  /* Soma ao termo final os dias de suspensão do RJET que caem dentro do curso do prazo. */
-  function rjet(inicio, fimSemSuspensao) {
-    if (fimSemSuspensao < RJET_INI || inicio > RJET_FIM) return { fim: fimSemSuspensao, dias: 0 };
-    var dias = inicio >= RJET_INI ? U.diffDays(inicio, RJET_FIM) : U.diffDays(RJET_INI, RJET_FIM) + 1;
-    return { fim: U.addDays(fimSemSuspensao, dias), dias: dias };
-  }
+  var RJET_INI = L.rjet.inicio, RJET_FIM = L.rjet.fim, rjet = L.rjet.aplicar;
   S.rjet = rjet;
   /* Não corre prescrição nem decadência contra o absolutamente incapaz (CC 198, I, e 208): o termo inicial passa ao 16º aniversário. */
   function inicioIncapaz(inicio, nascimento) {
