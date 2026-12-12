@@ -22,7 +22,7 @@ Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/
 
 ## Pendências e limites
 
-- A revisão humana da síntese do art. 15 da Resolução CNJ 35 continua pendente. Conferir prova de pagamento, comunicação ao fisco e ressalva de prazo tributário. No contraste, o mantenedor aprovou I-1, I-2, S-1 e S-2 para o piloto, todas `pendente` até a conferência das fontes; seguem abertas as questões listadas nos [levantamentos](contraste/README.md#decisão-do-revisor-para-o-piloto-c4).
+- A revisão humana da síntese do art. 15 da Resolução CNJ 35 continua pendente. Conferir prova de pagamento, comunicação ao fisco e ressalva de prazo tributário. No contraste, I-1, I-2, S-1, S-2, G-1 e T-1 seguem `pendente` até a conferência das fontes; as questões abertas estão nos [levantamentos](contraste/README.md).
 - Preserve a separação do LUME e o funcionamento offline. A publicação exige autorização própria. Consulte [decisões](DECISOES.md), [roteiro](ROADMAP.md) e [histórico](CHANGELOG.md).
 
 Ao encerrar a etapa, atualize a revisão, a versão, o que entrou, os PRs com destino e dependências, os testes, as pendências e a próxima ação. Mantenha este arquivo curto.

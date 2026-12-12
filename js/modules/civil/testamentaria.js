@@ -93,6 +93,12 @@
       { id: 'aberturaTestamento', label: 'Abertura do testamento', type: 'date', def: '2023-03-01', showWhen: ['and', '$deserda', '$aberturaDistinta'] },
       { id: 'referencia', label: 'Data de referência (hoje)', type: 'date', def: '2026-12-11' }
     ],
+    /* Contraste entre lei e jurisprudência (C5). T-1 aprovada pelo mantenedor em 12/12/2026, com estado pendente até a conferência das fontes. */
+    divergencias: [
+      { id: 'test-testemunhas-minimo', situacao: 'ampliacao', lei: ['cc1864', 'cc1868', 'cc1876', 'cc166'], aplicacao: ['stj-resp1633254', 'stj-resp1444867', 'stj-resp1583314'], textos: ['cc:1864', 'cc:1868', 'cc:1876', 'cc:166'],
+        porque: 'Pela letra, o testamento com testemunhas abaixo do mínimo não reveste a forma prescrita e é nulo (art. 166, IV). O STJ examina as formalidades à luz da vontade do testador: vício puramente formal, sem dúvida sobre a capacidade ou a vontade, não invalida o testamento. Os precedentes tratam do testamento particular; o laboratório estende a leitura ao público e ao cerrado por decisão do mantenedor.',
+        st: 'pendente' }
+    ],
     rules: [
       {
         id: 'validade', set: {
@@ -105,11 +111,13 @@
             ['if', ['not', ['or', '$assinado', ['and', ['eq', '$forma', 'publico'], '$assinadoRogo']]], 'sem_assinatura', ['if', ['not', '$testOk'], 'testemunhas', ['if', ['eq', '$forma', 'excepcional'], 'confirmar', 'valido']]]]
         }
       },
+      { id: 'contraste-testemunhas', div: 'test-testemunhas-minimo', set: { validade: '$validade' },
+        lei: { validade: ['if', ['eq', '$validade', 'testemunhas'], 'nulo_forma', '$validade'] } },
       {
         id: 'efeitos', set: {
           temNec: ['in', '$herdeiros', 'desc', 'asc', 'conj'],
           stjNaoRompe: ['and', ['eq', '$fato', 'desc_novo'], '$jaTinha'],
-          rompido: ['and', ['ne', '$validade', 'nulo'], ['in', '$fato', 'desc_novo', 'ignorancia'], ['not', ['and', ['eq', '$fato', 'desc_novo'], '$jaTinha']]],
+          rompido: ['and', ['not', ['in', '$validade', 'nulo', 'nulo_forma']], ['in', '$fato', 'desc_novo', 'ignorancia'], ['not', ['and', ['eq', '$fato', 'desc_novo'], '$jaTinha']]],
           eficaz: ['and', ['eq', '$validade', 'valido'], ['not', '$rompido']],
           formaPendente: ['and', ['in', '$validade', 'confirmar', 'sem_assinatura', 'testemunhas'], ['not', '$rompido']],
           dispPct: ['if', ['in', '$herdeiros', 'desc', 'asc', 'conj'], 50, 100],
@@ -127,21 +135,21 @@
       { id: 'prazo-validade', call: 'span', out: 'val', with: { start: '$registro', term: ['lit', { y: 5 }], ref: '$referencia', mode: 'civil' } },
       {
         id: 'sintese', set: {
-          validadeTxt: ['map', '$validade', { nulo: 'Nulo: testador incapaz ao testar', sem_assinatura: 'Vício grave: falta a assinatura do testador', testemunhas: 'Vício formal: testemunhas abaixo do mínimo',
+          validadeTxt: ['map', '$validade', { nulo: 'Nulo: testador incapaz ao testar', nulo_forma: 'Nulo: forma não observada', sem_assinatura: 'Vício grave: falta a assinatura do testador', testemunhas: 'Vício formal: testemunhas abaixo do mínimo',
             confirmar: 'Depende de confirmação judicial', valido: 'Válido na forma' }],
           formaTxt: ['map', '$forma', { publico: 'público', cerrado: 'cerrado', particular: 'particular', excepcional: 'particular excepcional' }],
           dispTxt: ['if', ['in', '$herdeiros', 'desc', 'asc', 'conj'], 'Metade da herança (50%)', 'Toda a herança (100%)'],
-          dispoTxt: ['if', ['eq', '$validade', 'nulo'], 'Ineficazes: o testamento é nulo', ['if', '$rompido', 'Ineficazes: o testamento se rompeu',
+          dispoTxt: ['if', ['in', '$validade', 'nulo', 'nulo_forma'], 'Ineficazes: o testamento é nulo', ['if', '$rompido', 'Ineficazes: o testamento se rompeu',
             ['if', ['eq', '$pct', 0], 'Nada deixado a terceiros', ['if', ['ne', '$validade', 'valido'],
               ['cat', 'Eficácia pendente. Se a forma for reconhecida, até ', ['min', '$pct', '$dispPct'], '% cabem na parte disponível'],
               ['if', ['gt', '$excesso', 0], ['cat', 'Reduzidas de ', '$pct', '% para ', '$dispPct', '%'], ['cat', 'Valem: ', '$pct', '% cabem na parte disponível']]]]]],
-          deserdTxt: ['if', ['not', '$deserda'], 'Não há', ['if', ['not', ['and', ['ne', '$validade', 'nulo'], ['not', '$rompido']]], 'Prejudicada: o testamento não produz efeito',
+          deserdTxt: ['if', ['not', '$deserda'], 'Não há', ['if', ['or', ['in', '$validade', 'nulo', 'nulo_forma'], '$rompido'], 'Prejudicada: o testamento não produz efeito',
             ['if', ['not', '$eficaz'], 'Eficácia pendente: a forma do testamento depende de confirmação', ['if', ['not', '$deserdadoChamado'], 'Sem objeto: o deserdado não é herdeiro necessário chamado', ['if', ['not', '$causaLegal'], 'Ineficaz: causa não prevista em lei',
               ['if', ['not', '$declarada'], 'Ineficaz: causa não declarada no testamento', ['if', ['not', '$provada'], 'Ineficaz: causa não provada',
                 ['if', ['lt', '$dataProva', '$inicioDeserd'], 'Datas incompatíveis: a ação antecede a abertura do testamento',
                   ['if', '$des_over', 'Ineficaz: prova buscada depois de quatro anos', 'Eficaz: o deserdado perde a legítima']]]]]]]]],
           deserdEficaz: ['and', '$deserda', '$eficaz', '$deserdadoChamado', '$causaLegal', '$declarada', '$provada', ['ge', '$dataProva', '$inicioDeserd'], ['not', '$des_over']],
-          clausulaTxt: ['if', ['eq', '$clausula', 'nenhuma'], 'Nenhuma', ['if', ['or', ['eq', '$validade', 'nulo'], '$rompido'], 'Ineficaz: o testamento não produz efeito',
+          clausulaTxt: ['if', ['eq', '$clausula', 'nenhuma'], 'Nenhuma', ['if', ['or', ['in', '$validade', 'nulo', 'nulo_forma'], '$rompido'], 'Ineficaz: o testamento não produz efeito',
             ['if', ['not', '$eficaz'], 'Eficácia pendente: a forma do testamento depende de confirmação', ['map', '$clausula', { nenhuma: 'Nenhuma', legitima_sem: 'Ineficaz sobre a legítima: falta justa causa declarada', legitima_com: 'Admitida: justa causa declarada, sujeita a controle judicial',
             conversao: 'Vedada: a legítima não pode ser convertida em bens de outra espécie', disponivel: 'Válida: a parte disponível admite a cláusula sem justificar' }]]]]
         }
@@ -299,6 +307,12 @@
       { id: 'c3', titulo: 'A deserdação do filho', partes: ['O testamento deserda ', { v: 'deserdado' }, ' por ', { v: 'causa' }, '. A causa está declarada: ', { v: 'declarada' }, '. Foi provada em juízo: ', { v: 'provada' }, '. ', { t: '{deserdTxt}.' }], pergunta: 'Que requisito, quando falta, derruba a deserdação?' }
     ],
     tests: [
+      { n: 'Contraste T-1: particular lido a duas testemunhas (caso de Rosa)', s: { forma: 'particular', testemunhas: 2, herdeiros: 'desc', pct: 40 },
+        e: { validade: 'testemunhas', validadeTxt: 'Vício formal: testemunhas abaixo do mínimo', dispoTxt: 'Eficácia pendente. Se a forma for reconhecida, até 40% cabem na parte disponível' },
+        lei: { validade: 'nulo_forma', validadeTxt: 'Nulo: forma não observada', dispoTxt: 'Ineficazes: o testamento é nulo', eficaz: false, formaPendente: false } },
+      { n: 'Contraste T-1: público com uma testemunha, nulo pela letra não se rompe', s: { forma: 'publico', testemunhas: 1, fato: 'desc_novo', deserda: true, clausula: 'disponivel' },
+        e: { validade: 'testemunhas', rompido: true }, lei: { validade: 'nulo_forma', rompido: false, deserdTxt: 'Prejudicada: o testamento não produz efeito', clausulaTxt: 'Ineficaz: o testamento não produz efeito' } },
+      { n: 'Contraste T-1: forma observada, as leituras coincidem', s: { forma: 'cerrado', testemunhas: 2 }, e: { validade: 'valido' }, lei: { validade: 'valido' } },
       { n: 'Padrão: público válido, descendentes, 70% reduzidos a 50%', s: {}, e: { validade: 'valido', dispPct: 50, excesso: 20, eficaz: true, dispoTxt: 'Reduzidas de 70% para 50%' }, msgs: ['m-capaz', 'm-forma', 'm-legitima', 'm-reducao', 'm-red-quota'], nomsgs: ['m-rompe', 'm-validade-prazo'] },
       { n: 'Menor de 16 anos: testamento nulo (art. 1.860)', s: { idade: 15 }, e: { validade: 'nulo', eficaz: false, dispoTxt: 'Ineficazes: o testamento é nulo' }, msgs: ['m-capacidade', 'm-nulo', 'm-validade-prazo'], nomsgs: ['m-reducao'] },
       { n: 'Aos 16 anos já pode testar', s: { idade: 16 }, e: { validade: 'valido', capaz: true } },
