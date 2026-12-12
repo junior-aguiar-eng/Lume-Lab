@@ -52,13 +52,13 @@
     };
   }
 
-  var formaVars = ['forma', 'testemunhas', 'assinado', 'assinadoRogo', 'idade', 'discernimento'];
+  var formaVars = ['forma', 'testemunhas', 'assinado', 'assinadoRogo', 'digital', 'idade', 'discernimento'];
   var baseExemplo = { forma: 'publico', testemunhas: 2, assinado: true, idade: 62, discernimento: true, fato: 'nenhum',
     deserda: true, herdeiros: 'desc', deserdado: 'desc', causa: 'ofensa', declarada: true, provada: true,
     registro: '2023-03-01', aberturaDistinta: false, dataProva: '2025-06-10' };
   function exemplo(ajuste) { return Object.assign({}, baseExemplo, ajuste); }
   var resumoForma = { title: 'Validade no cenário atual', results: ['validade'],
-    rules: ['m-capacidade', 'm-forma', 'm-rogo', 'm-testemunhas', 'm-assinatura', 'm-excepcional'] };
+    rules: ['m-capacidade', 'm-forma', 'm-rogo', 'm-testemunhas', 'm-assinatura', 'm-digital', 'm-digital-pub', 'm-excepcional'] };
   var emJuizo = ['and', '$eficaz', '$deserda', '$deserdadoChamado', '$causaLegal', '$declarada'];
   var comprovada = ['and', emJuizo, '$provada'];
 
@@ -71,6 +71,9 @@
       { id: 'testemunhas', label: 'Testemunhas que participaram', type: 'int', def: 2, min: 0, max: 5, showWhen: ['ne', '$forma', 'excepcional'] },
       { id: 'assinado', label: 'Assinado pelo testador', type: 'bool', def: true, help: 'No testamento público, o tabelião pode declarar que o testador não sabe ou não pode assinar, e uma testemunha assina a rogo (art. 1.865).' },
       { id: 'assinadoRogo', label: 'Tabelião declarou a impossibilidade de assinar e testemunha assinou a rogo', type: 'bool', def: false, showWhen: ['and', ['eq', '$forma', 'publico'], ['not', '$assinado']] },
+      { id: 'digital', label: 'Há impressão digital do testador no lugar da assinatura', type: 'bool', def: false,
+        showWhen: ['and', ['not', '$assinado'], ['or', ['eq', '$forma', 'particular'], ['and', ['eq', '$forma', 'publico'], ['not', '$assinadoRogo']]]],
+        help: 'Só no testamento particular comum e no público sem assinatura a rogo a impressão digital pode suprir a assinatura, provada a vontade. No cerrado e no particular excepcional, a falta de assinatura torna o testamento nulo.' },
       { id: 'idade', label: 'Idade do testador ao testar', type: 'int', def: 62, min: 12, max: 100, probe: [15, 16, 62] },
       { id: 'discernimento', label: 'Tinha pleno discernimento ao testar', type: 'bool', def: true },
       { id: 'herdeiros', label: 'Parentes sucessíveis do testador', type: 'select', def: 'desc', options: O([['desc', 'Descendentes'], ['asc', 'Ascendentes, sem descendentes'], ['conj', 'Só o cônjuge'], ['colat', 'Só colaterais'], ['nenhum', 'Nenhum']]) },
@@ -108,16 +111,17 @@
           assinaturaOk: ['or', '$assinado', ['and', ['eq', '$forma', 'publico'], '$assinadoRogo']],
           testOk: ['or', ['eq', '$forma', 'excepcional'], ['ge', '$testemunhas', '$minTest']],
           validade: ['if', ['not', ['and', ['ge', '$idade', 16], '$discernimento']], 'nulo',
-            ['if', ['not', ['or', '$assinado', ['and', ['eq', '$forma', 'publico'], '$assinadoRogo']]], 'sem_assinatura', ['if', ['not', '$testOk'], 'testemunhas', ['if', ['eq', '$forma', 'excepcional'], 'confirmar', 'valido']]]]
+            ['if', ['not', ['or', '$assinado', ['and', ['eq', '$forma', 'publico'], '$assinadoRogo']]], ['if', '$digital', 'sem_assinatura', 'nulo_assinatura'], ['if', ['not', '$testOk'], 'testemunhas', ['if', ['eq', '$forma', 'excepcional'], 'confirmar', 'valido']]]]
         }
       },
       { id: 'contraste-testemunhas', div: 'test-testemunhas-minimo', set: { validade: '$validade' },
         lei: { validade: ['if', ['eq', '$validade', 'testemunhas'], 'nulo_forma', '$validade'] } },
       {
         id: 'efeitos', set: {
+          invalido: ['in', '$validade', 'nulo', 'nulo_forma', 'nulo_assinatura'],
           temNec: ['in', '$herdeiros', 'desc', 'asc', 'conj'],
           stjNaoRompe: ['and', ['eq', '$fato', 'desc_novo'], '$jaTinha'],
-          rompido: ['and', ['not', ['in', '$validade', 'nulo', 'nulo_forma']], ['in', '$fato', 'desc_novo', 'ignorancia'], ['not', ['and', ['eq', '$fato', 'desc_novo'], '$jaTinha']]],
+          rompido: ['and', ['not', '$invalido'], ['in', '$fato', 'desc_novo', 'ignorancia'], ['not', ['and', ['eq', '$fato', 'desc_novo'], '$jaTinha']]],
           eficaz: ['and', ['eq', '$validade', 'valido'], ['not', '$rompido']],
           formaPendente: ['and', ['in', '$validade', 'confirmar', 'sem_assinatura', 'testemunhas'], ['not', '$rompido']],
           dispPct: ['if', ['in', '$herdeiros', 'desc', 'asc', 'conj'], 50, 100],
@@ -135,21 +139,21 @@
       { id: 'prazo-validade', call: 'span', out: 'val', with: { start: '$registro', term: ['lit', { y: 5 }], ref: '$referencia', mode: 'civil' } },
       {
         id: 'sintese', set: {
-          validadeTxt: ['map', '$validade', { nulo: 'Nulo: testador incapaz ao testar', nulo_forma: 'Nulo: forma não observada', sem_assinatura: 'Vício grave: falta a assinatura do testador', testemunhas: 'Vício formal: testemunhas abaixo do mínimo',
+          validadeTxt: ['map', '$validade', { nulo: 'Nulo: testador incapaz ao testar', nulo_forma: 'Nulo: forma não observada', sem_assinatura: 'Vício formal: impressão digital no lugar da assinatura', nulo_assinatura: 'Nulo: falta a assinatura do testador', testemunhas: 'Vício formal: testemunhas abaixo do mínimo',
             confirmar: 'Depende de confirmação judicial', valido: 'Válido na forma' }],
           formaTxt: ['map', '$forma', { publico: 'público', cerrado: 'cerrado', particular: 'particular', excepcional: 'particular excepcional' }],
           dispTxt: ['if', ['in', '$herdeiros', 'desc', 'asc', 'conj'], 'Metade da herança (50%)', 'Toda a herança (100%)'],
-          dispoTxt: ['if', ['in', '$validade', 'nulo', 'nulo_forma'], 'Ineficazes: o testamento é nulo', ['if', '$rompido', 'Ineficazes: o testamento se rompeu',
+          dispoTxt: ['if', '$invalido', 'Ineficazes: o testamento é nulo', ['if', '$rompido', 'Ineficazes: o testamento se rompeu',
             ['if', ['eq', '$pct', 0], 'Nada deixado a terceiros', ['if', ['ne', '$validade', 'valido'],
               ['cat', 'Eficácia pendente. Se a forma for reconhecida, até ', ['min', '$pct', '$dispPct'], '% cabem na parte disponível'],
               ['if', ['gt', '$excesso', 0], ['cat', 'Reduzidas de ', '$pct', '% para ', '$dispPct', '%'], ['cat', 'Valem: ', '$pct', '% cabem na parte disponível']]]]]],
-          deserdTxt: ['if', ['not', '$deserda'], 'Não há', ['if', ['or', ['in', '$validade', 'nulo', 'nulo_forma'], '$rompido'], 'Prejudicada: o testamento não produz efeito',
+          deserdTxt: ['if', ['not', '$deserda'], 'Não há', ['if', ['or', '$invalido', '$rompido'], 'Prejudicada: o testamento não produz efeito',
             ['if', ['not', '$eficaz'], 'Eficácia pendente: a forma do testamento depende de confirmação', ['if', ['not', '$deserdadoChamado'], 'Sem objeto: o deserdado não é herdeiro necessário chamado', ['if', ['not', '$causaLegal'], 'Ineficaz: causa não prevista em lei',
               ['if', ['not', '$declarada'], 'Ineficaz: causa não declarada no testamento', ['if', ['not', '$provada'], 'Ineficaz: causa não provada',
                 ['if', ['lt', '$dataProva', '$inicioDeserd'], 'Datas incompatíveis: a ação antecede a abertura do testamento',
                   ['if', '$des_over', 'Ineficaz: prova buscada depois de quatro anos', 'Eficaz: o deserdado perde a legítima']]]]]]]]],
           deserdEficaz: ['and', '$deserda', '$eficaz', '$deserdadoChamado', '$causaLegal', '$declarada', '$provada', ['ge', '$dataProva', '$inicioDeserd'], ['not', '$des_over']],
-          clausulaTxt: ['if', ['eq', '$clausula', 'nenhuma'], 'Nenhuma', ['if', ['or', ['in', '$validade', 'nulo', 'nulo_forma'], '$rompido'], 'Ineficaz: o testamento não produz efeito',
+          clausulaTxt: ['if', ['eq', '$clausula', 'nenhuma'], 'Nenhuma', ['if', ['or', '$invalido', '$rompido'], 'Ineficaz: o testamento não produz efeito',
             ['if', ['not', '$eficaz'], 'Eficácia pendente: a forma do testamento depende de confirmação', ['map', '$clausula', { nenhuma: 'Nenhuma', legitima_sem: 'Ineficaz sobre a legítima: falta justa causa declarada', legitima_com: 'Admitida: justa causa declarada, sujeita a controle judicial',
             conversao: 'Vedada: a legítima não pode ser convertida em bens de outra espécie', disponivel: 'Válida: a parte disponível admite a cláusula sem justificar' }]]]]
         }
@@ -162,7 +166,11 @@
       { id: 'm-testemunhas', when: ['and', '$capaz', '$assinaturaOk', ['not', '$testOk']], say: [
         { k: 'lei', tone: 'warn', t: 'Testemunhas abaixo do mínimo', x: 'O testamento {formaTxt} exige {minTest} testemunhas; participaram {testemunhas}.', b: ['cc1864', 'cc1868', 'cc1876'] },
         { k: 'juris', t: 'Formalidade a serviço da vontade', x: 'O STJ flexibiliza as formalidades das testemunhas quando o testamento foi escrito e assinado pelo testador e as circunstâncias mostram que reflete sua vontade. A validade depende dessa prova, sem dúvida sobre a vontade.', b: ['stj-resp1633254', 'stj-resp1444867'] }] },
-      { id: 'm-assinatura', when: ['and', '$capaz', ['not', '$assinaturaOk']], say: [{ k: 'controversia', tone: 'bad', t: 'Falta da assinatura do testador', x: 'A assinatura é tratada como requisito essencial, e no testamento particular não se admite assinatura a rogo. A Segunda Seção do STJ admitiu impressão digital no lugar da assinatura quando não há dúvida sobre a vontade; fora disso, a ausência compromete o testamento.', b: ['stj-resp1618754', 'stj-resp1633254'] }] },
+      { id: 'm-assinatura', when: ['and', '$capaz', ['eq', '$validade', 'nulo_assinatura']], say: [
+        { k: 'lei', tone: 'bad', t: 'Falta da assinatura do testador', x: 'O testamento {formaTxt} exige a assinatura do testador. Sem ela, não reveste a forma prescrita e é nulo.', b: ['cc1864', 'cc1868', 'cc1876', 'cc1879', 'cc166'] },
+        { k: 'juris', t: 'Assinatura como requisito essencial', x: 'O STJ só admite suprir a assinatura pela impressão digital no testamento particular comum, sem dúvida sobre a vontade. No cerrado e no particular excepcional, a assinatura é requisito essencial, e a prova oral não a substitui.', b: ['stj-resp1618754', 'stj-resp2115909', 'stj-resp163617'] }] },
+      { id: 'm-digital', when: ['and', '$capaz', ['eq', '$validade', 'sem_assinatura'], ['eq', '$forma', 'particular']], say: [{ k: 'juris', tone: 'warn', t: 'Impressão digital no lugar da assinatura', x: 'A Segunda Seção do STJ admitiu a impressão digital no lugar da assinatura do testamento particular quando não há dúvida sobre a vontade do testador. O vício é formal, e a validade depende dessa prova.', b: ['stj-resp1633254', 'cc1876'] }] },
+      { id: 'm-digital-pub', when: ['and', '$capaz', ['eq', '$validade', 'sem_assinatura'], ['eq', '$forma', 'publico']], say: [{ k: 'juris', tone: 'warn', t: 'Impressão digital no testamento público', x: 'A lei prevê a assinatura a rogo, com declaração do tabelião. Sem ela, a impressão digital é vício formal: pelo critério que a Segunda Seção do STJ firmou para o testamento particular, a fé pública do tabelião e a prova da vontade podem superá-lo.', b: ['cc1865', 'stj-resp1633254'] }] },
       { id: 'm-legitima', when: '$temNec', say: [{ k: 'lei', t: 'Legítima', x: 'Há herdeiros necessários: metade da herança é deles e não pode ser incluída no testamento.', b: ['cc1845', 'cc1846', 'cc1857'] }] },
       { id: 'm-livre', when: ['not', '$temNec'], say: [{ k: 'lei', t: 'Disposição livre', x: 'Sem descendentes, ascendentes nem cônjuge, o testador dispõe de tudo; para excluir colaterais, basta não contemplá-los.', b: ['cc1850', 'cc1857'] }] },
       { id: 'm-reducao', when: ['and', '$eficaz', ['gt', '$excesso', 0]], say: [{ k: 'lei', tone: 'warn', t: 'Redução das disposições', x: 'O testamento deixa {pct}% a terceiros, e a parte disponível é {dispPct}%. O excesso não anula o testamento: as disposições são reduzidas até o limite.', b: ['cc1967', 'stj-resp1615054'] }] },
@@ -199,7 +207,7 @@
     key: ['validade', 'disposicoes', 'deserd'],
     predict: { result: 'disposicoes', pergunta: 'Neste cenário, o que acontece com o que o testamento deixa a terceiros?' },
     invariants: [
-      { id: 'nulo-ineficaz', t: 'Testamento nulo não produz efeito', when: ['eq', '$validade', 'nulo'], expr: ['not', '$eficaz'] },
+      { id: 'nulo-ineficaz', t: 'Testamento nulo não produz efeito', when: '$invalido', expr: ['not', '$eficaz'] },
       { id: 'rompido-ineficaz', t: 'Testamento rompido não produz efeito', when: '$rompido', expr: ['not', '$eficaz'] },
       { id: 'disp-limites', t: 'Parte disponível é 50% ou 100%', expr: ['in', '$dispPct', 50, 100] },
       { id: 'deserd-exige-testamento', t: 'Deserdação eficaz exige testamento eficaz', when: '$deserdEficaz', expr: '$eficaz' }
@@ -254,8 +262,8 @@
         ],
         edges: [
           { f: 'n0', t: 'n-cl', l: 'Sim', w: '$eficaz', text: 'Com capacidade, forma apta e sem rompimento, examine a cláusula de deserdação.', b: ['cc1857', 'cc1860', 'cc1964'], state: exemplo() },
-          { f: 'n0', t: 'e-pend', l: 'Depende', w: '$formaPendente', text: 'O particular excepcional depende de confirmação judicial. Vícios de assinatura ou testemunhas também podem deixar a eficácia em aberto. Veja o motivo no resultado do caso.', b: ['cc1864', 'cc1876', 'cc1879'], state: exemplo({ forma: 'excepcional' }) },
-          { f: 'n0', t: 'e-pre', l: 'Não', w: ['or', ['eq', '$validade', 'nulo'], '$rompido'], text: 'Nulidade por incapacidade ou rompimento afastam as disposições, inclusive a deserdação.', b: ['cc1860', 'cc1973', 'cc1974'], state: exemplo({ idade: 15 }) },
+          { f: 'n0', t: 'e-pend', l: 'Depende', w: '$formaPendente', text: 'O particular excepcional depende de confirmação judicial. A impressão digital no lugar da assinatura e as testemunhas abaixo do mínimo também podem deixar a eficácia em aberto. Veja o motivo no resultado do caso.', b: ['cc1864', 'cc1876', 'cc1879'], state: exemplo({ forma: 'excepcional' }) },
+          { f: 'n0', t: 'e-pre', l: 'Não', w: ['or', '$invalido', '$rompido'], text: 'Nulidade, por incapacidade ou por falta de assinatura, e rompimento afastam as disposições, inclusive a deserdação.', b: ['cc1860', 'cc1973', 'cc1974'], state: exemplo({ idade: 15 }) },
           { f: 'n-cl', t: 'n1', l: 'Sim', w: '$deserda', text: 'Identifique quem perderia a legítima.', state: { deserda: true } },
           { f: 'n-cl', t: 'e-cl', l: 'Não', w: ['not', '$deserda'], state: { deserda: false } },
           { f: 'n1', t: 'n2', l: 'Sim', w: '$deserdadoChamado', text: 'A exclusão depende de causa legal aplicável à pessoa indicada.', state: { herdeiros: 'desc', deserdado: 'desc' } },
@@ -282,7 +290,7 @@
           { l: 'Quem escreve', v: { pub: 'O tabelião, segundo as declarações do testador', cer: 'O testador, ou outra pessoa a seu rogo', par: 'O testador, de próprio punho ou por processo mecânico', exc: 'O testador, de próprio punho' }, b: ['cc1864', 'cc1868', 'cc1876', 'cc1879'] },
           { l: 'Testemunhas', v: { pub: 'Duas, na leitura e na assinatura', cer: 'Duas, na entrega e no auto de aprovação', par: 'Pelo menos três, que o subscrevem', exc: 'Nenhuma' }, b: ['cc1864', 'cc1868', 'cc1876', 'cc1879'] },
           { l: 'Participação do tabelião', v: { pub: 'Lavra o testamento no livro de notas', cer: 'Aprova e cerra o testamento', par: 'Nenhuma', exc: 'Nenhuma' }, b: ['cc1864', 'cc1868'] },
-          { l: 'Quem não pode assinar', v: { pub: 'O tabelião declara, e uma testemunha assina a rogo', cer: 'Pode ser escrito a rogo, mas o testador o assina', par: 'Não se admite assinatura a rogo', exc: 'Escrito e assinado pelo testador' }, b: ['cc1865', 'cc1868', 'stj-resp1618754'] },
+          { l: 'Quem não pode assinar', v: { pub: 'O tabelião declara, e uma testemunha assina a rogo', cer: 'Pode ser escrito a rogo, mas o testador o assina', par: 'Não se admite assinatura a rogo; a impressão digital pode suprir a assinatura, provada a vontade', exc: 'Escrito e assinado pelo testador' }, b: ['cc1865', 'cc1868', 'stj-resp1618754', 'stj-resp1633254'] },
           { l: 'Proteção da legítima', v: {
             pub: 'A legítima dos herdeiros necessários é protegida', cer: 'A legítima dos herdeiros necessários é protegida',
             par: 'A legítima dos herdeiros necessários é protegida', exc: 'A legítima dos herdeiros necessários é protegida'
@@ -295,7 +303,7 @@
     ],
     recall: [
       { id: 'q-val', q: 'Neste cenário, o testamento vale na forma?', opts: O([['sim', 'Sim'], ['depende', 'Depende de confirmação ou de prova da vontade'], ['nao', 'Não: é nulo']]),
-        correct: ['map', '$validade', { valido: 'sim', nulo: 'nao', testemunhas: 'depende', sem_assinatura: 'depende', confirmar: 'depende' }], expl: '{validadeTxt}.', b: ['cc1860', 'cc1876', 'cc1879'] },
+        correct: ['map', '$validade', { valido: 'sim', nulo: 'nao', nulo_assinatura: 'nao', testemunhas: 'depende', sem_assinatura: 'depende', confirmar: 'depende' }], expl: '{validadeTxt}.', b: ['cc1860', 'cc1876', 'cc1879'] },
       { id: 'q-disp', q: 'Quanto da herança o testador pode deixar a terceiros?', opts: O([['50', 'Metade'], ['100', 'Toda a herança']]), correct: ['if', '$temNec', '50', '100'], expl: '{dispTxt}.', b: ['cc1846', 'cc1857'] },
       { id: 'q-excesso', q: 'O testamento deixa mais do que a parte disponível. O que acontece?', when: ['and', '$eficaz', ['gt', '$excesso', 0]], opts: O([['nulo', 'O testamento inteiro é nulo'], ['reduz', 'As disposições são reduzidas ao limite'], ['nada', 'Nada: prevalece a vontade do testador']]), correct: 'reduz', expl: 'Reduzem-se as disposições ao limite da parte disponível (art. 1.967).', b: ['cc1967'] },
       { id: 'q-rompe', q: 'O testamento se rompe?', when: ['ne', '$fato', 'nenhum'], opts: O([['sim', 'Sim, em todas as disposições'], ['nao', 'Não']]), correct: ['if', '$rompido', 'sim', 'nao'], expl: '{dispoTxt}.', b: ['cc1973', 'cc1974', 'cc1975'] },
@@ -321,7 +329,16 @@
       { n: 'Particular com três testemunhas: forma observada', s: { forma: 'particular', testemunhas: 3 }, e: { validade: 'valido' }, msgs: ['m-forma'] },
       { n: 'Cerrado com uma testemunha: vício formal', s: { forma: 'cerrado', testemunhas: 1 }, e: { validade: 'testemunhas', minTest: 2 } },
       { n: 'Excepcional sem testemunhas depende do juiz', s: { forma: 'excepcional' }, e: { validade: 'confirmar' }, msgs: ['m-excepcional'], nomsgs: ['m-forma'] },
-      { n: 'Sem assinatura: controvérsia', s: { assinado: false }, e: { validade: 'sem_assinatura' }, msgs: ['m-assinatura'] },
+      { n: 'Público sem assinatura, sem rogo e sem impressão digital: nulo', s: { assinado: false }, e: { validade: 'nulo_assinatura', eficaz: false, formaPendente: false, dispoTxt: 'Ineficazes: o testamento é nulo', validadeTxt: 'Nulo: falta a assinatura do testador' }, msgs: ['m-assinatura', 'm-validade-prazo'], nomsgs: ['m-digital', 'm-digital-pub', 'm-rogo'] },
+      { n: 'Particular com impressão digital no lugar da assinatura (REsp 1.633.254)', s: { forma: 'particular', testemunhas: 3, assinado: false, digital: true, pct: 40 },
+        e: { validade: 'sem_assinatura', formaPendente: true, eficaz: false, validadeTxt: 'Vício formal: impressão digital no lugar da assinatura', dispoTxt: 'Eficácia pendente. Se a forma for reconhecida, até 40% cabem na parte disponível' }, msgs: ['m-digital'], nomsgs: ['m-assinatura', 'm-digital-pub'] },
+      { n: 'Particular sem assinatura e sem impressão digital: nulo (REsp 1.618.754)', s: { forma: 'particular', testemunhas: 3, assinado: false }, e: { validade: 'nulo_assinatura', eficaz: false }, msgs: ['m-assinatura'], nomsgs: ['m-digital'] },
+      { n: 'Público sem rogo, com impressão digital: vício formal', s: { assinado: false, digital: true }, e: { validade: 'sem_assinatura', formaPendente: true }, msgs: ['m-digital-pub'], nomsgs: ['m-digital', 'm-assinatura'] },
+      { n: 'Público com rogo: a impressão digital não é perguntada', s: { assinado: false, assinadoRogo: true, digital: true }, e: { validade: 'valido' }, nomsgs: ['m-digital-pub'] },
+      { n: 'Cerrado sem assinatura do testador: nulo, mesmo com impressão digital', s: { forma: 'cerrado', assinado: false, digital: true }, e: { validade: 'nulo_assinatura', eficaz: false }, msgs: ['m-assinatura'], nomsgs: ['m-digital'] },
+      { n: 'Particular excepcional sem assinatura: nulo (REsp 2.115.909)', s: { forma: 'excepcional', assinado: false, digital: true }, e: { validade: 'nulo_assinatura', formaPendente: false }, msgs: ['m-assinatura'], nomsgs: ['m-excepcional', 'm-digital'] },
+      { n: 'Nulo por falta de assinatura não se rompe e prejudica deserdação e cláusula', s: { assinado: false, fato: 'desc_novo', deserda: true, clausula: 'disponivel' },
+        e: { rompido: false, invalido: true, deserdTxt: 'Prejudicada: o testamento não produz efeito', clausulaTxt: 'Ineficaz: o testamento não produz efeito' }, nomsgs: ['m-rompe'] },
       { n: 'Sem herdeiro necessário: dispõe de tudo', s: { herdeiros: 'colat', pct: 100 }, e: { dispPct: 100, excesso: 0, dispoTxt: 'Valem: 100% cabem na parte disponível' }, msgs: ['m-livre'], nomsgs: ['m-legitima', 'm-reducao'] },
       { n: 'Só o cônjuge é herdeiro necessário', s: { herdeiros: 'conj', pct: 60 }, e: { dispPct: 50, excesso: 10 } },
       { n: 'Legados reduzidos na proporção', s: { tipoDisp: 'legado' }, msgs: ['m-red-legado'], nomsgs: ['m-red-quota'] },

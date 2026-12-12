@@ -15,7 +15,7 @@ Uma regra entra no contraste se a letra do dispositivo levar a um desfecho difer
 | Regra ou mensagem | Fundamento | A letra daria o mesmo resultado? | Classificação proposta |
 |---|---|---|---|
 | `validade` (`testemunhas`) e `sintese` → `dispoTxt` · `m-testemunhas` | REsp 1.444.867; REsp 1.633.254 | **Não.** Sem o número mínimo de testemunhas, a forma não foi observada e o testamento é nulo (CC 166, IV) | Divergência T-1 · `ampliacao` |
-| `validade` (`sem_assinatura`) · `m-assinatura` | REsp 1.618.754; REsp 1.633.254 | **Não**, mas o modelo não distingue a impressão digital | Achado de modelagem; fora até ser corrigido |
+| `validade` (`sem_assinatura`) · `m-assinatura` | REsp 1.618.754; REsp 1.633.254 | **Não**, no particular e no público com impressão digital | Achado corrigido em PR próprio; candidata a divergência futura |
 | `efeitos` → `rompido` (`jaTinha`) · `m-ja-tinha` | REsp 1.169.639 | **Depende da leitura** do pronome no art. 1.973 | Candidata T-2 · `restricao`, com dúvida |
 | `m-conhecia` | REsp 1.615.054; CC 1.975 | Sim. "Não o conhecia" está na letra | Fora |
 | `m-rompe` (rompimento não é redução) | REsp 2.221.439; CC 1.973 a 1.975 | Sim | Fora |
@@ -62,9 +62,25 @@ Uma regra entra no contraste se a letra do dispositivo levar a um desfecho difer
 |---|---|---|
 | Disposições a terceiros | Ineficazes: o testamento se rompeu | Valem: 50% cabem na parte disponível |
 
-## Achado de modelagem (não corrigido nesta fase)
+## Achado de modelagem (corrigido em PR próprio)
 
 **Falta de assinatura.** Sem a assinatura do testador (fora do testamento público com assinatura a rogo), o laboratório classifica o vício como grave, mas trata as disposições como de eficácia pendente. Os precedentes citados seguem outra linha. O REsp 1.618.754 (3ª T., 2017) diz que a assinatura é requisito essencial do testamento particular e não admite assinatura a rogo. O REsp 1.633.254 (2ª Seção, 2020) admitiu só a impressão digital no lugar da assinatura, quando não há dúvida sobre a vontade. Como o laboratório não pergunta se houve impressão digital, ele aplica a toda falta de assinatura uma solução que o STJ deu só a essa hipótese. Isso é questão de fidelidade da regra atual, não de contraste. Proposta: corrigir em PR próprio, com a opção "impressão digital" e caso de regressão, antes de qualquer contraste sobre assinatura.
+
+**Correção (decisão do mantenedor de 12/12/2026).** A pergunta "Há impressão digital do testador no lugar da assinatura" aparece só no particular comum e no público sem assinatura a rogo. O resultado agora é este:
+
+| Forma | Sem assinatura, com impressão digital | Sem assinatura e sem impressão digital |
+|---|---|---|
+| Particular comum | Vício formal, pendente da prova da vontade (REsp 1.633.254) | Nulo (REsp 1.618.754) |
+| Público | Com assinatura a rogo, válido (art. 1.865). Sem ela, vício formal, pelo critério do REsp 1.633.254 e pela fé pública do tabelião | Nulo |
+| Cerrado | Nulo: o art. 1.868 exige a assinatura do testador (REsp 163.617, julgado sob o CC/1916) | Nulo |
+| Particular excepcional | Nulo: o art. 1.879 exige texto de próprio punho e assinado (REsp 2.115.909) | Nulo |
+
+Pontos que ficam registrados:
+- O AREsp 2.281.675, lembrado pelo mantenedor para o cerrado, existe (AgInt, 4ª T., j. 29/5/2023). Mas a ementa só aplica as Súmulas 7 e 83 a vícios formais genéricos e não trata de impressão digital. Por isso o cerrado ficou nulo, sem exceção.
+- No público sem assinatura a rogo, a impressão digital como vício formal estende ao público o critério firmado para o particular. Não foi localizado precedente específico.
+- O art. 1.872 (quem não sabe ou não pode ler não testa na forma cerrada) e a assinatura eletrônica qualificada continuam fora do modelo.
+- Os REsp 2.115.909 e 163.617 entraram em `normas.js` como `pendente`.
+- A falta de assinatura no particular e no público com impressão digital pode virar divergência de contraste (pela letra, nulo), se o revisor aprovar.
 
 ## Perguntas ao revisor jurídico
 
