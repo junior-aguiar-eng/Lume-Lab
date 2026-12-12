@@ -39,7 +39,7 @@
       }))));
     page.appendChild(h('section', { class: 'demo' },
       h('a', { class: 'labcard case', href: '#' + FAM.caso },
-        h('span', { class: 'lc-q', text: 'Caso integrado · Quatro etapas e duas variações' }),
+        h('span', { class: 'lc-q', text: UI.progressoMare() || 'Caso integrado · Quatro etapas e duas variações' }),
         h('span', { class: 'lc-t', text: 'O arquivo da Maré' }),
         h('span', { class: 'lc-d', text: 'Helena deixou R$ 240 mil para preservar a memória do bairro. A família pode cumprir o testamento por inteiro?' }))));
     page.appendChild(h('a', { class: 'labcard tool', href: '#' + FAM.ferramentas },

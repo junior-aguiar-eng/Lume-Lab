@@ -483,7 +483,14 @@ input:not([type]),input[inputmode]{font:inherit;color:var(--ink);background:var(
 
 /* Caso integrado de Sucessões */
 .mare{max-width:900px}
-.mare-acoes,.mare-ficha,.mare-linha{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
+.mare-guia .mare-acoes{margin-bottom:0}
+.mare-acoes{display:flex;flex-wrap:nowrap;gap:var(--s2);margin:var(--s3) 0;overflow-x:auto;scrollbar-width:thin;padding:4px;margin-inline:-4px}
+.mare-acoes .btn{flex:0 1 auto;min-width:min-content;text-align:center;white-space:normal;padding:6px 12px;overflow-wrap:normal}
+.mare-acoes .btn[aria-pressed]{flex:none;white-space:nowrap}
+@media(max-width:640px){.mare-acoes .btn{min-height:44px;padding:6px 8px}}
+.mare-acoes small{font-variant-numeric:tabular-nums;opacity:.85}
+.mare-retorno:focus{outline:2px solid var(--accent);outline-offset:4px;scroll-margin-block:5rem}
+.mare-ficha,.mare-linha{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
 .mare-ficha{padding:var(--s4);border-radius:var(--r);background:var(--accent-soft);gap:var(--s4)}
 .mare-ficha>div{flex:1 1 150px}
 .mare-ficha>div:first-child{flex-grow:2}
@@ -498,7 +505,6 @@ input:not([type]),input[inputmode]{font:inherit;color:var(--ink);background:var(
 .mare summary{cursor:pointer;color:var(--accent)}
 .mare-linha{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:var(--s2);font-variant-numeric:tabular-nums}
 .mare-linha small{color:var(--mute)}
-.mare .btn{white-space:normal}
 
 /* Dosimetria */
 .dose-grid,.dose-vetores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
@@ -604,3 +610,15 @@ input:not([type]),input[inputmode]{font:inherit;color:var(--ink);background:var(
 /* v0.2.21 · "O que fazer" absorve o antigo "Como explorar"; a ajuda de cada visão aparece no topo do painel */
 .mod-head .oque p{margin:0}.mod-head .oque .oque-dica{margin-top:6px;font-size:.84rem;color:var(--mute)}
 .view-hint{margin:0 0 12px;font-size:.84rem;color:var(--mute);max-width:90ch}
+
+/* Desafio dentro do Caso Maré */
+.mare .desafio{border-top:3px solid var(--lume);overflow-wrap:anywhere}
+.desafio .rq,.desafio .seg,.desafio details{margin-block:var(--s2)}
+.desafio .rq{min-width:0;margin-block:var(--s4)}
+.desafio .seg{padding:var(--s2) var(--s3);font-size:1rem}
+.desafio .seg input{flex:none;accent-color:var(--accent)}
+.desafio-valores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:var(--s3)}
+.desafio-valores input{display:block;width:100%;font-variant-numeric:tabular-nums}
+.desafio blockquote{white-space:pre-wrap;margin:var(--s3) 0}
+.desafio .mare-linha{gap:var(--s1) var(--s3)}
+.desafio .mare-linha strong{margin-left:auto}

@@ -405,6 +405,136 @@ class HtmlAvulso(TestCase):
         p.get_by_role('button', name='Testar: Sim', exact=True).click()
         expect(p.locator('.gnode[data-id=e-escr]')).to_have_attribute('aria-current', 'true')
 
+    def test_mare_retorno_por_teclado(self):
+        page = self.abrir('sucessoes-caso', 375)
+        page.set_default_timeout(3500)
+        page.emulate_media(reduced_motion='reduce')
+        destinos = ['sucessaogeral', 'sucessoes', 'testamentaria', 'inventario']
+        campos = ['ato', 'filhos', 'pct', 'autorizacao']
+        for indice, (nome, respostas, valores) in enumerate([
+            ('Caso original', [1, 2, 1, 2], ['aceita_expressa', 2, 40, True]),
+            ('E se o casal comprou o estúdio?', [1, 0, 0, 2], ['aceita_expressa', 2, 53, True]),
+            ('E se Bento renunciou?', [2, 2, 1, 2], ['renuncia', 1, 40, True]),
+        ]):
+            page.locator('.mare-acoes').first.get_by_role('button', name=nome).press('Enter')
+            for i, resposta in enumerate(respostas):
+                page.locator('.mare .opt').nth(resposta).press('Enter')
+                retorno = page.locator('.mare-retorno')
+                regra = retorno.inner_text()
+                retorno.get_by_role('link', name='Explorar').press('Enter')
+                page.wait_for_url('**#civil-' + destinos[i])
+                guia = page.locator('.mare-guia')
+                expect(guia).to_contain_text(nome)
+                expect(guia).to_contain_text(f'Etapa {i + 1} de 4')
+                mid = 'civil.' + destinos[i]
+                env = page.evaluate('id => LUME.ui.stores[id].result.env', mid)
+                self.assertEqual(env[campos[i]], valores[i])
+                if i == 1:
+                    self.assertEqual(env['pctPart'], 0 if indice == 1 else 50)
+                if i == 2 and indice == 1:
+                    expect(guia).to_contain_text('53⅓%')
+                    expect(guia).to_contain_text('15.000')
+                if i == 3:
+                    self.assertTrue(env['extraOk'])
+                    page.evaluate("LUME.ui.stores['civil.inventario'].set('autorizacao', false)")
+                    expect(guia).to_contain_text('alterada')
+                    guia.get_by_role('button', name='Restaurar fatos').press('Enter')
+                    self.assertTrue(page.evaluate("LUME.ui.stores['civil.inventario'].result.env.extraOk"))
+                self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 375)
+                guia.get_by_role('link', name='Voltar ao caso').press('Enter')
+                expect(retorno).to_be_focused()
+                self.assertEqual(retorno.inner_text(), regra)
+                self.assertIsNone(page.evaluate("id => localStorage.getItem('lume.lab.' + id)", mid))
+                if i < 3:
+                    page.get_by_text('Próxima etapa').press('Enter')
+
+    def test_mare_preserva_estudo_e_resposta_errada(self):
+        page = self.abrir('civil-sucessaogeral', 1440)
+        page.evaluate("LUME.ui.stores['civil.sucessaogeral'].set('ato', 'nada')")
+        page.get_by_role('tab').nth(1).click()
+        anterior = page.locator('[role=tab][aria-selected=true]').inner_text()
+        page.goto(self.url + '#sucessoes-caso')
+        page.locator('.mare .opt').first.click()
+        page.get_by_text('Explorar o sublaboratório desta etapa').click()
+        expect(page.locator('.mare-guia')).to_be_visible()
+        page.go_back()
+        expect(page.locator('.mare-retorno')).to_contain_text('Reveja')
+        page.get_by_role('button', name='E se Bento renunciou?').click()
+        expect(page.locator('.mare-retorno')).to_have_count(0)
+        page.get_by_role('button', name='Caso original').click()
+        expect(page.locator('.mare-retorno')).to_contain_text('Reveja')
+        page.locator('.mare .crumb a').press('Enter')
+        card = page.locator('.fam a[href="#sucessoes-caso"]')
+        expect(card).to_contain_text('Retomar · Caso original · Etapa 1 de 4')
+        card.press('Enter')
+        expect(page.locator('.mare-retorno')).to_contain_text('Reveja')
+        page.goto(self.url + '#civil-sucessaogeral')
+        expect(page.locator('.mare-guia')).to_have_count(0)
+        expect(page.locator('[role=tab][aria-selected=true]')).to_have_text(anterior)
+        self.assertEqual(page.evaluate("LUME.ui.stores['civil.sucessaogeral'].value('ato')"), 'nada')
+
+    def test_desafio_dentro_da_mare(self):
+        page = self.abrir('sucessoes-caso', 375)
+        page.set_default_timeout(4000)
+        page.emulate_media(reduced_motion='reduce')
+        area = page.locator('.mare .desafio')
+        def acao(nome):
+            area.get_by_role('button', name=nome).press('Enter')
+        def conferir_acoes():
+            botoes = area.locator('.mare-acoes button')
+            expect(botoes).to_have_count(2)
+            self.assertEqual(botoes.evaluate_all('bs => new Set(bs.map(b => b.offsetTop)).size'), 1)
+            self.assertTrue(area.locator('.mare-acoes').evaluate('el => el.scrollWidth <= el.clientWidth'))
+        def escolher(nome, indice):
+            area.locator(f'input[name="{nome}"]').nth(indice).check()
+        page.locator('.mare .opt').first.click()
+        acao('Aceitar desafio')
+        for largura in (1440, 600, 320, 375):
+            page.set_viewport_size({'width': largura, 'height': 950})
+            conferir_acoes()
+        expect(page.locator('.mare-retorno')).to_contain_text('Reveja')
+        for tentativa in range(2):
+            escolher('ato', 1 if not tentativa else 0)
+            acao('Protocolar diligências')
+            expect(area.get_by_role('status')).to_contain_text('exatamente duas')
+            expect(area).not_to_contain_text('15h32')
+            for i in ([0, 3] if not tentativa else [1, 2]):
+                area.get_by_role('checkbox').nth(i).check()
+            acao('Protocolar diligências')
+            expect(area).to_contain_text('15h54' if tentativa else '15h32')
+            conferir_acoes()
+            escolher('titulo', 2 if not tentativa else 0)
+            escolher('via', 0)
+            escolher('variacao', 1)
+            valores = (['450000', '450.000', '225000', '0', '112.500,00', 'R$ 112500'] if not tentativa
+                       else ['300000', '600000', '240000', '60000', '150000', '150000'])
+            entradas = area.locator('input[type=text]')
+            for i, valor in enumerate(valores):
+                entradas.nth(i).fill(valor)
+            if not tentativa:
+                area.locator('textarea').fill('<b>Minuta</b>')
+                acao('Voltar à etapa do caso')
+                expect(page.locator('.mare .case h2').first).to_be_focused()
+                page.get_by_role('button', name='Tentar de novo').click()
+                expect(area.locator('textarea')).to_have_value('<b>Minuta</b>')
+                entradas.first.fill('4.50')
+                acao('Entregar parecer')
+                expect(area).not_to_contain_text('Espelho comentado')
+                entradas.first.fill(valores[0])
+            acao('Entregar parecer')
+            conferir_acoes()
+            expect(area).to_contain_text('Sua conta fecha')
+            expect(area).to_contain_text('0 de 2 identificadas' if tentativa else '2 de 2 identificadas')
+            expect(area).to_contain_text('Revise a minuta' if tentativa else 'Minuta correta')
+            expect(area).to_contain_text('R$ 112.500')
+            self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 375)
+            if not tentativa:
+                expect(area.locator('blockquote')).to_have_text('<b>Minuta</b>')
+                expect(area.locator('blockquote b')).to_have_count(0)
+                expect(area.locator('h3').filter(has_text='Acertou')).to_have_count(4)
+                acao('Refazer apenas o desafio')
+                expect(area.locator('input:checked')).to_have_count(0)
+
     def test_caso_mare(self):
         page = self.abrir('sucessoes', 375)
         page.emulate_media(reduced_motion='reduce')
