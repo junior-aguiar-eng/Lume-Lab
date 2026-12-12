@@ -19,7 +19,7 @@
     var k = p[0] === 'contratual' ? 'juris' : 'lei';
     return { id: 'pz-' + p[0], when: ['eq', '$pretensao', p[0]], say: [{ k: k, t: 'Prazo de ' + p[2] + (p[2] === 1 ? ' ano' : ' anos'), x: p[0] === 'contratual' ? 'A Corte Especial aplicou o prazo geral do art. 205 ao inadimplemento contratual, por maioria apertada (7 a 5). O prazo trienal do art. 206, §3º, V, ficou para a responsabilidade extracontratual.' : (p[3] === 'decadencia' ? 'Prazo decadencial: fulmina o direito potestativo de anular.' : 'Prazo prescricional da pretensão.'), b: p[0] === 'contratual' ? ['stj-eresp1281594', 'cc205'] : [p[4]] }] };
   });
-  var sus = function (c, nid, t) { return { id: 'sus-' + c, when: ['and', '$efSusp', ['eq', '$causaSusp', c]], say: [{ k: 'lei', t: t, x: 'O prazo não corre durante a causa suspensiva: o período suspenso ({pausa|int} dias) é somado ao termo final.', b: [nid] }] }; };
+  var sus = function (c, nid, t) { return { id: 'sus-' + c, when: ['and', '$efSusp', ['eq', '$causaSusp', c]], say: [{ k: 'lei', t: t, x: 'O prazo não corre durante a causa suspensiva: a pausa total, incluído eventual RJET, soma {pausa|int} dias.', b: [nid] }] }; };
 
   var desfechoPrescricao = {
     label: 'Qual é o desfecho quanto à prescrição na data examinada?',
@@ -77,27 +77,36 @@
       { id: 'pretensao', label: 'Pretensão ou direito', type: 'select', def: 'extracontratual', options: P.map(function (p) { return { v: p[0], l: p[1] }; }) },
       { id: 'dataInicio', label: 'Termo inicial', type: 'date', def: '2019-03-15', help: 'Nascimento da pretensão (art. 189) ou início do prazo decadencial.' },
       { id: 'interrompe', label: 'Houve ato interruptivo', type: 'bool', def: false },
-      { id: 'dataInterrupcao', label: 'Data do ato interruptivo', type: 'date', def: '2021-06-01', probe: ['2021-06-01', '2018-01-01'], showWhen: '$interrompe' },
+      { id: 'dataInterrupcao', label: 'Data do ato interruptivo', type: 'date', def: '2021-06-01', probe: ['2021-06-01', '2018-01-01', '2023-01-01'], showWhen: '$interrompe' },
       { id: 'suspensao', label: 'Houve causa suspensiva', type: 'bool', def: false },
       { id: 'causaSusp', label: 'Causa suspensiva', type: 'select', def: 'conjugal', options: O([['conjugal', 'Sociedade conjugal (art. 197)'], ['incapaz', 'Absolutamente incapaz (art. 198, I)'], ['condicao', 'Condição suspensiva (art. 199, I)']]), showWhen: '$suspensao' },
       { id: 'suspIni', label: 'Início da suspensão', type: 'date', def: '2020-01-10', showWhen: '$suspensao' },
       { id: 'suspAberta', label: 'Suspensão em curso', type: 'bool', def: true, showWhen: '$suspensao' },
-      { id: 'suspFim', label: 'Fim da suspensão', type: 'date', def: '2021-01-10', probe: ['2021-01-10', '2019-06-01'], showWhen: ['and', '$suspensao', ['not', '$suspAberta']] },
-      { id: 'referencia', label: 'Data de referência (hoje)', type: 'date', def: '2026-12-10' }
+      { id: 'suspFim', label: 'Fim da suspensão', type: 'date', def: '2021-01-10', notBefore: 'suspIni', probe: ['2021-01-10', '2020-01-10'], showWhen: ['and', '$suspensao', ['not', '$suspAberta']] },
+      { id: 'referencia', label: 'Data de referência (hoje)', type: 'date', def: '2026-12-10', notBefore: 'dataInicio' }
     ],
     rules: [
       { id: 'prazo', set: { prazoAnos: ['map', '$pretensao', anos], natureza: ['map', '$pretensao', nat] } },
       { id: 'relogio', call: 'prescCivil', with: { anos: '$prazoAnos', natureza: '$natureza' } }
     ].concat(prazoRules, [
-      { id: 'm-contagem', say: [{ k: 'lei', t: 'Contagem', x: 'Exclui-se o dia do começo e inclui-se o do vencimento; prazo em anos termina no dia de igual número ao do início. Último dia: {limite|date}.', b: ['cc132'] }] },
-      { id: 'm-dec', when: ['eq', '$natureza', 'decadencia'], say: [{ k: 'lei', tone: 'warn', t: 'Decadência não se interrompe nem se suspende', x: 'Salvo disposição legal em contrário, as causas que impedem, suspendem ou interrompem a prescrição não alcançam a decadência.', b: ['cc207'] }] },
+      { id: 'm-rjet', when: ['gt', '$diasRjet', 0], say: [{ k: 'lei', t: 'Suspensão extraordinária de 2020', x: 'De 12/06 a 30/10/2020, o RJET impediu ou suspendeu a contagem, inclusive na decadência. Dias acrescentados sem duplicar causas específicas: {diasRjet|int}.', b: ['l14010-3'] }] },
+      { id: 'm-calendario', say: [{ k: 'simpl', t: 'Último dia para ajuizar', x: 'Data pelo calendário após as pausas: {calendario|date}. Vencimento estimado: {limite|date}. Só o vencimento passa ao próximo dia útil. Consideramos fins de semana e feriados nacionais fixos desde 2003. Confira feriados locais, móveis e dias sem expediente no tribunal.', b: ['cc132', 'cpc216', 'feriados-fixos'] }] },
+      { id: 'm-contagem', say: [{ k: 'lei', t: 'Contagem', x: 'Exclui-se o dia do começo e inclui-se o do vencimento; o aniversário é a base para os ajustes. Último dia do trecho decisivo: {limite|date}.', b: ['cc132'] }] },
+      { id: 'm-dec', when: ['eq', '$natureza', 'decadencia'], say: [{ k: 'lei', tone: 'warn', t: 'Regra geral da decadência', x: 'Salvo disposição legal em contrário, as causas que impedem, suspendem ou interrompem a prescrição não alcançam a decadência.', b: ['cc207'] }] },
       { id: 'm-int-dec', when: '$interrompeNaoAplica', say: [{ k: 'lei', tone: 'alert', t: 'Ato interruptivo sem efeito', x: 'O ato informado não interrompe prazo decadencial. O cálculo o ignorou.', b: ['cc207'] }] },
-      { id: 'm-susp-dec', when: '$suspNaoAplica', say: [{ k: 'lei', tone: 'alert', t: 'Suspensão sem efeito', x: 'Esta causa não suspende decadência. A exceção é a do absolutamente incapaz, por remissão do art. 208. O cálculo a ignorou.', b: ['cc207', 'cc208'] }] },
+      { id: 'm-susp-dec', when: '$suspNaoAplica', say: [{ k: 'lei', tone: 'alert', t: 'Suspensão sem efeito', x: 'Esta causa não suspende decadência. A causa informada foi ignorada. A incapacidade absoluta e a suspensão legal do RJET têm disciplina própria.', b: ['cc207', 'cc208', 'l14010-3'] }] },
       { id: 'm-susp-dec-inc', when: ['and', ['eq', '$natureza', 'decadencia'], '$efSusp'], say: [{ k: 'excecao', t: 'Exceção do art. 208', x: 'Contra o absolutamente incapaz não corre decadência: a remissão ao art. 198, I, produz suspensão mesmo aqui.', b: ['cc208', 'cc198'] }] },
-      { id: 'm-int', when: '$efInt', say: [{ k: 'lei', t: 'Interrupção: recomeço por inteiro', x: 'O prazo recomeça a correr por inteiro a partir do ato interruptivo, e a interrupção só ocorre uma vez. Quando a interrupção decorre do despacho que ordena a citação, o efeito retroage à data da propositura.', b: ['cc202', 'cpc240'] }, { k: 'simpl', t: 'Recomeço contado do próprio ato', x: 'Se a interrupção se deu dentro de um processo, a lei manda recomeçar a contagem do último ato desse processo. O modelo conta a partir da data informada; informe-a de acordo com o caso.', b: ['cc202'] }] },
+      { id: 'm-int', when: '$efInt', say: [
+        { k: 'lei', t: 'Interrupção: recomeço por inteiro', x: 'O prazo volta a correr por inteiro. A interrupção só pode ocorrer uma vez na mesma relação jurídica.', b: ['cc202'] },
+        { k: 'lei', t: 'Se houver despacho que ordena a citação', x: 'A interrupção retroage à propositura da ação se o autor adotar em 10 dias as providências necessárias para viabilizar a citação. A demora imputável exclusivamente ao serviço judiciário não o prejudica.', b: ['cpc240'] },
+        { k: 'simpl', t: 'Qual data informar?', x: 'O cálculo usa uma só data. No reconhecimento extrajudicial inequívoco, informe o dia do ato. No processo, a data do efeito retroativo pode ser diferente da data de reinício, que é a do último ato do processo que interrompeu o prazo. Confira esses dois marcos separadamente.', b: ['cc202', 'cpc240'] }
+      ] },
       { id: 'm-int-antes', when: '$intAntes', say: [{ k: 'simpl', tone: 'alert', t: 'Ato interruptivo anterior ao termo inicial', x: 'O ato informado é anterior ou simultâneo ao nascimento da pretensão. Não há prazo em curso a interromper, e o cálculo o desconsiderou.', b: ['cc189', 'cc202'] }] },
-      { id: 'm-ordem', when: ['not', '$ordemOk'], say: [{ k: 'simpl', tone: 'alert', t: 'Datas fora de ordem', x: 'A suspensão termina antes de começar, ou a data de referência é anterior ao termo inicial. O resultado não tem sentido jurídico até que a ordem seja restabelecida.' }] },
-      { id: 'm-int-tarde', when: '$intTarde', say: [{ k: 'lei', tone: 'alert', t: 'Interrupção tardia', x: 'O ato interruptivo veio depois de esgotado o prazo. Interrupção não ressuscita pretensão já prescrita.', b: ['cc202'] }] },
+      { id: 'm-int-tarde', when: '$intTarde', say: [{ k: 'lei', tone: 'alert', t: 'Interrupção tardia', x: 'Na data informada, a prescrição já estava consumada. O ato, por si só, não interrompe um prazo esgotado.', b: ['cc202'] }] },
+      { id: 'm-renuncia', when: '$intTarde', say: [
+        { k: 'lei', t: 'Houve renúncia à prescrição?', x: 'Depois de consumada a prescrição, o devedor pode abrir mão dela por renúncia expressa ou tácita, sem prejuízo de terceiro. A renúncia tácita exige conduta incompatível com a intenção de invocar a prescrição.', b: ['cc191'] },
+        { k: 'simpl', t: 'Limite da simulação', x: 'A data isolada não prova renúncia. Examine o conteúdo do ato e as circunstâncias. O cálculo não avalia essa hipótese.', b: ['cc191'] }
+      ] },
       sus('conjugal', 'cc197', 'Suspensão entre cônjuges'), sus('incapaz', 'cc198', 'Não corre contra absolutamente incapaz'), sus('condicao', 'cc199', 'Condição suspensiva'),
       { id: 'sintese', set: { situacao: ['if', '$prescrita', 'Consumada', 'Em curso'] } }
     ]),
@@ -140,7 +149,7 @@
           { id: 'z1', col: 'prz', label: 'Prazo geral de dez anos (art. 205)', b: 'cc205', a: ['in', '$pretensao', 'geral', 'contratual'] },
           { id: 'z2', col: 'prz', label: 'Prazos especiais (art. 206)', b: ['cc206-3-v', 'cc206-3-i', 'cc206-3-iv', 'cc206-5-i', 'cc206-2'], a: ['in', '$pretensao', 'extracontratual', 'aluguel', 'enriquecimento', 'divida', 'alimentos'] },
           { id: 'z3', col: 'prz', label: 'Anulação em quatro anos (art. 178)', b: 'cc178', a: ['eq', '$pretensao', 'anulacao'] },
-          { id: 'p1', col: 'proc', label: 'Interrupção retroage à propositura (CPC, art. 240, §1º)', b: 'cpc240', a: '$efInt' },
+          { id: 'p1', col: 'proc', label: 'Citação e requisitos da retroação (CPC, art. 240, §§ 1º a 3º)', b: 'cpc240', a: '$efInt' },
           { id: 'p2', col: 'proc', label: 'Prescrição e decadência como mérito (CPC, art. 487, II)', b: 'cpc487', a: '$prescrita' },
           { id: 'e1', col: 'esp', label: 'Fato do produto ou serviço (CDC, art. 27)', b: 'cdc27', a: ['eq', '$pretensao', 'consumo'] },
           { id: 'j1', col: 'jur', label: 'EREsp 1.281.594: contratual em dez anos', b: 'stj-eresp1281594', a: ['eq', '$pretensao', 'contratual'] }
@@ -158,15 +167,32 @@
     ],
     recall: [
       { id: 'q-sit', q: 'No cenário atual, o prazo já se esgotou?', opts: O([['Consumada', 'Sim, consumou-se'], ['Em curso', 'Não, ainda corre']]), correct: '$situacao', expl: 'Último dia: {limite|date}. Referência: {referencia|date}.', b: ['cc132'] },
-      { id: 'q-int', q: 'Se um ato interruptivo ocorrer depois do último dia, o prazo recomeça?', when: ['eq', '$natureza', 'prescricao'], opts: O([['nao', 'Não'], ['sim', 'Sim']]), correct: 'nao', expl: 'A interrupção não ressuscita pretensão já prescrita.', b: ['cc202'] }
+      { id: 'q-int', q: 'Um ato tardio, por si só, interrompe a prescrição consumada?', when: ['eq', '$natureza', 'prescricao'], opts: O([['nao', 'Não'], ['sim', 'Sim']]), correct: 'nao', expl: 'O prazo esgotado não se interrompe. Examine separadamente eventual renúncia após a consumação, sem prejuízo de terceiro.', b: ['cc202', 'cc191'] }
     ],
     cases: [{ id: 'c1', titulo: 'Quando a interrupção salva a pretensão', partes: ['A pretensão de ', { v: 'pretensao' }, ' nasceu em ', { v: 'dataInicio' }, '. ', { t: 'Prazo: {termoTxt}. Último dia: {limite|date}. Situação: ' }, { t: '{prescrita|bool}' }, { t: ' (sim = prescrita).' }], pergunta: 'Ative a interrupção e mude a data para antes e depois do último dia.' }],
     tests: [
-      { n: 'v0.2.1 · Condição suspensiva (art. 199, I) suspende a prescrição', s: { pretensao: 'extracontratual', dataInicio: '2023-01-10', suspensao: true, causaSusp: 'condicao', suspIni: '2024-01-10', suspAberta: false, suspFim: '2024-04-10' }, e: { efSusp: true, limite: '2026-04-11' }, msgs: ['sus-condicao'], nomsgs: ['sus-conjugal', 'sus-incapaz'] },
-      { n: 'Aluguéis: 3 anos, prescrição', s: { pretensao: 'aluguel', dataInicio: '2020-01-10' }, e: { prazoAnos: 3, natureza: 'prescricao', limite: '2023-01-10' }, msgs: ['pz-aluguel'], nomsgs: ['pz-geral', 'm-dec'] },
+      { n: 'Referência anterior à pretensão não gera conclusão', s: { referencia: '2019-03-14' }, invalid: 'referencia' },
+      { n: 'Referência no termo inicial é válida', s: { referencia: '2021-01-11', dataInicio: '2021-01-11' }, e: { situacao: 'Em curso' } },
+      { n: 'Fim incoerente oculto não bloqueia a consulta', s: { suspensao: false, suspFim: '2018-01-01' }, e: { situacao: 'Consumada' } },
+      { n: 'Ato tardio exige distinguir renúncia', s: { dataInicio: '2021-03-15', interrompe: true, dataInterrupcao: '2024-03-18' }, msgs: ['m-int-tarde', 'm-renuncia'], nomsgs: ['m-int'] },
+      { n: 'Interrupção no RJET divide a pausa entre trechos sem repetição', s: { interrompe: true, dataInterrupcao: '2020-07-01' }, e: { diasRjet: 141, pausa: 141, efInt: true, calendario: '2023-10-30' } },
+      { n: 'Interrupção anterior ao RJET: só o segundo trecho recebe a pausa', s: { interrompe: true, dataInterrupcao: '2020-02-03' }, e: { diasRjet: 141, pausa: 141, efInt: true } },
+      { n: 'Novembro de 2024: feriado nacional após a Lei 14.759', s: { dataInicio: '2021-11-20' }, e: { calendario: '2024-11-20', limite: '2024-11-21' } },
+      { n: 'Novembro de 2023: sem retroagir o novo feriado', s: { dataInicio: '2020-11-20' }, e: { limite: '2023-11-20' } },
+      { n: 'Início dentro do RJET: saldo após o dia inicial', s: { dataInicio: '2020-10-29' }, e: { diasRjet: 1, limite: '2023-10-30' }, msgs: ['m-rjet'] },
+      { n: 'Feriado de sexta e fim de semana', s: { dataInicio: '2023-05-01' }, e: { limite: '2026-05-04' } },
+      { n: 'RJET: ato de março de 2022 ainda tempestivo, sem repetir suspensão no novo triênio', s: { interrompe: true, dataInterrupcao: '2022-03-16', referencia: '2024-12-10' }, e: { limite: '2025-03-17', calendario: '2025-03-16', efInt: true, intTarde: false, diasRjet: 141 }, msgs: ['m-rjet', 'm-int'], nomsgs: ['m-int-tarde'] },
+      { n: 'RJET: prazo já consumado em maio de 2020', s: { dataInicio: '2017-05-12' }, e: { limite: '2020-05-12', diasRjet: 0 }, nomsgs: ['m-rjet'] },
+      { n: 'Suspensão específica dentro do RJET não duplica dias', s: { suspensao: true, suspIni: '2020-07-01', suspAberta: false, suspFim: '2020-08-01' }, e: { limite: '2022-08-03', pausa: 141, diasRjet: 110, efSusp: true } },
+      { n: 'Suspensão específica após o aniversário, mas antes do vencimento ajustado', s: { suspensao: true, suspIni: '2022-04-15', suspAberta: false, suspFim: '2022-04-25' }, e: { calendario: '2022-08-13', limite: '2022-08-15', pausa: 151 } },
+      { n: 'RJET também alcança decadência', s: { pretensao: 'anulacao' }, e: { limite: '2023-08-03', diasRjet: 141 } },
+      { n: 'Ato no último dia ajustado pelo RJET', s: { interrompe: true, dataInterrupcao: '2022-08-03' }, e: { efInt: true, limite: '2025-08-04' } },
+      { n: 'Ato no dia seguinte ao vencimento ajustado pelo RJET', s: { interrompe: true, dataInterrupcao: '2022-08-04' }, e: { efInt: false, intTarde: true, limite: '2022-08-03' } },
+      { n: 'v0.2.1 · Condição suspensiva (art. 199, I) suspende a prescrição', s: { pretensao: 'extracontratual', dataInicio: '2023-01-10', suspensao: true, causaSusp: 'condicao', suspIni: '2024-01-10', suspAberta: false, suspFim: '2024-04-10' }, e: { efSusp: true, limite: '2026-04-13' }, msgs: ['sus-condicao'], nomsgs: ['sus-conjugal', 'sus-incapaz'] },
+      { n: 'Aluguéis: 3 anos, prescrição', s: { pretensao: 'aluguel', dataInicio: '2020-01-10' }, e: { prazoAnos: 3, natureza: 'prescricao', limite: '2023-05-31' }, msgs: ['pz-aluguel'], nomsgs: ['pz-geral', 'm-dec'] },
       { n: 'Enriquecimento sem causa: 3 anos', s: { pretensao: 'enriquecimento', dataInicio: '2020-01-10' }, e: { prazoAnos: 3, natureza: 'prescricao' }, msgs: ['pz-enriquecimento'] },
-      { n: 'Dívida líquida em instrumento: 5 anos', s: { pretensao: 'divida', dataInicio: '2020-01-10' }, e: { prazoAnos: 5, natureza: 'prescricao', limite: '2025-01-10' }, msgs: ['pz-divida'] },
-      { n: 'Alimentos vencidos: 2 anos', s: { pretensao: 'alimentos', dataInicio: '2020-01-10' }, e: { prazoAnos: 2, natureza: 'prescricao', limite: '2022-01-10' }, msgs: ['pz-alimentos'] },
+      { n: 'Dívida líquida em instrumento: 5 anos', s: { pretensao: 'divida', dataInicio: '2020-01-10' }, e: { prazoAnos: 5, natureza: 'prescricao', limite: '2025-06-02' }, msgs: ['pz-divida'] },
+      { n: 'Alimentos vencidos: 2 anos', s: { pretensao: 'alimentos', dataInicio: '2020-01-10' }, e: { prazoAnos: 2, natureza: 'prescricao', limite: '2022-05-31' }, msgs: ['pz-alimentos'] },
       { n: 'Fato do produto (CDC, art. 27): 5 anos', s: { pretensao: 'consumo', dataInicio: '2020-01-10' }, e: { prazoAnos: 5, natureza: 'prescricao' }, msgs: ['pz-consumo'] },
       { n: 'Prazo geral e contratual: prescrição, não decadência', s: { pretensao: 'geral' }, e: { natureza: 'prescricao' }, nomsgs: ['m-dec', 'pz-extracontratual'] },
       { n: 'Anulação: decadência e mensagem do art. 207', s: { pretensao: 'anulacao' }, e: { natureza: 'decadencia', prazoAnos: 4 }, msgs: ['pz-anulacao', 'm-dec'], nomsgs: ['pz-geral'] },
@@ -174,26 +200,26 @@
       { n: 'Sem suspensão, nenhuma causa aparece', s: { pretensao: 'extracontratual' }, nomsgs: ['sus-conjugal', 'sus-incapaz', 'sus-condicao', 'm-susp-dec-inc'] },
       { n: 'Prescrição: suspensão incapaz não gera a mensagem da exceção decadencial', s: { pretensao: 'extracontratual', dataInicio: '2023-01-10', suspensao: true, causaSusp: 'incapaz' }, nomsgs: ['m-susp-dec-inc'] },
       { n: 'Situação textual coerente com prescrita', s: { pretensao: 'extracontratual', dataInicio: '2019-03-15' }, e: { situacao: 'Consumada' } },
-      { n: 'Interrupção anterior ao termo inicial é desconsiderada e sinalizada', s: { pretensao: 'extracontratual', dataInicio: '2023-01-10', interrompe: true, dataInterrupcao: '2022-06-01' }, e: { efInt: false, intAntes: true, limite: '2026-01-10' }, msgs: ['m-int-antes'] },
-      { n: 'Suspensão com fim anterior ao início é sinalizada', s: { suspensao: true, suspAberta: false, suspIni: '2021-01-10', suspFim: '2020-01-10' }, e: { ordemOk: false, pausa: 0 }, msgs: ['m-ordem'] },
+      { n: 'Interrupção anterior ao termo inicial é desconsiderada e sinalizada', s: { pretensao: 'extracontratual', dataInicio: '2023-01-10', interrompe: true, dataInterrupcao: '2022-06-01' }, e: { efInt: false, intAntes: true, limite: '2026-01-12' }, msgs: ['m-int-antes'] },
+      { n: 'Suspensão com fim anterior ao início é sinalizada', s: { suspensao: true, suspAberta: false, suspIni: '2021-01-10', suspFim: '2020-01-10' }, invalid: 'suspFim' },
       { n: 'Termo inicial em 29/02 de ano bissexto: prazo em anos vence em 01/03 (art. 132, §3º)', s: { pretensao: 'extracontratual', dataInicio: '2024-02-29', referencia: '2026-12-10' }, e: { limite: '2027-03-01' } },
       { n: 'Termo inicial em 29/02 com prazo de 4 anos cai em outro 29/02', s: { pretensao: 'anulacao', dataInicio: '2024-02-29', referencia: '2026-12-10' }, e: { limite: '2028-02-29' } },
       { n: 'Data inexistente (31/04) é recusada, não normalizada', s: { dataInicio: '2023-04-31' }, invalid: 'dataInicio' },
       { n: 'Data vazia é recusada', s: { referencia: '' }, invalid: 'referencia' },
       { n: 'Opção inexistente é recusada', s: { pretensao: 'usucapiao' }, invalid: 'pretensao' },
-      { n: 'Reparação extracontratual de 2019 já prescreveu em 2026', s: { pretensao: 'extracontratual', dataInicio: '2019-03-15' }, e: { prescrita: true, limite: '2022-03-15', prazoAnos: 3 } },
-      { n: 'Prazo geral de dez anos ainda corre', s: { pretensao: 'geral' }, e: { prescrita: false, limite: '2029-03-15' }, msgs: ['pz-geral'] },
-      { n: 'Contratual segue o art. 205 (EREsp 1.281.594)', s: { pretensao: 'contratual' }, e: { prazoAnos: 10 }, msgs: ['pz-contratual'] },
-      { n: 'Ato futuro não antecipa a consumação na data consultada', s: { dataInicio: '2019-03-15', referencia: '2021-03-15', interrompe: true, dataInterrupcao: '2024-03-15' }, e: { situacao: 'Em curso', limite: '2022-03-15', restam: 365, efInt: false }, nomsgs: ['m-int', 'm-int-tarde'] },
-      { n: 'Suspensão iniciada após o vencimento não desloca o último dia', s: { dataInicio: '2019-03-15', referencia: '2023-04-15', suspensao: true, suspIni: '2022-04-15', suspAberta: true }, e: { situacao: 'Consumada', limite: '2022-03-15', pausa: 0, efSusp: false }, nomsgs: ['sus-conjugal'] },
+      { n: 'Reparação extracontratual de 2019 já prescreveu em 2026', s: { pretensao: 'extracontratual', dataInicio: '2019-03-15' }, e: { prescrita: true, limite: '2022-08-03', prazoAnos: 3 } },
+      { n: 'Prazo geral de dez anos ainda corre', s: { pretensao: 'geral' }, e: { prescrita: false, limite: '2029-08-03' }, msgs: ['pz-geral'] },
+      { n: 'Contratual segue o art. 205 (EREsp 1.281.594)', s: { pretensao: 'contratual' }, e: { prazoAnos: 10, natureza: 'prescricao' }, msgs: ['pz-contratual'] },
+      { n: 'Ato futuro não antecipa a consumação na data consultada', s: { dataInicio: '2019-03-15', referencia: '2021-03-15', interrompe: true, dataInterrupcao: '2024-03-15' }, e: { situacao: 'Em curso', limite: '2022-08-03', restam: 506, efInt: false }, nomsgs: ['m-int', 'm-int-tarde'] },
+      { n: 'Suspensão iniciada após o vencimento não desloca o último dia', s: { dataInicio: '2019-03-15', referencia: '2023-04-15', suspensao: true, suspIni: '2022-08-04', suspAberta: true }, e: { situacao: 'Consumada', limite: '2022-08-03', pausa: 141, efSusp: false }, nomsgs: ['sus-conjugal'] },
       { n: 'Último dia: dia do aniversário ainda vale (art. 132)', s: { pretensao: 'extracontratual', dataInicio: '2023-12-10', referencia: '2026-12-10' }, e: { prescrita: false, restam: 0 } },
       { n: 'Dia seguinte ao último consuma', s: { pretensao: 'extracontratual', dataInicio: '2023-12-10', referencia: '2026-12-11' }, e: { prescrita: true } },
       { n: 'Interrupção a tempo recomeça por inteiro', s: { pretensao: 'extracontratual', interrompe: true, dataInterrupcao: '2022-01-10', referencia: '2024-12-10' }, e: { prescrita: false, limite: '2025-01-10', efInt: true }, msgs: ['m-int'] },
-      { n: 'Interrupção posterior ao prazo não revive', s: { pretensao: 'extracontratual', interrompe: true, dataInterrupcao: '2023-01-01' }, e: { intTarde: true, efInt: false, limite: '2022-03-15', prescrita: true }, msgs: ['m-int-tarde'], nomsgs: ['m-int'] },
-      { n: 'Decadência ignora o ato interruptivo', s: { pretensao: 'anulacao', dataInicio: '2023-01-10', interrompe: true, dataInterrupcao: '2024-01-01' }, e: { efInt: false, interrompeNaoAplica: true, prescrita: false, limite: '2027-01-10' }, msgs: ['m-int-dec'] },
+      { n: 'Interrupção posterior ao prazo não revive', s: { pretensao: 'extracontratual', interrompe: true, dataInterrupcao: '2023-01-01' }, e: { intTarde: true, efInt: false, limite: '2022-08-03', prescrita: true }, msgs: ['m-int-tarde'], nomsgs: ['m-int'] },
+      { n: 'Decadência ignora o ato interruptivo', s: { pretensao: 'anulacao', dataInicio: '2023-01-10', interrompe: true, dataInterrupcao: '2024-01-01' }, e: { efInt: false, interrompeNaoAplica: true, prescrita: false, limite: '2027-01-11' }, msgs: ['m-int-dec'] },
       { n: 'Decadência: suspensão conjugal não vale', s: { pretensao: 'anulacao', dataInicio: '2023-01-10', suspensao: true, causaSusp: 'conjugal' }, e: { efSusp: false, suspNaoAplica: true } },
       { n: 'Decadência: incapaz suspende (art. 208)', s: { pretensao: 'anulacao', dataInicio: '2023-01-10', suspensao: true, causaSusp: 'incapaz', suspIni: '2024-01-10', suspAberta: false, suspFim: '2024-02-09' }, e: { efSusp: true, limite: '2027-02-09' }, msgs: ['m-susp-dec-inc'] },
-      { n: 'Suspensão entre cônjuges alonga o prazo prescricional', s: { pretensao: 'extracontratual', dataInicio: '2023-01-10', suspensao: true, causaSusp: 'conjugal', suspIni: '2024-01-10', suspAberta: false, suspFim: '2024-04-10' }, e: { efSusp: true, limite: '2026-04-11' } }
+      { n: 'Suspensão entre cônjuges alonga o prazo prescricional', s: { pretensao: 'extracontratual', dataInicio: '2023-01-10', suspensao: true, causaSusp: 'conjugal', suspIni: '2024-01-10', suspAberta: false, suspFim: '2024-04-10' }, e: { efSusp: true, limite: '2026-04-13' } }
     ]
   });
 })(typeof window !== 'undefined' ? window : globalThis);

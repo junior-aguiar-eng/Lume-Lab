@@ -78,6 +78,42 @@
   M.prescPenal = { provides: ['tlBars', 'tlMarks', 'prescrita', 'segPrescrita', 'termoAbs', 'termoCon', 'usaConcreta', 'metade', 'etaria', 'ordemOk', 'limite', 'termoTxt', 'pausa'] };
 
   /* ---------- prescrição e decadência civil ---------- */
+  var RJET_INI = '2020-06-12', RJET_FIM = '2020-10-30';     /* Lei 14.010/2020, art. 3º: vigência na publicação (DOU 12/6/2020) até 30/10/2020 */
+  /* Soma ao termo final os dias de suspensão do RJET que caem dentro do curso do prazo. */
+  function rjet(inicio, fimSemSuspensao, corte) {
+    var fim = corte && corte < RJET_FIM ? corte : RJET_FIM;
+    if (fimSemSuspensao < RJET_INI || inicio >= fim || fim < RJET_INI) return { fim: fimSemSuspensao, dias: 0 };
+    var dias = inicio >= RJET_INI ? U.diffDays(inicio, fim) : U.diffDays(RJET_INI, fim) + 1;
+    return { fim: U.addDays(fimSemSuspensao, dias), dias: dias };
+  }
+  L.rjet = { inicio: RJET_INI, fim: RJET_FIM, aplicar: rjet };
+
+  /* Só o vencimento é prorrogado. A contagem material continua em dias corridos. */
+  function vencimentoCivil(data) {
+    function feriado(d) {
+      var md = d.slice(5);
+      return (d >= '2003-01-01' && ['01-01', '04-21', '05-01', '09-07', '10-12', '11-02', '11-15', '12-25'].indexOf(md) >= 0) ||
+        (d >= '2024-01-01' && md === '11-20');
+    }
+    while (biz(U.dn(data), false) === 'fds' || feriado(data)) data = U.addDays(data, 1);
+    return data;
+  }
+
+  C.prazoCivil = function (a) {
+    var base = U.addTerm(a.start, a.term), inicio = a.suspIni, fim = a.suspFim;
+    var especial = 0, comum = 0;
+    // O intervalo específico tem prioridade. Só seus dias fora do RJET se somam à pausa geral.
+    if (inicio && a.ref >= a.start && inicio <= a.ref && fim >= a.start && inicio <= vencimentoCivil(rjet(a.start, base).fim)) {
+      var de = inicio > a.start ? inicio : a.start, ate = fim < a.ref ? fim : a.ref;
+      especial = U.diffDays(de, ate);
+      comum = ovl(de, ate, U.addDays(RJET_INI, -1), RJET_FIM);
+    }
+    var ajustado = rjet(a.start, U.addDays(base, especial - comum), a.corte);
+    var calendario = ajustado.fim, last = vencimentoCivil(calendario);
+    return { calendario: calendario, last: last, over: a.ref > last, diasRjet: ajustado.dias - comum, especial: especial };
+  };
+  M.prazoCivil = { provides: ['calendario', 'last', 'over', 'diasRjet', 'especial'] };
+
   C.prescCivil = function (a, e) {
     var T = a.meses ? { m: a.meses } : { y: a.anos }, ref = e.referencia, dec = a.natureza === 'decadencia', bars = [];
     var intAntes = !!(e.interrompe && U.dn(e.dataInterrupcao) <= U.dn(e.dataInicio)); /* ato anterior ao nascimento da pretensão: o modelo não o considera */
@@ -86,36 +122,41 @@
     var suspOrdemOk = !(e.suspensao && !e.suspAberta && U.dn(e.suspFim) < U.dn(e.suspIni));
     var admiteSusp = e.suspensao && (!dec || e.causaSusp === 'incapaz'), efSusp = false;
     var sIni = e.suspIni, sFim = e.suspAberta ? ref : e.suspFim, why = [];
-    function pauseFor(f, t) {
-      if (!admiteSusp || U.dn(sIni) > U.dn(t) || U.dn(sFim) < U.dn(f) || !suspOrdemOk) return 0;
-      if (U.dn(sIni) > U.dn(U.addTerm(f, T))) return 0;
-      efSusp = true;
-      return ovl(sIni, sFim, f, t);
-    }
     var tt = termTxt(T);
+    function trecho(id, label, from, to, open, basis) {
+      var prazo = C.prazoCivil({ start: from, term: T, ref: to, corte: open ? null : to,
+        suspIni: admiteSusp && suspOrdemOk ? sIni : null, suspFim: sFim });
+      var nota = [];
+      if (prazo.especial) { efSusp = true; nota.push('Causa específica: ' + prazo.especial + ' dias.'); }
+      if (prazo.diasRjet) {
+        nota.push('RJET: ' + prazo.diasRjet + ' dias sem sobreposição.');
+        basis.push('l14010-3');
+      }
+      if (prazo.last !== prazo.calendario) nota.push('Vencimento prorrogado de ' + U.fmtDate(prazo.calendario) + ' para o dia útil seguinte.');
+      bars.push({ id: id, label: label, from: from, to: to, last: prazo.last, calendario: prazo.calendario,
+        over: prazo.over, open: open, kind: 'run', termTxt: tt, note: nota.join(' '), basis: basis,
+        pause: prazo.especial + prazo.diasRjet, diasRjet: prazo.diasRjet });
+    }
     if (efInt) {
-      var p1 = pauseFor(e.dataInicio, e.dataInterrupcao);
-      bars.push(bar({ id: 'c1', label: 'Termo inicial → interrupção', from: e.dataInicio, to: e.dataInterrupcao, term: T, mode: 'civil', pause: p1, termTxt: tt, basis: ['cc189', 'cc202'], note: p1 ? 'Suspensão pausou ' + p1 + ' dias.' : '' }));
+      trecho('c1', 'Termo inicial → interrupção', e.dataInicio, e.dataInterrupcao, false, ['cc189', 'cc202']);
       intTarde = bars[0].over;
       if (intTarde) {
         efInt = false;
         bars[0].label = 'Termo inicial → ato tardio';
       } else {
-        var p2 = pauseFor(e.dataInterrupcao, ref);
-        bars.push(bar({ id: 'c2', label: 'Interrupção → hoje (prazo recomeça por inteiro)', from: e.dataInterrupcao, to: ref, term: T, mode: 'civil', open: true, pause: p2, termTxt: tt, basis: ['cc202'], note: p2 ? 'Suspensão pausou ' + p2 + ' dias.' : '' }));
+        trecho('c2', 'Interrupção → hoje (prazo recomeça por inteiro)', e.dataInterrupcao, ref, true, ['cc202']);
       }
     } else {
-      var p = pauseFor(e.dataInicio, ref);
-      bars.push(bar({ id: 'c1', label: dec ? 'Termo inicial → hoje (decadência)' : 'Termo inicial → hoje', from: e.dataInicio, to: ref, term: T, mode: 'civil', open: true, pause: p, termTxt: tt, basis: [dec ? 'cc207' : 'cc189'], note: p ? 'Suspensão pausou ' + p + ' dias.' : '' }));
+      trecho('c1', dec ? 'Termo inicial → hoje (decadência)' : 'Termo inicial → hoje', e.dataInicio, ref, true, [dec ? 'cc207' : 'cc189']);
     }
     var marks = [{ id: 'ini', label: 'Termo inicial', date: e.dataInicio, v: 'dataInicio' }];
     if (e.interrompe && !dec && !intFutura) marks.push({ id: 'int', label: 'Ato interruptivo', date: e.dataInterrupcao, v: 'dataInterrupcao' });
     if (e.suspensao) marks.push({ id: 'sus', label: 'Início da suspensão', date: e.suspIni, v: 'suspIni' });
     marks.push({ id: 'ref', label: 'Hoje', date: ref, v: 'referencia' });
     var first = chain(bars), lb = first || bars[bars.length - 1];
-    return { tlBars: bars, tlMarks: marks, prescrita: !!first, limite: lb.last, restam: U.diffDays(ref, lb.last), efInt: efInt, efSusp: efSusp, intTarde: intTarde, pausa: bars.reduce(function (t, b) { return t + b.pause; }, 0), termoTxt: tt, interrompeNaoAplica: !!(e.interrompe && dec), suspNaoAplica: !!(e.suspensao && dec && e.causaSusp !== 'incapaz'), intAntes: intAntes && !dec, ordemOk: suspOrdemOk && U.dn(e.referencia) >= U.dn(e.dataInicio) };
+    return { tlBars: bars, tlMarks: marks, prescrita: !!first, limite: lb.last, calendario: lb.calendario, diasRjet: bars.reduce(function (t, b) { return t + b.diasRjet; }, 0), restam: U.diffDays(ref, lb.last), efInt: efInt, efSusp: efSusp, intTarde: intTarde, pausa: bars.reduce(function (t, b) { return t + b.pause; }, 0), termoTxt: tt, interrompeNaoAplica: !!(e.interrompe && dec), suspNaoAplica: !!(e.suspensao && dec && e.causaSusp !== 'incapaz'), intAntes: intAntes && !dec, ordemOk: suspOrdemOk && U.dn(e.referencia) >= U.dn(e.dataInicio) };
   };
-  M.prescCivil = { provides: ['tlBars', 'tlMarks', 'prescrita', 'limite', 'restam', 'efInt', 'efSusp', 'intTarde', 'pausa', 'termoTxt', 'interrompeNaoAplica', 'suspNaoAplica', 'intAntes', 'ordemOk'] };
+  M.prescCivil = { provides: ['calendario', 'diasRjet', 'tlBars', 'tlMarks', 'prescrita', 'limite', 'restam', 'efInt', 'efSusp', 'intTarde', 'pausa', 'termoTxt', 'interrompeNaoAplica', 'suspNaoAplica', 'intAntes', 'ordemOk'] };
 
   /* ---------- PAD (Lei 8.112) ---------- */
   C.padClock = function (a, e) {

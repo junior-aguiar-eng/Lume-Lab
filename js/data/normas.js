@@ -70,6 +70,8 @@
   n('dout-comp-nec', 'Companheiro como herdeiro necessário', 'doutrina', 'Debate-se se o companheiro integra o rol do art. 1.845 após o Tema 809.', 'pendente');
 
   /* ---- Código Civil: prescrição, decadência, invalidade ---- */
+  n('cpc216', 'CPC, art. 216', 'lei', 'Sábados, domingos e dias sem expediente são feriados para efeito forense.');
+  n('feriados-fixos', 'Leis 662/1949, 6.802/1980 e 14.759/2023', 'lei', 'Feriados nacionais fixos no recorte do Código Civil de 2002, conforme a Lei 10.607/2002, inclusive 12 de outubro e, desde 2024, 20 de novembro.');
   n('cc132', 'CC, art. 132', 'lei', 'Cômputo: exclui-se o dia do começo e inclui-se o do vencimento; prazos em anos expiram no dia de igual número ao do início.');
   n('cc189', 'CC, art. 189', 'lei', 'Violado o direito, nasce a pretensão, extinta pela prescrição nos prazos legais.');
   n('cc197', 'CC, art. 197', 'lei', 'Não corre prescrição entre cônjuges na constância da sociedade conjugal, entre outras relações.');
@@ -88,13 +90,14 @@
   n('cc206-3-v', 'CC, art. 206, §3º, V', 'lei', 'Prescreve em três anos a pretensão de reparação civil.');
   n('cc206-5-i', 'CC, art. 206, §5º, I', 'lei', 'Prescreve em cinco anos a pretensão de cobrança de dívidas líquidas constantes de instrumento público ou particular.');
   n('cdc27', 'CDC, art. 27', 'lei', 'Prescreve em cinco anos a pretensão de reparação por fato do produto ou do serviço, a partir do conhecimento do dano e de sua autoria.');
-  n('cpc240', 'CPC, art. 240, §1º', 'lei', 'A interrupção da prescrição, operada pelo despacho que ordena a citação, ainda que proferido por juízo incompetente, retroage à data de propositura da ação.');
+  n('cpc240', 'CPC, art. 240, §§ 1º a 3º', 'lei', 'A interrupção da prescrição, operada pelo despacho que ordena a citação, ainda que proferido por juízo incompetente, retroage à propositura se o autor adotar em dez dias as providências necessárias para viabilizar a citação. A demora exclusiva do serviço judiciário não o prejudica.');
   n('stj-eresp1281594', 'STJ, EREsp 1.281.594/SP (Corte Especial, 14/5/2019)', 'juris', 'A pretensão de reparação por inadimplemento contratual submete-se ao prazo geral de dez anos do art. 205, e não ao prazo trienal do art. 206, §3º, V.', 'conferida', 'Decisão por maioria (7 a 5).');
   n('cc207', 'CC, art. 207', 'lei', 'Salvo disposição legal em contrário, não se aplicam à decadência as normas que impedem, suspendem ou interrompem a prescrição.');
   n('cc208', 'CC, art. 208', 'lei', 'Aplica-se à decadência o disposto nos arts. 195 e 198, I.');
   n('cc166', 'CC, art. 166', 'lei', 'É nulo o negócio jurídico celebrado por absolutamente incapaz, de objeto ilícito ou indeterminável, sem forma prescrita ou com preterição de solenidade essencial, entre outros casos.');
-  n('cc167', 'CC, art. 167', 'lei', 'É nulo o negócio simulado, subsistindo o que se dissimulou se válido na substância e na forma.');
-  n('cc168', 'CC, art. 168', 'lei', 'A nulidade pode ser alegada por qualquer interessado ou pelo Ministério Público e deve ser pronunciada de ofício pelo juiz.');
+  n('cc138', 'CC, art. 138', 'lei', 'O erro deve ser substancial e perceptível por pessoa de diligência normal nas circunstâncias do negócio.');
+  n('cc167', 'CC, art. 167', 'lei', 'É nulo o negócio simulado, subsistindo o que se dissimulou se válido na substância e na forma. Preservam-se os direitos dos terceiros de boa-fé em face dos contratantes.');
+  n('cc168', 'CC, art. 168', 'lei', 'A nulidade pode ser alegada por qualquer interessado ou pelo Ministério Público quando lhe couber intervir. Ao conhecer do negócio ou de seus efeitos, o juiz deve pronunciar a nulidade provada.');
   n('cc169', 'CC, art. 169', 'lei', 'O negócio nulo não é suscetível de confirmação, nem convalesce pelo decurso do tempo.');
   n('cc170', 'CC, art. 170', 'lei', 'Conversão substancial: o negócio nulo que contiver os requisitos de outro subsiste como este, se o fim a que visavam as partes permite supor que o teriam querido.');
   n('cc171', 'CC, art. 171', 'lei', 'É anulável o negócio por incapacidade relativa do agente ou por vício de erro, dolo, coação, estado de perigo, lesão ou fraude contra credores.');
@@ -218,8 +221,8 @@
   function pend(id, motivo) { var x = N[id]; if (!x) throw new Error('norma inexistente: ' + id); x.pend = motivo; }
   conf('cp', ['cp20', 'cp21', 'cp69', 'cp70', 'cp71', 'cp75', 'cp107', 'cp109', 'cp110', 'cp111', 'cp115', 'cp116', 'cp117', 'cp119']);
   conf('cpp', ['cpp282', 'cpp310', 'cpp311', 'cpp312', 'cpp313', 'cpp316', 'cpp366']);
-  conf('cc', ['cc132', 'cc158', 'cc166', 'cc167', 'cc168', 'cc169', 'cc170', 'cc171', 'cc172', 'cc174', 'cc177', 'cc178', 'cc179', 'cc182', 'cc189', 'cc191', 'cc197', 'cc198', 'cc199', 'cc202', 'cc205', 'cc206-2', 'cc206-3-i', 'cc206-3-iv', 'cc206-3-v', 'cc206-5-i', 'cc207', 'cc208', 'cc209', 'cc210', 'cc211', 'cc1641', 'cc1784', 'cc1822', 'cc1829', 'cc1830', 'cc1831', 'cc1832', 'cc1833', 'cc1835', 'cc1836', 'cc1837', 'cc1838', 'cc1839', 'cc1840', 'cc1841', 'cc1844', 'cc1845', 'cc1846', 'cc1851', 'cc1852', 'cc1855']);
-  conf('cpc', ['cpc180', 'cpc219', 'cpc220', 'cpc224', 'cpc229', 'cpc240', 'cpc294', 'cpc300', 'cpc303', 'cpc304', 'cpc305', 'cpc311', 'cpc487', 'cpc1003', 'cpc1009', 'cpc1012', 'cpc1015', 'cpc1019', 'cpc1023', 'cpc1026', 'cpc1029', 'cpc1070']);
+  conf('cc', ['cc132', 'cc158', 'cc166', 'cc169', 'cc170', 'cc171', 'cc172', 'cc174', 'cc177', 'cc178', 'cc179', 'cc182', 'cc189', 'cc191', 'cc197', 'cc198', 'cc199', 'cc202', 'cc205', 'cc206-2', 'cc206-3-i', 'cc206-3-iv', 'cc206-3-v', 'cc206-5-i', 'cc207', 'cc208', 'cc209', 'cc210', 'cc211', 'cc1641', 'cc1784', 'cc1822', 'cc1829', 'cc1830', 'cc1831', 'cc1832', 'cc1833', 'cc1835', 'cc1836', 'cc1837', 'cc1838', 'cc1839', 'cc1840', 'cc1841', 'cc1844', 'cc1845', 'cc1846', 'cc1851', 'cc1852', 'cc1855']);
+  conf('cpc', ['cpc180', 'cpc219', 'cpc220', 'cpc224', 'cpc229', 'cpc294', 'cpc300', 'cpc303', 'cpc304', 'cpc305', 'cpc311', 'cpc487', 'cpc1003', 'cpc1009', 'cpc1012', 'cpc1015', 'cpc1019', 'cpc1023', 'cpc1026', 'cpc1029', 'cpc1070']);
   conf('cf', ['cf5-xxx', 'cf5-xl', 'cf5-lvii', 'cf5-lxi', 'cf52-x', 'cf97', 'cf102-i-a', 'cf102-2', 'cf103', 'cf103-2', 'cf125-2']);
   conf('l8112', ['l8112-142', 'l8112-142-3', 'l8112-142-2', 'l8112-152']);
   conf('l9868', ['lei9868-27', 'lei12063']);
@@ -342,6 +345,10 @@
   N['juris-fracoes'].sint = 'No concurso formal próprio, o STJ gradua o aumento pelo número de infrações. O laboratório usa a escala 2: 1/6; 3: 1/5; 4: 1/4; 5: 1/3; 6 ou mais: 1/2. Não há súmula; no crime continuado vale a Súmula 659.';
   N['juris-fracoes'].obs = 'Conferido em fonte do STJ só o critério (número de infrações). Os valores 1/6 para dois e 1/5 para três crimes aparecem em julgados reproduzidos por repositórios secundários; os demais degraus seguem a prática descrita em doutrina e não foram localizados em acórdão.';
   N['stj-resp1617650'].ref = 'STJ, REsp 1.617.650/RS (3ª T., Rel. Min. Paulo de Tarso Sanseverino, j. 11/6/2019, Inf. 651)';
+  ['cc138', 'cc167', 'cc168', 'cpc240'].forEach(function (id) {
+    pend(id, 'Síntese da revisão de Civil. Aguardando conferência editorial da redação e das ressalvas.');
+  });
+
   /* permanecem pendentes, com motivo atualizado */
   pend('stf-perda-objeto', 'Representativos identificados só em fontes secundárias: ADI 709 (leading case citado em estudo da BDJur/STJ), ADI 3.306 (exceção por fraude processual) e ADI 951 (Inf. 845, revogação não comunicada). Acórdãos não abertos no portal do STF.');
   pend('stf-pertinencia', 'Representativos identificados só em fontes secundárias: ADI 1.157-MC e ADI 1.307-MC (citadas em coluna do Migalhas sobre a ADC 62), ADI 3.906-AgR. Acórdãos não abertos no portal do STF.');
