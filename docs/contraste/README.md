@@ -17,4 +17,4 @@ Resultados da fase C0 do [plano de contraste](../superpowers/plans/2026-12-12-co
 
 **Saiu do contraste:** o prazo da petição de herança (Tema 1.200), que o plano listava como `integracao`. A letra dos arts. 189, 205 e 1.784 do CC já leva ao mesmo desfecho.
 
-**Pré-requisitos e achados que pedem PR próprio:** cadastrar o art. 1.790 do CC (S-1); rever o tratamento da falta de assinatura do testador, que hoje estende a qualquer caso a solução que o STJ deu à impressão digital (Testamentária); registrar a base da habitação do companheiro (Sucessão legítima).
+**Pré-requisitos e achados que pedem PR próprio:** cadastrar o art. 1.790 do CC (S-1); rever o tratamento da falta de assinatura do testador, que hoje estende a qualquer caso a solução que o STJ deu à impressão digital (Testamentária); citar em `m-hab` a base da habitação do companheiro, já cadastrada como `l9278-7` (Sucessão legítima).
