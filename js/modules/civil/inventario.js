@@ -86,7 +86,7 @@
         st: 'pendente' }
     ],
     rules: [
-      { id: 'prazo-abertura', call: 'span', out: 'abert', with: { start: '$dataObito', term: ['lit', { m: 2 }], ref: '$dataPedido', mode: 'civil' } },
+      { id: 'prazo-abertura', call: 'prazoSuc', out: 'abert', with: { start: '$dataObito', term: ['lit', { m: 2 }], ref: '$dataPedido', regime: 'art16' } },
       /* testOk e incOk ficam em regras próprias porque cada regra liga-se a uma só divergência; os valores e a ordem são os de antes. */
       { id: 'via-testamento', div: 'inv-testamento-escritura',
         set: { testOk: ['or', ['eq', '$testamento', 'nao'], ['and', ['eq', '$testamento', 'sim'], '$autorizacao']] },
@@ -114,9 +114,9 @@
           sobreTxt: ['map', '$bensApos', { nenhum: 'Não há', sonegados: 'Sobrepartilha dos bens sonegados', descobertos: 'Sobrepartilha dos bens descobertos', litigiosos: 'Bens reservados à sobrepartilha', remotos: 'Bens reservados à sobrepartilha' }]
         }
       },
-      { id: 'prazo-anulacao', when: ['and', ['eq', '$ataque', 'vicio'], '$consenso'], call: 'span', out: 'anul', with: { start: '$marco', term: ['lit', { y: 1 }], ref: '$dataAcao', mode: 'civil' } },
+      { id: 'prazo-anulacao', when: ['and', ['eq', '$ataque', 'vicio'], '$consenso'], call: 'prazoSuc', out: 'anul', with: { start: '$marco', term: ['lit', { y: 1 }], ref: '$dataAcao' } },
       { id: 'prazo-rescisoria', when: ['and', ['in', '$ataque', 'vicio', 'formalidade'], ['not', '$consenso']], call: 'span', out: 'resc', with: { start: '$transito', term: ['lit', { y: 2 }], ref: '$dataAcao', mode: 'civil' } },
-      { id: 'prazo-peticao', when: ['eq', '$ataque', 'preterido'], call: 'span', out: 'pet', with: { start: '$dataObito', term: ['lit', { y: 10 }], ref: '$dataAcao', mode: 'civil' } },
+      { id: 'prazo-peticao', when: ['eq', '$ataque', 'preterido'], call: 'prazoSuc', out: 'pet', with: { start: '$dataObito', term: ['lit', { y: 10 }], ref: '$dataAcao' } },
       {
         id: 'ataque-res', set: {
           ataqueTxt: ['if', ['eq', '$ataque', 'nenhum'], 'Não há',
@@ -142,8 +142,8 @@
       { id: 'm-inventario', when: ['eq', '$rito', 'inventario'], say: [{ k: 'lei', t: 'Inventário pelo procedimento comum', x: 'Sem consenso entre capazes e fora do arrolamento comum, o inventário segue o procedimento completo, e a partilha é julgada por sentença depois de pago o imposto de transmissão.', b: ['cpc654', 'cc2016'] }] },
       { id: 'm-judicial-partilha', when: ['not', '$partilhaAmigavel'], say: [{ k: 'lei', t: 'Partilha judicial', x: 'A partilha é sempre judicial se os herdeiros divergirem ou se algum for incapaz; buscam-se a maior igualdade possível e, para bens indivisíveis, a adjudicação com reposição ou a venda judicial.', b: ['cc2016', 'cc2017', 'cc2019'] }] },
       { id: 'm-questoes', when: ['not', '$consenso'], say: [{ k: 'lei', t: 'Questões no inventário', x: 'O juiz do inventário decide as questões de direito cujos fatos estejam provados por documento; as que dependem de outras provas vão às vias ordinárias.', b: ['cpc612'] }] },
-      { id: 'm-atraso', when: '$abert_over', say: [{ k: 'lei', tone: 'warn', t: 'Inventário fora do prazo', x: 'O inventário deve ser instaurado em dois meses da abertura (até {abert_last|date}). O atraso não impede o inventário, mas a lei estadual pode impor multa sobre o imposto de transmissão.', b: ['cpc611', 'stf-sum542'] }] },
-      { id: 'm-prazo', when: ['not', '$abert_over'], say: [{ k: 'lei', t: 'Prazo do inventário', x: 'Instaurado dentro de dois meses (até {abert_last|date}), deve ser ultimado nos doze meses seguintes, prorrogáveis pelo juiz.', b: ['cpc611'] }] },
+      { id: 'm-atraso', when: '$abert_over', say: [{ k: 'lei', tone: 'warn', t: 'Inventário fora do prazo', x: 'O inventário deve ser instaurado em dois meses da abertura (até {abert_last|date}). O atraso não impede o inventário, mas a lei estadual pode impor multa sobre o imposto de transmissão.', b: ['cpc611', 'stf-sum542'] }, { k: 'lei', when: '$abert_dilatado', t: 'Regime emergencial de 2020', x: 'A sucessão foi aberta a partir de 1º/02/2020: os dois meses do art. 611 do CPC contam de 30/10/2020, e não da abertura (Lei 14.010/2020, art. 16).', b: ['l14010-16'] }] },
+      { id: 'm-prazo', when: ['not', '$abert_over'], say: [{ k: 'lei', t: 'Prazo do inventário', x: 'Instaurado dentro de dois meses (até {abert_last|date}), deve ser ultimado nos doze meses seguintes, prorrogáveis pelo juiz.', b: ['cpc611'] }, { k: 'lei', when: '$abert_dilatado', t: 'Regime emergencial de 2020', x: 'A sucessão foi aberta a partir de 1º/02/2020: os dois meses do art. 611 do CPC contam de 30/10/2020, e não da abertura (Lei 14.010/2020, art. 16).', b: ['l14010-16'] }] },
       { id: 'm-ordem', when: ['eq', '$ordem', 'respeitada'], say: [{ k: 'lei', t: 'Ordem de nomeação', x: 'Primeiro o cônjuge ou companheiro que convivia com o falecido; depois o herdeiro na posse dos bens, qualquer herdeiro, o herdeiro menor por seu representante, o testamenteiro, o cessionário, o inventariante judicial e pessoa estranha idônea.', b: ['cpc617'] }] },
       { id: 'm-ordem-fundada', when: ['eq', '$ordem', 'fundada'], say: [{ k: 'juris', t: 'Flexibilização da ordem', x: 'A ordem do art. 617 deve ser seguida, sem escolha livre do juiz, mas pode ser alterada excepcionalmente quando houver razões fundadas.', b: ['stj-resp2082386', 'cpc617'] }] },
       { id: 'm-ordem-sem', when: ['eq', '$ordem', 'sem'], say: [{ k: 'juris', tone: 'warn', t: 'Ordem desrespeitada', x: 'Sem razão fundada, a nomeação fora da ordem legal pode ser impugnada: a flexibilização é excepcional e precisa ser justificada.', b: ['stj-resp2082386', 'cpc617'] }] },
@@ -153,12 +153,14 @@
       { id: 'm-reserva', when: ['in', '$bensApos', 'litigiosos', 'remotos'], say: [{ k: 'lei', t: 'Reserva para sobrepartilha', x: 'Bens litigiosos, de liquidação difícil ou morosa ou em lugar remoto podem ser reservados para sobrepartilha, sob guarda e administração do mesmo ou de outro inventariante, com o consentimento da maioria dos herdeiros; partilham-se os demais.', b: ['cpc669', 'cc2021'] }] },
       { id: 'm-anulacao', when: ['and', ['eq', '$ataque', 'vicio'], '$consenso'], say: [
         { k: 'lei', t: 'Anulação da partilha amigável', x: 'A partilha amigável, por escritura, termo nos autos ou escrito homologado, é anulável por dolo, coação, erro essencial ou intervenção de incapaz. O direito extingue-se em um ano: último dia em {anul_last|date}.', b: ['cpc657', 'cc2027'] },
+        { k: 'lei', when: ['gt', '$anul_diasRjet', 0], t: 'Suspensão extraordinária de 2020', x: 'De 12/06 a 30/10/2020, a Lei 14.010/2020 impediu ou suspendeu os prazos de prescrição e também os de decadência. O ano para anular a partilha ganhou {anul_diasRjet|int} dias; sem a suspensão, terminaria em {anul_semRjet|date}.', b: ['l14010-3'] },
         { k: 'juris', t: 'Prazo decadencial', x: 'O STJ aplica o prazo de um ano à anulação de partilha amigável homologada por vício de consentimento.', b: ['stj-resp2181097'] }] },
       { id: 'm-rescisoria', when: ['and', ['in', '$ataque', 'vicio', 'formalidade'], ['not', '$consenso']], say: [{ k: 'lei', t: 'Rescisão da partilha julgada', x: 'A partilha julgada por sentença é rescindível pelos vícios da partilha amigável, por preterição de formalidades legais ou se preteriu herdeiro ou incluiu quem não o seja. O prazo é de dois anos do trânsito em julgado: último dia em {resc_last|date}.', b: ['cpc658', 'cpc975'] }] },
       { id: 'm-formalidade-amig', when: ['and', ['eq', '$ataque', 'formalidade'], '$consenso'], say: [{ k: 'simpl', t: 'Formalidade na partilha amigável', x: 'O art. 658, II, trata da partilha julgada por sentença. Na partilha amigável, o defeito de forma se examina como invalidade do próprio negócio, o que o modelo não calcula.', b: ['cpc658', 'cc166'] }] },
       { id: 'm-preterido', when: ['eq', '$ataque', 'preterido'], say: [
         { k: 'juris', t: 'Herdeiro que não participou', x: 'A sentença que homologa a partilha não faz coisa julgada contra herdeiro que não participou do inventário; ele busca seu quinhão por petição de herança, sem precisar rescindir a partilha.', b: ['stj-cc124274', 'stj-resp1857852'] },
         { k: 'juris', t: 'Prazo da petição de herança', x: 'Prescreve em dez anos contados da abertura da sucessão, e a ação de investigação de paternidade não impede nem suspende esse prazo: último dia em {pet_last|date}.', b: ['stj-t1200', 'cc205'] },
+        { k: 'lei', when: ['gt', '$pet_diasRjet', 0], t: 'Suspensão extraordinária de 2020', x: 'De 12/06 a 30/10/2020, a Lei 14.010/2020 impediu ou suspendeu os prazos de prescrição e também os de decadência. Os dez anos da petição de herança ganharam {pet_diasRjet|int} dias; sem a suspensão, terminariam em {pet_semRjet|date}.', b: ['l14010-3'] },
         { k: 'lei', t: 'Antes da partilha', x: 'Enquanto não feita a partilha, o preterido pode pedir admissão no próprio inventário.', b: ['cpc628'] }] }
     ],
     results: [
@@ -277,7 +279,14 @@
       { n: 'Rescisória depois de dois anos', s: { consenso: false, ataque: 'formalidade', transito: '2025-12-01', dataAcao: '2027-12-02' }, e: { ataqueTxt: 'Decaiu o direito à rescisória (dois anos)' } },
       { n: 'Formalidade em partilha amigável: fora do modelo', s: { ataque: 'formalidade' }, e: { ataqueTxt: 'Fora do art. 658: examina-se a validade do ato', ultAtaque: '' }, msgs: ['m-formalidade-amig'], nomsgs: ['m-rescisoria', 'm-anulacao'] },
       { n: 'Herdeiro preterido: petição de herança (CC 124.274; Tema 1.200)', s: { ataque: 'preterido', dataObito: '2025-08-20', dataAcao: '2026-06-10' }, e: { pet_last: '2035-08-20', ataqueTxt: 'Partilha ineficaz perante o preterido: cabe petição de herança' }, msgs: ['m-preterido'] },
-      { n: 'Petição de herança depois de dez anos', s: { ataque: 'preterido', dataObito: '2010-01-05', dataPedido: '2010-02-01', dataAcao: '2020-01-06' }, e: { pet_over: true, ataqueTxt: 'Petição de herança prescrita (dez anos da abertura)' } }
+      { n: 'Petição de herança depois de dez anos', s: { ataque: 'preterido', dataObito: '2010-01-05', dataPedido: '2010-02-01', dataAcao: '2020-01-06' }, e: { pet_over: true, ataqueTxt: 'Petição de herança prescrita (dez anos da abertura)' } },
+      { n: 'Art. 16 da Lei 14.010: sucessão aberta em março de 2020 conta de 30/10/2020', s: { dataObito: '2020-03-15', dataPedido: '2020-12-30' }, e: { abert_dilatado: true, abert_semRjet: '2020-05-15', abert_last: '2020-12-30', abert_over: false, aberturaTxt: 'Dentro dos dois meses' }, msgs: ['m-prazo'], nomsgs: ['m-atraso'] },
+      { n: 'Art. 16: pedido um dia depois do prazo dilatado', s: { dataObito: '2020-03-15', dataPedido: '2020-12-31' }, e: { abert_over: true }, msgs: ['m-atraso'] },
+      { n: 'Art. 16 não alcança sucessão aberta antes de 1º/02/2020', s: { dataObito: '2020-01-31', dataPedido: '2020-04-01' }, e: { abert_dilatado: false, abert_last: '2020-03-31', abert_over: true } },
+      { n: 'RJET: um ano para anular a partilha acrescido de 141 dias', s: { ataque: 'vicio', marco: '2019-12-01', dataAcao: '2021-04-21' }, e: { anul_semRjet: '2020-12-01', anul_diasRjet: 141, anul_last: '2021-04-21', anul_over: false }, msgs: ['m-anulacao'] },
+      { n: 'RJET: anulação um dia depois do prazo ajustado', s: { ataque: 'vicio', marco: '2019-12-01', dataAcao: '2021-04-22' }, e: { anul_over: true, ataqueTxt: 'Decaiu o direito de anular (um ano)' } },
+      { n: 'RJET: petição de herança no último dia dos dez anos ajustados', s: { ataque: 'preterido', dataObito: '2012-01-10', dataPedido: '2012-02-01', dataAcao: '2022-05-31' }, e: { pet_semRjet: '2022-01-10', pet_diasRjet: 141, pet_last: '2022-05-31', pet_over: false }, msgs: ['m-preterido'] },
+      { n: 'Rescisória da partilha julgada não recebe a suspensão', s: { consenso: false, ataque: 'vicio', transito: '2019-12-01', dataAcao: '2021-12-02' }, e: { resc_last: '2021-12-01', resc_over: true, ataqueTxt: 'Decaiu o direito à rescisória (dois anos)' } }
     ]
   });
 })(typeof window !== 'undefined' ? window : globalThis);
