@@ -109,7 +109,7 @@
     }
     UI.onDisposePage(function () { if (handle) handle.dispose(); });
     p.appendChild(ta);
-    p.appendChild(h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn primary', on: { click: apply } }, 'Aplicar configuração'), h('button', { type: 'button', class: 'btn', on: { click: function () { ta.value = orig; apply(); } } }, 'Restaurar amostra'), h('button', { type: 'button', class: 'btn', on: { click: function () { UI.copy(ta.value); } } }, 'Copiar JSON')));
+    p.appendChild(h('div', { class: 'actions acoes-estudo' }, h('button', { type: 'button', class: 'btn primary', on: { click: apply } }, 'Aplicar configuração'), h('button', { type: 'button', class: 'btn', on: { click: function () { ta.value = orig; apply(); } } }, 'Restaurar amostra'), h('button', { type: 'button', class: 'btn', on: { click: function () { UI.copy(ta.value); } } }, 'Copiar JSON')));
     p.appendChild(h('p', { class: 'muted', text: 'Experimente trocar o texto de uma mensagem, mudar o padrão de uma variável ou citar uma norma que não existe e ver a validação reagir.' }));
     p.appendChild(res); p.appendChild(lab);
     apply();

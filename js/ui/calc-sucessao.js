@@ -369,7 +369,7 @@
       adicionar(true).focus(); mudou();
     } } });
     form.append(
-      h('div', { class: 'cs-col' }, h('fieldset', {}, h('legend', { text: 'Irmãos e filhos de irmãos pré-mortos' }), lista, botaoIrmao, botaoRamo)),
+      h('div', { class: 'cs-col' }, h('fieldset', {}, h('legend', { text: 'Irmãos e filhos de irmãos pré-mortos' }), lista, h('div', { class: 'acoes-estudo' }, botaoIrmao, botaoRamo))),
       h('div', { class: 'cs-col' }, h('fieldset', {}, h('legend', { text: 'Outros parentes e valor da herança' }),
         campo('Tios (3º grau)', tios, 'Um nome por linha.'),
         campo('Primos-irmãos (4º grau)', primos, 'Um nome por linha.'),

@@ -86,6 +86,16 @@
     }));
   };
 
+  /* ---------- faixas de ações: o botão focado por teclado fica inteiro à vista ----------
+     Com rolagem horizontal, o navegador não rola a faixa quando o botão focado já aparece em parte. */
+  document.addEventListener('focusin', function (e) {
+    var t = e.target, faixa = t && t.closest ? t.closest('.acoes-estudo, .mare-acoes') : null;
+    if (!faixa || faixa === t || faixa.scrollWidth <= faixa.clientWidth) return;
+    var a = t.getBoundingClientRect(), f = faixa.getBoundingClientRect(), folga = 6;
+    if (a.left < f.left + folga) faixa.scrollLeft -= f.left + folga - a.left;
+    else if (a.right > f.right - folga) faixa.scrollLeft += a.right - (f.right - folga);
+  });
+
   /* ---------- gaveta de norma ---------- */
   var drawer, lastFocus;
   function ensureDrawer() {

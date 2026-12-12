@@ -1,5 +1,13 @@
 # Registro de alterações
 
+## 0.2.46 — Depuração da interface e do motor
+
+- “Mostrar variáveis decisivas” deixou de travar Inventário. Faixas inteiras longas, como o valor do espólio de 0 a 100.000 salários mínimos, passam a ser sondadas pelo mínimo, pelo padrão, pelo máximo e pelos limiares declarados. Faixas de até 200 valores continuam percorridas por inteiro. No teste local, cada atualização caiu de cerca de 2,4 s para algumas dezenas de milissegundos. O limite de mil salários continua marcado como decisivo.
+- Uma gravação local corrompida ou de outro formato, com estado ou histórico que não sejam objetos, deixa de quebrar o laboratório. O estudo recomeça vazio e preserva os registros válidos do histórico.
+- Nos microcasos de Inventário, Sucessão em Geral e Testamentária, a lista de opção dentro do texto acompanha a opção escolhida e não ultrapassa a largura da tela. A página deixou de transbordar em 375 e 320 px.
+- A barra do simulador, as chamadas da página inicial, os botões “Testar” e “Ver etapa” da árvore, o par de botões dos colaterais e as ações da página de modelo seguem o padrão de ações horizontais. Ao navegar com Tab, a faixa rola até mostrar o botão focado por inteiro.
+- Os testes cobrem a sondagem limitada, a gravação corrompida, as faixas de ações e os microcasos em 375 e 320 px.
+
 ## 0.2.45 — Controle de constitucionalidade e prescrição disciplinar
 
 - A ADPF exibe os requisitos de cabimento e os fundamentos de eficácia e modulação dos arts. 10, § 3º, e 11 da Lei 9.882/1999. A representação estadual remete à disciplina local e à decisão do TJ.

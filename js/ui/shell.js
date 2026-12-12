@@ -258,7 +258,7 @@
           h('p', { class: 'eyebrow', text: 'Preparação para a Magistratura e o ENAM' }),
           h('h1', { id: 'hm-h1', text: 'Do caso concreto à decisão fundamentada.' }),
           h('p', { class: 'lead', text: 'Simuladores de institutos jurídicos: monte o caso, veja a solução e confira o fundamento na lei e na jurisprudência.' }),
-          h('div', { class: 'actions' },
+          h('div', { class: 'actions acoes-estudo' },
             h('a', { class: 'btn primary lg', href: fam ? '#' + fam.rota : '#civil-sucessoes', text: 'Começar por Sucessões' }),
             h('a', { class: 'btn lg', href: '#hm-labs', on: { click: irLabs }, text: 'Ver os laboratórios' })),
           h('ul', { class: 'hm-proof' },
@@ -339,7 +339,7 @@
       h('section', { class: 'hm-cta', 'aria-labelledby': 'cta-t' },
         h('h2', { id: 'cta-t', text: 'Escolha um instituto e teste um caso' }),
         h('p', { text: 'Sem cadastro e sem instalação. O progresso fica salvo neste navegador.' }),
-        h('div', { class: 'actions' }, h('a', { class: 'btn primary lg', href: fam ? '#' + fam.rota : '#civil-sucessoes', text: 'Começar por Sucessões' }), h('a', { class: 'btn lg', href: '#hm-labs', on: { click: irLabs }, text: 'Ver o catálogo' }))),
+        h('div', { class: 'actions acoes-estudo' }, h('a', { class: 'btn primary lg', href: fam ? '#' + fam.rota : '#civil-sucessoes', text: 'Começar por Sucessões' }), h('a', { class: 'btn lg', href: '#hm-labs', on: { click: irLabs }, text: 'Ver o catálogo' }))),
       h('p', { class: 'muted foot-note' }, 'Material de estudo. Os resumos das normas têm finalidade didática; antes de citar lei ou precedente, consulte a fonte indicada. Versão ' + L.version + '.'));
     host.appendChild(page);
 

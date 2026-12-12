@@ -3,7 +3,7 @@
 (function (G) {
   'use strict';
   var L = G.LUME = G.LUME || {};
-  L.version = '0.2.45';
+  L.version = '0.2.46';
   L.calc = L.calc || {};
   L.calcMeta = L.calcMeta || {};
   L.normas = L.normas || {};
@@ -339,10 +339,17 @@
     opts = opts || {};
     var key = 'lume.lab.' + mod.id, state = {}, subs = [], last, prev = null, snaps = { A: null, B: null }, progress = {}, ls = null;
     var temDiv = !!(mod.divergencias && mod.divergencias.length), lastLei = null, contraste = null;
-    try { ls = opts.persist !== false && typeof localStorage !== 'undefined' ? localStorage : null; } catch (e) { ls = null; }
+    /* opts.storage: armazenamento com getItem/setItem, para os testes simularem gravações antigas ou corrompidas */
+    try { ls = opts.persist === false ? null : opts.storage || (typeof localStorage !== 'undefined' ? localStorage : null); } catch (e) { ls = null; }
     function load() {
       if (!ls) return;
-      try { var raw = ls.getItem(key); if (raw) { var o = JSON.parse(raw); state = o.state || {}; progress = o.progress || {}; } } catch (e) { /* ignora */ }
+      try { var raw = ls.getItem(key); if (raw) { var o = JSON.parse(raw); state = objeto(o && o.state); progress = placar(objeto(o && o.progress)); } } catch (e) { /* ignora */ }
+    }
+    /* Gravação corrompida ou de outra versão (texto, lista, null): recomeça vazia em vez de quebrar a tela. */
+    function objeto(x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
+    function placar(p) {
+      Object.keys(p).forEach(function (k) { var x = p[k]; if (!x || typeof x !== 'object' || !isFinite(x.n) || !isFinite(x.ok)) delete p[k]; });
+      return p;
     }
     function save() { if (!ls) return; try { ls.setItem(key, JSON.stringify({ state: state, progress: progress })); } catch (e) { /* ignora */ } }
     function compute() {
@@ -662,13 +669,24 @@
   };
 
   /* ---------- variáveis decisivas ---------- */
+  /* Inteiro de faixa curta: todos os valores. Faixa larga (ex.: valor do espólio de 0 a 100.000 salários mínimos):
+     mínimo, padrão, máximo e sondagens, que marcam os limiares do módulo. Percorrer a faixa inteira travava a interface. */
+  L.SENS_MAX_FAIXA = 200;
+  function valoresInteiros(v) {
+    var a = [], i;
+    if (v.max - v.min <= L.SENS_MAX_FAIXA) { for (i = v.min; i <= v.max; i++) a.push(i); return a; }
+    [v.min, v.def, v.max].concat(v.probe || []).forEach(function (x) {
+      if (typeof x === 'number' && Math.round(x) === x && x >= v.min && x <= v.max && a.indexOf(x) < 0) a.push(x);
+    });
+    return a.sort(function (x, y) { return x - y; });
+  }
   L.sensitivity = function (mod, state) {
     var base = L.engine.run(mod, state), out = [], keys = mod.key || (mod.results || []).filter(function (d) { return d.type !== 'dist'; }).map(function (d) { return d.id; });
     function sig(r) { return keys.map(function (k) { var x = r.results.filter(function (q) { return q.id === k; })[0]; return JSON.stringify(x && !x.hidden ? x.value : null); }); }
     var b0 = sig(base);
     mod.vars.forEach(function (v) {
       if (!base.visible[v.id]) return;
-      var vals = v.type === 'select' ? v.options.map(function (o) { return o.v; }) : v.type === 'bool' ? [false, true] : v.type === 'int' ? (function () { var a = []; for (var i = v.min; i <= v.max; i++) a.push(i); return a; })() : v.probe || [];
+      var vals = v.type === 'select' ? v.options.map(function (o) { return o.v; }) : v.type === 'bool' ? [false, true] : v.type === 'int' ? valoresInteiros(v) : v.probe || [];
       var ch = [];
       vals.forEach(function (val) {
         if (val === base.env[v.id]) return;
