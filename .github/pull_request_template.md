@@ -6,6 +6,10 @@ Descreva o comportamento anterior e o esperado. Vincule a issue, se houver.
 
 Indique a rota, um cenário fictício e o resultado observável. Inclua as verificações executadas e eventuais limitações.
 
+## Continuidade
+
+Indique a etapa, a branch de destino, os PRs relacionados e a ordem de integração quando houver dependência. Registre o próximo passo e as pendências técnicas ou jurídicas. Atualize docs/STATUS.md ao mudar o ponto de retomada e docs/DECISOES.md quando houver decisão permanente.
+
 ## Revisão
 
 - [ ] Conferi o diff, sem dados pessoais, segredos ou artefatos de compilação.

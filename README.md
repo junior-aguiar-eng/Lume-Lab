@@ -2,6 +2,10 @@
 
 Laboratórios jurídicos para experimentar hipóteses de estudo. O LUME Lab é um projeto independente, com acervo, navegação, testes e publicação próprios. O [guia técnico](docs/README.md) descreve os módulos e o motor.
 
+## Retomar o desenvolvimento
+
+Comece pelo [estado atual](docs/STATUS.md). Consulte as [decisões permanentes](docs/DECISOES.md) e o [roteiro das duas frentes](docs/ROADMAP.md). O [protocolo de continuidade](CONTRIBUTING.md#continuidade-entre-conversas) inclui uma mensagem para iniciar outra conversa no computador ou na nuvem.
+
 ## Navegação
 
 | Seção | Conteúdo |

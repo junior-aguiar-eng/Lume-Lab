@@ -2,7 +2,7 @@
 
 **Objetivo** — Quando a jurisprudência muda o desfecho que a letra da lei daria, o estudante vê as duas respostas lado a lado, a razão da diferença e a situação do dispositivo.
 
-**Situação** — Escopo aprovado pelo mantenedor em 12/12/2026, como ampliação do [plano de evolução](2026-12-11-evolucao.md). C0 corre em paralelo a S1; C1 em diante começa após S1. Nada foi implementado.
+**Situação** — Escopo aprovado em 12/12/2026 como ampliação do [plano de evolução](2026-12-11-evolucao.md). C0 produziu os [levantamentos](../../contraste/README.md). C1 e C2 entregaram o motor e a interface. A aplicação a divergências reais depende de revisão jurídica. Consulte o [estado atual](../../STATUS.md) antes de avançar.
 
 **Referências** — [Plano de evolução](2026-12-11-evolucao.md) · [Governança](../../governanca.md) · [Contratos](../../DSL.md) · [Contribuição](../../../CONTRIBUTING.md)
 
