@@ -1,5 +1,16 @@
 # Registro de alterações
 
+## 0.2.31 — Incorporação seletiva do artefato 0.2.18–0.2.21
+
+Entradas da linha paralela do artefato que ainda não estavam no repositório. A estrutura de módulos por área, a dosimetria, o caso integrado, a calculadora de colaterais e as árvores guiadas foram preservados.
+
+- **Resolução CNJ 35/2007.** Texto literal dos arts. 12-A, 12-B e 15, tirado do texto compilado em atos.cnj.jus.br (consultado em 11/12/2026), como oitavo bloco da lei seca de Inventário e partilha. Nova norma `cnj-res35-15`, com a redação da Resolução CNJ 695/2026: a escritura não depende da prova do recolhimento prévio do ITCMD. O quadro comparativo de Inventário e partilha passou a citá-la na linha de tributos.
+- **Fichas antes conferidas na Câmara.** CC 3º, 4º, 151, 1.659 e 1.660; CPC 949; CF 220, § 6º; CP 10 e 180, § 3º; CPP 282, 310, 312 e 319; Lei 8.112, art. 238; e Lei 9.605, art. 34, passaram ao normas.leg.br, com texto literal. A síntese do art. 310 do CPP acompanha a redação da Lei 15.358/2026. As sínteses das normas de dosimetria continuam com a conferência registrada na Câmara, sem alteração.
+- **Gerador.** `tools/gerar_textos.py` recorta artigos das compilações vigentes servidas pelo normas.leg.br (CP, CPP e Leis 8.112 e 9.605) e mantém os arts. 1.842, 1.843 e 1.853 do CC. Total de 178 dispositivos. O `js/data/textos.js` incorporado é a saída do gerador na linha do artefato, acrescida dessas três ligações; uma nova execução depende de acesso às fontes oficiais.
+- **Página inicial.** Abertura em duas colunas com o exemplo do Tema 1.236 ao vivo e seus fundamentos, faixa de números verificáveis, método, naturezas dos fundamentos e estados de conferência, ferramentas com contagem automática, destaque de Sucessões e chamada final. O destaque inclui o caso integrado, e o catálogo mantém a Dosimetria da pena.
+- **"O que fazer".** O bloco recolhível "Como explorar este laboratório" saiu do topo. O quadro "O que fazer" traz uma orientação geral de uma linha, e cada visão mostra a própria dica ao ser aberta.
+- **Não incorporado.** A correção da árvore da deserdação do artefato não se aplica: a árvore guiada atual já pergunta se há cláusula de deserdação. O plano de integração ao LUME continua removido, conforme a 0.2.30.
+
 ## 0.2.30 — LUME Lab independente
 
 - Navegação e testes próprios no site e no HTML offline. Removidos os atalhos ao outro projeto e o plano de integração.
