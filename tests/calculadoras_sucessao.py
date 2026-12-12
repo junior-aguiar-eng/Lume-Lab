@@ -132,6 +132,22 @@ class Calculadoras(unittest.TestCase):
         expect(p.get_by_role("alert")).to_contain_text("Informe o valor dos bens existentes")
 
     # ---------- prazos ----------
+    def test_prazos_transicao_cc2028(self):
+        self.page.goto(self.url + "/prazos")
+        p = self.page.locator("#calc-p-prazos")
+        p.get_by_label("Abertura da sucessão (óbito)").fill("1991-06-01")
+        p.get_by_label("Encerramento do inventário").fill("1995-07-28")
+        p.get_by_label("Registro da doação questionada").fill("1993-01-11")
+        p.get_by_label("Data de referência").fill("2026-12-12")
+        p.get_by_role("button", name="Calcular os prazos").press("Enter")
+        for nome, intervalo in [
+            ("Petição de herança", "20 anos · de 01/06/1991 a 01/06/2011"),
+            ("Ação de sonegados", "10 anos · de 11/01/2003 a 11/01/2013"),
+            ("Redução de doação inoficiosa", "10 anos · de 11/01/2003 a 11/01/2013"),
+        ]:
+            resumo = p.locator("article.cs-prazo").filter(has_text=nome).locator(".cs-datas")
+            expect(resumo).to_contain_text(intervalo)
+
     def test_prazos_com_suspensao_da_pandemia(self):
         self.page.get_by_role("tab", name="Prazos").click()
         p = self.page.locator("#calc-p-prazos")

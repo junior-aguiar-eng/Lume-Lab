@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.49 — Resumo dos prazos na transição do art. 2.028 do CC
+
+- A calculadora de Sucessões exibe vinte anos desde o início original quando prevalece o CC/1916 e dez anos desde 11/01/2003 quando o prazo recomeça na vigência do CC/2002. A correção abrange petição de herança, sonegados e redução de doação inoficiosa.
+- Os vencimentos, os estados dos prazos e as entradas salvas permanecem iguais. Testes do motor e da interface cobrem a duração e o intervalo apresentados.
+
 ## 0.2.48 — Petição de herança e art. 2.028 do CC
 
 - A transição do art. 2.028 do CC passou para uma função única, `L.cc2028`, em `js/domain/calc.js`. A calculadora de Sucessões e o `prazoSuc` dos laboratórios usam essa mesma função.

@@ -481,9 +481,9 @@
     { id: 'partilha-rescisoria', grupo: 'Partilha', nome: 'Rescindir a partilha julgada por sentença', dado: 'transitoPartilha', t: { y: 2 }, natureza: 'decadencia', normas: ['cpc658', 'cpc975'],
       texto: 'A partilha julgada por sentença é rescindível pelos vícios do art. 657, por preterição de formalidades ou se preteriu herdeiro ou incluiu quem não o seja. O prazo da rescisória é de dois anos do trânsito em julgado da última decisão.' },
     { id: 'peticao-heranca', kind: 'juris', cc1916: 20, grupo: 'Herdeiro preterido', nome: 'Petição de herança', dado: 'obito', t: { y: 10 }, natureza: 'prescricao', normas: ['cc1824', 'cc205', 'stj-t1200', 'stf-sum149'], rjet: true, incapaz: true,
-      texto: 'A pretensão prescreve em dez anos (art. 205). Pelo Tema 1.200 do STJ, o prazo conta da abertura da sucessão, e a ação de reconhecimento de filiação não o impede, suspende nem interrompe. A investigação de paternidade é imprescritível; a petição de herança, não (Súmula 149 do STF).' },
+      texto: 'Sob o CC/2002, a pretensão prescreve em dez anos (art. 205). Pelo Tema 1.200 do STJ, o prazo conta da abertura da sucessão, e a ação de reconhecimento de filiação não o impede, suspende nem interrompe. A investigação de paternidade é imprescritível; a petição de herança, não (Súmula 149 do STF).' },
     { id: 'sonegados', kind: 'juris', cc1916: 20, grupo: 'Herdeiro preterido', nome: 'Ação de sonegados', dado: 'encerramentoInventario', t: { y: 10 }, natureza: 'prescricao', normas: ['cc1992', 'cc1994', 'cc1996', 'cc205', 'stj-resp1196946', 'stj-resp1698732'], rjet: true, incapaz: true,
-      texto: 'A pena de sonegados exige ação dos herdeiros ou credores. Para o STJ, a prescrição é de dez anos e, em regra, conta do encerramento do inventário, porque até lá podem vir novas declarações. Se a ocultação impediu os herdeiros de conhecer o bem, o prazo conta da ciência inequívoca da lesão.' },
+      texto: 'A pena de sonegados exige ação dos herdeiros ou credores. Para o STJ, a prescrição sob o CC/2002 é de dez anos e, em regra, conta do encerramento do inventário, porque até lá podem vir novas declarações. Se a ocultação impediu os herdeiros de conhecer o bem, o prazo conta da ciência inequívoca da lesão.' },
     { id: 'inoficiosa', kind: 'juris', cc1916: 20, grupo: 'Doações', nome: 'Redução de doação inoficiosa', dado: 'registroDoacao', t: { y: 10 }, natureza: 'prescricao', normas: ['cc549', 'cc2007', 'cc205', 'stj-resp1933685'], rjet: true, incapaz: true,
       texto: 'Para o STJ, a pretensão contra a doação inoficiosa prescreve em dez anos sob o CC/2002 (vinte sob o CC/1916) e conta do registro do ato. Se o prejudicado teve ciência inequívoca antes, por exemplo porque participou da escritura, conta dessa ciência.' },
     { id: 'jacente-vacancia', grupo: 'Herança jacente', nome: 'Declaração de vacância', dado: 'primeiroEdital', t: { y: 1 }, natureza: 'marco', normas: ['cc1820'],
@@ -511,11 +511,11 @@
         var ic = inicioIncapaz(ini, inp.nascimentoTitular);
         if (ic.adiado) { inicio = ic.inicio; notas.push('O titular era absolutamente incapaz: o prazo só começa a correr aos dezesseis anos (' + U.fmtDate(inicio) + ').'); }
       }
-      var fim = termo(inicio, c.t), dias = 0;
+      var fim = termo(inicio, c.t), dias = 0, tr = null;
       if (c.cc1916 && inicio < CC2002) {
         /* CC 2.028: prazo reduzido pelo CC/2002 — vale o da lei anterior se, em 11/1/2003, já havia passado mais da metade dele;
            senão, o novo prazo corre por inteiro a partir da vigência do CC/2002. */
-        var tr = L.cc2028.aplicar(inicio, c.t, c.cc1916); fim = tr.fim;
+        tr = L.cc2028.aplicar(inicio, c.t, c.cc1916); fim = tr.fim;
         if (tr.regra === 'antigo') notas.push('Termo inicial anterior ao CC/2002 e mais da metade do prazo de ' + c.cc1916 + ' anos do CC/1916 já transcorrida em 11/1/2003: vale o prazo antigo (art. 2.028).');
         else notas.push('Termo inicial anterior ao CC/2002, sem que mais da metade do prazo de ' + c.cc1916 + ' anos tivesse transcorrido: o prazo de dez anos conta da vigência do CC/2002, 11/1/2003 (art. 2.028).');
       }
@@ -540,7 +540,9 @@
       if (inicio > ref) estado = 'nao-iniciado';
       else if (c.natureza === 'marco') estado = restante > 0 ? 'futuro' : 'atingido';
       else estado = restante < 0 ? 'encerrado' : restante === 0 ? 'vence-hoje' : 'em-curso';
-      out.push({ id: c.id, cat: c, inicio: inicio, fim: fim, restante: restante, estado: estado, suspensao: dias, notas: notas, rotulo: c.id === 'tutela-inventario' ? '30 dias úteis (estimativa)' : c.rotulo || rotuloTermo(c.t) });
+      var rotulo = c.id === 'tutela-inventario' ? '30 dias úteis (estimativa)' : c.rotulo || rotuloTermo(c.t);
+      if (tr && tr.regra === 'antigo') rotulo = rotuloTermo({ y: c.cc1916 });
+      out.push({ id: c.id, cat: c, inicio: tr ? tr.inicio : inicio, fim: fim, restante: restante, estado: estado, suspensao: dias, notas: notas, rotulo: rotulo });
     });
     fund.push(F('Contagem', 'lei', ['cc132'], 'Exclui-se o dia do começo e inclui-se o do vencimento. Prazos em meses e anos vencem no dia de igual número; faltando esse dia no mês, no dia seguinte. A calculadora avisa quando o vencimento cai no fim de semana, mas não conhece feriados.'));
     if (usarRjet && out.some(function (p) { return p.suspensao || (p.notas || []).some(function (n) { return /14\.010/.test(n); }); }))
