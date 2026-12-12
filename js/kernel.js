@@ -3,7 +3,7 @@
 (function (G) {
   'use strict';
   var L = G.LUME = G.LUME || {};
-  L.version = '0.2.49';
+  L.version = '0.2.50';
   L.calc = L.calc || {};
   L.calcMeta = L.calcMeta || {};
   L.normas = L.normas || {};
@@ -544,6 +544,9 @@
         if (!Array.isArray(d[c]) || !d[c].length) errors.push(w + ': ' + c + ' sem normas');
         else d[c].forEach(function (n) { if (!L.normas[n]) errors.push(w + ': norma "' + n + '" inexistente em ' + c); });
       });
+      if (d.resultados !== undefined && (!Array.isArray(d.resultados) || !d.resultados.length ||
+          d.resultados.some(function (id) { return !(mod.results || []).some(function (r) { return r.id === id; }); }))) errors.push(w + ': resultados exige IDs de resultados do módulo');
+      if (d.hipotese !== undefined && (d.situacao !== 'integracao' || typeof d.hipotese !== 'string' || !d.hipotese.trim())) errors.push(w + ': hipótese exige texto e situação integracao');
       if (d.textos !== undefined && !Array.isArray(d.textos)) errors.push(w + ': textos deve ser lista');
       (Array.isArray(d.textos) ? d.textos : []).forEach(function (tx) { if (!L.textos || !L.textos[tx]) errors.push(w + ': texto literal "' + tx + '" inexistente'); });
     });

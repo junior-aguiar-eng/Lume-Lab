@@ -13,8 +13,8 @@ O [PR #30](https://github.com/junior-aguiar-eng/Lume-Lab/pull/30) concluiu a ver
 
 Situação da [C5](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md#c5--expansão-e-treino).
 
-- Página inicial: o total de divergências aparece como recurso da ferramenta, sem estado de conferência (decisão do mantenedor de 12/12/2026, [DECISOES](DECISOES.md#experiência-de-estudo)). As seis implementadas em Sucessões ainda aguardam conferência das fontes.
-- Estender o contraste às demais áreas na ordem de A1. Os levantamentos C0 de [Invalidade](contraste/civil-invalidade.md) e [Prescrição Civil](contraste/civil-prescricao.md) têm escopo aprovado (INV-1 e PCIV-1). O [marco registral da pauliana](contraste/civil-pauliana.md) foi aprovado separadamente como INV-2 (`integracao`). Recursos e Tutelas formam o próximo par. Cada divergência aprovada exige testes das duas leituras e evidência da revisão no PR.
+- Página inicial: o total de divergências aparece como recurso da ferramenta, sem estado de conferência (decisão do mantenedor de 12/12/2026, [DECISOES](DECISOES.md#experiência-de-estudo)). As seis de Sucessões e as duas de Invalidade aguardam conferência das fontes.
+- Estender o contraste às demais áreas na ordem de A1. A v0.2.50 em revisão inclui [INV-1](contraste/civil-invalidade.md) e [INV-2](contraste/civil-pauliana.md). A próxima implementação aprovada é [PCIV-1](contraste/civil-prescricao.md). Recursos e Tutelas formam o próximo par. Cada divergência aprovada exige testes das duas leituras e evidência da revisão no PR.
 
 ## Como organizar as conversas
 

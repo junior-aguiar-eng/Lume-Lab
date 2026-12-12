@@ -4468,10 +4468,386 @@
   "url": "https://atos.cnj.jus.br/files/compilado133356202608286a918e449c75c.pdf#page=6",
   "nota": "Redação dada pela Resolução CNJ 695, de 26/8/2026; a redação anterior exigia o recolhimento dos tributos antes da escritura.",
   "conf": "2026-12-11"
+ },
+ "cc:158": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 158",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art158",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Os negócios de transmissão gratuita de bens ou remissão de dívida, se os praticar o devedor já insolvente, ou por eles reduzido à insolvência, ainda quando o ignore, poderão ser anulados pelos credores quirografários, como lesivos dos seus direitos."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "Igual direito assiste aos credores cuja garantia se tornar insuficiente."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Só os credores que já o eram ao tempo daqueles atos podem pleitear a anulação deles."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 12/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-12"
+ },
+ "cc:165": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 165",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art165",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Anulados os negócios fraudulentos, a vantagem resultante reverterá em proveito do acervo sobre que se tenha de efetuar o concurso de credores."
+   },
+   {
+    "id": "par1u",
+    "rot": "Parágrafo único.",
+    "txt": "Se esses negócios tinham por único objeto atribuir direitos preferenciais, mediante hipoteca, penhor ou anticrese, sua invalidade importará somente na anulação da preferência ajustada."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 12/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-12"
+ },
+ "cc:167": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 167",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art167",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "É nulo o negócio jurídico simulado, mas subsistirá o que se dissimulou, se válido for na substância e na forma."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "Haverá simulação nos negócios jurídicos quando:"
+   },
+   {
+    "id": "par1_inc1",
+    "rot": "I –",
+    "txt": "aparentarem conferir ou transmitir direitos a pessoas diversas daquelas às quais realmente se conferem, ou transmitem;"
+   },
+   {
+    "id": "par1_inc2",
+    "rot": "II –",
+    "txt": "contiverem declaração, confissão, condição ou cláusula não verdadeira;"
+   },
+   {
+    "id": "par1_inc3",
+    "rot": "III –",
+    "txt": "os instrumentos particulares forem antedatados, ou pós-datados."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Ressalvam-se os direitos de terceiros de boa-fé em face dos contraentes do negócio jurídico simulado."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 12/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-12"
+ },
+ "cc:168": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 168",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art168",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "As nulidades dos artigos antecedentes podem ser alegadas por qualquer interessado, ou pelo Ministério Público, quando lhe couber intervir."
+   },
+   {
+    "id": "par1u",
+    "rot": "Parágrafo único.",
+    "txt": "As nulidades devem ser pronunciadas pelo juiz, quando conhecer do negócio jurídico ou dos seus efeitos e as encontrar provadas, não lhe sendo permitido supri-las, ainda que a requerimento das partes."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 12/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-12"
+ },
+ "cc:169": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 169",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art169",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "O negócio jurídico nulo não é suscetível de confirmação, nem convalesce pelo decurso do tempo."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 12/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-12"
+ },
+ "cc:170": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 170",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art170",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Se, porém, o negócio jurídico nulo contiver os requisitos de outro, subsistirá este quando o fim a que visavam as partes permitir supor que o teriam querido, se houvessem previsto a nulidade."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 12/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-12"
+ },
+ "cc:171": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 171",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art171",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Além dos casos expressamente declarados na lei, é anulável o negócio jurídico:"
+   },
+   {
+    "id": "cpt_inc1",
+    "rot": "I –",
+    "txt": "por incapacidade relativa do agente;"
+   },
+   {
+    "id": "cpt_inc2",
+    "rot": "II –",
+    "txt": "por vício resultante de erro, dolo, coação, estado de perigo, lesão ou fraude contra credores."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 12/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-12"
+ },
+ "cc:172": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 172",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art172",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "O negócio anulável pode ser confirmado pelas partes, salvo direito de terceiro."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 12/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-12"
+ },
+ "cc:177": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 177",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art177",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "A anulabilidade não tem efeito antes de julgada por sentença, nem se pronuncia de ofício; só os interessados a podem alegar, e aproveita exclusivamente aos que a alegarem, salvo o caso de solidariedade ou indivisibilidade."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 12/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-12"
+ },
+ "cc:178": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 178",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art178",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "É de quatro anos o prazo de decadência para pleitear-se a anulação do negócio jurídico, contado:"
+   },
+   {
+    "id": "cpt_inc1",
+    "rot": "I –",
+    "txt": "no caso de coação, do dia em que ela cessar;"
+   },
+   {
+    "id": "cpt_inc2",
+    "rot": "II –",
+    "txt": "no de erro, dolo, fraude contra credores, estado de perigo ou lesão, do dia em que se realizou o negócio jurídico;"
+   },
+   {
+    "id": "cpt_inc3",
+    "rot": "III –",
+    "txt": "no de atos de incapazes, do dia em que cessar a incapacidade."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 12/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-12"
+ },
+ "cc:182": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 182",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art182",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Anulado o negócio jurídico, restituir-se-ão as partes ao estado em que antes dele se achavam, e, não sendo possível restituí-las, serão indenizadas com o equivalente."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 12/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-12"
+ },
+ "cc:1245": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 1.245",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art1245",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Transfere-se entre vivos a propriedade mediante o registro do título translativo no Registro de Imóveis."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "Enquanto não se registrar o título translativo, o alienante continua a ser havido como dono do imóvel."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Enquanto não se promover, por meio de ação própria, a decretação de invalidade do registro, e o respectivo cancelamento, o adquirente continua a ser havido como dono do imóvel."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 12/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-12"
+ },
+ "cc:1246": {
+  "dip": "Código Civil",
+  "sigla": "CC",
+  "rot": "Art. 1.246",
+  "urn": "urn:lex:br:federal:lei:2002-01-10;10406!art1246",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "O registro é eficaz desde o momento em que se apresentar o título ao oficial do registro, e este o prenotar no protocolo."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 12/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
+  "conf": "2026-12-12"
+ },
+ "cpc:790": {
+  "dip": "Código de Processo Civil",
+  "sigla": "CPC",
+  "rot": "Art. 790",
+  "urn": "urn:lex:br:federal:lei:2015-03-16;13105!art790",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "São sujeitos à execução os bens:"
+   },
+   {
+    "id": "cpt_inc1",
+    "rot": "I –",
+    "txt": "do sucessor a título singular, tratando-se de execução fundada em direito real ou obrigação reipersecutória;"
+   },
+   {
+    "id": "cpt_inc2",
+    "rot": "II –",
+    "txt": "do sócio, nos termos da lei;"
+   },
+   {
+    "id": "cpt_inc3",
+    "rot": "III –",
+    "txt": "do devedor, ainda que em poder de terceiros;"
+   },
+   {
+    "id": "cpt_inc4",
+    "rot": "IV –",
+    "txt": "do cônjuge ou companheiro, nos casos em que seus bens próprios ou de sua meação respondem pela dívida;"
+   },
+   {
+    "id": "cpt_inc5",
+    "rot": "V –",
+    "txt": "alienados ou gravados com ônus real em fraude à execução;"
+   },
+   {
+    "id": "cpt_inc6",
+    "rot": "VI –",
+    "txt": "cuja alienação ou gravação com ônus real tenha sido anulada em razão do reconhecimento, em ação autônoma, de fraude contra credores;"
+   },
+   {
+    "id": "cpt_inc7",
+    "rot": "VII –",
+    "txt": "do responsável, nos casos de desconsideração da personalidade jurídica."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 12/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2015-03-16;13105",
+  "conf": "2026-12-12"
  }
 };
-  L.normaTexto = {"cc1815a": ["cc:1815-A"], "cc1800": ["cc:1800"], "cc8": ["cc:8"], "cc132": ["cc:132"], "cc198": ["cc:198"], "cc205": ["cc:205"], "cc208": ["cc:208"], "cc544": ["cc:544"], "cc549": ["cc:549"], "cc1792": ["cc:1792"], "cc1795": ["cc:1795"], "cc1796": ["cc:1796"], "cc1804": ["cc:1804"], "cc1806": ["cc:1806"], "cc1807": ["cc:1807"], "cc1810": ["cc:1810"], "cc1811": ["cc:1811"], "cc1813": ["cc:1813"], "cc1814": ["cc:1814"], "cc1815": ["cc:1815"], "cc1816": ["cc:1816"], "cc1820": ["cc:1820"], "cc1824": ["cc:1824"], "cc1847": ["cc:1847"], "cc1849": ["cc:1849"], "cc1850": ["cc:1850"], "cc1854": ["cc:1854"], "cc1857": ["cc:1857"], "cc1859": ["cc:1859"], "cc1909": ["cc:1909"], "cc1961": ["cc:1961"], "cc1964": ["cc:1964"], "cc1965": ["cc:1965"], "cc1966": ["cc:1966"], "cc1967": ["cc:1967"], "cc1992": ["cc:1992"], "cc1994": ["cc:1994"], "cc1996": ["cc:1996"], "cc2002": ["cc:2002"], "cc2003": ["cc:2003"], "cc2004": ["cc:2004"], "cc2005": ["cc:2005"], "cc2006": ["cc:2006"], "cc2007": ["cc:2007"], "cc2010": ["cc:2010"], "cc2011": ["cc:2011"], "cc2012": ["cc:2012"], "cc2027": ["cc:2027"], "cc2028": ["cc:2028"], "cpc611": ["cpc:611"], "cpc615": ["cpc:615"], "cpc628": ["cpc:628"], "cpc639": ["cpc:639"], "cpc640": ["cpc:640"], "cpc657": ["cpc:657"], "cpc658": ["cpc:658"], "cpc668": ["cpc:668"], "cpc736": ["cpc:736"], "cpc975": ["cpc:975"], "cc1848": ["cc:1848"], "cc1860": ["cc:1860"], "cc1861": ["cc:1861"], "cc1864": ["cc:1864"], "cc1865": ["cc:1865"], "cc1868": ["cc:1868"], "cc1875": ["cc:1875"], "cc1876": ["cc:1876"], "cc1877": ["cc:1877"], "cc1878": ["cc:1878"], "cc1879": ["cc:1879"], "cc1962": ["cc:1962"], "cc1963": ["cc:1963"], "cc1968": ["cc:1968"], "cc1973": ["cc:1973"], "cc1974": ["cc:1974"], "cc1975": ["cc:1975"], "cc2": ["cc:2"], "cc80": ["cc:80"], "cc166": ["cc:166"], "cc1784": ["cc:1784"], "cc1785": ["cc:1785"], "cc1787": ["cc:1787"], "cc1793": ["cc:1793"], "cc1794": ["cc:1794"], "cc1798": ["cc:1798"], "cc1799": ["cc:1799"], "cc1805": ["cc:1805"], "cc1808": ["cc:1808"], "cc1809": ["cc:1809"], "cc1812": ["cc:1812"], "cc1817": ["cc:1817"], "cc1818": ["cc:1818"], "cpc792": ["cpc:792"], "cc2016": ["cc:2016"], "cc2017": ["cc:2017"], "cc2019": ["cc:2019"], "cc2021": ["cc:2021"], "cc2022": ["cc:2022"], "cpc612": ["cpc:612"], "cpc617": ["cpc:617"], "cpc642": ["cpc:642"], "cpc654": ["cpc:654"], "cpc659": ["cpc:659"], "cpc662": ["cpc:662"], "cpc664": ["cpc:664"], "cpc665": ["cpc:665"], "cpc669": ["cpc:669"], "cc3": ["cc:3"], "cc4": ["cc:4"], "cc151": ["cc:151"], "cpc949": ["cpc:949"], "cf220-6": ["cf:220-6"], "cp10": ["cp:10"], "cp180-3": ["cp:180"], "cpp282": ["cpp:282"], "cpp310": ["cpp:310"], "cpp312": ["cpp:312"], "cpp319": ["cpp:319"], "l8112-238": ["l8112:238"], "lei9605-art34": ["l9605:34"], "cnj-res35-12a": ["res35:12-A"], "cnj-res35-12b": ["res35:12-B"], "cnj-res35-15": ["res35:15"], "cf5-xxx": ["cf:5-xxx"], "cf226-3": ["cf:226-3"], "cc1641": ["cc:1641"], "cc1790": ["cc:1790"], "cc1822": ["cc:1822"], "cpc610": ["cpc:610"], "l9278-7": ["l9278:7"], "cc1845": ["cc:1845"], "cc1846": ["cc:1846"], "stf-t809": ["tese:809"], "stf-t498": ["tese:809"], "stf-t1236": ["tese:1236"], "cc1659": ["cc:1659"], "cc1660": ["cc:1660"], "cc1829": ["cc:1829"], "cc1830": ["cc:1830"], "cc1831": ["cc:1831"], "cc1832": ["cc:1832"], "cc1833": ["cc:1833"], "cc1835": ["cc:1835"], "cc1836": ["cc:1836"], "cc1837": ["cc:1837"], "cc1838": ["cc:1838"], "cc1839": ["cc:1839"], "cc1840": ["cc:1840"], "cc1841": ["cc:1841"], "cc1842": ["cc:1842"], "cc1843": ["cc:1843"], "cc1844": ["cc:1844"], "cc1851": ["cc:1851"], "cc1852": ["cc:1852"], "cc1853": ["cc:1853"], "cc1855": ["cc:1855"]};
+  L.normaTexto = {"cc158": ["cc:158"], "cc165": ["cc:165"], "cc167": ["cc:167"], "cc168": ["cc:168"], "cc169": ["cc:169"], "cc170": ["cc:170"], "cc171": ["cc:171"], "cc172": ["cc:172"], "cc177": ["cc:177"], "cc178": ["cc:178"], "cc182": ["cc:182"], "cc1245": ["cc:1245"], "cc1246": ["cc:1246"], "cpc790": ["cpc:790"], "cc1815a": ["cc:1815-A"], "cc1800": ["cc:1800"], "cc8": ["cc:8"], "cc132": ["cc:132"], "cc198": ["cc:198"], "cc205": ["cc:205"], "cc208": ["cc:208"], "cc544": ["cc:544"], "cc549": ["cc:549"], "cc1792": ["cc:1792"], "cc1795": ["cc:1795"], "cc1796": ["cc:1796"], "cc1804": ["cc:1804"], "cc1806": ["cc:1806"], "cc1807": ["cc:1807"], "cc1810": ["cc:1810"], "cc1811": ["cc:1811"], "cc1813": ["cc:1813"], "cc1814": ["cc:1814"], "cc1815": ["cc:1815"], "cc1816": ["cc:1816"], "cc1820": ["cc:1820"], "cc1824": ["cc:1824"], "cc1847": ["cc:1847"], "cc1849": ["cc:1849"], "cc1850": ["cc:1850"], "cc1854": ["cc:1854"], "cc1857": ["cc:1857"], "cc1859": ["cc:1859"], "cc1909": ["cc:1909"], "cc1961": ["cc:1961"], "cc1964": ["cc:1964"], "cc1965": ["cc:1965"], "cc1966": ["cc:1966"], "cc1967": ["cc:1967"], "cc1992": ["cc:1992"], "cc1994": ["cc:1994"], "cc1996": ["cc:1996"], "cc2002": ["cc:2002"], "cc2003": ["cc:2003"], "cc2004": ["cc:2004"], "cc2005": ["cc:2005"], "cc2006": ["cc:2006"], "cc2007": ["cc:2007"], "cc2010": ["cc:2010"], "cc2011": ["cc:2011"], "cc2012": ["cc:2012"], "cc2027": ["cc:2027"], "cc2028": ["cc:2028"], "cpc611": ["cpc:611"], "cpc615": ["cpc:615"], "cpc628": ["cpc:628"], "cpc639": ["cpc:639"], "cpc640": ["cpc:640"], "cpc657": ["cpc:657"], "cpc658": ["cpc:658"], "cpc668": ["cpc:668"], "cpc736": ["cpc:736"], "cpc975": ["cpc:975"], "cc1848": ["cc:1848"], "cc1860": ["cc:1860"], "cc1861": ["cc:1861"], "cc1864": ["cc:1864"], "cc1865": ["cc:1865"], "cc1868": ["cc:1868"], "cc1875": ["cc:1875"], "cc1876": ["cc:1876"], "cc1877": ["cc:1877"], "cc1878": ["cc:1878"], "cc1879": ["cc:1879"], "cc1962": ["cc:1962"], "cc1963": ["cc:1963"], "cc1968": ["cc:1968"], "cc1973": ["cc:1973"], "cc1974": ["cc:1974"], "cc1975": ["cc:1975"], "cc2": ["cc:2"], "cc80": ["cc:80"], "cc166": ["cc:166"], "cc1784": ["cc:1784"], "cc1785": ["cc:1785"], "cc1787": ["cc:1787"], "cc1793": ["cc:1793"], "cc1794": ["cc:1794"], "cc1798": ["cc:1798"], "cc1799": ["cc:1799"], "cc1805": ["cc:1805"], "cc1808": ["cc:1808"], "cc1809": ["cc:1809"], "cc1812": ["cc:1812"], "cc1817": ["cc:1817"], "cc1818": ["cc:1818"], "cpc792": ["cpc:792"], "cc2016": ["cc:2016"], "cc2017": ["cc:2017"], "cc2019": ["cc:2019"], "cc2021": ["cc:2021"], "cc2022": ["cc:2022"], "cpc612": ["cpc:612"], "cpc617": ["cpc:617"], "cpc642": ["cpc:642"], "cpc654": ["cpc:654"], "cpc659": ["cpc:659"], "cpc662": ["cpc:662"], "cpc664": ["cpc:664"], "cpc665": ["cpc:665"], "cpc669": ["cpc:669"], "cc3": ["cc:3"], "cc4": ["cc:4"], "cc151": ["cc:151"], "cpc949": ["cpc:949"], "cf220-6": ["cf:220-6"], "cp10": ["cp:10"], "cp180-3": ["cp:180"], "cpp282": ["cpp:282"], "cpp310": ["cpp:310"], "cpp312": ["cpp:312"], "cpp319": ["cpp:319"], "l8112-238": ["l8112:238"], "lei9605-art34": ["l9605:34"], "cnj-res35-12a": ["res35:12-A"], "cnj-res35-12b": ["res35:12-B"], "cnj-res35-15": ["res35:15"], "cf5-xxx": ["cf:5-xxx"], "cf226-3": ["cf:226-3"], "cc1641": ["cc:1641"], "cc1790": ["cc:1790"], "cc1822": ["cc:1822"], "cpc610": ["cpc:610"], "l9278-7": ["l9278:7"], "cc1845": ["cc:1845"], "cc1846": ["cc:1846"], "stf-t809": ["tese:809"], "stf-t498": ["tese:809"], "stf-t1236": ["tese:1236"], "cc1659": ["cc:1659"], "cc1660": ["cc:1660"], "cc1829": ["cc:1829"], "cc1830": ["cc:1830"], "cc1831": ["cc:1831"], "cc1832": ["cc:1832"], "cc1833": ["cc:1833"], "cc1835": ["cc:1835"], "cc1836": ["cc:1836"], "cc1837": ["cc:1837"], "cc1838": ["cc:1838"], "cc1839": ["cc:1839"], "cc1840": ["cc:1840"], "cc1841": ["cc:1841"], "cc1842": ["cc:1842"], "cc1843": ["cc:1843"], "cc1844": ["cc:1844"], "cc1851": ["cc:1851"], "cc1852": ["cc:1852"], "cc1853": ["cc:1853"], "cc1855": ["cc:1855"]};
   L.leiSeca = {
+ "civil.invalidade": {
+  "titulo": "Lei seca do instituto: invalidade do negócio jurídico",
+  "criterio": "Regras de invalidade, efeitos da ação pauliana e publicidade da transmissão imobiliária.",
+  "blocos": [
+   {
+    "t": "Código Civil · Nulidade e anulabilidade",
+    "itens": [
+     "cc:166",
+     "cc:167",
+     "cc:168",
+     "cc:169",
+     "cc:170",
+     "cc:171",
+     "cc:172",
+     "cc:177",
+     "cc:182"
+    ]
+   },
+   {
+    "t": "Fraude contra credores e responsabilidade patrimonial",
+    "itens": [
+     "cc:158",
+     "cc:165",
+     "cpc:790"
+    ]
+   },
+   {
+    "t": "Código Civil · Prazo e registro imobiliário",
+    "itens": [
+     "cc:132",
+     "cc:178",
+     "cc:1245",
+     "cc:1246"
+    ]
+   }
+  ]
+ },
  "civil.inventario": {
   "titulo": "Lei seca do instituto: inventário e partilha",
   "criterio": "Artigos que o laboratório de inventário e partilha usa: via e prazo do inventário, inventariante, ritos, dívidas, sobrepartilha e ataque à partilha.",
