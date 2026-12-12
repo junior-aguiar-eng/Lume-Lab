@@ -14,7 +14,7 @@
   var visita = null, retomar = false;
   UI.progressoMare = function () {
     var t = tentativas[atual];
-    return t ? 'Retomar · ' + cenarios[atual] + ' · Etapa ' + (t.passo + 1) + ' de 4' : '';
+    return t && t.respostas.some(function (r) { return r !== undefined; }) ? 'Retomar · ' + cenarios[atual] + ' · Etapa ' + (t.passo + 1) + ' de 4' : '';
   };
 
   function explorar(i) {
@@ -248,11 +248,16 @@
           page.appendChild(partilha(c));
         }
       }
+      var excluir = t.respostas.some(function (r) { return r !== undefined; }) ?
+        UI.excluir('Excluir tentativa deste cenário', 'Apaga todas as respostas de “' + cenarios[atual] + '”. As outras variantes e o desafio ficam preservados.', function () {
+          delete tentativas[atual];
+          mudar(atual);
+        }) : null;
       bloco.appendChild(h('div', { class: 'mare-acoes' },
         i ? botao('Voltar', function () { ir(i - 1); }) : null,
         resposta !== undefined ? botao('Tentar de novo', function () { delete t.respostas[i]; ir(i); }) : null,
         resposta !== undefined && i < 3 ? botao('Próxima etapa →', function () { ir(i + 1); }, 'btn primary') : null,
-        i === 3 && resposta !== undefined ? botao('Refazer este cenário', function () { delete tentativas[atual]; mudar(atual); }) : null));
+        excluir));
       var selecionado = page.querySelector('.mare-acoes [aria-pressed=true]');
       selecionado.parentElement.scrollLeft = selecionado.offsetLeft - selecionado.parentElement.offsetLeft - 4;
       page.appendChild(UI.desafioMare(reais, escritura));
