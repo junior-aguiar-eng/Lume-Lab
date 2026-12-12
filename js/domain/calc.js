@@ -82,7 +82,7 @@
     var T = a.meses ? { m: a.meses } : { y: a.anos }, ref = e.referencia, dec = a.natureza === 'decadencia', bars = [];
     var intAntes = !!(e.interrompe && U.dn(e.dataInterrupcao) <= U.dn(e.dataInicio)); /* ato anterior ao nascimento da pretensão: o modelo não o considera */
     var intFutura = e.interrompe && U.dn(e.dataInterrupcao) > U.dn(ref);
-    var efInt = !dec && e.interrompe && !intAntes && !intFutura;
+    var efInt = !dec && e.interrompe && !intAntes && !intFutura, intTarde = false;
     var suspOrdemOk = !(e.suspensao && !e.suspAberta && U.dn(e.suspFim) < U.dn(e.suspIni));
     var admiteSusp = e.suspensao && (!dec || e.causaSusp === 'incapaz'), efSusp = false;
     var sIni = e.suspIni, sFim = e.suspAberta ? ref : e.suspFim, why = [];
@@ -96,8 +96,14 @@
     if (efInt) {
       var p1 = pauseFor(e.dataInicio, e.dataInterrupcao);
       bars.push(bar({ id: 'c1', label: 'Termo inicial → interrupção', from: e.dataInicio, to: e.dataInterrupcao, term: T, mode: 'civil', pause: p1, termTxt: tt, basis: ['cc189', 'cc202'], note: p1 ? 'Suspensão pausou ' + p1 + ' dias.' : '' }));
-      var p2 = bars[0].over ? 0 : pauseFor(e.dataInterrupcao, ref);
-      bars.push(bar({ id: 'c2', label: 'Interrupção → hoje (prazo recomeça por inteiro)', from: e.dataInterrupcao, to: ref, term: T, mode: 'civil', open: true, pause: p2, termTxt: tt, basis: ['cc202'], note: p2 ? 'Suspensão pausou ' + p2 + ' dias.' : '' }));
+      intTarde = bars[0].over;
+      if (intTarde) {
+        efInt = false;
+        bars[0].label = 'Termo inicial → ato tardio';
+      } else {
+        var p2 = pauseFor(e.dataInterrupcao, ref);
+        bars.push(bar({ id: 'c2', label: 'Interrupção → hoje (prazo recomeça por inteiro)', from: e.dataInterrupcao, to: ref, term: T, mode: 'civil', open: true, pause: p2, termTxt: tt, basis: ['cc202'], note: p2 ? 'Suspensão pausou ' + p2 + ' dias.' : '' }));
+      }
     } else {
       var p = pauseFor(e.dataInicio, ref);
       bars.push(bar({ id: 'c1', label: dec ? 'Termo inicial → hoje (decadência)' : 'Termo inicial → hoje', from: e.dataInicio, to: ref, term: T, mode: 'civil', open: true, pause: p, termTxt: tt, basis: [dec ? 'cc207' : 'cc189'], note: p ? 'Suspensão pausou ' + p + ' dias.' : '' }));
@@ -107,7 +113,7 @@
     if (e.suspensao) marks.push({ id: 'sus', label: 'Início da suspensão', date: e.suspIni, v: 'suspIni' });
     marks.push({ id: 'ref', label: 'Hoje', date: ref, v: 'referencia' });
     var first = chain(bars), lb = first || bars[bars.length - 1];
-    return { tlBars: bars, tlMarks: marks, prescrita: !!first, limite: lb.last, restam: U.diffDays(ref, lb.last), efInt: efInt, efSusp: efSusp, intTarde: !!(efInt && bars[0].over), pausa: bars.reduce(function (t, b) { return t + b.pause; }, 0), termoTxt: tt, interrompeNaoAplica: !!(e.interrompe && dec), suspNaoAplica: !!(e.suspensao && dec && e.causaSusp !== 'incapaz'), intAntes: intAntes && !dec, ordemOk: suspOrdemOk && U.dn(e.referencia) >= U.dn(e.dataInicio) };
+    return { tlBars: bars, tlMarks: marks, prescrita: !!first, limite: lb.last, restam: U.diffDays(ref, lb.last), efInt: efInt, efSusp: efSusp, intTarde: intTarde, pausa: bars.reduce(function (t, b) { return t + b.pause; }, 0), termoTxt: tt, interrompeNaoAplica: !!(e.interrompe && dec), suspNaoAplica: !!(e.suspensao && dec && e.causaSusp !== 'incapaz'), intAntes: intAntes && !dec, ordemOk: suspOrdemOk && U.dn(e.referencia) >= U.dn(e.dataInicio) };
   };
   M.prescCivil = { provides: ['tlBars', 'tlMarks', 'prescrita', 'limite', 'restam', 'efInt', 'efSusp', 'intTarde', 'pausa', 'termoTxt', 'interrompeNaoAplica', 'suspNaoAplica', 'intAntes', 'ordemOk'] };
 

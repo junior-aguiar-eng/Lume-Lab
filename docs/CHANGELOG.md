@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.39 — Prescrição civil e ato tardio
+
+- Após o vencimento, o laboratório conserva o prazo original e explica por que o ato tardio não o reinicia. A linha do tempo mantém o marco sem abrir outro período. A situação e a data final calculadas permanecem iguais.
+- A geração da referência de regressão aceita o ID do módulo para preservar os cenários das demais áreas.
+
 ## 0.2.38 — Exclusão de testes e simulações
 
 - A comparação A/B, a dosimetria e o Caso Maré permitem excluir tentativas e cenários individualmente. As simulações de prazos podem ser descartadas mesmo pausadas.

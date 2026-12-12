@@ -1,4 +1,4 @@
-# LUME Lab v0.2.38
+# LUME Lab v0.2.39
 
 Em Direito Penal, a calculadora de dosimetria fica em `#penal-dosimetria`. A lógica está em `js/domain/dosimetria.js` e a interface em `js/ui/dosimetria.js`. O cálculo é pedagógico e adota 30 dias por mês. As extensões dose-*.js tratam do histórico, das fases, do regime e da prescrição por crime. A linha do tempo pressupõe consumação como termo inicial, causas suspensivas previamente delimitadas e fatos desde 06/05/2010. A parte executória é restrita ao recorte indicado na tela. Não abrange a liquidação da execução nem leis especiais.
 
@@ -103,4 +103,4 @@ O comando grava `dist/LUME-Lab.html` com o CSS e os scripts locais na ordem de `
 2. Escreva o módulo em `js/modules/<área>/` e inclua o script em index.html.
 3. Escreva casos a partir da lei, com `msgs`, `nomsgs` e pelo menos um caso negativo.
 4. Rode `AVISOS=1 node js/tests/run.js` até zerar erros e avisos; rode `--mutacao` e escreva casos para os sobreviventes relevantes.
-5. Revise o resultado e gere a referência com `node js/tests/run.js --gerar-referencia`. Examine as diferenças e rode `npm run verify`.
+5. Revise o resultado e gere a referência com `node js/tests/run.js --gerar-referencia`. Para atualizar apenas um módulo, use por exemplo `node js/tests/run.js civil.prescricao --gerar-referencia`. Examine as diferenças e rode `npm run verify`.
