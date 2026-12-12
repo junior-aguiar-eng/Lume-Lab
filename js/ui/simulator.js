@@ -62,10 +62,14 @@
       function renderAB() {
         var body = ab.lastChild; clear(body);
         var sn = store.snaps;
-        body.appendChild(h('div', { class: 'actions' },
+        body.appendChild(h('div', { class: 'acoes-estudo' },
           ['A', 'B'].map(function (slot) {
-            return [h('button', { type: 'button', class: 'btn', on: { click: function () { store.snapshot(slot); ab.open = true; } } }, 'Guardar atual como ' + slot),
-              sn[slot] ? h('button', { type: 'button', class: 'btn ghost', on: { click: function () { store.loadSnap(slot); } } }, 'Carregar ' + slot) : null];
+            return [h('button', { type: 'button', class: 'btn', 'data-guardar': slot, on: { click: function () { store.snapshot(slot); ab.open = true; } } }, 'Guardar atual como ' + slot),
+              sn[slot] ? h('button', { type: 'button', class: 'btn ghost', on: { click: function () { store.loadSnap(slot); } } }, 'Carregar ' + slot) : null,
+              sn[slot] ? UI.excluir('Excluir cenário ' + slot, 'Só a cópia guardada em ' + slot + ' será apagada. As variáveis atuais e o outro cenário continuam disponíveis.', function () {
+                store.clearSnap(slot);
+                body.querySelector('[data-guardar=' + slot + ']').focus();
+              }) : null];
           })));
         if (!sn.A && !sn.B) { body.appendChild(h('p', { class: 'muted', text: 'Guarde o cenário atual em A, altere variáveis, guarde em B e compare lado a lado.' })); return; }
         var keys = mod.key || (mod.results || []).filter(function (d) { return d.type !== 'dist'; }).map(function (d) { return d.id; });
@@ -100,17 +104,25 @@
         var opts = UI.distinct(mod, d.result);
         if (opts.indexOf(truth) < 0) opts = opts.concat([truth]);
         if (pred && pred.sig !== UI.signature(store)) pred = null;
+        var chave = 'predict:' + mod.id;
+        var excluir = store.progress[chave] ? UI.excluir('Excluir histórico de previsões',
+          'Apaga as previsões deste laboratório e libera uma nova resposta. A recordação ativa e os cenários ficam preservados.', function () {
+            pred = null;
+            store.clearProgress([chave]);
+            predBox.querySelector('input').focus();
+          }) : null;
         if (!pred) {
           var name = 'pr-' + Math.random().toString(36).slice(2, 6), chosen = null;
           var btn = h('button', { type: 'button', class: 'btn primary', disabled: true, on: { click: function () { pred = { sig: UI.signature(store), guess: chosen, ok: chosen === truth, truth: truth }; store.track('predict:' + mod.id, pred.ok); } } }, 'Conferir previsão');
           predBox.appendChild(h('fieldset', {}, h('legend', { text: d.pergunta }), opts.map(function (o) {
             return h('label', { class: 'opt' }, h('input', { type: 'radio', name: name, on: { change: function () { chosen = o; btn.disabled = false; } } }), h('span', { text: o }));
           })));
-          predBox.appendChild(btn);
+          predBox.appendChild(h('div', { class: 'acoes-estudo' }, btn, excluir));
           return true;
         }
         predBox.appendChild(h('div', { class: 'pred-out ' + (pred.ok ? 'ok' : 'no'), role: 'status' },
           h('strong', { text: pred.ok ? 'Previsão correta.' : 'Previsão diferente do resultado.' }), ' Você previu “' + pred.guess + '”. O modelo resulta em “' + pred.truth + '”.'));
+        if (excluir) predBox.appendChild(excluir);
         return false;
       }
 

@@ -12,10 +12,19 @@
     var box = h('section', { class: 'case' }, h('h2', { text: 'Prescrição · Crime ' + (ctx.i + 1) }),
       p('O cálculo usa a pena deste crime antes do concurso. A cronologia é independente para cada fato.'));
     var o = c.processo;
+    var excluir = o || c.processoSalvo ? UI.excluir('Excluir simulação de prazos',
+      'Apaga as datas e suspensões do painel de prescrição do crime ' + (ctx.i + 1) + '. As datas do fato e da sentença, os demais crimes e a cópia A ficam preservados.', function () {
+        delete c.processo;
+        delete c.processoSalvo;
+        ctx.desenhar();
+        document.querySelector('#dose-etapa-5 .btn').focus();
+      }) : null;
     if (!o) {
-      box.append(btn('Simular prazos deste crime', function () {
-        c.processo = c.processoSalvo || { denuncia: '', ref: c.dataSentenca, pausas: [] }; ctx.desenhar();
-      }));
+      box.append(h('div', { class: 'dose-grupo' }, btn(c.processoSalvo ? 'Retomar simulação de prazos' : 'Simular prazos deste crime', function () {
+        c.processo = c.processoSalvo || { denuncia: '', ref: c.dataSentenca, pausas: [] };
+        delete c.processoSalvo;
+        ctx.desenhar();
+      }), excluir));
       return box;
     }
     box.append(p('Use a data do fato e a publicação da sentença informadas no início. Para este exercício, o prazo começa na consumação.'),
@@ -34,7 +43,7 @@
         btn('Excluir suspensão ' + (i + 1), function () { o.pausas.splice(i, 1); ctx.desenhar(); }));
     });
     box.append(h('div', { class: 'dose-grupo' }, btn('Adicionar suspensão', function () { o.pausas.push({ inicio: '', fim: '' }); ctx.desenhar(); }),
-      btn('Pausar simulação de prazos', function () { c.processoSalvo = o; delete c.processo; ctx.desenhar(); })));
+      btn('Pausar simulação de prazos', function () { c.processoSalvo = o; delete c.processo; ctx.desenhar(); }), excluir));
     return box;
   };
   UI.doseDatasResumo = function (ctx) {

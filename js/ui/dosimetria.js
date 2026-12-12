@@ -109,6 +109,13 @@
     page.append(h('header', { class: 'mod-head' }, p('Direito Penal · Calculadora', 'crumb'), h('h1', { text: 'Dosimetria da pena' }),
       p('Individualize a pena de cada crime, compare critérios e veja como o concurso altera o resultado.', 'sub')),
       grupo(btn('Carregar caso original', function () { reset(true); }), btn('Duas condenações', carregarSegundo), btn('Simulação livre', function () { reset(false); }),
+        UI.excluir('Excluir simulação atual', 'Apaga as fichas, o histórico penal e os prazos atuais. Abre uma simulação livre com uma ficha padrão. A cópia A, se houver, continua disponível.', function () {
+          caso = false;
+          s = { crimes: [D.novo()], tipo: 'material', reincidente: false, especial: false };
+          indice = 0;
+          desenhar();
+          entrada.querySelector('button').focus();
+        }),
         h('a', { class: 'btn', href: '#penal-concurso', text: 'Estudar concurso de crimes' })),
       historia, segundo, p('Código Penal comum · Valores didáticos de 30 dias por mês e 12 meses por ano. Os prazos correm em calendário. O exercício não abrange leis especiais nem liquidação da execução. Recarregar ou escolher outro caso reinicia os dados.', 'muted'),
       resumo, h('div', { class: 'dose-grid' }, entrada, saida));
@@ -173,9 +180,19 @@
     }
     function atualizar() {
       var r, c = s.crimes[indice];
+      var excluirA = salvo ? UI.excluir('Excluir cenário A', 'A cópia A e a comparação serão descartadas. Os crimes e os dados atuais de B serão mantidos.', function () {
+        salvo = null;
+        s.crimes.forEach(function (crime) { delete crime.indiceA; });
+        atualizar();
+        page.querySelector('#dose-ab .btn, .dose-resumo .dose-alerta').focus();
+      }) : null;
       saida.replaceChildren();
       try { r = D.calcular(s); }
-      catch (e) { resumo.replaceChildren(p(e.message, 'dose-alerta')); return; }
+      catch (e) {
+        resumo.replaceChildren(h('p', { class: 'dose-alerta', text: e.message, tabindex: '-1' }));
+        if (excluirA) resumo.appendChild(excluirA);
+        return;
+      }
       var x = r.itens[indice], n = r.itens.length;
       var ctx = contexto(r);
       var saltos = h('select', { 'aria-label': 'Ir para seção', on: { change: function () {
@@ -268,7 +285,7 @@
         s.crimes.forEach(function (crime, i) { crime.indiceA = i; });
         salvo = copia(s); atualizar();
       }, 'primary'),
-        salvo ? btn('Restaurar A', function () { s = copia(salvo); indice = c.indiceA == null ? 0 : c.indiceA; desenhar(); }) : null));
+        salvo ? btn('Restaurar A', function () { s = copia(salvo); indice = c.indiceA == null ? 0 : c.indiceA; desenhar(); }) : null, excluirA));
       ab.id = 'dose-ab';
       if (salvo) {
         var anterior = a;
