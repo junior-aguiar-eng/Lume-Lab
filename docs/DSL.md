@@ -165,6 +165,7 @@ tests: [{ n: 'testamento autorizado', s: { testamento: 'sim' }, e: { testOk: tru
 - O teste de mutação retira a substituição e altera as expressões de `lei`; os casos com `lei` precisam detectar esses mutantes.
 - Um teste técnico verde não torna a divergência `conferida` nem `validada` (seção 10).
 - Na interface (`js/ui/contraste.js`), a divergência disparada pelo cenário marca o resultado que muda com o sinal recolhido "⚖ lei e jurisprudência divergem". O painel responde "O que a lei diz?" e "Qual o entendimento jurisprudencial?", com as normas de `lei` e `aplicacao`, `porque`, situação e estado. Na faixa das demais visões aparece o mesmo rótulo; na comparação e na árvore, a coluna ou o nó que só a aplicação aciona recebe "só pela jurisprudência", e o que só a letra aciona, "pela letra da lei". Módulo sem divergência não exibe nada.
+- Na lei seca, o artigo citado em `textos`, ou ligado a uma norma de `lei` por `L.normaTexto`, ganha o quadro recolhido "Qual o entendimento jurisprudencial?", com situação, `porque`, normas de `aplicacao`, estado e link para o laboratório. As ligações `interpreta` dos mapas entram no mesmo quadro, sem repetir normas. A ficha da norma lista as divergências em que ela é leitura literal ou aplicação.
 
 ## 7. Convenções de identificação
 

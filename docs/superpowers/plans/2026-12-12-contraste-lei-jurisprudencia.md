@@ -124,9 +124,11 @@ Interface entregue em `js/ui/contraste.js`, com ganchos no simulador, na faixa (
 
 ### C3 · Lei seca com aplicação
 
-- [ ] Em `js/ui/core.js`, mostrar em cada artigo da lei seca um quadro recolhido "Qual o entendimento jurisprudencial?", vindo de `L.divergencias`, com a situação, os precedentes e o link para o laboratório que usa a divergência.
-- [ ] Manter as ligações `interpreta` dos mapas como fonte adicional e eliminar duplicatas.
-- [ ] Na ficha da norma, listar as divergências em que ela participa, como leitura literal ou como aplicação.
+- [x] Em `js/ui/core.js`, mostrar em cada artigo da lei seca um quadro recolhido "Qual o entendimento jurisprudencial?", vindo de `L.divergencias`, com a situação, os precedentes e o link para o laboratório que usa a divergência.
+- [x] Manter as ligações `interpreta` dos mapas como fonte adicional e eliminar duplicatas.
+- [x] Na ficha da norma, listar as divergências em que ela participa, como leitura literal ou como aplicação.
+
+Entregue em `js/ui/contraste.js` (`quadroTexto` e `fichaNorma`), com ganchos em `blocoTexto` e `UI.openNorma`. Sem divergência, a lei seca e a ficha ficam como antes. `tests/contraste_ui.py` cobre o art. 610 com a divergência de exemplo injetada; o aceite com dado real fica para C4.
 
 **Aceite** — Ao abrir o art. 610 do CPC na lei seca de Inventário, o estudante vê que a escritura com testamento decorre do REsp 1.808.767 e da Resolução CNJ 35, com o estado de conferência.
 

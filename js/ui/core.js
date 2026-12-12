@@ -119,6 +119,8 @@
   }
   function blocoTexto(k, o) {
     o = o || {}; var t = L.textos[k];
+    /* contraste: na lei seca, o quadro recolhido substitui a linha "Interpretado por" e a incorpora sem duplicatas */
+    var ct = o.contraste && UI.contraste ? UI.contraste.quadroTexto(k, o.interp) : null;
     var art = h('article', { class: 'lit' + (o.citado ? ' cit' : ''), id: o.anchor ? 'ls-' + k.replace(/[^a-z0-9]/gi, '-') : null, 'data-k': k },
       h('h4', { class: 'lit-t' }, h('span', { text: t.rot }), o.citado ? h('span', { class: 'tag now', text: 'citado no cenário do laboratório' }) : null, o.mostraDip ? h('span', { class: 'lit-dip', text: t.dip }) : null),
       t.nota ? h('p', { class: 'lit-nota' }, h('strong', { text: 'Atenção: ' }), t.nota.replace(/^Nota do laboratório: /, '')) : null,
@@ -128,7 +130,7 @@
           p.hist ? h('details', { class: 'lit-h' }, h('summary', { text: 'Redação vigente desde ' + U.fmtDate(p.desde) + ' — ver histórico' }),
             h('ol', {}, p.hist.map(function (v) { return h('li', {}, h('span', { class: 'lit-hd', text: U.fmtDate(v.data) + ' · ' + v.tipo + (v.por ? ' (' + v.por + ')' : '') }), h('span', { text: v.txt })); }))) : null);
       }),
-      o.interp && o.interp.length ? h('p', { class: 'lit-i' }, 'Interpretado por: ', o.interp.map(function (b) { return UI.basisChips([b]); })) : null,
+      ct ? ct : o.interp && o.interp.length ? h('p', { class: 'lit-i' }, 'Interpretado por: ', o.interp.map(function (b) { return UI.basisChips([b]); })) : null,
       h('p', { class: 'lit-src' }, 'Fonte: ', t.url ? h('a', { href: t.url, target: '_blank', rel: 'noopener', text: t.fonte }) : t.fonte, '. Conferido em ' + U.fmtDate(t.conf) + '.'));
     return art;
   }
@@ -163,7 +165,7 @@
     var sumario = h('nav', { class: 'ls-sum', 'aria-label': 'Sumário da lei seca' }, h('ol', {}, cfg.blocos.map(function (b, i) { return h('li', {}, secao(b, i), h('a', { href: '#', on: { click: function (e) { e.preventDefault(); var el = lista.querySelector('#lsb-' + i); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } }, b.t)); })));
     lista = h('div', { class: 'ls-lista' }, cfg.blocos.map(function (b, i) {
       return h('section', { class: 'ls-b', id: 'lsb-' + i, 'aria-labelledby': 'lsbt-' + i }, secao(b, i), h('h3', { id: 'lsbt-' + i, text: b.t }),
-        b.itens.filter(function (k) { return L.textos[k]; }).map(function (k) { return blocoTexto(k, { anchor: true, citado: !!cit[k], interp: interpretes(mod, k), irPara: function (x) { irPara(x); } }); }));
+        b.itens.filter(function (k) { return L.textos[k]; }).map(function (k) { return blocoTexto(k, { anchor: true, citado: !!cit[k], interp: interpretes(mod, k), contraste: true, irPara: function (x) { irPara(x); } }); }));
     }));
     var abas = voltarPara ? abasPara(voltarPara, mod) : [{ id: 'lei', l: 'Lei seca do instituto', abrir: function () {} }];
     var d = moldura(cfg.titulo, 'Texto oficial · ' + mod.titulo, abas, 'lei', [
@@ -201,6 +203,7 @@
         n.st === 'pendente' && n.pend ? h('p', { class: 'note' }, h('strong', { text: 'Por que está pendente: ' }), n.pend) : null,
         h('p', { class: 'warn-note', text: lits.length ? 'A síntese é uma paráfrase do laboratório; o texto oficial está acima.' : 'A síntese acima é uma paráfrase do laboratório, não o texto oficial. Confira a fonte antes de citar.' }),
         UI.site ? null : h('label', { class: 'dw-ed' }, 'Status editorial (sobreposição local deste navegador)', sel),
+        UI.contraste ? UI.contraste.fichaNorma(id) : null,
         users.length ? h('div', { class: 'dw-uses' }, h('h3', { text: 'Usada em' }), h('ul', {}, users.map(function (m) { return h('li', {}, h('a', { href: '#' + L.registry.route(m.id), on: { click: function () { UI.closeNorma(); } } }, m.titulo)); }))) : null)]);
     var c = d.querySelector(o.keepFocus ? '[role=tab][aria-selected=true]' : '.dw-close'); if (c) c.focus();
   };
