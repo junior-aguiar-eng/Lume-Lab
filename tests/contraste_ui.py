@@ -2,7 +2,8 @@
 
 Nenhum módulo registrado declara divergência antes da fase C4. O teste injeta, só na memória da página,
 uma divergência de exemplo em Inventário (escritura com testamento) e confere a interface: sinal discreto,
-painel recolhido, filtro de fundamentos, faixa das demais visões, matriz, árvore, teclado e 375 px.
+painel recolhido, filtro de fundamentos, faixa das demais visões, matriz, árvore, lei seca, ficha da norma,
+teclado e 375 px.
 A divergência injetada não é classificação jurídica: serve apenas ao teste técnico.
 Gere o HTML antes. Passe seu caminho em LUME_HTML para testar a cópia de entrega.
 """
@@ -19,6 +20,7 @@ INJETAR = """(situacao) => {
   const via = mod.rules.find(r => r.id === 'via');
   via.div = 'teste-escritura';
   via.lei = { testOk: ['eq', '$testamento', 'nao'] };
+  L.indexarDivergencias(mod, L.divergencias);
   delete L.ui.stores[mod.id];
 }"""
 CENARIO = "s => window.LUME.ui.storeFor(window.LUME.registry.get('civil.inventario')).setMany(s)"
@@ -159,3 +161,69 @@ class ContrasteUI(TestCase):
         self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 375)
         caixa = painel.bounding_box()
         self.assertLessEqual(caixa['x'] + caixa['width'], 375)
+
+    def test_lei_seca_mostra_o_entendimento_no_artigo(self):
+        page = self.abrir(1280)
+        page.get_by_role('button', name='Lei seca do instituto').click()
+        art = page.locator('.drawer article.lit[data-k="cpc:610"]')
+        expect(art).to_be_visible()
+        quadro = art.locator('details.ct-lit')
+        expect(quadro).to_have_count(1)
+        expect(quadro).not_to_have_attribute('open', '')
+        resumo = quadro.locator('summary')
+        expect(resumo).to_contain_text('Qual o entendimento jurisprudencial?')
+        expect(resumo).to_contain_text('a aplicação amplia a letra')
+        resumo.focus()
+        page.keyboard.press('Enter')
+        expect(quadro).to_have_attribute('open', '')
+        expect(quadro.locator('.chip').filter(has_text='1.808.767')).to_have_count(1)
+        expect(quadro.locator('.chip').filter(has_text='Resolução CNJ 35')).to_have_count(1)
+        expect(quadro.locator('.tag.st')).to_contain_text('a validar')
+        # a linha antiga "Interpretado por" não se repete no artigo com quadro, e nenhum precedente aparece duas vezes
+        expect(art.locator('.lit-i')).to_have_count(0)
+        chips = quadro.locator('.chip').all_inner_texts()
+        self.assertEqual(len(chips), len(set(chips)))
+        # artigo sem divergência não ganha quadro
+        expect(page.locator('.drawer article.lit:not([data-k="cpc:610"]) details.ct-lit')).to_have_count(0)
+        # o link leva ao laboratório que usa a divergência
+        quadro.locator('a.ct-mod').click()
+        expect(page.locator('.drawer')).to_be_hidden()
+        self.assertEqual(page.evaluate('location.hash'), '#civil-inventario')
+
+    def test_lei_seca_sem_divergencia_fica_como_antes(self):
+        page = self.abrir(1280, injetar=False)
+        page.get_by_role('button', name='Lei seca do instituto').click()
+        expect(page.locator('.drawer article.lit[data-k="cpc:610"]')).to_be_visible()
+        expect(page.locator('.drawer details.ct-lit')).to_have_count(0)
+
+    def test_inconstitucional_avisa_no_artigo(self):
+        page = self.abrir(1280, 'inconstitucional')
+        page.get_by_role('button', name='Lei seca do instituto').click()
+        quadro = page.locator('.drawer article.lit[data-k="cpc:610"] details.ct-lit')
+        expect(quadro.locator('summary')).to_contain_text('declarado inconstitucional')
+        quadro.locator('summary').click()
+        expect(quadro).to_contain_text('Este texto não se aplica')
+
+    def test_ficha_da_norma_lista_os_papeis(self):
+        page = self.abrir(1280)
+        for norma, papel in (('cpc610', 'Como leitura literal'), ('stj-resp1808767', 'Como aplicação')):
+            with self.subTest(norma=norma):
+                page.evaluate('id => window.LUME.ui.openNorma(id)', norma)
+                secao = page.locator('.drawer .dw-ct')
+                expect(secao).to_contain_text('Contraste entre lei e jurisprudência')
+                expect(secao.locator('h4')).to_have_count(1)
+                expect(secao.locator('h4')).to_contain_text(papel)
+                expect(secao.locator('li[data-div="teste-escritura"]')).to_contain_text('a aplicação amplia a letra')
+                expect(secao.locator('a.ct-mod')).to_contain_text('Inventário')
+        page.evaluate("id => window.LUME.ui.openNorma(id)", 'cc1829')
+        expect(page.locator('.drawer .dw-ct')).to_have_count(0)
+
+    def test_lei_seca_em_tela_estreita(self):
+        page = self.abrir(375)
+        page.get_by_role('button', name='Lei seca do instituto').click()
+        quadro = page.locator('.drawer article.lit[data-k="cpc:610"] details.ct-lit')
+        quadro.locator('summary').click()
+        expect(quadro.locator('.ct-body')).to_be_visible()
+        caixa = quadro.bounding_box()
+        self.assertLessEqual(caixa['x'] + caixa['width'], 375)
+        self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 375)

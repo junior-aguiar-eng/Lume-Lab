@@ -168,6 +168,9 @@ details.fail{margin:4px 0;font-size:.86rem}
 .cmp th .tag.ct{margin-left:6px}
 .gnode.ct{outline:1.5px dashed var(--ink2);outline-offset:2px}.gnode.ct::before{content:'⚖';position:absolute;top:2px;right:5px;font-size:.7rem;color:var(--ink2)}.gnode.ct.result::before{color:inherit}
 .ct-aviso{list-style:none;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.84rem;color:var(--ink2);border:1px dashed var(--line2);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+.lit .ct-lit{margin:8px 0 4px;font-size:.8rem}.ct-item+.ct-item{margin-top:4px;padding-top:6px;border-top:1px dotted var(--line2)}.ct-item .ct-q>strong{display:block}
+.ct-mod{margin-left:4px;font-size:.76rem}
+.dw-ct{margin-top:14px}.dw-ct h4{margin:10px 0 4px;font-size:.8rem;color:var(--ink2)}.dw-ct ul{margin:0;padding-left:18px;font-size:.86rem;display:grid;gap:6px}.dw-ct .ct-sit{font-style:italic;color:var(--mute)}
 
 /* v0.2.2 · painel de variáveis horizontal e menu lateral retrátil */
 .side-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:18px}.side-head .brand{margin-bottom:0}
