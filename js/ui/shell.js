@@ -55,6 +55,7 @@
       var r = store.result, keys = mod.key || [];
       if (r.invalid) { strip.appendChild(h('span', { class: 'tag fm', text: 'entrada inválida: sem resultado' })); strip.hidden = tabId === views[0].id && views[0].type === 'simulator'; return; }
       keys.forEach(function (id) { var x = r.results.filter(function (q) { return q.id === id; })[0]; if (x && !x.hidden) strip.appendChild(h('span', { class: 'sk' + (x.cond ? ' cond' : '') }, h('span', { class: 'skl', text: x.def.label }), h('span', { class: 'skv', text: UI.fmtResult(x) + (x.cond ? ' (condicional)' : '') }))); });
+      var ctTag = UI.contraste ? UI.contraste.tag(store) : null; if (ctTag) strip.appendChild(ctTag);
       if (r.env.indet) strip.appendChild(h('span', { class: 'tag fm', text: 'indeterminado no modelo' }));
       strip.appendChild(h('span', { class: 'sk-sp' }));
       strip.appendChild(h('button', { type: 'button', class: 'btn ghost', on: { click: function () { store.reset(); } } }, 'Restaurar padrão'));

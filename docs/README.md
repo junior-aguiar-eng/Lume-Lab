@@ -35,6 +35,7 @@ js/tests/unit.js           unitários do núcleo
 js/tests/mutation.js       teste de mutação e regressão de referência
 js/tests/referencia.js     referência gerada (não editar à mão)
 tests/html_avulso.py       fluxos de Sucessões em arquivo único e sem rede (Playwright)
+tests/contraste_ui.py      contraste entre lei e jurisprudência na interface, com divergência de exemplo (Playwright)
 tests/ui_smoke.py          teste de interface com asserções (Playwright, opcional)
 tests/regressao_v0212.py   regressão dos defeitos da depuração de 11/12/2026 (Playwright)
 tests/calculadoras_sucessao.py  partilha ampliada, legítima e prazos pela interface (Playwright)
