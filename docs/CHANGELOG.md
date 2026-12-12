@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.45 — Controle de constitucionalidade e prescrição disciplinar
+
+- A ADPF exibe os requisitos de cabimento e os fundamentos de eficácia e modulação dos arts. 10, § 3º, e 11 da Lei 9.882/1999. A representação estadual remete à disciplina local e à decisão do TJ.
+- No PAD, a referência e a instauração devem respeitar a data de ciência. A decisão deve respeitar a instauração. Datas invertidas bloqueiam os resultados e a linha do tempo até a correção. As datas de vencimento dos cenários válidos permanecem iguais.
+
 ## 0.2.44 — Prisão preventiva
 
 - A explicação sobre a liberação após a identificação só aparece quando a preventiva cabe em tese e a dúvida de identidade é a única hipótese de admissibilidade. A comparação passa a indicar o art. 313, § 1º, do CPP.

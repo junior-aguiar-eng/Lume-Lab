@@ -64,10 +64,10 @@
       { id: 'penaAbs', label: 'Pena máxima do crime (anos)', type: 'num', def: 4, min: 0.5, max: 30, step: 0.5, probe: [1, 2, 6, 10, 14], showWhen: '$crime' },
       { id: 'dataCiencia', label: 'Ciência do fato pela autoridade', type: 'date', def: '2019-02-10', help: 'O prazo começa quando a autoridade competente para instaurar toma conhecimento, e não na data do fato.' },
       { id: 'instaurado', label: 'Houve instauração de PAD ordinário', type: 'bool', def: true },
-      { id: 'dataInstauracao', label: 'Primeira instauração válida do PAD ordinário', type: 'date', def: '2019-06-01', showWhen: '$instaurado', probe: ['2019-06-01', '2019-09-01', '2018-01-01'] },
+      { id: 'dataInstauracao', label: 'Primeira instauração válida do PAD ordinário', type: 'date', def: '2019-06-01', notBefore: 'dataCiencia', showWhen: '$instaurado', probe: ['2019-06-01', '2019-09-01', '2019-02-10'] },
       { id: 'decidido', label: 'Houve decisão final', type: 'bool', def: false, showWhen: '$instaurado' },
-      { id: 'dataDecisao', label: 'Data da decisão final', type: 'date', def: '2024-03-01', showWhen: ['and', '$instaurado', '$decidido'], probe: ['2024-03-01', '2019-09-01'] },
-      { id: 'referencia', label: 'Data de referência (hoje)', type: 'date', def: '2026-12-10' }
+      { id: 'dataDecisao', label: 'Data da decisão final', type: 'date', def: '2024-03-01', notBefore: 'dataInstauracao', showWhen: ['and', '$instaurado', '$decidido'], probe: ['2024-03-01', '2019-09-01'] },
+      { id: 'referencia', label: 'Data de referência (hoje)', type: 'date', def: '2026-12-10', notBefore: 'dataCiencia' }
     ],
     rules: [
       {
@@ -85,8 +85,7 @@
       { id: 'm-dec', when: '$decOcorrida', say: [{ k: 'lei', t: 'Decisão final', x: 'A decisão final dentro da interrupção encerra a corrida do prazo. Se vier depois dos 140 dias, o prazo já recomeçou e deve ser verificado até a decisão.', b: ['l8112-142-3', 'stj-sum635'] }] },
       { id: 'm-prescrita', when: '$prescrita', say: [{ k: 'lei', tone: 'alert', t: 'Prescrição consumada', x: 'Pela contagem nominal, o prazo se esgotou antes da conclusão. Vencimento: {limite|date}.', b: ['l8112-142'] }] },
       { id: 'm-pmal', say: [{ k: 'doutrina', tone: 'warn', t: 'Servidor estadual e militar', x: 'Para servidores estaduais e militares, prazos e interrupção dependem da lei estadual. O laboratório usa a Lei 8.112 como referência federal e não incorpora o estatuto estadual.', b: ['est-pmal'] }] },
-      { id: 'm-ordem', when: ['not', '$ordemOk'], say: [{ k: 'simpl', tone: 'alert', t: 'Datas fora de ordem', x: 'Confira a ordem da ciência, da referência, da instauração e da decisão. O resultado perde sentido jurídico.', b: [] }] },
-      { id: 'sintese', set: { situacao: ['if', ['not', '$ordemOk'], 'Sem conclusão: datas fora de ordem', ['if', '$prescrita', 'Prescrita', ['if', '$decOcorrida', 'Decidida a tempo', ['if', ['and', ['ne', '$seg140', ''], ['le', '$referencia', '$seg140']], 'Prazo interrompido', 'Em curso']]]] } }
+      { id: 'sintese', set: { situacao: ['if', '$prescrita', 'Prescrita', ['if', '$decOcorrida', 'Decidida a tempo', ['if', ['and', ['ne', '$seg140', ''], ['le', '$referencia', '$seg140']], 'Prazo interrompido', 'Em curso']]] } }
     ],
     results: [
       { id: 'pen', label: 'Penalidade', expr: pen, type: 'row' },
@@ -121,6 +120,9 @@
     ],
     cases: [{ id: 'c1', titulo: 'Ciência, instauração e decisão', partes: ['O fato chegou ao conhecimento da autoridade em ', { v: 'dataCiencia' }, ' e a penalidade em tese é ', { v: 'penalidade' }, '. ', { t: 'Situação: {situacao}.' }], pergunta: 'Mova a decisão para dentro dos 140 dias e depois para fora.' }],
     tests: [
+      { n: 'Referência anterior à ciência impede a contagem', s: { referencia: '2019-02-09' }, invalid: 'referencia' },
+      { n: 'Decisão no último dia nominal do biênio', s: { penalidade: 'suspensao', dataCiencia: '2023-01-10', dataInstauracao: '2024-12-03', decidido: true, dataDecisao: '2027-04-22', referencia: '2027-04-26' }, e: { limite: '2027-04-22', situacao: 'Decidida a tempo' }, nomsgs: ['m-prescrita'] },
+      { n: 'Decisão no dia seguinte ao vencimento nominal', s: { penalidade: 'suspensao', dataCiencia: '2023-01-10', dataInstauracao: '2024-12-03', decidido: true, dataDecisao: '2027-04-23', referencia: '2027-04-26' }, e: { limite: '2027-04-22', situacao: 'Prescrita' }, msgs: ['m-prescrita'] },
       { n: 'Crime com pena máxima de 1 ano: 4 anos (CP, art. 109, V)', s: { crime: true, penaAbs: 1, instaurado: false }, e: { termoCrime: 4 } },
       { n: 'Pena máxima abaixo de 1 ano: 3 anos (art. 109, VI)', s: { crime: true, penaAbs: 0.5, instaurado: false }, e: { termoCrime: 3 } },
       { n: 'Pena de 2 anos: 4; acima de 2: 8', s: { crime: true, penaAbs: 2.5, instaurado: false }, e: { termoCrime: 8 } },
@@ -136,7 +138,7 @@
       { n: 'Súm. 635: decisão no 140º dia encerra a interrupção sem recomeço', s: { instaurado: true, dataInstauracao: '2020-01-01', decidido: true, dataDecisao: '2020-05-20' }, e: { seg140: '2020-05-20', retomada: '', limite: null, situacao: 'Decidida a tempo' } },
       { n: 'Súm. 635: decisão no 141º dia — prazo já retomado no 141º', s: { instaurado: true, dataInstauracao: '2020-01-01', decidido: true, dataDecisao: '2020-05-21' }, e: { retomada: '2020-05-21', limite: '2025-05-20' } },
       { n: 'Situação textual coerente com prescrita', s: { penalidade: 'advertencia', dataInstauracao: '2019-09-01' }, e: { situacao: 'Prescrita' } },
-      { n: 'Decisão anterior à instauração é sinalizada', s: { instaurado: true, dataInstauracao: '2020-05-01', decidido: true, dataDecisao: '2020-01-01' }, e: { ordemOk: false, situacao: 'Sem conclusão: datas fora de ordem' }, msgs: ['m-ordem'] },
+      { n: 'Decisão anterior à instauração é sinalizada', s: { instaurado: true, dataInstauracao: '2020-05-01', decidido: true, dataDecisao: '2020-01-01' }, invalid: 'dataDecisao' },
       { n: 'Cenário padrão: demissão prescrita sem decisão', s: {}, e: { prescrita: true, termoTxt: '5 anos' }, msgs: ['m-prazo', 'm-int', 'm-pmal', 'm-prescrita'] },
       { n: 'Decisão dentro de 140 dias interrompe a corrida', s: { decidido: true, dataDecisao: '2019-09-01' }, e: { prescrita: false } },
       { n: 'Advertência com instauração aos 203 dias prescreve', s: { penalidade: 'advertencia', dataInstauracao: '2019-09-01' }, e: { prescrita: true, termoTxt: '180 dias' } },
@@ -144,7 +146,7 @@
       { n: 'Suspensão: dois anos', s: { penalidade: 'suspensao', instaurado: false, dataCiencia: '2025-06-01' }, e: { prescrita: false, limite: '2027-06-01' } },
       { n: 'Fato também crime: prazo da lei penal (pena de 4 anos, 8 anos)', s: { crime: true, penaAbs: 4, penalidade: 'advertencia', instaurado: false, dataCiencia: '2019-02-10' }, e: { termoCrime: 8, termoTxt: '8 anos' }, msgs: ['m-crime'] },
       { n: 'Fato também crime: prazo penal de 20 anos', s: { crime: true, penaAbs: 14, instaurado: false }, e: { termoCrime: 20, prescrita: false } },
-      { n: 'Instauração anterior à ciência é sinalizada', s: { dataInstauracao: '2018-01-01' }, e: { ordemOk: false }, msgs: ['m-ordem'] }
+      { n: 'Instauração anterior à ciência é sinalizada', s: { dataInstauracao: '2018-01-01' }, invalid: 'dataInstauracao' }
     ]
   });
 })(typeof window !== 'undefined' ? window : globalThis);

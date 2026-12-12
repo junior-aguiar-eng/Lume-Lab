@@ -22,6 +22,8 @@
   n('cf52-x', 'CF, art. 52, X', 'lei', 'Compete ao Senado suspender a execução de lei declarada inconstitucional por decisão definitiva do STF.');
   n('cf125-2', 'CF, art. 125, §2º', 'lei', 'Estados instituem representação de inconstitucionalidade de leis estaduais ou municipais contra a Constituição Estadual, no Tribunal de Justiça.');
   n('lei9868-27', 'Lei 9.868/1999, art. 27', 'lei', 'Modulação de efeitos: por 2/3 dos ministros, por segurança jurídica ou excepcional interesse social.');
+  n('lei9882-10', 'Lei 9.882/1999, art. 10, § 3º', 'lei', 'A decisão em ADPF tem eficácia contra todos e vincula os demais órgãos do Poder Público.');
+  n('lei9882-11', 'Lei 9.882/1999, art. 11', 'lei', 'Ao declarar a inconstitucionalidade em ADPF, o STF pode, por dois terços de seus membros, restringir os efeitos ou fixar outro momento de eficácia por segurança jurídica ou excepcional interesse social.');
   n('lei9882-1', 'Lei 9.882/1999, art. 1º', 'lei', 'ADPF contra ato do Poder Público e contra lei federal, estadual ou municipal, inclusive anterior à Constituição.');
   n('lei9882-4', 'Lei 9.882/1999, art. 4º, §1º', 'lei', 'Subsidiariedade: a ADPF não é admitida havendo outro meio eficaz de sanar a lesividade.');
   n('lei9882-2', 'Lei 9.882/1999, art. 2º, I', 'lei', 'Podem propor ADPF os legitimados para a ação direta de inconstitucionalidade.');
@@ -233,6 +235,12 @@
   conf('l15160', ['lei15160']);
   conf('stj', ['stj-sum195', 'stj-sum220', 'stj-sum243', 'stj-sum415', 'stj-sum438', 'stj-sum659']);
   conf('stf', ['stf-sum497', 'stf-sum723', 'sv10']);
+  ['lei9882-10', 'lei9882-11'].forEach(function (id) {
+    N[id].st = 'conferida';
+    N[id].conf = '2026-12-12';
+    N[id].fonte = 'Senado Federal — Lei 9.882/1999';
+    N[id].url = 'https://legis.senado.leg.br/norma/551758/publicacao/15674921';
+  });
   N.cpp313.conf = '2026-12-12';
   N.cpp313.fonte = 'Câmara dos Deputados — Código de Processo Penal atualizado';
   N.cpp313.url = 'https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-3689-3-outubro-1941-322206-normaatualizada-pe.html';
