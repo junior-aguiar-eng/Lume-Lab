@@ -124,7 +124,7 @@
             ['if', ['eq', '$ato', 'renuncia_favor'], ['eq', '$forma', 'escritura'], ['in', '$forma', 'escritura', 'termo']]]
         }
       },
-      { id: 'prazo-credor', when: ['and', '$credAtivo', ['eq', '$credores', 'prejudicados']], call: 'span', out: 'cred', with: { start: '$ciencia', term: ['lit', { d: 30 }], ref: '$habilitacao', mode: 'civil' } },
+      { id: 'prazo-credor', when: ['and', '$credAtivo', ['eq', '$credores', 'prejudicados']], call: 'prazoSuc', out: 'cred', with: { start: '$ciencia', term: ['lit', { d: 30 }], ref: '$habilitacao' } },
       {
         id: 'indignidade', set: {
           indAtivo: ['and', '$legit', '$indigno'],
@@ -135,7 +135,7 @@
       },
       { id: 'contraste-infracional', div: 'ger-ato-infracional', set: { causaLegal: '$causaLegal' },
         lei: { causaLegal: ['and', '$causaLegal', ['not', ['and', ['eq', '$causa', 'homicidio'], '$infracional']]] } },
-      { id: 'prazo-exclusao', when: ['and', '$indAtivo', '$causaLegal'], call: 'span', out: 'exc', with: { start: '$dataObito', term: ['lit', { y: 4 }], ref: ['if', ['eq', '$acao', 'nao'], '$referencia', '$dataAcao'], mode: 'civil' } },
+      { id: 'prazo-exclusao', when: ['and', '$indAtivo', '$causaLegal'], call: 'prazoSuc', out: 'exc', with: { start: '$dataObito', term: ['lit', { y: 4 }], ref: ['if', ['eq', '$acao', 'nao'], '$referencia', '$dataAcao'] } },
       {
         id: 'indignidade-res', set: {
           excluido: ['if', ['and', '$indAtivo', '$causaLegal'], ['and', ['eq', '$reabil', 'nenhuma'], ['or', '$condOn', ['and', ['ne', '$acao', 'nao'], ['not', '$mpIlegitimo'], ['if', ['eq', '$reabil', 'nenhuma'], ['not', '$exc_over'], false]]]], false],
@@ -156,7 +156,7 @@
             ['map', '$cessao', { nenhuma: 'Nenhuma', particular: 'Inválida: a cessão exige escritura pública', bem: 'Ineficaz perante os coerdeiros até a partilha' }]]
         }
       },
-      { id: 'prazo-pref', when: '$prefOn', call: 'span', out: 'pref', with: { start: '$dataCessao', term: ['lit', { d: 180 }], ref: '$referencia', mode: 'civil' } },
+      { id: 'prazo-pref', when: '$prefOn', call: 'prazoSuc', out: 'pref', with: { start: '$dataCessao', term: ['lit', { d: 180 }], ref: '$referencia' } },
       {
         id: 'sintese', set: {
           credTxt: ['if', ['not', '$credAtivo'], 'Não há', ['if', ['eq', '$credores', 'execucao'], 'Ineficaz perante o exequente (fraude à execução)',
@@ -182,14 +182,14 @@
         { k: 'lei', t: 'Cessão gratuita aos coerdeiros', x: 'A cessão gratuita, pura e simples, da herança aos demais coerdeiros não importa aceitação.', b: ['cc1805'] },
         { k: 'doutrina', t: 'Equiparação à renúncia', x: 'A doutrina a trata como renúncia abdicativa, com a forma exigida para a renúncia. Se a cessão escolher só alguns coerdeiros ou for onerosa, volta a ser aceitação seguida de cessão.', b: ['cc1805', 'cc1806'] }] },
       { id: 'm-retrata', when: '$retrataOn', say: [{ k: 'lei', tone: 'bad', t: 'Irrevogabilidade', x: 'Aceitação e renúncia são irrevogáveis. O que se admite é a anulação por vício do consentimento, como o erro sobre a existência de outro herdeiro.', b: ['cc1812', 'stj-resp1622331', 'stj-resp1402675'] }] },
-      { id: 'm-credores', when: ['and', '$credAtivo', ['eq', '$credores', 'prejudicados']], say: [{ k: 'lei', t: 'Credores do renunciante', x: 'Com autorização do juiz, os credores aceitam a herança em nome do renunciante, habilitando-se em trinta dias do conhecimento: último dia em {cred_last|date}. Pagas as dívidas, o remanescente vai aos demais herdeiros.', b: ['cc1813', 'cc132'] }] },
+      { id: 'm-credores', when: ['and', '$credAtivo', ['eq', '$credores', 'prejudicados']], say: [{ k: 'lei', t: 'Credores do renunciante', x: 'Com autorização do juiz, os credores aceitam a herança em nome do renunciante, habilitando-se em trinta dias do conhecimento: último dia em {cred_last|date}. Pagas as dívidas, o remanescente vai aos demais herdeiros.', b: ['cc1813', 'cc132'] }, { k: 'lei', when: ['gt', '$cred_diasRjet', 0], t: 'Suspensão extraordinária de 2020', x: 'De 12/06 a 30/10/2020, a Lei 14.010/2020 impediu ou suspendeu os prazos de prescrição e também os de decadência. Os trinta dias da habilitação ganharam {cred_diasRjet|int} dias; sem a suspensão, terminariam em {cred_semRjet|date}.', b: ['l14010-3'] }] },
       { id: 'm-cred-trans', when: ['and', '$credAtivo', ['eq', '$ato', 'renuncia_favor']], say: [{ k: 'juris', t: 'Renúncia translativa e credores', x: 'O STJ aplica a proteção dos credores também à renúncia translativa: por ser gratuita, não se exige má-fé do beneficiado.', b: ['stj-resp1252353', 'cc1813'] }] },
       { id: 'm-execucao', when: ['and', '$credAtivo', ['eq', '$credores', 'execucao']], say: [{ k: 'juris', tone: 'warn', t: 'Fraude à execução', x: 'Renunciar depois de citado, tornando-se insolvente, é fraude à execução: a renúncia não é anulada, mas é ineficaz perante o exequente, e o reconhecimento pode ser feito nos próprios autos.', b: ['stj-resp1252353', 'cpc792'] }] },
       { id: 'm-dividas', when: '$aceitou', say: [{ k: 'lei', t: 'Dívidas do falecido', x: 'O herdeiro não responde por encargos superiores às forças da herança; cabe a ele provar o excesso, salvo se o inventário já o demonstrar.', b: ['cc1792'] }] },
       { id: 'm-ind-rol', when: ['and', '$indAtivo', ['not', '$causaLegal']], say: [{ k: 'juris', tone: 'warn', t: 'Rol taxativo', x: 'As causas de indignidade são as do art. 1.814, sem criação de novas hipóteses por analogia. Abandono ou maus-tratos podem fundamentar deserdação de descendente ou ascendente, por testamento, não indignidade.', b: ['cc1814', 'stj-resp1943848', 'cc1962'] }] },
       { id: 'm-ind-infracional', when: ['and', '$indAtivo', ['eq', '$causa', 'homicidio'], '$infracional'], say: [{ k: 'juris', t: 'Ato infracional análogo ao homicídio', x: 'O rol é taxativo, mas não exige leitura literal: o STJ exclui o herdeiro adolescente que matou os pais, porque o ato infracional análogo ao homicídio doloso realiza o núcleo da regra.', b: ['stj-resp1943848', 'cc1814'] }] },
       { id: 'm-ind-condenacao', when: ['and', '$indAtivo', '$causaLegal', '$condOn', ['eq', '$reabil', 'nenhuma']], say: [{ k: 'lei', t: 'Exclusão imediata', x: 'Nos casos do art. 1.814, o trânsito em julgado da sentença penal condenatória exclui de imediato o herdeiro, sem a sentença civil de exclusão.', b: ['cc1815a'] }] },
-      { id: 'm-ind-acao', when: ['and', '$indAtivo', '$causaLegal', ['not', '$condOn'], ['eq', '$reabil', 'nenhuma']], say: [{ k: 'lei', t: 'Ação de exclusão', x: 'Sem condenação penal transitada, a exclusão é declarada por sentença. O direito de pedi-la extingue-se em quatro anos da abertura: último dia em {exc_last|date}.', b: ['cc1815', 'cc132'] }] },
+      { id: 'm-ind-acao', when: ['and', '$indAtivo', '$causaLegal', ['not', '$condOn'], ['eq', '$reabil', 'nenhuma']], say: [{ k: 'lei', t: 'Ação de exclusão', x: 'Sem condenação penal transitada, a exclusão é declarada por sentença. O direito de pedi-la extingue-se em quatro anos da abertura: último dia em {exc_last|date}.', b: ['cc1815', 'cc132'] }, { k: 'lei', when: ['gt', '$exc_diasRjet', 0], t: 'Suspensão extraordinária de 2020', x: 'De 12/06 a 30/10/2020, a Lei 14.010/2020 impediu ou suspendeu os prazos de prescrição e também os de decadência. O quadriênio para pedir a exclusão ganhou {exc_diasRjet|int} dias; sem a suspensão, terminaria em {exc_semRjet|date}.', b: ['l14010-3'] }] },
       { id: 'm-ind-mp', when: ['and', '$indAtivo', '$causaLegal', ['eq', '$acao', 'mp'], ['eq', '$reabil', 'nenhuma'], ['not', '$mpIlegitimo']], say: [{ k: 'lei', t: 'Legitimidade do Ministério Público', x: 'No homicídio doloso ou na tentativa, o Ministério Público tem legitimidade para demandar a exclusão.', b: ['cc1815'] }] },
       { id: 'm-ind-mp-nao', when: ['and', '$indAtivo', '$causaLegal', '$mpIlegitimo', ['eq', '$reabil', 'nenhuma']], say: [{ k: 'lei', tone: 'bad', t: 'Ministério Público sem legitimidade', x: 'A lei dá legitimidade ao Ministério Público só no caso de homicídio doloso ou tentativa (art. 1.814, I); nas demais causas, a ação cabe aos interessados.', b: ['cc1815'] }] },
       { id: 'm-ind-reabil', when: ['and', '$indAtivo', '$causaLegal', ['ne', '$reabil', 'nenhuma']], say: [{ k: 'lei', t: 'Perdão', x: 'Reabilitado expressamente em testamento ou ato autêntico, o indigno sucede. Sem reabilitação expressa, se o ofendido o contemplou em testamento conhecendo a causa, ele sucede só no limite da deixa.', b: ['cc1818'] }] },
@@ -199,7 +199,7 @@
       { id: 'm-cessao-bem', when: ['and', '$cessaoAtiva', ['eq', '$cessao', 'bem']], say: [
         { k: 'lei', tone: 'warn', t: 'Bem determinado da herança', x: 'É ineficaz a cessão, pelo coerdeiro, de seu direito sobre bem da herança considerado singularmente; e é ineficaz dispor de bem do acervo, pendente a indivisibilidade, sem autorização do juiz.', b: ['cc1793'] },
         { k: 'juris', t: 'Validade com eficácia suspensa', x: 'Para o STJ, a cessão de bem singular por escritura pública, sem direito de incapazes, não é nula: fica com eficácia condicionada à atribuição do bem ao cedente na partilha e já transmite a posse.', b: ['stj-resp1809548'] }] },
-      { id: 'm-pref', when: '$prefOn', say: [{ k: 'lei', tone: 'warn', t: 'Preferência dos coerdeiros', x: 'O coerdeiro não pode ceder a quota a estranho se outro coerdeiro a quiser, tanto por tanto. Quem não foi avisado pode haver a quota depositando o preço em cento e oitenta dias da transmissão: último dia em {pref_last|date}.', b: ['cc1794', 'cc1795'] }] },
+      { id: 'm-pref', when: '$prefOn', say: [{ k: 'lei', tone: 'warn', t: 'Preferência dos coerdeiros', x: 'O coerdeiro não pode ceder a quota a estranho se outro coerdeiro a quiser, tanto por tanto. Quem não foi avisado pode haver a quota depositando o preço em cento e oitenta dias da transmissão: último dia em {pref_last|date}.', b: ['cc1794', 'cc1795'] }, { k: 'lei', when: ['gt', '$pref_diasRjet', 0], t: 'Suspensão extraordinária de 2020', x: 'De 12/06 a 30/10/2020, a Lei 14.010/2020 impediu ou suspendeu os prazos de prescrição e também os de decadência. Os cento e oitenta dias da preferência ganharam {pref_diasRjet|int} dias; sem a suspensão, terminariam em {pref_semRjet|date}.', b: ['l14010-3'] }] },
       { id: 'm-cessao-aceita', when: ['and', '$cessaoAtiva', ['in', '$ato', 'oficiosos', 'nada']], say: [{ k: 'doutrina', t: 'Cessão como aceitação', x: 'Ceder o quinhão é ato próprio de quem é herdeiro: a doutrina vê na cessão onerosa ou em favor de pessoa determinada uma aceitação tácita.', b: ['cc1805'] }] }
     ],
     results: [
@@ -315,12 +315,19 @@
       { n: 'Aceitante quer voltar atrás: irrevogável', s: { retrata: true }, e: { retrataOn: true }, msgs: ['m-retrata'] },
       { n: 'Renunciante quer voltar atrás', s: { ato: 'renuncia', retrata: true }, e: { retrataOn: true } },
       { n: 'Credor habilitado em trinta dias', s: { ato: 'renuncia', credores: 'prejudicados', ciencia: '2025-05-02', habilitacao: '2025-06-01' }, e: { cred_last: '2025-06-01', cred_over: false, credTxt: 'Credores aceitam até o valor das dívidas' }, msgs: ['m-credores'] },
+      { n: 'RJET: trinta dias da habilitação atravessam a suspensão', s: { ato: 'renuncia', credores: 'prejudicados', ciencia: '2020-06-01', habilitacao: '2020-11-19' }, e: { cred_semRjet: '2020-07-01', cred_diasRjet: 141, cred_last: '2020-11-19', cred_over: false }, msgs: ['m-credores'] },
+      { n: 'RJET: habilitação no dia seguinte ao prazo ajustado', s: { ato: 'renuncia', credores: 'prejudicados', ciencia: '2020-06-01', habilitacao: '2020-11-20' }, e: { cred_over: true } },
       { n: 'Credor habilitado no 31º dia: tardio', s: { ato: 'renuncia', credores: 'prejudicados', ciencia: '2025-05-02', habilitacao: '2025-06-02' }, e: { cred_over: true, credTxt: 'Habilitação tardia: passou o prazo de trinta dias' } },
       { n: 'Renúncia em fraude à execução', s: { ato: 'renuncia', credores: 'execucao' }, e: { credTxt: 'Ineficaz perante o exequente (fraude à execução)' }, msgs: ['m-execucao'], nomsgs: ['m-credores'] },
       { n: 'Credores e renúncia translativa', s: { ato: 'renuncia_favor', credores: 'prejudicados' }, e: { credAtivo: true }, msgs: ['m-cred-trans', 'm-credores'] },
       { n: 'Renúncia nula não aciona a proteção dos credores', s: { ato: 'renuncia', forma: 'particular', credores: 'prejudicados' }, e: { credAtivo: false }, nomsgs: ['m-credores'] },
       { n: 'Indignidade: ação de coerdeiro a tempo', s: { indigno: true, dataObito: '2024-03-10', dataAcao: '2025-09-15' }, e: { excluido: true, indTxt: 'Excluído, se a causa for provada na ação', exc_last: '2028-03-10' }, msgs: ['m-ind-acao', 'm-ind-efeitos'] },
-      { n: 'Indignidade: ação depois de quatro anos', s: { indigno: true, dataObito: '2020-03-10', dataAcao: '2024-03-11' }, e: { excluido: false, indTxt: 'Não excluído: ação proposta depois de quatro anos' }, nomsgs: ['m-ind-efeitos'] },
+      { n: 'Indignidade: ação depois de quatro anos', s: { indigno: true, dataObito: '2021-03-10', dataAcao: '2025-03-11' }, e: { excluido: false, indTxt: 'Não excluído: ação proposta depois de quatro anos', exc_last: '2025-03-10', exc_diasRjet: 0 }, nomsgs: ['m-ind-efeitos'] },
+      { n: 'RJET: óbito antes da pandemia acrescenta 141 dias ao quadriênio', s: { indigno: true, dataObito: '2020-03-10', dataAcao: '2024-03-11' }, e: { excluido: true, exc_semRjet: '2024-03-10', exc_diasRjet: 141, exc_last: '2024-07-29' }, msgs: ['m-ind-acao', 'm-ind-efeitos'] },
+      { n: 'RJET: ação no dia seguinte ao quadriênio ajustado', s: { indigno: true, dataObito: '2020-03-10', dataAcao: '2024-07-30' }, e: { excluido: false, indTxt: 'Não excluído: ação proposta depois de quatro anos' }, nomsgs: ['m-ind-efeitos'] },
+      { n: 'RJET: óbito durante a suspensão começa a contar em 31/10/2020', s: { indigno: true, dataObito: '2020-07-01', dataAcao: '2024-10-30' }, e: { excluido: true, exc_diasRjet: 121, exc_last: '2024-10-30' } },
+      { n: 'RJET: óbito no último dia da suspensão não acrescenta dias', s: { indigno: true, dataObito: '2020-10-30', dataAcao: '2024-10-31' }, e: { excluido: false, exc_diasRjet: 0, exc_last: '2024-10-30' } },
+      { n: 'RJET: prazo encerrado antes de 12/06/2020 não é reaberto', s: { indigno: true, dataObito: '2016-06-01', dataAcao: '2020-06-02' }, e: { excluido: false, exc_diasRjet: 0, exc_last: '2020-06-01' } },
       { n: 'Indignidade: último dia ainda vale', s: { indigno: true, dataObito: '2020-03-10', dataAcao: '2024-03-10' }, e: { excluido: true } },
       { n: 'Sem ação, ainda no prazo', s: { indigno: true, acao: 'nao' }, e: { excluido: false, indTxt: 'Ainda não excluído: depende de sentença' } },
       { n: 'Sem ação, prazo esgotado', s: { indigno: true, acao: 'nao', dataObito: '2020-01-10' }, e: { indTxt: 'Não excluído: o direito de pedir a exclusão se extinguiu' } },
@@ -332,6 +339,7 @@
       { n: 'Reabilitação expressa', s: { indigno: true, reabil: 'expressa', condenacao: true }, e: { excluido: false, indTxt: 'Reabilitado: sucede por inteiro' }, msgs: ['m-ind-reabil'], nomsgs: ['m-ind-condenacao'] },
       { n: 'Perdão tácito pelo testamento', s: { indigno: true, reabil: 'testamento' }, e: { indTxt: 'Sucede só no limite da deixa testamentária' } },
       { n: 'Cessão do quinhão a estranho sem aviso: preferência', s: { cessao: 'quota', dataCessao: '2026-08-01', referencia: '2026-12-11' }, e: { prefOn: true, pref_last: '2027-01-28', cessaoTxt: 'Válida, sujeita à preferência dos coerdeiros' }, msgs: ['m-cessao', 'm-pref'] },
+      { n: 'RJET: preferência de cento e oitenta dias atravessa a suspensão', s: { cessao: 'quota', dataObito: '2019-11-10', dataCessao: '2020-05-01', referencia: '2021-03-18' }, e: { pref_semRjet: '2020-10-28', pref_diasRjet: 141, pref_last: '2021-03-18', pref_over: false }, msgs: ['m-pref'] },
       { n: 'Cessão com coerdeiros avisados', s: { cessao: 'quota', avisados: true }, e: { prefOn: false, cessaoTxt: 'Válida: cessão do quinhão por escritura pública' }, nomsgs: ['m-pref'] },
       { n: 'Cessão a coerdeiro', s: { cessao: 'quota', estranho: false }, e: { prefOn: false } },
       { n: 'Cessão por documento particular', s: { cessao: 'particular' }, e: { cessaoTxt: 'Inválida: a cessão exige escritura pública' }, msgs: ['m-cessao-forma'] },

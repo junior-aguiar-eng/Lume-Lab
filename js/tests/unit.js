@@ -360,6 +360,30 @@
       throws(function () { S.prazos({ datas: { obito: '2027-01-01' }, referencia: '2026-12-11' }); });
       throws(function () { S.prazos({ datas: { obito: '2026-02-30' }, referencia: '2026-12-11' }); });
     });
+    t('Sucessão', 'prazos: laboratórios e calculadora coincidem com e sem a Lei 14.010/2020', function () {
+      var ref = '2026-12-11';
+      var datas = ['2010-05-10', '2016-06-12', '2019-12-01', '2020-02-01', '2020-03-15', '2020-06-11', '2020-06-12', '2020-07-01', '2020-10-29', '2020-10-30', '2020-10-31', '2024-03-10'];
+      var pares = [ /* [módulo, estado, valor do laboratório, item da calculadora, dado da calculadora] */
+        ['civil.sucessaogeral', function (d) { return { indigno: true, acao: 'nao', dataObito: d, referencia: ref }; }, 'exc_last', 'indignidade', 'obito'],
+        ['civil.sucessaogeral', function (d) { return { ato: 'renuncia', credores: 'prejudicados', ciencia: d, habilitacao: ref }; }, 'cred_last', 'credores-renunciante', 'cienciaRenuncia'],
+        ['civil.sucessaogeral', function (d) { return { cessao: 'quota', dataCessao: d, referencia: ref }; }, 'pref_last', 'preferencia', 'cessao'],
+        ['civil.testamentaria', function (d) { return { deserda: true, registro: d, dataProva: ref }; }, 'des_last', 'deserdacao', 'aberturaTestamento'],
+        ['civil.testamentaria', function (d) { return { registro: d, referencia: ref }; }, 'val_last', 'testamento-validade', 'registroTestamento'],
+        ['civil.inventario', function (d) { return { dataObito: d, dataPedido: ref }; }, 'abert_last', 'inventario-abertura', 'obito'],
+        ['civil.inventario', function (d) { return { ataque: 'vicio', marco: d, dataAcao: ref }; }, 'anul_last', 'partilha-erro', 'partilhaAmigavel'],
+        ['civil.inventario', function (d) { return { ataque: 'preterido', dataObito: d, dataAcao: ref }; }, 'pet_last', 'peticao-heranca', 'obito']
+      ];
+      var comSuspensao = 0;
+      pares.forEach(function (p) {
+        datas.forEach(function (d) {
+          var r = L.engine.run(L.registry.get(p[0]), p[1](d), { strict: true }), o = {}; o[p[4]] = d;
+          var c = pz(S.prazos({ datas: o, referencia: ref }), p[3]);
+          eq(r.env[p[2]], c.fim, p[0] + ' ' + p[2] + ' em ' + d);
+          if (c.fim !== pz(S.prazos({ datas: o, referencia: ref, rjet: false }), p[3]).fim) comSuspensao++;
+        });
+      });
+      eq(comSuspensao > 30, true, 'a grade precisa exercitar a suspensão: ' + comSuspensao);
+    });
     t('Sucessão', 'prazos: fatos futuros e adiamento até os 16 anos não estão em curso', function () {
       var r = S.prazos({ datas: { obito: '2020-01-10', cessao: '2027-01-01' }, referencia: '2026-12-11', nascimentoTitular: '2016-08-10' });
       eq(pz(r, 'preferencia').estado, 'nao-iniciado'); eq(pz(r, 'preferencia').fim, undefined);

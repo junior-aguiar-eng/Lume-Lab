@@ -1,5 +1,13 @@
 # Registro de alterações
 
+## 0.2.47 — Prazos sucessórios e Lei 14.010/2020
+
+- Sucessão em Geral, Testamentária e Inventário passam a aplicar a suspensão de 12/06 a 30/10/2020 do art. 3º da Lei 14.010/2020, que alcança também a decadência (§ 2º). A mudança vale para a exclusão por indignidade, a habilitação dos credores do renunciante, a preferência do coerdeiro, a prova da deserdação, a impugnação da validade do testamento, a anulação da partilha amigável e a petição de herança. Antes, só a calculadora de prazos de Sucessões aplicava a suspensão. Agora as datas coincidem.
+- A abertura do inventário segue o art. 16 da mesma lei: em sucessão aberta a partir de 1º/02/2020, os dois meses do art. 611 do CPC contam de 30/10/2020.
+- Quando a suspensão altera o prazo, a mensagem do prazo informa os dias acrescentados e o vencimento que valeria sem ela. A rescisória da partilha julgada continua sem a suspensão, como na calculadora.
+- Exemplo: óbito em 10/03/2020 e ação de exclusão em 11/03/2024. Antes, a ação era tardia. Agora o quadriênio vai até 29/07/2024. O caso de teste da ação tardia passou a usar datas posteriores à suspensão, com o mesmo sentido. A referência mudou em quatro cenários anteriores a 2021.
+- O vencimento em fim de semana continua sem prorrogação nesses laboratórios e na calculadora.
+
 ## 0.2.46 — Depuração da interface e do motor
 
 - “Mostrar variáveis decisivas” deixou de travar Inventário. Faixas inteiras longas, como o valor do espólio de 0 a 100.000 salários mínimos, passam a ser sondadas pelo mínimo, pelo padrão, pelo máximo e pelos limiares declarados. Faixas de até 200 valores continuam percorridas por inteiro. No teste local, cada atualização caiu de cerca de 2,4 s para algumas dezenas de milissegundos. O limite de mil salários continua marcado como decisivo.

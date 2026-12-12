@@ -114,6 +114,23 @@
   };
   M.prazoCivil = { provides: ['calendario', 'last', 'over', 'diasRjet', 'especial'] };
 
+  /* Prazos sucessórios: dias corridos, como em span civil, com o regime emergencial da Lei 14.010/2020.
+     regime 'art3' (padrão): prescrição e decadência suspensas de 12/6 a 30/10/2020 (art. 3º, caput e § 2º).
+     regime 'art16': prazo do art. 611 do CPC; sucessão aberta de 1º/2/2020 em diante conta de 30/10/2020 (art. 16).
+     O vencimento em fim de semana não é prorrogado, como na calculadora de prazos de Sucessões. */
+  C.prazoSuc = function (a) { /* {start, term, ref, regime} */
+    var semRjet = U.addTerm(a.start, a.term), last = semRjet, dias = 0, dilatado = false;
+    if (a.regime === 'art16') {
+      dilatado = a.start >= '2020-02-01' && a.start < RJET_FIM;
+      if (dilatado) last = U.addTerm(RJET_FIM, a.term);
+    } else {
+      var r = rjet(a.start, semRjet); last = r.fim; dias = r.dias;
+    }
+    var restam = U.diffDays(a.ref, last);
+    return { last: last, over: restam < 0, restam: restam, semRjet: semRjet, diasRjet: dias, dilatado: dilatado };
+  };
+  M.prazoSuc = { provides: ['last', 'over', 'restam', 'semRjet', 'diasRjet', 'dilatado'] };
+
   C.prescCivil = function (a, e) {
     var T = a.meses ? { m: a.meses } : { y: a.anos }, ref = e.referencia, dec = a.natureza === 'decadencia', bars = [];
     var intAntes = !!(e.interrompe && U.dn(e.dataInterrupcao) <= U.dn(e.dataInicio)); /* ato anterior ao nascimento da pretensão: o modelo não o considera */

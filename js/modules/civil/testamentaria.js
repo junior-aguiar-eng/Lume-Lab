@@ -135,8 +135,8 @@
           causaLegal: ['or', ['in', '$causa', 'homicidio', 'calunia', 'fraude'], ['and', ['in', '$deserdado', 'desc', 'asc'], ['in', '$causa', 'ofensa', 'injuria', 'relacoes', 'desamparo']]]
         }
       },
-      { id: 'prazo-deserd', when: ['and', '$deserda', '$provada'], call: 'span', out: 'des', with: { start: '$inicioDeserd', term: ['lit', { y: 4 }], ref: '$dataProva', mode: 'civil' } },
-      { id: 'prazo-validade', call: 'span', out: 'val', with: { start: '$registro', term: ['lit', { y: 5 }], ref: '$referencia', mode: 'civil' } },
+      { id: 'prazo-deserd', when: ['and', '$deserda', '$provada'], call: 'prazoSuc', out: 'des', with: { start: '$inicioDeserd', term: ['lit', { y: 4 }], ref: '$dataProva' } },
+      { id: 'prazo-validade', call: 'prazoSuc', out: 'val', with: { start: '$registro', term: ['lit', { y: 5 }], ref: '$referencia' } },
       {
         id: 'sintese', set: {
           validadeTxt: ['map', '$validade', { nulo: 'Nulo: testador incapaz ao testar', nulo_forma: 'Nulo: forma não observada', sem_assinatura: 'Vício formal: impressão digital no lugar da assinatura', nulo_assinatura: 'Nulo: falta a assinatura do testador', testemunhas: 'Vício formal: testemunhas abaixo do mínimo',
@@ -191,9 +191,9 @@
       { id: 'm-deserd-causa', when: ['and', '$deserda', '$eficaz', ['not', '$causaLegal']], say: [{ k: 'lei', tone: 'bad', t: 'Causa fora da lei', x: 'As causas são as do art. 1.814 para todos os herdeiros necessários e, além delas, as dos arts. 1.962 (descendentes) e 1.963 (ascendentes). O Código não prevê causa própria para o cônjuge.', b: ['cc1814', 'cc1961', 'cc1962', 'cc1963'] }] },
       { id: 'm-deserd-injuria', when: ['and', '$deserda', ['eq', '$causa', 'injuria']], say: [{ k: 'juris', t: 'Injúria grave', x: 'Para o STJ, o mero ajuizamento de interdição ou de remoção de inventariante contra o testador é exercício regular do direito de ação, e não injúria grave.', b: ['stj-resp1185122'] }] },
       { id: 'm-deserd-sem-obj', when: ['and', '$deserda', '$eficaz', ['not', '$deserdadoChamado']], say: [{ k: 'lei', tone: 'warn', t: 'Deserdação sem objeto', x: 'Só se deserda herdeiro necessário que seria chamado à sucessão. Pelo cenário, o deserdado não está entre os herdeiros chamados.', b: ['cc1845', 'cc1961'] }] },
-      { id: 'm-deserd-prazo', when: ['and', '$deserda', '$provada', '$eficaz'], say: [{ k: 'lei', t: 'Prazo para provar a causa', x: 'Quatro anos da abertura do testamento: último dia em {des_last|date}.', b: ['cc1965'] }] },
+      { id: 'm-deserd-prazo', when: ['and', '$deserda', '$provada', '$eficaz'], say: [{ k: 'lei', t: 'Prazo para provar a causa', x: 'Quatro anos da abertura do testamento: último dia em {des_last|date}.', b: ['cc1965'] }, { k: 'lei', when: ['gt', '$des_diasRjet', 0], t: 'Suspensão extraordinária de 2020', x: 'De 12/06 a 30/10/2020, a Lei 14.010/2020 impediu ou suspendeu os prazos de prescrição e também os de decadência. O quadriênio para provar a causa ganhou {des_diasRjet|int} dias; sem a suspensão, terminaria em {des_semRjet|date}.', b: ['l14010-3'] }] },
       { id: 'm-deserd-efeito', when: '$deserdEficaz', say: [{ k: 'controversia', t: 'Efeito sobre os descendentes do deserdado', x: 'O deserdado perde a legítima. O Código não diz se os descendentes dele o representam; aplica-se, por analogia, o caráter pessoal da exclusão por indignidade, leitura que não é unânime.', b: ['cc1816', 'cc1961'] }] },
-      { id: 'm-validade-prazo', when: ['ne', '$validade', 'valido'], say: [{ k: 'lei', t: 'Prazo para impugnar a validade', x: 'O direito de impugnar a validade do testamento extingue-se em cinco anos do registro: último dia em {val_last|date}.', b: ['cc1859'] }] }
+      { id: 'm-validade-prazo', when: ['ne', '$validade', 'valido'], say: [{ k: 'lei', t: 'Prazo para impugnar a validade', x: 'O direito de impugnar a validade do testamento extingue-se em cinco anos do registro: último dia em {val_last|date}.', b: ['cc1859'] }, { k: 'lei', when: ['gt', '$val_diasRjet', 0], t: 'Suspensão extraordinária de 2020', x: 'De 12/06 a 30/10/2020, a Lei 14.010/2020 impediu ou suspendeu os prazos de prescrição e também os de decadência. O quinquênio para impugnar a validade ganhou {val_diasRjet|int} dias; sem a suspensão, terminaria em {val_semRjet|date}.', b: ['l14010-3'] }] }
     ],
     results: [
       { id: 'validade', label: 'Validade do testamento', expr: '$validadeTxt', type: 'kpi', cond: 'A confirmação ou a superação do vício formal depende da prova de que o documento expressa a vontade do testador.', condWhen: ['in', '$validade', 'testemunhas', 'sem_assinatura', 'confirmar'] },
@@ -373,7 +373,11 @@
       { n: 'Injúria grave: orientação do STJ', s: { deserda: true, causa: 'injuria' }, msgs: ['m-deserd-injuria'] },
       { n: 'Deserdação prejudicada pelo rompimento', s: { deserda: true, fato: 'desc_novo' }, e: { deserdTxt: 'Prejudicada: o testamento não produz efeito', deserdEficaz: false }, nomsgs: ['m-deserd-req'] },
       { n: 'Prazo de validade: cinco anos do registro', s: { forma: 'particular', testemunhas: 1, registro: '2023-03-01', referencia: '2026-12-11' }, e: { val_last: '2028-03-01', val_over: false }, msgs: ['m-validade-prazo'] },
-      { n: 'Validade impugnável já decaída', s: { forma: 'particular', testemunhas: 1, registro: '2020-03-01', referencia: '2026-12-11' }, e: { val_over: true } }
+      { n: 'Validade impugnável já decaída', s: { forma: 'particular', testemunhas: 1, registro: '2020-03-01', referencia: '2026-12-11' }, e: { val_over: true } },
+      { n: 'RJET: quinquênio da validade acrescido de 141 dias', s: { forma: 'particular', testemunhas: 1, registro: '2020-03-01', referencia: '2025-07-20' }, e: { val_semRjet: '2025-03-01', val_diasRjet: 141, val_last: '2025-07-20', val_over: false }, msgs: ['m-validade-prazo'] },
+      { n: 'RJET: validade decai no dia seguinte ao quinquênio ajustado', s: { forma: 'particular', testemunhas: 1, registro: '2020-03-01', referencia: '2025-07-21' }, e: { val_over: true } },
+      { n: 'RJET: prova da deserdação dentro do quadriênio ajustado', s: { deserda: true, registro: '2019-08-15', dataProva: '2024-01-03' }, e: { des_semRjet: '2023-08-15', des_diasRjet: 141, des_last: '2024-01-03', deserdEficaz: true }, msgs: ['m-deserd-prazo'] },
+      { n: 'RJET: prova da deserdação um dia depois do prazo ajustado', s: { deserda: true, registro: '2019-08-15', dataProva: '2024-01-04' }, e: { deserdEficaz: false, deserdTxt: 'Ineficaz: prova buscada depois de quatro anos' } }
     ]
   });
 })(typeof window !== 'undefined' ? window : globalThis);
