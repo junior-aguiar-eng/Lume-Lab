@@ -296,7 +296,7 @@ a.remis{text-decoration:underline dotted;text-underline-offset:2px}
 .ls-crit,.ls-cen{font-size:.86rem;color:var(--ink2)}.ls-cen{color:var(--warn)}
 .ls-sum{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:10px 0 16px;font-size:.84rem}.ls-sum ol{margin:0;padding-left:18px}.ls-sum li{margin:2px 0}
 .ls-b h3{font-family:var(--sans);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:4px;margin:18px 0 10px;scroll-margin-top:12px}
-.mh-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px}.mh-row .how{margin-top:0}
+.mh-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:10px}.mh-row .how{margin-top:0}
 .map-lit{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.map-q{margin:0 0 8px;padding:6px 12px;border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 6px 6px 0}.map-q p{margin:2px 0;font-family:var(--serif);font-size:.95rem}.map-qt{font-family:var(--sans)!important;font-size:.78rem!important;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
 @media (min-width:1360px){body.has-drawer .app{margin-right:var(--dw-w)}.drawer.docked{box-shadow:none;border-left:1px solid var(--line2)}}
 @media (max-width:640px){.drawer{width:100%}}
@@ -329,10 +329,14 @@ input[type=text],input[type=number],input[type=date],select{min-height:36px;bord
 .oque strong{color:var(--warn)}
 .mh-row{margin-top:var(--s3)}
 /* abas: barra segmentada que quebra linha e acompanha a rolagem */
-.tabs{position:sticky;top:0;z-index:15;flex-wrap:wrap;gap:var(--s1);overflow:visible;margin:var(--s4) 0 0;padding:var(--s1);background:var(--surface2);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 0 0 var(--s2) var(--bg)}
-.tabs button{border:1px solid transparent;border-radius:var(--r-s);padding:7px 12px;color:var(--ink2);font-size:.88rem}
+.tabs{position:sticky;top:0;z-index:15;flex-wrap:nowrap;gap:var(--s1);overflow-x:auto;scrollbar-width:thin;margin:var(--s4) 0 0;padding:var(--s1);background:var(--surface2);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 0 0 var(--s2) var(--bg)}
+.tabs button{flex:none;border:1px solid transparent;border-radius:var(--r-s);padding:7px 8px;color:var(--ink2);font-size:.88rem}
 .tabs button:hover{color:var(--ink);background:color-mix(in srgb,var(--surface) 60%,transparent)}
 .tabs button.on{background:var(--surface);border-color:var(--line2);color:var(--accent);box-shadow:0 1px 2px rgba(20,22,30,.06)}
+@media (min-width:861px) and (max-width:1600px){
+  .tabs:has(> :nth-child(8)){gap:2px}
+  .tabs:has(> :nth-child(8)) button{padding-inline:4px}
+}
 @media (max-width:860px){.tabs{position:static;box-shadow:none}}
 .strip{margin:var(--s3) 0 0;padding:10px 14px}
 .panel{padding-top:var(--s5)}
@@ -371,7 +375,7 @@ input[type=text],input[type=number],input[type=date],select{min-height:36px;bord
 .mod-head .oque{max-width:none}
 .actions{align-items:center}
 .pill{white-space:nowrap}
-@media (max-width:860px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.tabs button{flex:none}.sim-bar .actions{margin-left:0}}
+@media (max-width:860px){.sim-bar .actions{margin-left:0}}
 .bar-row{grid-template-columns:minmax(90px,max-content) minmax(80px,1fr) max-content}
 @media (max-width:560px){.bar-row{grid-template-columns:1fr}}
 /* v0.2.12: resultado fixo abaixo da altura real da barra de abas; título que recebe foco ao trocar de página */
@@ -472,7 +476,12 @@ input:not([type]),input[inputmode]{font:inherit;color:var(--ink);background:var(
 .cs-tabela-col th,.cs-tabela-col td{vertical-align:top}
 .cs-tabela-col th[scope=row]{overflow-wrap:anywhere}
 
-.atalhos-instituto{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
+.atalhos-instituto{display:flex;flex-wrap:wrap;gap:var(--s2)}
+@media(max-width:640px){
+  .mh-row:has(.atalhos-instituto),.atalhos-instituto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .atalhos-instituto,.atalhos-instituto .btn:only-child{grid-column:1/-1}
+  .mh-row .btn{min-height:44px;white-space:normal;text-align:center;padding:6px}
+}
 .scenario-condition{display:block;color:var(--mute);margin-top:var(--s1)}
 
 /* Caso integrado de Sucessões */

@@ -37,6 +37,25 @@ class HtmlAvulso(TestCase):
         page.goto(self.url + '#' + rota)
         return page
 
+    def test_faixas_de_sucessao_legitima(self):
+        page = self.abrir('civil-sucessoes', 1800)
+        botoes = page.locator('.mod-head .btn')
+        abas = page.get_by_role('tab')
+        linhas = 'els => new Set(els.map(el => el.offsetTop)).size'
+        expect(botoes).to_have_count(4)
+        self.assertEqual(botoes.evaluate_all(linhas), 1)
+        self.assertEqual(abas.evaluate_all(linhas), 1)
+        for largura in (1280, 375):
+            page.set_viewport_size({'width': largura, 'height': 850})
+            self.assertEqual(abas.evaluate_all(linhas), 1)
+            self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), largura)
+            abas.first.press('End')
+            expect(abas.last).to_be_focused()
+            expect(abas.last).to_be_in_viewport(ratio=0.9)
+            abas.last.press('Home')
+            expect(abas.first).to_be_focused()
+        self.assertEqual(botoes.evaluate_all(linhas), 2)
+
     def test_testamento_forma_condicional_e_datas(self):
         page = self.abrir('civil-testamentaria', 1440)
         page.locator('[data-var=forma] select').select_option('excepcional')
