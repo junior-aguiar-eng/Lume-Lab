@@ -1,0 +1,163 @@
+# LUME Lab · Plano do contraste entre lei e jurisprudência
+
+**Objetivo** — Quando a jurisprudência muda o desfecho que a letra da lei daria, o estudante vê as duas respostas lado a lado, a razão da diferença e a situação do dispositivo.
+
+**Situação** — Proposta para decisão do mantenedor. Amplia o escopo do [plano de evolução](2026-12-11-evolucao.md), que exige decisão separada para isso. Nada foi implementado.
+
+**Referências** — [Plano de evolução](2026-12-11-evolucao.md) · [Governança](../../governanca.md) · [Contratos](../../DSL.md) · [Contribuição](../../../CONTRIBUTING.md)
+
+## Problema
+
+Hoje o motor calcula um único resultado, e esse resultado já embute a jurisprudência. A natureza da fonte aparece só nos fundamentos, que são os cartões abaixo do resultado (`say.k`).
+
+O filtro de fundamentos (`js/ui/simulator.js`) esconde as explicações por natureza, mas não altera o resultado. Quem desmarca "Interpretação jurisprudencial" para estudar a lei vê o desfecho jurisprudencial sem justificativa.
+
+A lei seca do instituto mostra o texto literal. O aviso "interpretado por" só aparece onde um mapa liga o precedente ao artigo (`interpretes`, em `js/ui/core.js`). Isso acontece hoje apenas em Sucessão legítima.
+
+Exemplo: em Inventário, `testOk` libera a escritura com testamento quando há autorização do juízo. O caput do art. 610 do CPC manda ao inventário judicial. A escritura vem do REsp 1.808.767 e do art. 12-B da Resolução CNJ 35. O resultado "Via do inventário" mostra só a via, sem indicar que se afasta da letra do art. 610. A lei seca do art. 610 também não traz aviso.
+
+## Princípios
+
+1. **Contraste, não versão sem jurisprudência.** Um modo de letra pura ensinaria direito que não vale, como o art. 1.790 do CC, declarado inconstitucional no Tema 809. A leitura literal aparece sempre ao lado da situação do dispositivo.
+2. **O comportamento atual continua o padrão.** O resultado de hoje passa a se chamar aplicação. A referência de regressão (`js/tests/referencia.js`), as rotas, os IDs e as chaves de progresso permanecem iguais.
+3. **Divergência é diferença de desfecho.** Nem todo fundamento `juris` é divergência. A maioria interpreta a lei sem mudar o resultado que a letra daria. Só entra no contraste a regra em que a leitura literal produziria resultado diferente ou nenhuma resposta.
+4. **Classificação é ato jurídico.** Cada divergência tem fonte, situação e estado de curadoria próprios. Um teste técnico não a torna conferida nem validada (governança e AGENTS.md).
+
+## Modelo
+
+### Situação do dispositivo
+
+| Situação | Sentido | Exemplo para conferir |
+|---|---|---|
+| `inconstitucional` | Texto declarado incompatível com a Constituição; a leitura literal não se aplica | CC 1.790 × Temas 809 e 498 do STF |
+| `interpretacao-conforme` | Texto mantido, com sentido fixado pelo tribunal | CC 1.641, II × Tema 1.236 do STF |
+| `ampliacao` | A aplicação admite hipótese que a letra exclui | CPC 610 × REsp 1.808.767 e Res. CNJ 35, art. 12-B |
+| `restricao` | A aplicação exclui hipótese que a letra abrange | A identificar na fase C0 |
+| `integracao` | A lei não resolve; a jurisprudência fixa a solução | Prazo da petição de herança × Tema 1.200 do STJ |
+| `controvertida` | Não há posição dominante; o laboratório escolhe uma corrente e a declara | CPC 610 e CC 2.016 × Res. CNJ 35, art. 12-A (incapaz) |
+
+Os exemplos são hipóteses de trabalho. A classificação de cada um passa pela fase C0.
+
+### Registro de divergências
+
+Cada módulo declara `divergencias[]`. Um índice global (`L.divergencias`) reúne todas para a lei seca.
+
+```js
+divergencias: [{
+  id: 'inv-testamento-escritura',
+  situacao: 'ampliacao',
+  lei: ['cpc610'],                                  // normas da leitura literal
+  aplicacao: ['stj-resp1808767', 'cnj-res35-12b'],  // normas que produzem o desfecho aplicado
+  textos: ['cpc:610'],                              // dispositivos da lei seca afetados
+  porque: 'Síntese da razão da diferença, redigida e conferida na fase C0.',
+  st: 'pendente'                                    // pendente | conferida | validada
+}]
+```
+
+### Regra com leitura literal
+
+A regra ganha dois campos opcionais. `div` liga a regra a uma divergência. `lei` substitui chaves de `set` na leitura literal.
+
+```js
+{ id: 'via', div: 'inv-testamento-escritura',
+  set: { testOk: ['or', ['eq', '$testamento', 'nao'], ['and', ['eq', '$testamento', 'sim'], '$autorizacao']] },
+  lei: { testOk: ['eq', '$testamento', 'nao'] } }
+```
+
+Na `integracao`, a leitura literal pode devolver `null`. A interface exibe "A lei não resolve expressamente", não um valor.
+
+### Motor
+
+`L.engine.run(mod, state, { leitura: 'lei' })` usa `lei` no lugar de `set` nas regras marcadas. Sem a opção, nada muda.
+
+O store calcula as duas leituras só quando o módulo declara divergências. `store.result` continua sendo a aplicação. `store.resultLei` traz a leitura literal, e `store.contraste` lista os resultados que diferem, com as divergências disparadas.
+
+Se a leitura literal falhar, o erro aparece só no contraste e não bloqueia a aplicação.
+
+## Sequência de entregas
+
+### C0 · Levantamento jurídico, sem código
+
+Pode correr em paralelo a S1, porque não altera arquivos de código.
+
+- [ ] Em cada módulo, listar as regras com fundamento `juris`, `controversia` ou `excecao` vindo de ato infralegal. Para cada uma, responder: a letra da lei daria o mesmo resultado? Registrar a resposta em `docs/contraste/<área>-<instituto>.md`.
+- [ ] Para cada divergência confirmada, registrar dispositivo, precedente ou ato, situação, razão, vigência, modulação e resultado esperado nas duas leituras para um caso fictício.
+- [ ] Marcar como `pendente` tudo o que não tiver fonte oficial consultada. Registrar incertezas, como o alcance do art. 12-A da Resolução CNJ 35 diante do art. 610 do CPC.
+
+**Aceite** — Os quatro sublaboratórios de Sucessões estão levantados, com as divergências separadas das interpretações que não mudam o desfecho. O revisor jurídico registra no PR a decisão sobre cada classificação.
+
+### C1 · Motor e contratos
+
+Depende de C0 para o piloto. Pode começar após S1, para não colidir com mudanças em `js/modules/civil/sucessoes.js`.
+
+- [ ] Em `js/kernel.js`, implementar `leitura` em `L.engine.run`, `divergencias[]`, `div` e `lei`, e o cálculo duplo no store.
+- [ ] Em `js/tests/unit.js`, verificar que:
+  - cada `div` aponta para uma divergência declarada;
+  - cada divergência referencia normas e textos existentes;
+  - as chaves de `lei` existem em `set`;
+  - a leitura padrão é idêntica à de hoje, comparada com a referência.
+- [ ] Exigir que cada divergência tenha um caso de teste em que as duas leituras diferem: `tests[].lei` com os valores esperados da leitura literal. Acrescentar um mutante em `js/tests/mutation.js` que remove a substituição e precisa ser detectado.
+- [ ] Documentar os campos nas seções 6 e 11 de `docs/DSL.md`.
+
+**Aceite** — `npm run verify` passa sem regenerar a referência. Um módulo sem divergências tem o mesmo custo de execução de hoje.
+
+### C2 · Contraste no resultado
+
+- [ ] Em `js/ui/simulator.js`, marcar o resultado que diverge com o rótulo "⚖ difere da letra da lei". Abaixo dele, abrir um painel com:
+  - "Pela letra do art. X: …";
+  - "Como se aplica hoje: …";
+  - "Por quê: …";
+  - a situação do dispositivo e o estado da divergência.
+- [ ] Na situação `inconstitucional`, mostrar a leitura literal riscada, com o aviso de que não se aplica.
+- [ ] Corrigir o filtro de fundamentos. Se o estudante esconder a jurisprudência enquanto o resultado depende dela, exibir um aviso que leve ao contraste.
+- [ ] Levar o rótulo para a faixa de resultados das demais visões (`renderStrip`, em `js/ui/shell.js`).
+- [ ] Em comparação e árvore, marcar o ramo ou a coluna que só existe pela aplicação.
+- [ ] Guardar a preferência de exibição em uma chave nova, `lume.lab.contraste`, sem tocar nas chaves atuais.
+
+**Aceite** — No piloto, o estudante identifica em qualquer visão quando o desfecho depende de jurisprudência. A verificação cobre teclado, 375 px e HTML avulso sem rede.
+
+### C3 · Lei seca com aplicação
+
+- [ ] Em `js/ui/core.js`, mostrar em cada artigo da lei seca um quadro "Como se aplica", vindo de `L.divergencias`, com a situação, os precedentes e o link para o laboratório que usa a divergência.
+- [ ] Manter as ligações `interpreta` dos mapas como fonte adicional e eliminar duplicatas.
+- [ ] Na ficha da norma, listar as divergências em que ela participa, como leitura literal ou como aplicação.
+
+**Aceite** — Ao abrir o art. 610 do CPC na lei seca de Inventário, o estudante vê que a escritura com testamento decorre do REsp 1.808.767 e da Resolução CNJ 35, com o estado de conferência.
+
+### C4 · Piloto
+
+Inventário e Sucessão legítima, porque concentram as situações mais distintas.
+
+| Módulo | Divergências candidatas |
+|---|---|
+| civil/inventario.js | Escritura com testamento (`ampliacao`); escritura com incapaz (`controvertida`); prazo da petição de herança do herdeiro preterido (`integracao`) |
+| civil/sucessoes.js | Companheiro como cônjuge (`inconstitucional`); afastamento da separação obrigatória do maior de 70 anos (`interpretacao-conforme`) |
+
+- [ ] Implementar só as divergências aprovadas em C0, uma por commit, cada uma com o teste das duas leituras.
+- [ ] Em `tests/html_avulso.py`, abrir o contraste nos dois módulos e verificar texto, situação e retorno ao resultado.
+
+**Aceite** — As cinco divergências, ou as que C0 aprovar, aparecem no resultado e na lei seca, e os percursos existentes não mudam.
+
+### C5 · Expansão e treino
+
+- [ ] Estender, módulo a módulo, a Sucessão em geral, Testamentária e depois as demais áreas, na ordem da A1 do plano de evolução.
+- [ ] Nos módulos com recordação ativa, acrescentar perguntas de contraste: "pela letra da lei" e "como se aplica hoje". Usar casos fictícios e distratores plausíveis.
+- [ ] Na página inicial, contar as divergências conferidas junto aos números existentes.
+
+**Aceite** — Cada módulo com divergência aprovada tem contraste, teste das duas leituras e evidência de revisão jurídica no PR.
+
+## Riscos
+
+| Risco | Mitigação |
+|---|---|
+| Classificar como divergência uma interpretação que não muda o desfecho | Critério do princípio 3 e decisão registrada em C0 |
+| Apresentar leitura literal inválida como opção de estudo | Situação obrigatória e tratamento visual de `inconstitucional` |
+| Regressão silenciosa no resultado atual | Leitura padrão comparada com a referência sem regenerá-la |
+| Precedente superado ou modulado | Vigência e modulação no registro; a mudança reabre a revisão (governança) |
+| Interface carregada | Contraste recolhido por padrão e mostrado só onde há divergência disparada |
+
+## Decisões pendentes do mantenedor
+
+1. Aprovar a ampliação de escopo e a posição na sequência. Sugestão: C0 em paralelo a S1, e C1 em diante após S1.
+2. Confirmar os nomes exibidos: "Pela letra da lei" e "Como se aplica hoje".
+3. Definir se o contraste abre recolhido ou expandido na primeira visita.
