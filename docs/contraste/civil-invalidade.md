@@ -27,20 +27,7 @@ A classificação `restricao` decorre do alcance pessoal e quantitativo do provi
 
 ## Análise separada · termo inicial da pauliana imobiliária
 
-**Fora do escopo aprovado de INV-1.** O art. 178, II, do CC conta quatro anos do dia em que se realizou o negócio. Na doação de imóvel, é preciso distinguir a celebração do contrato da transferência da propriedade pelo registro (art. 1.245 e § 1º). O art. 1.246 atribui eficácia ao registro desde a apresentação e prenotação do título. Esse efeito real, por si só, não define quando começa a decadência perante o credor.
-
-O [AgInt no AREsp 2.206.778/SP](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202202857174&dt_publicacao=05/10/2023), Quarta Turma, rel. Min. Maria Isabel Gallotti, j. 02/10/2023, DJe 05/10/2023, aplica o quadriênio do art. 178, II. Embora a ementa mencione venda por fiador, o voto examina **doação imobiliária**. Manteve o registro como marco, com incidência das Súmulas 7 e 83, e ressalvou que a ciência anterior alegada exigia prova. O acórdão não resolve conjuntamente todas as consequências da teoria da ineficácia relativa.
-
-Nas pp. 4 e 5 do voto, a relatora cita o AgInt no AREsp 1.203.006/SP (venda por fiador) e o REsp 710.810/RS (compromisso de compra e venda). O segundo associa o registro à publicidade perante terceiros mesmo em contrato preliminar. Isso recomenda distinguir a publicidade do título da transferência do domínio. Ambos são referências indiretas, lidas no voto de 2023.
-
-| Situação | Limite da conclusão para o laboratório |
-|---|---|
-| Escritura e registro no mesmo dia | O exemplo de INV-1 permite comparar os efeitos da sentença mantendo o prazo constante. |
-| Registro posterior, sem prova de ciência anterior | Usar o registro como parâmetro de pesquisa no caso análogo ao de 2023. |
-| Ciência anterior alegada | No caso julgado, quem a alegou precisava prová-la. O voto não fixou a data alternativa que prevaleceria se houvesse prova. |
-| Ausência de registro ou prenotação em dia distinto | Aprofundar antes de definir uma data. Não presumir prazo indefinidamente aberto nem adotar automaticamente a prenotação. |
-
-**Controle aritmético.** Com escritura em 10/03/2023, registro em 12/04/2023 e sem prova de ciência anterior, a consulta em 15/03/2027 produz respostas opostas. Pela celebração, o limite foi 10/03/2027. Pelo registro, será 12/04/2027. O motor usa apenas `dataNegocio`, rotulada “Data da celebração”. Repeti o cálculo com cada data isoladamente. A segunda execução é um controle aritmético. O módulo não distingue escritura, registro e ciência prévia. Não generalizar o marco registral para outros bens.
+O [levantamento de INV-2](civil-pauliana.md) compara escritura e registro, examina ciência anterior, prenotação e ausência de registro e reproduz os dois resultados no motor. O quadriênio do art. 178, II, permanece. O marco inicial aguarda decisão própria e fica fora da aprovação de INV-1.
 
 ## Impacto no laboratório
 
@@ -53,7 +40,5 @@ Nas pp. 4 e 5 do voto, a relatora cita o AgInt no AREsp 1.203.006/SP (venda por 
 A [Súmula 195 do STJ](https://www.stj.jus.br/docs_internet/revista/eletronica/stj-revista-sumulas-2010_14_capSumula195.pdf) veda anular o ato por fraude contra credores em embargos de terceiro. A mensagem `m-fraude` trata da via processual, que o módulo não recebe como entrada. Não confundir fraude contra credores com fraude à execução (CPC, art. 792).
 
 O [REsp 2.258.979/SC](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202600530064&dt_publicacao=08/10/2026), Quarta Turma, rel. Min. João Otávio de Noronha, j. 06/10/2026, aplica na tese 5 a Súmula 83 por considerar o acórdão recorrido alinhado à jurisprudência. A ementa reúne simulação e fraude como nulidade de ordem pública. Os precedentes invocados nesse ponto versam sobre **simulação**, nulidade cognoscível de ofício nos termos dos arts. 167 a 169. Estender essa qualificação à fraude contraria os arts. 171, II, e 177. Excluir esse acórdão da fundamentação da leitura aplicada. Ele tampouco decide a extensão patrimonial da sentença pauliana.
-
-**Próxima decisão.** Antes de alterar qualquer cálculo, concluir a pesquisa sobre os casos sem registro, a prenotação e a prova de ciência anterior. Submeter o marco inicial a revisão própria. A aprovação de INV-1 abrange os efeitos da pauliana.
 
 Fontes consultadas em 12/12/2026 — [CC vigente](https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html), [CPC vigente](https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html) e inteiros teores oficiais vinculados, localizados com apoio do ForgeLex. Sem alteração de código ou de estado de curadoria.

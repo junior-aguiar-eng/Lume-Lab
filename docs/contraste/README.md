@@ -41,7 +41,7 @@ G-1 e T-1 entram com estado `pendente`. Os REsp 1.938.984 e 1.583.314 foram cada
 
 | Laboratório | Escopo aprovado | Orientação para implementação |
 |---|---|---|
-| [Invalidade](civil-invalidade.md) | INV-1 · `restricao` · `pendente` | Comparar anulação e reversão ao acervo (CC, arts. 165 e 171, II, e CPC, art. 790, VI) com ineficácia perante a credora até o limite do crédito. A Súmula 195 fica fora. Aprofundar o termo inicial imobiliário em separado antes de alterar qualquer cálculo. |
+| [Invalidade](civil-invalidade.md) | INV-1 · `restricao` · `pendente` | Comparar anulação e reversão ao acervo (CC, arts. 165 e 171, II, e CPC, art. 790, VI) com ineficácia perante a credora até o limite do crédito. A Súmula 195 fica fora. O termo inicial imobiliário está fora de INV-1. |
 | [Prescrição Civil](civil-prescricao.md) | PCIV-1 · `restricao` · `pendente` | Usar a legenda “leitura ampla do texto, afastada pelo STJ” para o triênio do art. 206, § 3º, V. Ressalvar prazo específico ao aplicar o decênio contratual. |
 
 A aprovação de escopo preserva o estado `pendente` das fontes e sínteses. As duas divergências ainda não integram o motor, as perguntas pareadas ou a contagem de divergências conferidas.
@@ -64,3 +64,7 @@ Incertezas registradas: em I-2, a aplicação vem de norma administrativa (Res. 
 ## Contagem na página inicial (C5)
 
 A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "6 pontos em que lei e tribunais divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: hoje, as seis estão `pendente`, nenhuma conferida.
+
+## C0 civil · decisão separada pendente
+
+[INV-2 · marco da pauliana imobiliária](civil-pauliana.md) propõe `integracao` para a doação registrada sem evidência de ciência anterior. O revisor deve decidir o recorte e a classificação antes de qualquer mudança de cálculo.
