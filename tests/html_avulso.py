@@ -297,6 +297,22 @@ class HtmlAvulso(TestCase):
         p.get_by_label('Mostrar só o que diverge entre as colunas').check()
         expect(p.get_by_role('rowheader', name='Voltar atrás')).to_have_count(0)
 
+    def test_inventario_tributos_por_teclado(self):
+        page = self.abrir('civil-inventario', 375)
+        expect(page.locator('.oque')).to_contain_text('O que fazer')
+        page.get_by_role('tab', name='Escritura, arrolamentos e inventário').press('Enter')
+        expect(page.locator('.view-hint')).to_contain_text('diverge')
+        linha = page.get_by_role('row').filter(has_text='Tributos de transmissão')
+        expect(linha).to_contain_text('Sem recolhimento prévio')
+        expect(linha).to_contain_text('legislação tributária')
+        linha.locator('.chip').first.press('Enter')
+        expect(page.locator('.dw-sint')).to_contain_text('Já recolhido')
+        expect(page.locator('.dw-sint')).to_contain_text('legislação tributária')
+        page.keyboard.press('Escape')
+        page.get_by_role('tab', name='Árvore da via extrajudicial').press('Enter')
+        expect(page.locator('.view-hint')).to_contain_text('árvore')
+        self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 375)
+
     def test_inventario_compara_ritos_e_edita_obstaculos_no_contexto(self):
         page = self.abrir('civil-inventario', 1440)
         page.get_by_role('tab', name='Escritura, arrolamentos e inventário').click()
@@ -332,6 +348,11 @@ class HtmlAvulso(TestCase):
                 page.locator('.mare .opt').nth(correta).click()
                 expect(page.locator('.mare-retorno')).to_contain_text('Você acertou')
                 self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 375)
+                if i == 1 and indice == 0:
+                    for art in ('1.659', '1.660'):
+                        page.locator('.mare-retorno .chip').filter(has_text=art).press('Enter')
+                        expect(page.locator('.dw-lit .lit-t')).to_contain_text(art)
+                        page.keyboard.press('Escape')
                 if i < 3:
                     page.get_by_text('Próxima etapa').click()
             page.locator('.mare summary').click()

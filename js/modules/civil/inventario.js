@@ -206,7 +206,7 @@
           }, b: ['cc1829'] },
           { l: 'Cabimento', v: { es: 'Todos capazes e concordes, com advogado', su: 'Partilha amigável entre partes capazes', co: 'Espólio de até mil salários mínimos', in: 'Demais casos' }, b: ['cpc610', 'cpc659', 'cpc664'] },
           { l: 'Interessado incapaz', v: { es: 'Só com os requisitos da Resolução CNJ 35', su: 'Não cabe', co: 'Cabe, com concordância de todos e do MP', in: 'Cabe' }, b: ['cnj-res35-12a', 'cpc659', 'cpc665'] },
-          { l: 'Tributos de transmissão', v: { es: 'Sem exigir prova do recolhimento prévio; o tabelião comunica o fisco', su: 'Não se discutem; lançamento administrativo depois', co: 'Quitação provada antes de julgar a partilha', in: 'Imposto pago antes da sentença de partilha' }, b: ['cnj-res35-15', 'cpc662', 'cpc664', 'cpc654'] },
+          { l: 'Tributos de transmissão', v: { es: 'A escritura dispensa prova de pagamento do ITCMD. Sem recolhimento prévio, o tabelião comunica o fisco em cinco dias ou conforme a legislação tributária. Síntese em revisão.', su: 'Não se discutem; lançamento administrativo depois', co: 'Quitação provada antes de julgar a partilha', in: 'Imposto pago antes da sentença de partilha' }, b: ['cnj-res35-15', 'cpc662', 'cpc664', 'cpc654'] },
           { l: 'Quem fecha a partilha', v: { es: 'O tabelião, por escritura', su: 'O juiz, por homologação de plano', co: 'O juiz, em audiência e termo único', in: 'O juiz, por sentença' }, b: ['cpc610', 'cpc659', 'cpc664', 'cpc654'] },
           { l: 'Como se desfaz', v: { es: 'Anulação em um ano', su: 'Anulação em um ano', co: 'Conforme haja acordo ou julgamento', in: 'Rescisória em dois anos' }, b: ['cpc657', 'cpc658', 'cpc975'] }
         ]

@@ -416,6 +416,11 @@
     });
     eq(n, 4, 'mapas em sucessão, controle de constitucionalidade, prescrição penal e prescrição civil');
   });
+  t('Lei seca', 'Caso Maré e colaterais abrem os artigos correspondentes', function () {
+    [1659, 1660, 1842, 1843, 1853].forEach(function (art) {
+      eq((L.normaTexto['cc' + art] || []).join(), 'cc:' + art);
+    });
+  });
   t('Lei seca', 'v0.2.8 · textos literais íntegros e lei seca coerente com a base', function () {
     var T = L.textos || {}, NT = L.normaTexto || {}, LS = L.leiSeca || {}, n = 0;
     Object.keys(T).forEach(function (k) { var x = T[k]; n++;
