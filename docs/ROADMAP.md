@@ -7,7 +7,14 @@ Consulte o [estado atual](STATUS.md) para escolher o próximo trabalho. Este ín
 | Acervo atual | 0 · fontes e orientação → S1 · vocação e quinhões → S2 · percurso de Sucessões → P1 · dosimetria e prescrição → A1 · demais laboratórios | [Plano de evolução](superpowers/plans/2026-12-11-evolucao.md) |
 | Lei e jurisprudência | C0 · levantamento → C1 · motor → C2 · resultado → C3 · lei seca → C4 · piloto → C5 · expansão | [Plano de contraste](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md) e [levantamentos jurídicos](contraste/README.md) |
 
-A sequência depois de S2 é P1. A1 avança em PRs pequenos, uma linha da tabela do plano por vez. A frente de contraste pode avançar em paralelo. Confira os PRs e os arquivos comuns antes de assumir uma entrega. O piloto com divergência real depende de revisão jurídica.
+## Ponto de retomada
+
+O [PR #30](https://github.com/junior-aguiar-eng/Lume-Lab/pull/30) concluiu a verificação técnica de A1 na v0.2.45. A revisão humana das sínteses e das fontes continua aberta. O [PR #29](https://github.com/junior-aguiar-eng/Lume-Lab/pull/29) já incorporou as perguntas pareadas nos quatro módulos de Sucessões.
+
+Restam duas entregas na [C5](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md#c5--expansão-e-treino).
+
+- Contar na página inicial apenas as divergências conferidas. As seis implementadas em Sucessões ainda aguardam conferência.
+- Estender o contraste às demais áreas na ordem de A1. Começar pelo levantamento jurídico C0 de Invalidade e Prescrição Civil. Registrar se a leitura literal muda o desfecho e submeter as divergências à revisão antes de implementá-las. Cada divergência aprovada exige testes das duas leituras e evidência da revisão no PR.
 
 ## Como organizar as conversas
 
