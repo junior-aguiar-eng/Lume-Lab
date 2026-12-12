@@ -6,8 +6,8 @@ Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/
 
 ## Próxima ação
 
-1. **A1.1 · v0.2.40** em revisão no [PR de fix/a1-1-prazos-civis](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fa1-1-prazos-civis) para `main`, sem dependências. Conferir RJET, prorrogação do vencimento e testes de Civil. A validação jurídica permanece humana.
-2. **A1.2** depende de A1.1. Revisar renúncia, citação, invalidade e cronologias incompatíveis antes da linha 2 do [plano de evolução](superpowers/plans/2026-12-11-evolucao.md).
+1. **A1.1 · v0.2.40** em revisão no [PR #21](https://github.com/junior-aguiar-eng/Lume-Lab/pull/21) de `fix/a1-1-prazos-civis` para `main`. RJET e vencimento para ajuizar. A revisão humana deve conferir a sobreposição de pausas e o calendário estimado.
+2. **A1.2 · v0.2.41** em revisão no [PR de fix/a1-2-fundamentos-civis](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fa1-2-fundamentos-civis), com base na branch do #21. Revise a renúncia, a citação e as sínteses de invalidade. Confira o bloqueio de datas invertidas no site e no HTML avulso. Integre A1.1 antes de levar A1.2 à main. Reconfira o destino, o diff e os testes após cada integração. Depois, siga a linha 2 do [plano de evolução](superpowers/plans/2026-12-11-evolucao.md), Recursos e Tutelas.
 3. **C5 · expansão** depende de nova decisão do revisor sobre G-1, T-1 e T-2.
 
 ## O que já entrou

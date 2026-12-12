@@ -69,10 +69,10 @@
     vars: [
       { id: 'defeito', label: 'Vício do negócio', type: 'select', def: 'erro', options: D.map(function (d) { return { v: d[0], l: d[1] }; }) },
       { id: 'dataNegocio', label: 'Data da celebração', type: 'date', def: '2022-05-10', probe: ['2022-05-10', '2019-03-15'] },
-      { id: 'dataCessacao', label: 'Data em que cessou a coação ou a incapacidade', type: 'date', def: '2023-02-01', showWhen: ['in', '$defeito', 'coacao', 'incapaz_rel'] },
+      { id: 'dataCessacao', label: 'Data em que cessou a coação ou a incapacidade', type: 'date', def: '2023-02-01', notBefore: 'dataNegocio', showWhen: ['in', '$defeito', 'coacao', 'incapaz_rel'] },
       { id: 'confirmado', label: 'Foi confirmado pelas partes', type: 'bool', def: false, showWhen: ['in', '$defeito'].concat(anul) },
       { id: 'conversao', label: 'Contém os requisitos de outro negócio', type: 'bool', def: false, showWhen: ['in', '$defeito'].concat(nulos) },
-      { id: 'referencia', label: 'Data de referência (hoje)', type: 'date', def: '2026-12-10' }
+      { id: 'referencia', label: 'Data de referência (hoje)', type: 'date', def: '2026-12-10', notBefore: 'dataNegocio' }
     ],
     rules: [
       {
@@ -89,15 +89,16 @@
           diasRjet: ['if', '$anulavel', '$dec_diasRjet', 0],
           decaiu: ['and', '$anulavel', ['not', '$confirmado'], '$dec_over'],
           situacao: ['if', ['not', '$anulavel'], 'Nulo: pode ser declarado a qualquer tempo', ['if', '$confirmado', 'Sanado pela confirmação', ['if', '$decaiu', 'Anulabilidade decaída', 'Anulável: ainda cabe a ação']]],
-          legitimidade: ['if', '$anulavel', 'Somente os interessados; o juiz não conhece de ofício', 'Qualquer interessado, o Ministério Público e o juiz de ofício'],
+          legitimidade: ['if', '$anulavel', 'Somente os interessados; o juiz não conhece de ofício', 'Qualquer interessado ou o Ministério Público, quando lhe couber intervir'],
           confirmavel: ['if', '$anulavel', 'Sim, salvo direito de terceiro', 'Não'],
           efeitoTempo: ['if', '$anulavel', 'Convalesce com o decurso do prazo decadencial', 'Não convalesce pelo decurso do tempo']
         }
       },
       { id: 'm-rjet', when: ['and', ['and', '$anulavel', ['not', '$confirmado']], ['gt', '$diasRjet', 0]], say: [{ k: 'lei', t: 'Suspensão extraordinária de 2020', x: 'De 12/06 a 30/10/2020, o RJET impediu ou suspendeu a contagem, inclusive na decadência. Dias acrescentados sem duplicar causas específicas: {dec_diasRjet|int}.', b: ['l14010-3'] }] },
       { id: 'm-calendario', when: ['and', '$anulavel', ['not', '$confirmado']], say: [{ k: 'simpl', t: 'Último dia para ajuizar', x: 'Data pelo calendário após as pausas: {dec_calendario|date}. Vencimento estimado: {dec_last|date}. Só o vencimento passa ao próximo dia útil. Consideramos fins de semana e feriados nacionais fixos desde 2003. Confira feriados locais, móveis e dias sem expediente no tribunal.', b: ['cc132', 'cpc216', 'feriados-fixos'] }] },
-      { id: 'm-nulo', when: ['not', '$anulavel'], say: [{ k: 'lei', t: 'Nulidade', x: 'A nulidade pode ser alegada por qualquer interessado ou pelo Ministério Público e deve ser pronunciada de ofício. O negócio não se confirma nem convalesce com o tempo.', b: ['cc168', 'cc169'] }] },
-      { id: 'm-sim', when: ['eq', '$defeito', 'simulacao'], say: [{ k: 'lei', t: 'Simulação', x: 'O negócio simulado é nulo; subsiste o dissimulado, se válido na substância e na forma.', b: ['cc167'] }] },
+      { id: 'm-nulo', when: ['not', '$anulavel'], say: [{ k: 'lei', t: 'Nulidade', x: 'Ao conhecer do negócio ou de seus efeitos, o juiz deve pronunciar de ofício a nulidade provada. O negócio não se confirma nem convalesce com o tempo.', b: ['cc168', 'cc169'] }] },
+      { id: 'm-erro', when: ['eq', '$defeito', 'erro'], say: [{ k: 'lei', t: 'Qual erro permite a anulação?', x: 'O cenário pressupõe erro substancial que uma pessoa de diligência normal poderia perceber nas circunstâncias do negócio. Um equívoco qualquer não basta.', b: ['cc138', 'cc171'] }] },
+      { id: 'm-sim', when: ['eq', '$defeito', 'simulacao'], say: [{ k: 'lei', t: 'Simulação', x: 'O negócio simulado é nulo. O dissimulado subsiste se for válido na substância e na forma. Preservam-se os direitos dos terceiros de boa-fé em face dos contratantes.', b: ['cc167'] }, { k: 'simpl', t: 'Alcance da declaração', x: 'A nulidade por simulação pode ser declarada a qualquer tempo. Eventuais pretensões patrimoniais, como a restituição de valores, exigem análise própria do prazo.', b: ['cc167', 'cc169', 'cc189'] }] },
       { id: 'm-conv', when: ['and', ['not', '$anulavel'], '$conversao'], say: [{ k: 'lei', t: 'Conversão substancial', x: 'O negócio nulo que contiver os requisitos de outro subsiste como este, se as partes o teriam querido.', b: ['cc170'] }] },
       { id: 'm-anul', when: '$anulavel', say: [{ k: 'lei', t: 'Anulabilidade', x: 'Só os interessados a alegam, não se pronuncia de ofício e não tem efeito antes de decretada por sentença.', b: ['cc171', 'cc177'] }] },
       { id: 'm-prazo', when: ['and', '$anulavel', ['not', '$confirmado']], say: [{ k: 'lei', t: 'Prazo decadencial de quatro anos', x: 'Termo inicial: {termoInicialTxt}. Último dia: {dec_last|date}.', b: ['cc178'] }] },
@@ -129,7 +130,7 @@
           { id: 'nul', label: 'Negócio nulo', kind: 'q', text: 'Nulo desde a origem; não se confirma nem convalesce.', b: ['cc169'] },
           { id: 'conv', label: 'Há requisitos de outro negócio?', kind: 'q', ask: 'conversao', text: 'Conversão substancial (art. 170).', b: ['cc170'] },
           { id: 'e-conv', label: 'Subsiste como outro negócio', kind: 'end', text: 'O negócio nulo é aproveitado como outro cujos requisitos preenche.', b: ['cc170'] },
-          { id: 'e-nul', label: 'Declarar a nulidade', kind: 'end', text: 'Qualquer interessado, o MP ou o juiz de ofício; sem prazo.', b: ['cc168', 'cc169'] },
+          { id: 'e-nul', label: 'Declarar a nulidade', kind: 'end', text: 'Qualquer interessado pode alegar a nulidade. O MP também pode fazê-lo quando lhe couber intervir. O juiz deve pronunciá-la de ofício se a encontrar provada.', b: ['cc168', 'cc169'] },
           { id: 'anu', label: 'Negócio anulável', kind: 'q', text: 'Vale até decretada a anulação; só os interessados alegam.', b: ['cc171', 'cc177'] },
           { id: 'cnf', label: 'Foi confirmado?', kind: 'q', ask: 'confirmado', text: 'Confirmação expressa ou tácita sana o vício, salvo direito de terceiro.', b: ['cc172'] },
           { id: 'e-san', label: 'Sanado: nada a anular', kind: 'end', text: 'A confirmação afasta a anulabilidade.', b: ['cc172'] },
@@ -149,8 +150,8 @@
         rows: [
           { l: 'Plano', v: { inex: 'Existência (construção doutrinária)', nulo: 'Validade', anul: 'Validade' }, b: ['dout-inexist'] },
           { l: 'Base legal', v: { inex: 'Sem disciplina no Código', nulo: 'Arts. 166 e 167', anul: 'Art. 171' }, b: ['cc166', 'cc171'] },
-          { l: 'Quem alega', v: { inex: 'Qualquer interessado', nulo: 'Qualquer interessado, MP e juiz de ofício', anul: 'Somente interessados' }, b: ['cc168', 'cc177'] },
-          { l: 'Pronúncia de ofício', v: { inex: 'Em geral, sim', nulo: 'Sim', anul: 'Não' }, b: ['cc168', 'cc177'] },
+          { l: 'Quem alega', v: { inex: 'Qualquer interessado', nulo: 'Qualquer interessado ou o MP quando lhe couber intervir', anul: 'Somente interessados' }, b: ['cc168', 'cc177'] },
+          { l: 'Pronúncia de ofício', v: { inex: 'Em geral, sim', nulo: 'Sim, se provada', anul: 'Não' }, b: ['cc168', 'cc177'] },
           { l: 'Confirmação', v: { inex: 'Não', nulo: 'Não', anul: 'Sim, salvo direito de terceiro' }, b: ['cc169', 'cc172'] },
           { l: 'Efeito do tempo', v: { inex: 'Nenhum', nulo: 'Não convalesce', anul: 'Decadência em quatro anos (art. 178)' }, b: ['cc169', 'cc178'] },
           { l: 'Efeitos da decisão', v: { inex: 'Declaratória', nulo: 'Declaratória, em regra desde a origem', anul: 'Debatido na doutrina' }, b: ['dout-efeitos-anul'] }
@@ -160,11 +161,17 @@
     ],
     recall: [
       { id: 'q-esp', q: 'Qual a espécie de invalidade deste vício?', opts: O([['nulo', 'Nulidade'], ['anulavel', 'Anulabilidade']]), correct: '$especie', expl: '{especieTxt}.', b: ['cc166', 'cc171'] },
-      { id: 'q-ofic', q: 'O juiz pode reconhecer o vício de ofício?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$anulavel', 'nao', 'sim'], expl: '{legitimidade}.', b: ['cc168', 'cc177'] },
+      { id: 'q-ofic', q: 'O juiz pode reconhecer o vício de ofício?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$anulavel', 'nao', 'sim'], expl: 'Na nulidade provada, o juiz deve agir de ofício. Na anulabilidade, somente os interessados podem alegar o vício.', b: ['cc168', 'cc177'] },
       { id: 'q-dec', q: 'Se nada foi feito, a anulação ainda é possível hoje?', when: ['and', '$anulavel', ['not', '$confirmado']], opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$decaiu', 'nao', 'sim'], expl: 'Último dia: {dec_last|date}.', b: ['cc178'] }
     ],
     cases: [{ id: 'c1', titulo: 'O mesmo fato, vícios diferentes', partes: ['O negócio foi celebrado em ', { v: 'dataNegocio' }, ' com vício de ', { v: 'defeito' }, '. ', { t: '{especieTxt}. {situacao}.' }], pergunta: 'Troque o vício e observe o que muda: legitimidade, prazo e confirmação.' }],
     tests: [
+      { n: 'Consulta anterior à celebração', s: { referencia: '2022-05-09' }, invalid: 'referencia' },
+      { n: 'Cessação anterior ao negócio', s: { defeito: 'coacao', dataCessacao: '2022-05-09' }, invalid: 'dataCessacao' },
+      { n: 'Erro substancial pressuposto', s: { defeito: 'erro' }, msgs: ['m-erro'], nomsgs: ['m-sim'] },
+      { n: 'Simulação não tem prazo decadencial nem pausa', s: { defeito: 'simulacao', dataNegocio: '2019-03-15' }, e: { diasRjet: 0 }, msgs: ['m-sim'], nomsgs: ['m-erro', 'm-rjet', 'm-calendario'] },
+      { n: 'Confirmação afasta a questão de prazo', s: { dataNegocio: '2019-03-15', confirmado: true }, nomsgs: ['m-rjet', 'm-calendario'] },
+      { n: 'Um dia do RJET no quadriênio', s: { dataNegocio: '2020-10-29' }, e: { diasRjet: 1 }, msgs: ['m-rjet'] },
       { n: 'Domingo prorroga o vencimento para segunda', s: { referencia: '2026-05-11' }, e: { dec_calendario: '2026-05-10', dec_last: '2026-05-11', decaiu: false } },
       { n: 'Terça após prorrogação já é tardia', s: { referencia: '2026-05-12' }, e: { decaiu: true } },
       { n: 'RJET no prazo de anulação', s: { dataNegocio: '2019-03-15' }, e: { dec_last: '2023-08-03', dec_diasRjet: 141 }, msgs: ['m-rjet'] },
@@ -175,7 +182,7 @@
       { n: 'Estado de perigo: anulabilidade (art. 171, II)', s: { defeito: 'perigo' }, e: { especie: 'anulavel', confirmavel: 'Sim, salvo direito de terceiro' }, msgs: ['m-anul'] },
       { n: 'Lesão: anulabilidade (art. 171, II)', s: { defeito: 'lesao' }, e: { especie: 'anulavel' } },
       { n: 'Fraude contra credores: anulabilidade (art. 171, II)', s: { defeito: 'fraude' }, e: { especie: 'anulavel' }, msgs: ['m-fraude'] },
-      { n: 'Nulo: legitimidade ampla e conhecimento de ofício (art. 168)', s: { defeito: 'forma' }, e: { legitimidade: 'Qualquer interessado, o Ministério Público e o juiz de ofício', efeitoTempo: 'Não convalesce pelo decurso do tempo' } },
+      { n: 'Nulo: legitimidade ampla e conhecimento de ofício (art. 168)', s: { defeito: 'forma' }, e: { legitimidade: 'Qualquer interessado ou o Ministério Público, quando lhe couber intervir', efeitoTempo: 'Não convalesce pelo decurso do tempo' } },
       { n: 'Anulável: só interessados, sem conhecimento de ofício (art. 177)', s: { defeito: 'dolo' }, e: { legitimidade: 'Somente os interessados; o juiz não conhece de ofício', efeitoTempo: 'Convalesce com o decurso do prazo decadencial' } },
       { n: 'Anulável ainda no prazo', s: { defeito: 'coacao', dataCessacao: '2023-02-01' }, e: { situacao: 'Anulável: ainda cabe a ação' } },
       { n: 'Erro: prazo conta da celebração e já decaiu', s: { defeito: 'erro', dataNegocio: '2022-05-10' }, e: { especie: 'anulavel', decaiu: true, dec_last: '2026-05-11' }, msgs: ['m-anul', 'm-prazo'] },

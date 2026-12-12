@@ -159,6 +159,17 @@
     rules: [{ id: 'r1', set: { q: ['div', '$a', '$b'] } }, { id: 'r2', when: '$on', set: { extra: 1 } }, { id: 'r3', say: [{ k: 'simpl', t: 'q={q}' }] }],
     results: [{ id: 'q', label: 'Q', expr: '$q', type: 'kpi' }, { id: 'ex', label: 'Ex', expr: '$extra', type: 'row', hideWhen: ['not', '$on'] }]
   };
+  t('Motor', 'notBefore: início informado após o fim padrão bloqueia só datas visíveis', function () {
+    var mod = Object.assign({}, MINI, { vars: MINI.vars.concat([
+      { id: 'fim', label: 'Fim', type: 'date', def: '2026-01-02', notBefore: 'd', showWhen: '$on' }
+    ]) });
+    var r = L.engine.run(mod, { on: true, d: '2026-01-03' }, { strict: true });
+    eq(r.errors[0].kind, 'entrada'); eq(r.errors[0].var, 'fim'); eq(r.results.length, 0); eq(r.msgs.length, 0);
+    eq(L.engine.run(mod, { on: false, d: '2026-01-03' }).ok, true);
+    eq(L.engine.run(mod, { on: true, d: '2026-01-02' }).ok, true);
+    mod.vars[mod.vars.length - 1].notBefore = 'a';
+    eq(L.validate(mod).errors.some(function (msg) { return msg.includes('notBefore'); }), true);
+  });
   t('Motor', 'execução normal', function () { var r = L.engine.run(MINI, {}); eq(r.ok, true); eq(r.env.q, 2); eq(r.results[1].hidden, true); eq(r.results[1].value, null); });
   t('Motor', 'resultado oculto não é avaliado (sem ler valor indefinido)', function () { var r = L.engine.run(MINI, { on: false }); eq(r.ok, true); });
   t('Motor', 'entrada fora dos limites é recusada sem calcular', function () {
