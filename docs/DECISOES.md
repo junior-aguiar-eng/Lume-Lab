@@ -1,0 +1,22 @@
+# Decisões permanentes do LUME Lab
+
+Estas decisões orientam entregas no computador e na nuvem. Ao rever uma decisão, registre aqui a mudança, a razão e o PR correspondente. Mantenha o andamento das tarefas em [STATUS.md](STATUS.md).
+
+## Produto e arquitetura
+
+- O LUME Lab tem repositório, acervo e evolução próprios, separados do LUME. O código é público. A publicação do site permanece desligada até autorização expressa do mantenedor.
+- Preserve a aplicação estática, o HTML avulso sem rede, os links diretos, os identificadores e o progresso local. O Git sincroniza arquivos versionados. Os dados de estudo do navegador ficam no dispositivo.
+- Mantenha as fontes, regras, cálculos e interface nas camadas descritas no [guia técnico](README.md) e nos [contratos dos módulos](DSL.md). Preserve as cinco áreas e o escopo do [roteiro](ROADMAP.md).
+
+## Experiência de estudo
+
+- Agrupe ações da mesma tarefa em uma linha horizontal, inclusive no celular. As alternativas de questões seguem o formato mais legível. Consulte o [padrão de ações](README.md#padrão-de-ações-horizontais).
+- Ofereça um único acesso por destino. Na central de Sucessões, partilhas, prazos e colaterais continuam acessíveis dentro da calculadora. Preserve rotas antigas mesmo quando retirar atalhos redundantes.
+- Toda simulação, tentativa ou comparação guardada pelo estudante precisa de exclusão no próprio contexto. Identifique o que será apagado, permita cancelar e preserve os demais estudos. Explique quando o histórico contém apenas totais acumulados.
+- Para estudantes avançados, construa casos em que um fato ou uma prova mude a solução. Peça uma decisão fundamentada, apresente alternativas plausíveis e explique o efeito da premissa alterada. Diferencie erro jurídico de erro aritmético e mostre como refazer a conta.
+- Integre desafios à narrativa existente. Preserve a etapa guiada e a tentativa independente. Em [O arquivo da Maré](README.md#o-arquivo-da-maré), a investigação documental e o parecer ampliam a história sem abrir outra aba.
+
+## Revisão e colaboração
+
+- Indique a fonte, as hipóteses, as exceções, o grau de conferência e as controvérsias. Testes técnicos verificam o comportamento programado. A validação jurídica exige revisão humana identificável conforme a [governança](governanca.md).
+- Codex, Claude e colaboradores humanos seguem o mesmo [protocolo de continuidade](../CONTRIBUTING.md#continuidade-entre-conversas). Separe os objetivos por branch, declare dependências entre PRs e preserve o trabalho paralelo.

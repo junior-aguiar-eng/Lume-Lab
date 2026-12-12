@@ -30,6 +30,10 @@ Ao alterar uma regra, registre dispositivo ou precedente, distinção entre sín
 
 Nos cálculos, explicite unidade, base, frações, arredondamento e hipóteses não cobertas. Teste pelo menos um caso positivo, uma exclusão e um valor de fronteira. Revise cada diferença da referência antes de regenerá-la. Não aceite uma nova referência apenas para eliminar uma falha.
 
+## Memória do projeto
+
+O [estado atual](STATUS.md) orienta a retomada. O [roteiro](ROADMAP.md) reúne os planos e os critérios de aceite. As [decisões](DECISOES.md) registram os compromissos permanentes. Cada responsável segue o [protocolo de continuidade](../CONTRIBUTING.md#continuidade-entre-conversas) e confere a branch de destino antes de declarar uma entrega integrada. Em caso de divergência de versão ou de integração, confira o conteúdo da main remota e o histórico dos PRs.
+
 ## Integração e recuperação
 
 O fluxo está em [CONTRIBUTING.md](../CONTRIBUTING.md). A política da main é exigir PR, discussões resolvidas e testes aprovados, sem force push ou exclusão. Para mantenedor único, use zero aprovações obrigatórias e autorrevisão registrada. A regra administrativa é separada dos arquivos versionados. Confira no GitHub se está ativa antes de contar com o bloqueio automático.
