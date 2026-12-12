@@ -164,6 +164,7 @@ tests: [{ n: 'testamento autorizado', s: { testamento: 'sim' }, e: { testOk: tru
 - O validador exige: `div` declarada; `lei` só com `div` e só com chaves existentes em `set`; expressões de `lei` com variáveis já definidas; situação, estado, normas e textos existentes; cada divergência usada por alguma regra; e, para cada divergência, ao menos um caso com `lei` em que ela dispara e as duas leituras diferem. A varredura executa também a leitura literal.
 - O teste de mutação retira a substituição e altera as expressões de `lei`; os casos com `lei` precisam detectar esses mutantes.
 - Um teste técnico verde não torna a divergência `conferida` nem `validada` (seção 10).
+- Na interface (`js/ui/contraste.js`), a divergência disparada pelo cenário marca o resultado que muda com o sinal recolhido "⚖ lei e jurisprudência divergem". O painel responde "O que a lei diz?" e "Qual o entendimento jurisprudencial?", com as normas de `lei` e `aplicacao`, `porque`, situação e estado. Na faixa das demais visões aparece o mesmo rótulo; na comparação e na árvore, a coluna ou o nó que só a aplicação aciona recebe "só pela jurisprudência", e o que só a letra aciona, "pela letra da lei". Módulo sem divergência não exibe nada.
 
 ## 7. Convenções de identificação
 

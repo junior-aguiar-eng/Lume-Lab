@@ -1,0 +1,100 @@
+/* LUME Lab — UI/contraste: sinal discreto e painel recolhido quando a jurisprudência muda o desfecho que a letra da lei daria.
+   Lê só o que o motor já calculou (store.contraste e store.resultLei); módulo sem divergências não exibe nada. */
+(function (G) {
+  'use strict';
+  var L = G.LUME, U = L.util, UI = L.ui, h = UI.h;
+
+  var SITUACAO = {
+    inconstitucional: 'dispositivo declarado inconstitucional',
+    'interpretacao-conforme': 'interpretação conforme',
+    ampliacao: 'a aplicação amplia a letra',
+    restricao: 'a aplicação restringe a letra',
+    integracao: 'lacuna integrada pela jurisprudência',
+    controvertida: 'questão controvertida'
+  };
+  var SINAL = 'lei e jurisprudência divergem';
+
+  function uniq(arr) { var o = []; arr.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; }
+  function tem(divs, sit) { return divs.some(function (d) { return d.situacao === sit; }); }
+
+  /* Avalia uma expressão sem derrubar a visão: na leitura literal, um valor pode faltar onde a aplicação o tem. */
+  function ev(expr, env) { try { return L.dsl.ev(expr, env); } catch (e) { return undefined; } }
+
+  /* Divergências disparadas pelo cenário atual, ou null. */
+  function disparadas(store) {
+    var c = store && store.contraste;
+    return c && c.divs && c.divs.length ? c : null;
+  }
+
+  /* Ambiente da leitura literal, para marcar colunas e ramos que só existem pela aplicação. */
+  function envLei(store) {
+    var c = disparadas(store), lei = store && store.resultLei;
+    return c && c.ok && lei && !lei.invalid ? lei.env : null;
+  }
+
+  /* Resultados que mudam entre as leituras, por id. Se a leitura literal falhar, os resultados-chave ficam sem resposta. */
+  function alvos(store) {
+    var c = disparadas(store); if (!c) return null;
+    var by = {}, r = store.result;
+    var tipo = {}; (store.mod.results || []).forEach(function (d) { tipo[d.id] = d.type; });
+    /* distribuições (barras) não recebem painel: a diferença aparece nos resultados escalares */
+    if (c.ok) c.res.forEach(function (x) { if (tipo[x.id] !== 'dist') by[x.id] = x; });
+    else {
+      var keys = store.mod.key || r.results.filter(function (x) { return x.def.type !== 'dist'; }).map(function (x) { return x.id; });
+      r.results.forEach(function (x) { if (keys.indexOf(x.id) >= 0 && !x.hidden) by[x.id] = { id: x.id, label: x.def.label, fmt: x.def.fmt, aplicacao: x.value, lei: null, ocultoAplicacao: false, ocultoLei: false, semResposta: true }; });
+    }
+    return Object.keys(by).length ? { by: by, divs: c.divs } : null;
+  }
+
+  function valor(v, fmt, oculto) { return oculto || v === null || v === undefined ? null : U.fmt(v, fmt); }
+
+  /* Painel recolhido: "O que a lei diz?", "Qual o entendimento jurisprudencial?" e uma linha por divergência. */
+  function painel(alvo, divs, abertos) {
+    var lit = valor(alvo.lei, alvo.fmt, alvo.ocultoLei), apl = valor(alvo.aplicacao, alvo.fmt, alvo.ocultoAplicacao);
+    var leiTxt;
+    if (tem(divs, 'integracao')) leiTxt = [h('span', { text: 'A lei não resolve expressamente.' })];
+    else if (lit === null) leiTxt = [h('span', { text: 'A letra do dispositivo não dá resposta neste cenário.' })];
+    else if (tem(divs, 'inconstitucional')) leiTxt = [h('s', { text: lit }), h('span', { text: ' Não se aplica: o dispositivo foi declarado inconstitucional.' })];
+    else leiTxt = [h('span', { text: lit })];
+    var aplTxt = apl === null ? 'Sem resultado pela aplicação neste cenário.' : apl;
+    if (tem(divs, 'controvertida')) aplTxt = 'Não há entendimento consolidado. O laboratório adota a corrente que leva a: ' + aplTxt + '.';
+    var d = h('details', { class: 'contraste', 'data-ct': alvo.id, open: !!(abertos && abertos[alvo.id]) },
+      h('summary', {}, h('span', { class: 'g', 'aria-hidden': 'true', text: '⚖' }), h('span', { text: SINAL }),
+        h('span', { class: 'sr', text: ' em ' + alvo.label })),
+      h('div', { class: 'ct-body' },
+        h('p', { class: 'ct-q ct-lei' }, h('strong', { text: 'O que a lei diz?' }), leiTxt, ' ', UI.basisChips(uniq([].concat.apply([], divs.map(function (x) { return x.lei || []; }))))),
+        h('p', { class: 'ct-q ct-apl' }, h('strong', { text: 'Qual o entendimento jurisprudencial?' }), h('span', { text: aplTxt }), ' ', UI.basisChips(uniq([].concat.apply([], divs.map(function (x) { return x.aplicacao || []; }))))),
+        divs.map(function (x) {
+          return h('p', { class: 'ct-why' }, h('span', { text: x.porque + ' ' }), h('span', { class: 'ct-sit', text: SITUACAO[x.situacao] || x.situacao }), ' ', UI.statusTag(x.st));
+        })));
+    d.addEventListener('toggle', function () { if (abertos) abertos[alvo.id] = d.open; });
+    return d;
+  }
+
+  /* Rótulo da faixa de resultados das demais visões. */
+  function tag(store) {
+    var a = alvos(store); if (!a) return null;
+    var det = Object.keys(a.by).map(function (id) { var x = a.by[id]; return x.label + ': pela letra da lei, ' + (valor(x.lei, x.fmt, x.ocultoLei) || 'sem resposta'); }).join('; ');
+    return h('span', { class: 'tag ct', title: det, 'data-ct-tag': '' },
+      h('span', { class: 'g', 'aria-hidden': 'true', text: '⚖' }), SINAL, h('span', { class: 'sr', text: '. ' + det + '.' }));
+  }
+
+  /* Marca de coluna ou ramo: só pela aplicação, ou só pela letra. */
+  function marca(lado) {
+    return h('span', { class: 'tag ct', text: lado === 'lei' ? '⚖ pela letra da lei' : '⚖ só pela jurisprudência' });
+  }
+
+  /* Aviso do filtro de fundamentos: a jurisprudência foi escondida, mas o resultado depende dela. */
+  function aviso(store, ocultos, resHost) {
+    var a = alvos(store); if (!a || !ocultos.length) return null;
+    var nomes = ocultos.map(function (k) { return (UI.KIND[k] || { l: k }).l.toLowerCase(); }).join(' e ');
+    return h('li', { class: 'ct-aviso', role: 'note' },
+      h('span', { text: 'Você ocultou ' + nomes + ', mas o resultado deste cenário depende da jurisprudência. ' }),
+      h('button', { type: 'button', class: 'btn ghost', on: { click: function () {
+        var d = resHost.querySelector('details.contraste'); if (!d) return;
+        d.open = true; var s = d.querySelector('summary'); s.focus(); if (s.scrollIntoView) s.scrollIntoView({ block: 'nearest' });
+      } } }, 'Ver o contraste'));
+  }
+
+  UI.contraste = { ev: ev, envLei: envLei, alvos: alvos, painel: painel, tag: tag, marca: marca, aviso: aviso, SITUACAO: SITUACAO };
+})(window);
