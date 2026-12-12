@@ -133,7 +133,7 @@ Valores em centavos (inteiros) e rateio pelo maior resto, sem perda de centavo. 
 | `key`, `predict` | resultados-chave; pergunta de previsão |
 | `invariants[]` | `id`, `t`, `when`, `expr` |
 | `views[]` | `simulator`, `timeline`, `tree`, `combiner`, `comparison`, `organogram`, `map`, `recall`, `microcase` |
-| `recall[]`, `cases[]` | perguntas (`correct` deve dar um dos `opts`) e microcasos (`{t}` só com nomes existentes no ambiente) |
+| `recall[]`, `cases[]` | perguntas (`correct` deve dar um dos `opts`; `q` e `expl` aceitam `{nome}`; `leitura`, `div` e `par` para o contraste, seção 6.1) e microcasos (`{t}` só com nomes existentes no ambiente) |
 | `divergencias[]` | `id`, `situacao`, `lei[]`, `aplicacao[]`, `textos[]`, `porque`, `st` (seção 6.1) |
 | `tests[]` | `n`, `s`, `e`, `shares`, `msgs`, `nomsgs`, `invalid`, `lei` (valores esperados na leitura literal) |
 
@@ -167,6 +167,17 @@ tests: [{ n: 'testamento autorizado', s: { testamento: 'sim' }, e: { testOk: tru
 - O teste de mutação retira a substituição e altera as expressões de `lei`; os casos com `lei` precisam detectar esses mutantes.
 - Um teste técnico verde não torna a divergência `conferida` nem `validada` (seção 10).
 - Na interface (`js/ui/contraste.js`), a divergência disparada pelo cenário marca o resultado que muda com o sinal recolhido "⚖ lei e jurisprudência divergem". O painel responde "O que a lei diz?" e "Qual o entendimento jurisprudencial?", com as normas de `lei` e `aplicacao`, `porque`, situação e estado. Na faixa das demais visões aparece o mesmo rótulo; na comparação e na árvore, a coluna ou o nó que só a aplicação aciona recebe "só pela jurisprudência", e o que só a letra aciona, "pela letra da lei". Módulo sem divergência não exibe nada.
+- Na recordação ativa, `div` mostra a pergunta só quando a divergência dispara no cenário, e `leitura: 'lei'` avalia `when`, `q`, `correct` e `expl` na leitura literal. `par` liga a pergunta literal à pergunta da aplicação: as duas aparecem juntas, e a literal não aparece sem o par, com os rótulos "O que a lei diz?" e "Qual o entendimento jurisprudencial?", e, respondidas ambas, a razão (`porque`) e o estado da divergência. O validador exige `div` declarada, `div` em toda pergunta literal, `par` só na pergunta literal e apontando pergunta da aplicação, e confere resposta e textos em cada leitura na varredura; pergunta de contraste que nunca aparece gera aviso. O botão "Sortear cenário com divergência" escolhe, na amostra de `L.enumerate`, um cenário em que uma pergunta literal aparece com o seu par e responde diferente dele; `store.replace(estado)` troca o cenário inteiro. As respostas usam as mesmas chaves de progresso e a mesma exclusão por questão.
+
+```js
+recall: [
+  { id: 'q-via', q: 'O inventário pode ser feito em cartório?', opts, correct: ['if', '$extraOk', 'sim', 'nao'], expl: '{viaTxt}.' },
+  { id: 'q-via-lei-test', leitura: 'lei', div: 'inv-testamento-escritura', par: 'q-via',
+    q: 'O senhor Ivo deixou testamento, e o juízo autorizou a via extrajudicial. Pela letra do art. 610 do CPC, o inventário pode ser feito em cartório?',
+    opts, correct: ['if', '$extraOk', 'sim', 'nao'], expl: '{viaTxt}: havendo testamento, o art. 610 manda ao juízo.', b: ['cpc610'] }
+]
+```
+
 - Na lei seca, o artigo citado em `textos`, ou ligado a uma norma de `lei` por `L.normaTexto`, ganha o quadro recolhido "Qual o entendimento jurisprudencial?", com situação, `porque`, normas de `aplicacao`, estado e link para o laboratório. As ligações `interpreta` dos mapas entram no mesmo quadro, sem repetir normas. A ficha da norma lista as divergências em que ela é leitura literal ou aplicação.
 
 ## 7. Convenções de identificação

@@ -5,6 +5,9 @@
   var semDesc = ['and', ['eq', '$filhos', 0], ['eq', '$premortos', 0], ['eq', '$netos', 0]];
   var semAsc = ['and', semDesc, ['eq', '$pais', 0], ['eq', '$avosPat', 0], ['eq', '$avosMat', 0]];
   var comConj = ['ne', '$vinculo', 'solteiro'];
+  /* Alternativas comuns ao par de contraste do art. 1.790 (S-1). */
+  var COMPANHEIRO = O([['conjuge', 'Como o cônjuge, pela ordem do art. 1.829'], ['onerosos', 'Só nos bens adquiridos onerosamente na união, ao lado dos descendentes'],
+    ['terco', 'Com um terço dos bens adquiridos onerosamente na união, ao lado dos demais parentes'], ['particulares', 'Só nos bens particulares do falecido']]);
 
   var familiaZero = { filhos: 0, premortos: 0, netos: 0, pais: 0, avosPat: 0, avosMat: 0, irmaosG: 0, irmaosU: 0,
     outrosColaterais: false, vinculo: 'solteiro', separadoFato2: false, semCulpa: false };
@@ -456,6 +459,13 @@
     recall: [
       { id: 'q-classe', q: 'Antes de olhar o resultado: qual classe é chamada a suceder neste cenário?', opts: O([['descendentes', 'Descendentes'], ['ascendentes', 'Ascendentes'], ['conjuge', 'Cônjuge ou companheiro'], ['colaterais', 'Colaterais'], ['vacante', 'Ninguém: herança vacante']]), correct: ['if', ['eq', '$classe', 'colaterais4'], 'colaterais', '$classe'], expl: '{classeTxt}.', b: ['cc1829'] },
       { id: 'q-conc', q: 'O cônjuge ou companheiro concorre com os herdeiros da classe chamada?', when: '$conjDireito', opts: O([['Concorre', 'Concorre'], ['Não concorre', 'Não concorre'], ['Indeterminada no modelo', 'Não dá para afirmar']]), correct: '$concorreTxt', expl: 'No cenário: {concorreTxt}.', b: ['cc1829'] },
+      { id: 'q-conc-lei', leitura: 'lei', div: 'suc-maior70-1641', par: 'q-conc', when: ['and', ['eq', '$vinculo', 'casado'], '$temDesc', '$conjDireito'],
+        q: 'Aos 72 anos, o autor da herança casou e afastou a separação obrigatória por escritura pública; deixou descendentes. Pela letra do art. 1.641, II, o cônjuge sobrevivente concorre com eles?',
+        opts: O([['Concorre', 'Concorre'], ['Não concorre', 'Não concorre'], ['Indeterminada no modelo', 'Não dá para afirmar']]), correct: '$concorreTxt', expl: 'Pela letra: {concorreTxt}. O regime seria o da separação obrigatória, que afasta a concorrência com descendentes (art. 1.829, I).', b: ['cc1641', 'cc1829'] },
+      { id: 'q-1790-lei', leitura: 'lei', div: 'suc-companheiro-1790', par: 'q-1790-hoje', q: 'O autor da herança vivia em união estável e deixou outros parentes sucessíveis. Pela letra do art. 1.790, como o companheiro sobrevivente sucede?',
+        opts: COMPANHEIRO, correct: ['if', '$temDesc', 'onerosos', 'terco'], expl: 'Pela letra: {concorreTxt}.', b: ['cc1790'] },
+      { id: 'q-1790-hoje', div: 'suc-companheiro-1790', q: 'Como o companheiro sobrevivente sucede hoje, no mesmo cenário?',
+        opts: COMPANHEIRO, correct: 'conjuge', expl: 'O STF declarou inconstitucional o art. 1.790 e aplica ao companheiro o regime do cônjuge (art. 1.829). No cenário: {classeTxt}.', b: ['stf-t809', 'stf-t498', 'cc1829'] },
       { id: 'q-res', q: 'A reserva da quarta parte incide neste cenário?', when: '$concDesc', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$reserva', 'sim', 'nao'], expl: 'A reserva exige que o cônjuge seja ascendente de todos os herdeiros com quem concorre, e só pesa a partir de quatro filhos.', b: ['cc1832', 'stj-resp1617650'] },
       { id: 'q-parc', q: 'Na comunhão parcial, o cônjuge concorre com os descendentes sobre quais bens?', when: ['and', '$temDesc', '$conjDireito', ['eq', '$regimeEf', 'comunhao_parcial']], opts: O([['part', 'Somente os particulares'], ['todos', 'Todos os bens'], ['nenhum', 'Nenhum']]), correct: ['if', ['gt', '$pctPart', 0], 'part', 'nenhum'], expl: 'A concorrência recai só sobre os particulares; sem eles, não há concorrência.', b: ['stj-resp1368123'] }
     ],

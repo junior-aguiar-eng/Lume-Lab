@@ -1,19 +1,20 @@
 # Retomada do LUME Lab
 
-**Conferência de 12/12/2026** · [main em 2945cf6](https://github.com/junior-aguiar-eng/Lume-Lab/commit/2945cf6) · v0.2.43 · site desligado.
+**Conferência de 12/12/2026** · [main em 334485c](https://github.com/junior-aguiar-eng/Lume-Lab/commit/334485c) · v0.2.44 · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
-**Processo Penal · v0.2.44** em revisão no [PR de fix/a1-cautelares](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fa1-cautelares) para `main`, sem dependências. A linha 4 de A1 distingue admissibilidade e cabimento da preventiva.
+**Contraste · recordação ativa (C5)** em revisão no [PR #29](https://github.com/junior-aguiar-eng/Lume-Lab/pull/29), de `claude/contraste-recordacao-17970514815861` para `main`, sem dependências e sem mudança de versão. Cada divergência ganhou uma pergunta "pela letra da lei" pareada com a da aplicação, e a recordação sorteia cenário com divergência.
 
 ## Próxima ação
 
 1. No caso `c1`, fixe a pena máxima em quatro anos e marque a dúvida de identidade. Retire e restitua a prova do crime e o indício de autoria. Confira a justificativa do art. 312. A síntese do art. 313 aguarda validação humana. Os incisos V e VI estão fora da simulação.
 2. Após a integração, siga a linha 5 do [plano de evolução](superpowers/plans/2026-12-11-evolucao.md). Varie o objeto do controle e uma data do processo disciplinar. Confira a via ou o prazo e o retorno.
-3. Na C5 seguem abertas as perguntas de contraste na recordação ativa, a contagem na página inicial e o levantamento C0 das outras áreas.
+3. Na recordação ativa de Testamentária, ponha duas testemunhas no particular e responda o par "O que a lei diz?" e "Qual o entendimento jurisprudencial?". Na C5 seguem abertos a contagem na página inicial e o levantamento C0 das outras áreas.
 
 ## O que já entrou
 
+- **Processo Penal** · O [PR #28](https://github.com/junior-aguiar-eng/Lume-Lab/pull/28) distinguiu admissibilidade e cabimento da preventiva e verificou o art. 312.
 - **Penal** · O [PR #27](https://github.com/junior-aguiar-eng/Lume-Lab/pull/27) limitou a continuidade específica à soma e verificou os casos de Erro. A validação humana da síntese do art. 71 e a conferência da tabela de frações do concurso formal seguem pendentes.
 - **Testamentária** · O [PR #26](https://github.com/junior-aguiar-eng/Lume-Lab/pull/26) distinguiu a impressão digital da falta de assinatura. A referência preserva os 91 cenários de Testamentária.
 - **Processo Civil** · O [PR #25](https://github.com/junior-aguiar-eng/Lume-Lab/pull/25) integrou Recursos e Tutelas. O desfecho na Corte Especial sobre o art. 304 aguarda conferência.

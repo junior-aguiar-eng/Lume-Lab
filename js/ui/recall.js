@@ -64,8 +64,43 @@
     return title;
   }
 
+  /* Perguntas de contraste: leitura 'lei' responde pela leitura literal; div mostra a pergunta só quando a divergência dispara. */
+  function leiturasDe(store) {
+    var lei = store.resultLei;
+    return { apl: store.result, lei: lei, divs: lei && !lei.invalid ? lei.divs : [] };
+  }
+  function visivel(q, leituras) {
+    if (q.div !== undefined && leituras.divs.indexOf(q.div) < 0) return false;
+    var env = q.leitura === 'lei' ? leituras.lei.env : leituras.apl.env;
+    return q.when === undefined || !!L.dsl.ev(q.when, env);
+  }
+  /* Um cenário serve ao sorteio se nele uma pergunta da leitura literal aparece, com o seu par, e responde diferente dele. */
+  function contrastaEm(mod, leituras) {
+    return (mod.recall || []).some(function (q) {
+      if (q.leitura !== 'lei' || !visivel(q, leituras)) return false;
+      var par = q.par && (mod.recall || []).filter(function (x) { return x.id === q.par; })[0];
+      if (!par) return true;
+      if (!visivel(par, leituras)) return false;
+      return String(L.dsl.ev(q.correct, leituras.lei.env)) !== String(L.dsl.ev(par.correct, leituras.apl.env));
+    });
+  }
+  var candidatos = {};
+  function sortearContraste(mod, store, rnd) {
+    if (!candidatos[mod.id]) {
+      candidatos[mod.id] = L.enumerate(mod, 600).states.filter(function (st) {
+        try {
+          var a = L.engine.run(mod, st), b = L.engine.run(mod, st, { leitura: 'lei' });
+          return !a.invalid && !b.invalid && contrastaEm(mod, { apl: a, lei: b, divs: b.divs });
+        } catch (e) { return false; }
+      });
+    }
+    var atual = JSON.stringify(store.state), lista = candidatos[mod.id].filter(function (st) { return JSON.stringify(st) !== atual; });
+    return lista.length ? lista[Math.floor((rnd || Math.random)() * lista.length)] : null;
+  }
+  UI.sortearContraste = sortearContraste;
+
   UI.defComponent('recall', {
-    meta: { nome: 'Recordação ativa', funcao: 'Pergunta sobre o cenário atual antes de o usuário ver o fundamento. A resposta é conferida pelo motor, e o acerto é registrado.', config: ['recall[{id,q,when,opts,correct,expl,b}]'], mecanismo: 'recordação ativa (responder antes de ver a base legal)' },
+    meta: { nome: 'Recordação ativa', funcao: 'Pergunta sobre o cenário atual antes de o usuário ver o fundamento. A resposta é conferida pelo motor, e o acerto é registrado.', config: ['recall[{id,q,when,opts,correct,expl,b,leitura,div,par}]'], mecanismo: 'recordação ativa (responder antes de ver a base legal)' },
     render: function (ctx) {
       if (ctx.cfg.rounds) {
         var hostRound = h('div');
@@ -74,34 +109,69 @@
         return;
       }
       var store = ctx.store, mod = ctx.mod, host = ctx.host, answers = {}, sig = null, list = h('div', { class: 'recalls' });
-      host.appendChild(h('div', { class: 'actions' },
-        h('button', { type: 'button', class: 'btn', on: { click: function () { store.randomize(); } } }, 'Sortear novo cenário'),
+      var temContraste = (mod.recall || []).some(function (q) { return q.div !== undefined; });
+      var aviso = h('p', { class: 'muted', role: 'status' });
+      var botoes = h('div', { class: 'acoes-estudo' },
+        h('button', { type: 'button', class: 'btn', on: { click: function () { aviso.textContent = ''; store.randomize(); } } }, 'Sortear novo cenário'));
+      if (temContraste) botoes.appendChild(h('button', { type: 'button', class: 'btn', 'data-sorteio-contraste': '', on: { click: function () {
+        var st = sortearContraste(mod, store);
+        aviso.textContent = st ? '' : 'Não há outro cenário com divergência entre a lei e a jurisprudência nas perguntas deste laboratório.';
+        if (st) store.replace(st);
+      } } }, 'Sortear cenário com divergência'));
+      host.appendChild(h('div', { class: 'actions' }, botoes,
         h('span', { class: 'muted', text: 'Responda antes de abrir o fundamento. Ao mudar o cenário, as perguntas voltam.' })));
+      host.appendChild(aviso);
       host.appendChild(list);
       var prog = h('p', { class: 'muted recall-prog' }); host.appendChild(prog);
+      function card(q, env, rotulo) {
+        var truth = String(L.dsl.ev(q.correct, env)), ans = answers[q.id], name = 'q-' + q.id;
+        var legend = h('legend', {}, rotulo ? h('span', { class: 'rq-lbl', text: rotulo }) : null, h('span', { text: U.tpl(q.q, env) }));
+        var el = h('fieldset', { class: 'rq' + (ans !== undefined ? (ans === truth ? ' right' : ' wrong') : ''), 'data-q': q.id }, legend,
+          q.opts.map(function (o) {
+            var chosen = ans === o.v, isTruth = o.v === truth;
+            return h('label', { class: 'opt' + (ans !== undefined ? (isTruth ? ' is-truth' : chosen ? ' is-wrong' : '') : '') }, h('input', { type: 'radio', name: name, value: o.v, checked: chosen, disabled: ans !== undefined, on: { change: function () { answers[q.id] = o.v; store.track(mod.id + ':' + q.id, o.v === truth); } } }), h('span', { text: o.l }));
+          }));
+        if (ans !== undefined) el.appendChild(h('div', { class: 'rq-fb', role: 'status' }, h('strong', { text: ans === truth ? 'Correto. ' : 'Não é essa. ' }), U.tpl(q.expl || '', env), h('div', {}, UI.basisChips(q.b))));
+        if (store.progress[mod.id + ':' + q.id]) {
+          el.appendChild(UI.excluir('Excluir histórico desta questão',
+            'Apaga apenas as respostas e os acertos acumulados nesta questão. As outras questões ficam preservadas.', function () {
+              delete answers[q.id];
+              store.clearProgress([mod.id + ':' + q.id]);
+              var alvo = list.querySelector('fieldset[data-q="' + q.id + '"] input');
+              if (alvo) alvo.focus();
+            }));
+        }
+        return el;
+      }
       function update() {
-        var env = store.result.env, s = UI.signature(store);
+        var env = store.result.env, s = UI.signature(store), leituras = leiturasDe(store);
         if (sig !== s) { answers = {}; sig = s; }
-        var qs = (mod.recall || []).filter(function (q) { return q.when === undefined || L.dsl.ev(q.when, env); });
+        var qs = (mod.recall || []).filter(function (q) { return visivel(q, leituras); });
+        /* a pergunta literal com par só aparece ao lado dele */
+        qs = qs.filter(function (q) { return !(q.leitura === 'lei' && q.par) || qs.some(function (x) { return x.id === q.par; }); });
         clear(list);
         if (!qs.length) list.appendChild(h('p', { class: 'muted', text: 'Nenhuma pergunta se aplica a este cenário. Mude as variáveis ou sorteie outro.' }));
+        var pares = {};
+        qs.forEach(function (q) { if (q.leitura === 'lei' && q.par && qs.some(function (x) { return x.id === q.par; })) (pares[q.par] = pares[q.par] || []).push(q); });
         qs.forEach(function (q) {
-          var truth = String(L.dsl.ev(q.correct, env)), ans = answers[q.id], name = 'q-' + q.id;
-          var card = h('fieldset', { class: 'rq' + (ans !== undefined ? (ans === truth ? ' right' : ' wrong') : '') }, h('legend', { text: q.q }),
-            q.opts.map(function (o) {
-              var chosen = ans === o.v, isTruth = o.v === truth;
-              return h('label', { class: 'opt' + (ans !== undefined ? (isTruth ? ' is-truth' : chosen ? ' is-wrong' : '') : '') }, h('input', { type: 'radio', name: name, value: o.v, checked: chosen, disabled: ans !== undefined, on: { change: function () { answers[q.id] = o.v; store.track(mod.id + ':' + q.id, o.v === truth); } } }), h('span', { text: o.l }));
-            }));
-          if (ans !== undefined) card.appendChild(h('div', { class: 'rq-fb', role: 'status' }, h('strong', { text: ans === truth ? 'Correto. ' : 'Não é essa. ' }), U.tpl(q.expl || '', env), h('div', {}, UI.basisChips(q.b))));
-          if (store.progress[mod.id + ':' + q.id]) {
-            card.appendChild(UI.excluir('Excluir histórico desta questão',
-              'Apaga apenas as respostas e os acertos acumulados nesta questão. As outras questões ficam preservadas.', function () {
-                delete answers[q.id];
-                store.clearProgress([mod.id + ':' + q.id]);
-                list.querySelectorAll('fieldset')[qs.indexOf(q)].querySelector('input').focus();
-              }));
+          if (q.leitura === 'lei' && pares[q.par] && pares[q.par].indexOf(q) >= 0) return; /* entra no par, antes da pergunta da aplicação */
+          if (pares[q.id]) {
+            var grupo = h('div', { class: 'rq-par' }), todas = pares[q.id].concat([q]);
+            pares[q.id].forEach(function (lit) { grupo.appendChild(card(lit, leituras.lei.env, 'O que a lei diz?')); });
+            grupo.appendChild(card(q, env, 'Qual o entendimento jurisprudencial?'));
+            if (todas.every(function (x) { return answers[x.id] !== undefined; })) {
+              var vistos = {};
+              pares[q.id].forEach(function (lit) {
+                var d = (mod.divergencias || []).filter(function (x) { return x.id === lit.div; })[0];
+                if (!d || vistos[d.id]) return; vistos[d.id] = 1;
+                grupo.appendChild(h('p', { class: 'ct-why rq-why' }, h('span', { text: d.porque + ' ' }), UI.statusTag(d.st)));
+              });
+            }
+            list.appendChild(grupo);
+            return;
           }
-          list.appendChild(card);
+          if (q.leitura === 'lei') list.appendChild(card(q, leituras.lei.env, 'O que a lei diz?'));
+          else list.appendChild(card(q, env, q.div !== undefined ? 'Qual o entendimento jurisprudencial?' : null));
         });
         var done = 0, ok = 0; Object.keys(store.progress).forEach(function (k) { if (k.indexOf(mod.id + ':') === 0 && k.indexOf(':predict') < 0) { done += store.progress[k].n; ok += store.progress[k].ok; } });
         prog.textContent = done ? 'Seu histórico neste laboratório: ' + ok + ' acertos em ' + done + (done === 1 ? ' resposta.' : ' respostas.') : '';

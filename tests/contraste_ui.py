@@ -302,3 +302,103 @@ class ContrasteUI(TestCase):
         caixa = quadro.bounding_box()
         self.assertLessEqual(caixa['x'] + caixa['width'], 375)
         self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 375)
+
+    # C5 · perguntas de contraste na recordação ativa
+    def recordacao(self, page):
+        page.get_by_role('tab', name='Recordação ativa').click()
+        expect(page.get_by_label('Modo de recordação')).to_have_value('scenario')
+
+    def confirmar_exclusao(self, page, nome, cancelar=False):
+        page.get_by_role('button', name=nome, exact=True).first.press('Enter')
+        caixa = page.get_by_role('dialog', name=nome)
+        expect(caixa).to_be_visible()
+        expect(caixa.get_by_role('button', name='Cancelar')).to_be_focused()
+        if cancelar:
+            page.keyboard.press('Escape')
+        else:
+            caixa.get_by_role('button', name='Confirmar exclusão').press('Enter')
+        expect(caixa).to_have_count(0)
+
+    def test_recordacao_sem_divergencia_nao_mostra_par(self):
+        for modulo in (INV, SUC, GER, TEST):
+            with self.subTest(modulo=modulo):
+                page = self.abrir(1280, modulo)
+                self.recordacao(page)
+                expect(page.locator('.recalls fieldset').first).to_be_visible()
+                expect(page.locator('.rq-par')).to_have_count(0)
+                expect(page.locator('.rq-lbl')).to_have_count(0)
+                expect(page.get_by_role('button', name='Sortear cenário com divergência')).to_have_count(1)
+
+    def test_recordacao_t1_par_conferido_nas_duas_leituras_e_exclusao(self):
+        page = self.abrir(1280, TEST)
+        self.cenario(page, TEST, TESTEMUNHAS)
+        self.recordacao(page)
+        par = page.locator('.rq-par')
+        expect(par).to_have_count(1)
+        lei, apl = par.locator('fieldset[data-q="q-val-lei"]'), par.locator('fieldset[data-q="q-val"]')
+        self.assertEqual(par.locator('fieldset').evaluate_all('fs => fs.map(f => f.dataset.q)'), ['q-val-lei', 'q-val'])
+        expect(lei.locator('.rq-lbl')).to_have_text('O que a lei diz?')
+        expect(apl.locator('.rq-lbl')).to_have_text('Qual o entendimento jurisprudencial?')
+        expect(lei.locator('legend')).to_contain_text('diante de 2 testemunha(s); a lei pede 3')
+        lei.get_by_label('Não: é nulo').check()
+        expect(lei).to_have_class('rq right')
+        expect(lei.locator('.rq-fb')).to_contain_text('Nulo: forma não observada')
+        expect(par.locator('.rq-why')).to_have_count(0)
+        apl.get_by_label('Não: é nulo').check()
+        expect(apl).to_have_class('rq wrong')
+        expect(apl.locator('.is-truth')).to_contain_text('Depende')
+        expect(par.locator('.rq-why')).to_contain_text('ao público e ao cerrado')
+        progresso = "id => Object.keys(window.LUME.ui.stores[id].progress).sort()"
+        self.assertEqual(page.evaluate(progresso, TEST), ['civil.testamentaria:q-val', 'civil.testamentaria:q-val-lei'])
+        self.confirmar_exclusao(page, 'Excluir histórico desta questão', cancelar=True)
+        self.assertEqual(page.evaluate(progresso, TEST), ['civil.testamentaria:q-val', 'civil.testamentaria:q-val-lei'])
+        self.confirmar_exclusao(page, 'Excluir histórico desta questão')
+        self.assertEqual(page.evaluate(progresso, TEST), ['civil.testamentaria:q-val'])
+        expect(lei.locator('input:checked')).to_have_count(0)
+        expect(apl.locator('input:checked')).to_have_count(1)
+        self.cenario(page, TEST, {'testemunhas': 3})
+        expect(page.locator('.rq-par')).to_have_count(0)
+        expect(page.locator('fieldset[data-q="q-val-lei"]')).to_have_count(0)
+
+    def test_recordacao_inventario_agrupa_as_duas_leituras_literais(self):
+        page = self.abrir(1280)
+        self.cenario(page, INV, dict(TESTAMENTO, incapaz=True, parteIdeal=True, mpFavor=True))
+        self.recordacao(page)
+        par = page.locator('.rq-par')
+        self.assertEqual(par.locator('fieldset').evaluate_all('fs => fs.map(f => f.dataset.q)'), ['q-via-lei-test', 'q-via-lei-inc', 'q-via'])
+        par.locator('fieldset[data-q="q-via-lei-inc"]').get_by_label('Sim').check()
+        expect(par.locator('fieldset[data-q="q-via-lei-inc"] .rq-fb')).to_contain_text('art. 2.016 do CC')
+        expect(par.locator('fieldset[data-q="q-via-lei-inc"]')).to_have_class('rq wrong')
+
+    def test_recordacao_s1_e_s2(self):
+        page = self.abrir(1280, SUC)
+        self.cenario(page, SUC, COMPANHEIRO)
+        self.recordacao(page)
+        par = page.locator('.rq-par')
+        self.assertEqual(par.locator('fieldset').evaluate_all('fs => fs.map(f => f.dataset.q)'), ['q-1790-lei', 'q-1790-hoje'])
+        par.locator('fieldset[data-q="q-1790-lei"]').get_by_label('Com um terço').check()
+        expect(par.locator('fieldset[data-q="q-1790-lei"]')).to_have_class('rq right')
+        par.locator('fieldset[data-q="q-1790-hoje"]').get_by_label('Como o cônjuge').check()
+        expect(par.locator('.rq-why')).to_contain_text('inconstitucional')
+        self.cenario(page, SUC, dict(MAIOR70, irmaosG=0))
+        expect(page.locator('fieldset[data-q="q-1790-lei"]')).to_have_count(0)
+        lei = page.locator('.rq-par fieldset[data-q="q-conc-lei"]')
+        lei.get_by_label('Não concorre').check()
+        expect(lei).to_have_class('rq right')
+
+    def test_recordacao_sorteia_cenario_com_divergencia(self):
+        for largura in (1280, 375):
+            with self.subTest(largura=largura):
+                page = self.abrir(largura, GER)
+                self.recordacao(page)
+                faixa = page.locator('.acoes-estudo').filter(has=page.get_by_role('button', name='Sortear cenário com divergência'))
+                botoes = faixa.get_by_role('button')
+                expect(botoes).to_have_text(['Sortear novo cenário', 'Sortear cenário com divergência'])
+                topo = [b.bounding_box()['y'] for b in botoes.all()]
+                self.assertEqual(topo[0], topo[1])
+                for _ in range(8):  # o sorteio é aleatório: repete para cobrir cenários diferentes
+                    botoes.nth(1).click()
+                    expect(page.locator('.rq-par fieldset[data-q="q-indig-lei"]')).to_be_visible()
+                    expect(page.locator('.rq-par fieldset[data-q="q-indig"]')).to_be_visible()
+                    self.assertIn('ger-ato-infracional', page.evaluate("id => window.LUME.ui.stores[id].resultLei.divs", GER))
+                self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), largura)
