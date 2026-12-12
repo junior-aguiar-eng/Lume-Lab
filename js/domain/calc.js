@@ -186,9 +186,9 @@
     }
     marks.push({ id: 'ref', label: 'Hoje', date: ref, v: 'referencia' });
     var first = chain(bars), limite = ins && !inicial.over ? limiteInterrompido : inicial.last;
-    return { tlBars: bars, tlMarks: marks, prescrita: !!first, limite: limite, termoTxt: tt, seg140: fim140, retomada: retomada, insOcorrida: ins, decOcorrida: dec, ordemOk: ref >= e.dataCiencia && (!e.instaurado || (e.dataInstauracao >= e.dataCiencia && (!e.decidido || e.dataDecisao >= e.dataInstauracao))) };
+    return { tlBars: bars, tlMarks: marks, prescrita: !!first, limite: limite, termoTxt: tt, seg140: fim140, retomada: retomada, insOcorrida: ins, decOcorrida: dec };
   };
-  M.padClock = { provides: ['tlBars', 'tlMarks', 'prescrita', 'limite', 'termoTxt', 'seg140', 'retomada', 'insOcorrida', 'decOcorrida', 'ordemOk'] };
+  M.padClock = { provides: ['tlBars', 'tlMarks', 'prescrita', 'limite', 'termoTxt', 'seg140', 'retomada', 'insOcorrida', 'decOcorrida'] };
 
   /* ---------- dias úteis (CPC) ---------- */
   function biz(n, recesso) {
