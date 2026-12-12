@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.40 — Prazos de prescrição e anulação
+
+- Os dois laboratórios de Civil aplicam o art. 3º da Lei 14.010/2020 e mostram a suspensão na memória de cálculo. A prescrição distingue o tempo suspenso em cada trecho sem duplicar pausas coincidentes.
+- O vencimento estimado para ajuizar considera fins de semana e feriados nacionais fixos desde 2003. A tela distingue a data do calendário e avisa sobre os dias sem expediente que dependem do tribunal. Os cenários guardados são recalculados com as mesmas entradas.
+
 ## 0.2.39 — Prescrição civil e ato tardio
 
 - Após o vencimento, o laboratório conserva o prazo original e explica por que o ato tardio não o reinicia. A linha do tempo mantém o marco sem abrir outro período. A situação e a data final calculadas permanecem iguais.

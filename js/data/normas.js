@@ -70,6 +70,8 @@
   n('dout-comp-nec', 'Companheiro como herdeiro necessário', 'doutrina', 'Debate-se se o companheiro integra o rol do art. 1.845 após o Tema 809.', 'pendente');
 
   /* ---- Código Civil: prescrição, decadência, invalidade ---- */
+  n('cpc216', 'CPC, art. 216', 'lei', 'Sábados, domingos e dias sem expediente são feriados para efeito forense.');
+  n('feriados-fixos', 'Leis 662/1949, 6.802/1980 e 14.759/2023', 'lei', 'Feriados nacionais fixos no recorte do Código Civil de 2002, conforme a Lei 10.607/2002, inclusive 12 de outubro e, desde 2024, 20 de novembro.');
   n('cc132', 'CC, art. 132', 'lei', 'Cômputo: exclui-se o dia do começo e inclui-se o do vencimento; prazos em anos expiram no dia de igual número ao do início.');
   n('cc189', 'CC, art. 189', 'lei', 'Violado o direito, nasce a pretensão, extinta pela prescrição nos prazos legais.');
   n('cc197', 'CC, art. 197', 'lei', 'Não corre prescrição entre cônjuges na constância da sociedade conjugal, entre outras relações.');

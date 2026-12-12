@@ -125,7 +125,7 @@ with sync_playwright() as p:
     check(modo.input_value() == 'scenario' and pg.locator('.strip').is_visible(), 'faixa ausente no cenário do laboratório')
     pg.get_by_role('button', name='Sortear novo cenário').click()
     pg.locator('.strip').get_by_role('button', name='Restaurar padrão').click()
-    check(pg.locator('.strip .skv').all_inner_texts() == ['Consumada', '15/03/2022', '3 anos'], 'restauração do cenário falhou')
+    check(pg.locator('.strip .skv').all_inner_texts() == ['Consumada', '03/08/2022', '3 anos'], 'restauração do cenário falhou')
     pg.get_by_text('Sim, consumou-se', exact=True).click()
     check(pg.locator('.rq.right').count() == 1, 'recordação do cenário não corrigiu a resposta')
     modo.select_option('cases')
