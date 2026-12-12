@@ -99,13 +99,7 @@
   UI.defComponent('microcase', {
     meta: { nome: 'Microcaso experimental', funcao: 'Caso concreto curto com variáveis embutidas no texto. O desfecho aparece em linha e muda quando o aluno troca um fato.', config: ['cases[{id,titulo,partes[],pergunta}]'], mecanismo: 'microcasos experimentais' },
     render: function (ctx) {
-      var mod = ctx.mod, host = ctx.host, calculators = host;
-      if (ctx.cfg.calculatorDrawer) {
-        /* v0.2.14: as calculadoras com valores saíram do diálogo e ganharam página própria no laboratório-mãe */
-        var fam = L.registry.familiaDe(mod.id);
-        if (fam && fam.ferramentas) host.appendChild(h('p', { class: 'cs-atalho' }, 'Para partilhar valores, apurar a legítima ou contar prazos, use as ',
-          h('a', { href: '#' + fam.ferramentas + '/partilha', text: 'calculadoras de sucessões' }), '.'));
-      }
+      var mod = ctx.mod, host = ctx.host;
       (mod.cases || []).forEach(function (c) {
         var store = c.state ? L.createStore(mod, { persist: false }) : ctx.store;
         if (c.state) store.setMany(c.state);
@@ -122,7 +116,7 @@
             else if (c.state && r.env.indet) sp.textContent = r.env.faixa;
             else sp.textContent = U.tpl(x.t, r.env); } }); }
         });
-        calculators.appendChild(h('article', { class: 'case' }, h('h3', { text: c.titulo }), p, h('p', { class: 'case-q', text: c.pergunta })));
+        host.appendChild(h('article', { class: 'case' }, h('h3', { text: c.titulo }), p, h('p', { class: 'case-q', text: c.pergunta })));
         function update() { dyn.forEach(function (d) { d.sync(); }); }
         ctx.onDispose(store.subscribe(update));
         update();

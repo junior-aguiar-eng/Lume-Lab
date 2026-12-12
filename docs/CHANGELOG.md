@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## 0.2.34 — Navegação horizontal
+
+Os quatro institutos de Sucessões exibem apenas Lei seca do instituto e Calculadoras de sucessões no cabeçalho. A central reúne as quatro abas e preserva os links diretos. As abas dos laboratórios permanecem em uma única faixa com rolagem horizontal e navegação por teclado.
+
 ## 0.2.33 — Conferência documental do ITCMD
 
 Em 11/12/2026, os 16 trechos dos arts. 12-A, 12-B e 15 foram comparados com o [compilado do CNJ até a Resolução 695/2026](https://atos.cnj.jus.br/files/compilado133356202608286a918e449c75c.pdf#page=5), páginas 5 a 7. O texto do acervo coincide com o PDF fornecido. SHA-256 do arquivo conferido — `ccc4dd56210111c15c5c9f479fa4e457cc2d6400a893078ca576a7e921f6ce91`.

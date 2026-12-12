@@ -19,13 +19,6 @@
       make: function () { return UI.consultaColaterais(); } }
   ];
   UI.calcSucessoes = CALCS;
-  UI.atalhosDoInstituto = function (mod) {
-    var atalhos = (mod.calculadoras || []).map(function (id) { return CALCS.find(function (c) { return c.id === id; }); }).filter(Boolean);
-    if (!atalhos.length) return null;
-    return h('nav', { class: 'atalhos-instituto', 'aria-label': 'Calculadoras deste instituto' }, atalhos.map(function (c) {
-      return h('a', { class: 'btn', href: '#' + FAM.ferramentas + '/' + c.id, text: c.titulo });
-    }));
-  };
 
   function cabecalho(host, titulo, sub, migalha) {
     host.appendChild(h('header', { class: 'mod-head' }, migalha, h('h1', { text: titulo }), h('p', { class: 'sub', text: sub })));
@@ -49,12 +42,9 @@
         h('span', { class: 'lc-q', text: 'Caso integrado · Quatro etapas e duas variações' }),
         h('span', { class: 'lc-t', text: 'O arquivo da Maré' }),
         h('span', { class: 'lc-d', text: 'Helena deixou R$ 240 mil para preservar a memória do bairro. A família pode cumprir o testamento por inteiro?' }))));
-    page.appendChild(h('section', { class: 'fam-calc', 'aria-labelledby': 'fam-calc' }, h('h2', { id: 'fam-calc', text: 'Calculadoras de sucessões' }),
-      h('p', { class: 'fam-lead', text: 'Ferramentas com valores e datas do seu caso, comuns a todos os sublaboratórios. Cada resultado mostra o fundamento, a natureza da afirmação e a fonte.' }),
-      h('ul', { class: 'labcards' }, CALCS.map(function (c) {
-        return h('li', {}, h('a', { href: '#' + FAM.ferramentas + '/' + c.id, class: 'labcard tool' },
-          h('span', { class: 'lc-q', text: c.pergunta }), h('span', { class: 'lc-t', text: c.titulo }), h('span', { class: 'lc-d', text: c.temas })));
-      }))));
+    page.appendChild(h('a', { class: 'labcard tool', href: '#' + FAM.ferramentas },
+      h('span', { class: 'lc-t', text: UI.pages[FAM.ferramentas].titulo }),
+      h('span', { class: 'lc-d', text: CALCS.map(function (c) { return c.nome; }).join(' · ') })));
     host.appendChild(page);
   } };
 
@@ -68,14 +58,14 @@
       CALCS.forEach(function (c) {
         var on = c.id === id, b = tl.querySelector('[data-calc="' + c.id + '"]');
         b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; b.classList.toggle('on', on);
-        if (on && !panels[c.id].firstChild) panels[c.id].append(h('h2', { class: 'sr', text: 'Calculadora de ' + c.nome.toLowerCase() }), h('p', { class: 'cs-temas' }, h('strong', { text: 'Abrange: ' }), c.temas), c.make());
+        if (on && !panels[c.id].firstChild) panels[c.id].append(h('h2', { class: 'sr', text: c.titulo }), h('p', { class: 'cs-temas' }, h('strong', { text: 'Abrange: ' }), c.temas), c.make());
         panels[c.id].hidden = !on;
       });
       try { G.history.replaceState(null, '', '#' + FAM.ferramentas + '/' + id); } catch (e) { /* sem history: o endereço só não acompanha a aba */ }
       if (foco) tl.querySelector('[data-calc="' + id + '"]').focus();
     }
     CALCS.forEach(function (c, i) {
-      tl.appendChild(h('button', { type: 'button', role: 'tab', id: 'calc-t-' + c.id, 'data-calc': c.id, 'aria-controls': 'calc-p-' + c.id, text: c.nome, on: {
+      tl.appendChild(h('button', { type: 'button', role: 'tab', id: 'calc-t-' + c.id, 'data-calc': c.id, title: c.pergunta, 'aria-controls': 'calc-p-' + c.id, text: c.nome, on: {
         click: function () { abrir(c.id); },
         keydown: function (e) {
           var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key], n;

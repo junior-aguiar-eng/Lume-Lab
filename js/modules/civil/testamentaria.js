@@ -64,7 +64,6 @@
 
   L.registry.register({
     id: 'civil.testamentaria', area: 'civil', titulo: 'Sucessão testamentária',
-    calculadoras: ['legitima'],
     sub: 'Até onde vai a vontade do testador',
     oque: 'Monte o testamento e a família. Veja se o testamento vale, quanto ele pode deixar a terceiros, se um fato posterior o rompe e se a deserdação produz efeito.',
     vars: [

@@ -52,7 +52,6 @@
   var resumoDaVia = { title: 'Via e rito no cenário atual', results: ['via', 'rito'] };
   L.registry.register({
     id: 'civil.inventario', area: 'civil', titulo: 'Inventário e partilha',
-    calculadoras: ['partilha'],
     sub: 'Por onde corre, quem administra e como se desfaz a partilha',
     oque: 'Descreva a herança e os herdeiros. Veja se o inventário pode ir ao cartório, qual rito judicial cabe, se foi aberto a tempo, o que vai à sobrepartilha e como atacar a partilha já feita.',
     vars: [

@@ -1,4 +1,4 @@
-# LUME Lab v0.2.33
+# LUME Lab v0.2.34
 
 Em Direito Penal, a calculadora de dosimetria fica em `#penal-dosimetria`. A lógica está em `js/domain/dosimetria.js` e a interface em `js/ui/dosimetria.js`. O cálculo é pedagógico e adota 30 dias por mês. As extensões dose-*.js tratam do histórico, das fases, do regime e da prescrição por crime. A linha do tempo pressupõe consumação como termo inicial, causas suspensivas previamente delimitadas e fatos desde 06/05/2010. A parte executória é restrita ao recorte indicado na tela. Não abrange a liquidação da execução nem leis especiais.
 
@@ -8,10 +8,10 @@ Projeto independente de estudo jurídico interativo. Catorze laboratórios em ci
 
 - **Sucessão em geral** trata da abertura, da legitimação, da aceitação e renúncia, da indignidade e da cessão.
 - **Sucessão legítima** trata da ordem de vocação. Inclui as matrizes de cenários, o mapa normativo, as memórias de cálculo e a simulação nominativa da 4ª classe.
-- **Sucessão testamentária** trata da validade, das formas e da deserdação. O quadro de formas e a árvore compartilham o cenário. O instituto tem acesso à calculadora de legítima, colação e redução.
-- **Inventário e partilha** trata dos procedimentos e dos ritos. A árvore da via extrajudicial e o quadro de ritos compartilham os fatos editados. O instituto tem acesso à partilha com valores.
+- **Sucessão testamentária** trata da validade, das formas e da deserdação. O quadro de formas e a árvore compartilham o cenário.
+- **Inventário e partilha** trata dos procedimentos e dos ritos. A árvore da via extrajudicial e o quadro de ritos compartilham os fatos editados.
 
-A aba **Prazos** fica na central **Calculadoras de sucessões** (`#sucessoes-calculadoras`).
+Cada instituto oferece um único acesso às abas Partilha, Legítima, Prazos e Colaterais na central **Calculadoras de sucessões** (`#sucessoes-calculadoras`).
 
 ## Regenerar os vínculos normativos
 

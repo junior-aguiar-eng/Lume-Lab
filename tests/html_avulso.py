@@ -37,6 +37,25 @@ class HtmlAvulso(TestCase):
         page.goto(self.url + '#' + rota)
         return page
 
+    def test_faixas_de_sucessao_legitima(self):
+        page = self.abrir('civil-sucessoes', 1800)
+        botoes = page.locator('.mod-head .btn')
+        abas = page.get_by_role('tab')
+        linhas = 'els => new Set(els.map(el => el.offsetTop)).size'
+        expect(botoes).to_have_count(2)
+        self.assertEqual(botoes.evaluate_all(linhas), 1)
+        self.assertEqual(abas.evaluate_all(linhas), 1)
+        for largura in (1280, 375):
+            page.set_viewport_size({'width': largura, 'height': 850})
+            self.assertEqual(abas.evaluate_all(linhas), 1)
+            self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), largura)
+            abas.first.press('End')
+            expect(abas.last).to_be_focused()
+            expect(abas.last).to_be_in_viewport(ratio=0.9)
+            abas.last.press('Home')
+            expect(abas.first).to_be_focused()
+        self.assertEqual(botoes.evaluate_all(linhas), 1)
+
     def test_testamento_forma_condicional_e_datas(self):
         page = self.abrir('civil-testamentaria', 1440)
         page.locator('[data-var=forma] select').select_option('excepcional')
@@ -244,7 +263,9 @@ class HtmlAvulso(TestCase):
         page = self.abrir('civil-sucessoes', 1440)
         page.get_by_role('tab', name='Ordem da vocação').click()
         page.get_by_role('button', name='Três irmãos', exact=True).click()
-        page.get_by_role('link', name='Calcular quinhões na 4ª classe').click()
+        expect(page.locator('#main a[href^="#sucessoes-calculadoras"]')).to_have_count(1)
+        page.locator('.mod-head a[href="#sucessoes-calculadoras"]').click()
+        page.get_by_role('tab', name='Colaterais').click()
         p = page.locator('#calc-p-colaterais')
         p.get_by_role('button', name='Adicionar irmão vivo').click()
         expect(p.get_by_label('Nome do irmão vivo')).to_be_focused()
@@ -267,17 +288,19 @@ class HtmlAvulso(TestCase):
         self.assertEqual(cards.evaluate_all("cards => cards.map(c => c.getAttribute('href'))"), [
             '#civil-sucessaogeral', '#civil-sucessoes', '#civil-testamentaria', '#civil-inventario'
         ])
-        cards.nth(3).click()
-        nav = page.get_by_role('navigation', name='Calculadoras deste instituto')
-        nav.get_by_role('link', name='Partilha com valores').click()
-        expect(page.get_by_role('tab', name='Partilha')).to_have_attribute('aria-selected', 'true')
+        central = page.locator('#main a[href^="#sucessoes-calculadoras"]')
+        expect(central).to_have_count(1)
+        central.press('Enter')
+        expect(page.locator('.cs-tabs [role=tab]')).to_have_text(['Partilha', 'Legítima', 'Prazos', 'Colaterais'])
 
-    def test_prazos_sucessorios_tem_acesso_pela_central(self):
-        for rota in ('civil-sucessaogeral', 'civil-testamentaria', 'civil-inventario'):
+    def test_acesso_unico_as_calculadoras(self):
+        for rota in ('civil-sucessaogeral', 'civil-sucessoes', 'civil-testamentaria', 'civil-inventario'):
             with self.subTest(rota=rota):
                 page = self.abrir(rota, 375)
                 cabecalho = page.locator('.mod-head')
-                expect(cabecalho.get_by_role('link', name='Prazos sucessórios')).to_have_count(0)
+                if rota == 'civil-sucessoes':
+                    page.get_by_role('tab', name='Microcasos').click()
+                expect(page.locator('#main a[href^="#sucessoes-calculadoras"]')).to_have_count(1)
                 cabecalho.get_by_role('link', name='Calculadoras de sucessões').click()
                 page.get_by_role('tab', name='Prazos').click()
                 expect(page.get_by_role('tab', name='Prazos')).to_have_attribute('aria-selected', 'true')
