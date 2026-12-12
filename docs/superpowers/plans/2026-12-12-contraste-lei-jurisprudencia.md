@@ -150,7 +150,7 @@ Notas de implementação: em Inventário, `testOk` e `incOk` passaram a regras p
 
 ### C5 · Expansão e treino
 
-- [ ] Estender, módulo a módulo, a Sucessão em geral, Testamentária e depois as demais áreas, na ordem da A1 do plano de evolução. Feito em Sucessão em geral (G-1) e Testamentária (T-1), por decisão de 12/12/2026; T-2 saiu do contraste. Faltam as demais áreas, que ainda não têm levantamento C0.
+- [ ] Estender, módulo a módulo, a Sucessão em geral, Testamentária e depois as demais áreas, na ordem da A1 do plano de evolução. Feito em Sucessão em geral (G-1) e Testamentária (T-1), por decisão de 12/12/2026; T-2 saiu do contraste. Os levantamentos C0 de [Invalidade](../../contraste/civil-invalidade.md) e [Prescrição Civil](../../contraste/civil-prescricao.md) aguardam revisão. PCIV-1 é candidata a `restricao`. Próximo levantamento na ordem de A1 — Recursos e Tutelas.
 - [x] Nos módulos com recordação ativa, acrescentar perguntas de contraste: "pela letra da lei" e "como se aplica hoje". Usar casos fictícios e distratores plausíveis. Feito nos quatro sublaboratórios com divergência (I-1, I-2, S-1, S-2, G-1, T-1), com o botão "Sortear cenário com divergência"; ver [docs/contraste](../../contraste/README.md#recordação-ativa-do-contraste-c5).
 - [ ] Na página inicial, contar as divergências conferidas junto aos números existentes.
 
