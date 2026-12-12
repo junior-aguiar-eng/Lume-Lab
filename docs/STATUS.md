@@ -6,9 +6,11 @@ Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/
 
 ## Próxima ação
 
-1. **A1 · linha 2 · v0.2.42** em revisão no [PR de fix/a1-processo-civil](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fa1-processo-civil), diretamente para `main`, sem dependências. Confira no site e no HTML avulso o fundamento do agravo e a mudança de corrente sobre a contestação. A decisão da Corte Especial sobre o art. 304 permanece por conferir.
-2. Após a integração, siga a **linha 3** do [plano de evolução](superpowers/plans/2026-12-11-evolucao.md). Em Concurso, varie a espécie mantendo a pena e o número de crimes. Em Erro, compare as duas variantes da aquisição por Helena e identifique a premissa decisiva.
-3. **C5 · expansão** segue em paralelo no [rascunho #24 do Claude](https://github.com/junior-aguiar-eng/Lume-Lab/pull/24) para `main`, com G-1 e T-1. Ao sincronizar o STATUS, preserve as duas frentes. Veja no PR as pendências da revisão e da assinatura em Testamentária.
+**Processo Civil · v0.2.42** em revisão no [PR #25](https://github.com/junior-aguiar-eng/Lume-Lab/pull/25), de `fix/a1-processo-civil` para `main`, sem dependências. Confira o fundamento do agravo e as duas correntes sobre contestação. O desfecho na Corte Especial sobre o art. 304 aguarda conferência. Após a integração, avance à linha 3, variando a espécie de concurso e comparando as duas aquisições de Helena em Erro.
+
+1. **A1.2 · v0.2.41** foi integrada à `main` no [PR #23](https://github.com/junior-aguiar-eng/Lume-Lab/pull/23). O [#22](https://github.com/junior-aguiar-eng/Lume-Lab/pull/22) entrou em `fix/a1-1-prazos-civis` depois da integração do [#21](https://github.com/junior-aguiar-eng/Lume-Lab/pull/21). Confira na main a versão e o bloqueio da consulta anterior ao termo inicial. A revisão humana das sínteses permanece pendente.
+2. **A1 · linha 2** do [plano de evolução](superpowers/plans/2026-12-11-evolucao.md) verifica Recursos e Tutelas. Confira o PR dessa linha antes de retomar.
+3. Em paralelo, **C5 · expansão do contraste** está em revisão no [PR #24](https://github.com/junior-aguiar-eng/Lume-Lab/pull/24), com destino à `main`. Ele altera `js/modules/civil/sucessaogeral.js` (regra `contraste-infracional`), `js/modules/civil/testamentaria.js` (regra `contraste-testemunhas` e tratamento de `nulo_forma`), `js/data/normas.js` (REsp 1.938.984 e 1.583.314), `js/tests/unit.js` e `tests/contraste_ui.py`. Coordene edições nesses trechos. Depois dele vem a correção da falta de assinatura em Testamentária, autorizada em PR próprio. As perguntas de contraste na recordação ativa e a contagem na página inicial seguem abertas na C5.
 
 ## O que já entrou
 
