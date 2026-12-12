@@ -2,6 +2,7 @@
 Gere o HTML antes. Passe seu caminho em LUME_HTML para testar a cópia de entrega.
 """
 import os
+import re
 from pathlib import Path
 from unittest import TestCase
 
@@ -55,6 +56,44 @@ class HtmlAvulso(TestCase):
             abas.last.press('Home')
             expect(abas.first).to_be_focused()
         self.assertEqual(botoes.evaluate_all(linhas), 1)
+
+    def test_faixas_de_acoes_e_microcasos_no_celular(self):
+        uma_linha = '''els => els.length > 1 && Math.max(...els.map(e => e.getBoundingClientRect().top))
+            < Math.min(...els.map(e => e.getBoundingClientRect().bottom))'''
+        inteiro_na_faixa = '''el => { const a = el.getBoundingClientRect(), f = el.closest('.acoes-estudo').getBoundingClientRect();
+            return a.left >= f.left - 1 && a.right <= f.right + 1; }'''
+        for largura in (375, 320):
+            page = self.abrir('home', largura)
+            self.assertTrue(page.locator('.hero .acoes-estudo > .btn').evaluate_all(uma_linha), f'início {largura}')
+            page.goto(self.url + '#civil-inventario')
+            barra = page.locator('.sim-bar .acoes-estudo > .btn')
+            expect(barra).to_have_count(4)
+            self.assertTrue(barra.evaluate_all(uma_linha), f'barra do simulador {largura}')
+            barra.first.focus()
+            for i in range(4):
+                expect(barra.nth(i)).to_be_focused()
+                self.assertTrue(barra.nth(i).evaluate(inteiro_na_faixa), f'botão {i} à vista em {largura}')
+                page.keyboard.press('Tab')
+            for rota in ('civil-inventario', 'civil-sucessaogeral', 'civil-testamentaria'):
+                page.goto(self.url + '#' + rota)
+                page.get_by_role('tab', name='Microcasos').click()
+                expect(page.locator('.case').first).to_be_visible()
+                self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), largura, f'{rota} {largura}')
+        page = self.abrir('civil-sucessaogeral', 1280)
+        page.get_by_role('tab', name=re.compile('Árvore')).click()
+        pares = page.locator('.scenario-branches .acoes-estudo:has(> .btn:nth-child(2))')
+        self.assertGreater(pares.count(), 0)
+        for par in pares.all():
+            self.assertTrue(par.locator('> .btn').evaluate_all(uma_linha))
+
+    def test_gravacao_local_corrompida_nao_quebra_o_laboratorio(self):
+        page = self.abrir('civil-inventario', 1280)
+        page.evaluate('''localStorage.setItem('lume.lab.civil.inventario', '{"state":"x","progress":"y"}')''')
+        page.reload()
+        page.get_by_role('tab', name='Recordação ativa').click()
+        page.locator('.recalls input').first.check()
+        progresso = page.evaluate('LUME.ui.stores["civil.inventario"].progress')
+        self.assertEqual(sum(p['n'] for p in progresso.values()), 1)
 
     def test_testamento_forma_condicional_e_datas(self):
         page = self.abrir('civil-testamentaria', 1440)

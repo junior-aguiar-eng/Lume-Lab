@@ -166,12 +166,13 @@
             h('strong', { text: e.l + ' · ' + byId[e.t].label }),
             chosen ? h('small', { class: 'branch-current', text: 'Resposta do cenário' }) : null,
             h('p', { text: e.text || byId[e.t].text || '' }), UI.basisChips(e.b || byId[e.t].b || []),
+            h('div', { class: 'acoes-estudo' },
             e.state && onPath[e.f] ? h('button', { type: 'button', class: 'btn', text: 'Testar: ' + e.l, on: { click: function () {
               ctx.store.setMany(e.state); info.querySelector('h3').focus();
             } } }) : null,
             h('button', { type: 'button', class: 'btn ghost', text: 'Ver etapa: ' + e.l, on: { click: function () {
               sel = e.t; userSel = true; update(); info.querySelector('h3').focus();
-            } } }));
+            } } })));
         })));
       }
     }

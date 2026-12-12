@@ -430,6 +430,34 @@
     eq(d.added, ['r2']); eq(d.removed, []); st.set('on', false); eq(st.diff().removed, ['r2']);
     st.set('b', 0); eq(st.result.invalid, true); eq(st.diff().invalid, true);
   });
+  t('Store', 'gravação local corrompida recomeça vazia sem quebrar a tela', function () {
+    var mem = {}, chave = 'lume.lab.' + MINI.id;
+    var fake = { getItem: function (k) { return U.has(mem, k) ? mem[k] : null; }, setItem: function (k, v) { mem[k] = String(v); } };
+    ['{"state":"x","progress":"y"}', '{"state":[1,2],"progress":[3]}', 'null', '"texto"', '7', '{corrompido'].forEach(function (raw) {
+      mem[chave] = raw;
+      var st = L.createStore(MINI, { storage: fake });
+      eq([st.state, st.progress, st.result.ok], [{}, {}, true], raw);
+      st.track('teste.mini:q1', true); st.set('on', true);
+      eq([st.progress['teste.mini:q1'], st.state.on], [{ ok: 1, n: 1 }, true], raw + ' depois de responder');
+      eq(JSON.parse(mem[chave]).state, { on: true }, raw + ' regravado');
+    });
+    mem[chave] = JSON.stringify({ state: { on: true }, progress: { a: 5, b: { ok: 1, n: 2 }, c: { ok: 0, n: 'x' }, d: null } });
+    var st = L.createStore(MINI, { storage: fake });
+    eq([st.state, st.progress], [{ on: true }, { b: { ok: 1, n: 2 } }], 'preserva o que é válido e descarta o resto');
+    st.track('a', false); eq(st.progress.a, { ok: 0, n: 1 });
+  });
+  t('Store', 'variáveis decisivas: faixa inteira longa usa extremos, padrão e sondagens', function () {
+    var m = L.registry.get('civil.inventario'), runs = 0, run = L.engine.run;
+    L.engine.run = function () { runs++; return run.apply(this, arguments); };
+    try { var s = L.sensitivity(m, { consenso: false, valorSM: 800 }); } finally { L.engine.run = run; }
+    eq(runs < 500, true, 'execuções do motor: ' + runs);
+    var v = s.filter(function (x) { return x.id === 'valorSM'; })[0];
+    eq(!!(v && v.decisive), true, 'o limite de mil salários continua decisivo');
+    var mod = Object.assign({}, MINI, { vars: MINI.vars.map(function (x) { return x.id === 'a' ? Object.assign({}, x, { max: 150 }) : x; }) });
+    runs = 0; L.engine.run = function () { runs++; return run.apply(this, arguments); };
+    try { L.sensitivity(mod, {}); } finally { L.engine.run = run; }
+    eq(runs >= 151, true, 'faixa curta continua percorrida por inteiro: ' + runs);
+  });
 
   t('Motor', 'data fora do domínio é recusada como entrada', function () { var r = L.engine.run(MINI, { d: '1850-01-01' }); eq(r.invalid, true); eq(r.errors[0].var, 'd'); });
   t('Coerência', 'resultados que dependem de premissa valorativa são marcados como condicionais', function () {

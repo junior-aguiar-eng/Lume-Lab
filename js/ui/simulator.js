@@ -49,7 +49,7 @@
       mod.vars.forEach(function (v) { var c = UI.control(v, store); ctls[v.id] = c; ctlHost.appendChild(c.el); });
 
       /* barra de ações */
-      var actions = h('div', { class: 'actions' },
+      var actions = h('div', { class: 'actions acoes-estudo' },
         mod.casoMare ? null : h('button', { type: 'button', class: 'btn', on: { click: function () { store.reset(); } } }, 'Restaurar padrão'),
         h('button', { type: 'button', class: 'btn', on: { click: function () { store.randomize(); } } }, 'Sortear cenário'),
         h('button', { type: 'button', class: 'btn', on: { click: function () { UI.copy(summary()); } } }, 'Copiar resumo'));
