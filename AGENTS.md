@@ -2,6 +2,8 @@
 
 Trabalhe em português brasileiro. Leia README.md, CONTRIBUTING.md e a documentação específica da área. Este projeto tem repositório, acervo e publicação independentes.
 
+Ao começar ou retomar uma tarefa, leia [STATUS](docs/STATUS.md), [decisões permanentes](docs/DECISOES.md) e a etapa aplicável do [roteiro](docs/ROADMAP.md). Confira a main remota, as branches e os PRs abertos, inclusive os do Claude. Siga o [protocolo de continuidade](CONTRIBUTING.md#continuidade-entre-conversas) ao encerrar cada etapa ou trocar de ambiente. Registre avanços e pendências sem depender da conversa.
+
 - Antes de editar, confira a branch, o estado local e o objetivo da alteração. Preserve mudanças de outras pessoas.
 - Separe fontes em js/data, regras por área em js/modules, cálculos em js/domain e apresentação em js/ui. Use a estrutura de módulos descrita em docs/DSL.md.
 - Preserve IDs de módulos, rotas, chaves locais e semântica dos casos. Documente e teste migrações.
