@@ -2,7 +2,7 @@
 
 **Objetivo** — Quando a jurisprudência muda o desfecho que a letra da lei daria, o estudante vê as duas respostas lado a lado, a razão da diferença e a situação do dispositivo.
 
-**Situação** — Proposta para decisão do mantenedor. Amplia o escopo do [plano de evolução](2026-12-11-evolucao.md), que exige decisão separada para isso. Nada foi implementado.
+**Situação** — Escopo aprovado pelo mantenedor em 12/12/2026, como ampliação do [plano de evolução](2026-12-11-evolucao.md). C0 corre em paralelo a S1; C1 em diante começa após S1. Nada foi implementado.
 
 **Referências** — [Plano de evolução](2026-12-11-evolucao.md) · [Governança](../../governanca.md) · [Contratos](../../DSL.md) · [Contribuição](../../../CONTRIBUTING.md)
 
@@ -103,22 +103,22 @@ Depende de C0 para o piloto. Pode começar após S1, para não colidir com mudan
 
 ### C2 · Contraste no resultado
 
-- [ ] Em `js/ui/simulator.js`, marcar o resultado que diverge com o rótulo "⚖ difere da letra da lei". Abaixo dele, abrir um painel com:
-  - "Pela letra do art. X: …";
-  - "Como se aplica hoje: …";
-  - "Por quê: …";
-  - a situação do dispositivo e o estado da divergência.
+- [ ] Em `js/ui/simulator.js`, marcar o resultado que diverge com um sinal discreto ("⚖ lei e jurisprudência divergem"), no mesmo lugar e no mesmo formato em todos os resultados. O sinal abre um painel recolhido com duas perguntas, sempre nesta ordem:
+  - **O que a lei diz?** O desfecho pela letra do dispositivo, com o artigo citado. Na situação `integracao`, "A lei não resolve expressamente".
+  - **Qual o entendimento jurisprudencial?** O desfecho aplicado, com o precedente. Quando a diferença vier também de ato normativo, como a Resolução CNJ 35, citá-lo pelo nome. Na situação `controvertida`, dizer que não há entendimento consolidado e qual corrente o laboratório adota.
+  - Uma linha com a razão da diferença, a situação do dispositivo e o estado da divergência.
 - [ ] Na situação `inconstitucional`, mostrar a leitura literal riscada, com o aviso de que não se aplica.
 - [ ] Corrigir o filtro de fundamentos. Se o estudante esconder a jurisprudência enquanto o resultado depende dela, exibir um aviso que leve ao contraste.
 - [ ] Levar o rótulo para a faixa de resultados das demais visões (`renderStrip`, em `js/ui/shell.js`).
 - [ ] Em comparação e árvore, marcar o ramo ou a coluna que só existe pela aplicação.
-- [ ] Guardar a preferência de exibição em uma chave nova, `lume.lab.contraste`, sem tocar nas chaves atuais.
 
-**Aceite** — No piloto, o estudante identifica em qualquer visão quando o desfecho depende de jurisprudência. A verificação cobre teclado, 375 px e HTML avulso sem rede.
+**Diretriz visual** — O contraste é discreto e consistente. O resultado continua protagonista. O sinal usa o mesmo peso tipográfico das marcas existentes (como `cond`), não tem cor de alerta e não desloca o layout. O painel abre recolhido em toda visita, cabe em poucas linhas e não repete o texto dos fundamentos. Fica visível só quando a divergência foi disparada pelo cenário atual.
+
+**Aceite** — No piloto, o estudante identifica em qualquer visão quando o desfecho depende de jurisprudência, sem que o painel concorra com o resultado. A verificação cobre teclado, 375 px e HTML avulso sem rede.
 
 ### C3 · Lei seca com aplicação
 
-- [ ] Em `js/ui/core.js`, mostrar em cada artigo da lei seca um quadro "Como se aplica", vindo de `L.divergencias`, com a situação, os precedentes e o link para o laboratório que usa a divergência.
+- [ ] Em `js/ui/core.js`, mostrar em cada artigo da lei seca um quadro recolhido "Qual o entendimento jurisprudencial?", vindo de `L.divergencias`, com a situação, os precedentes e o link para o laboratório que usa a divergência.
 - [ ] Manter as ligações `interpreta` dos mapas como fonte adicional e eliminar duplicatas.
 - [ ] Na ficha da norma, listar as divergências em que ela participa, como leitura literal ou como aplicação.
 
@@ -154,10 +154,12 @@ Inventário e Sucessão legítima, porque concentram as situações mais distint
 | Apresentar leitura literal inválida como opção de estudo | Situação obrigatória e tratamento visual de `inconstitucional` |
 | Regressão silenciosa no resultado atual | Leitura padrão comparada com a referência sem regenerá-la |
 | Precedente superado ou modulado | Vigência e modulação no registro; a mudança reabre a revisão (governança) |
-| Interface carregada | Contraste recolhido por padrão e mostrado só onde há divergência disparada |
+| Interface carregada | Diretriz visual de C2: sinal discreto, painel recolhido, só com divergência disparada |
 
-## Decisões pendentes do mantenedor
+## Decisões do mantenedor
 
-1. Aprovar a ampliação de escopo e a posição na sequência. Sugestão: C0 em paralelo a S1, e C1 em diante após S1.
-2. Confirmar os nomes exibidos: "Pela letra da lei" e "Como se aplica hoje".
-3. Definir se o contraste abre recolhido ou expandido na primeira visita.
+Registradas em 12/12/2026.
+
+1. **Escopo.** Aprovado. C0 em paralelo a S1; C1 em diante após S1.
+2. **Rótulos.** Perguntas didáticas: "O que a lei diz?" e "Qual o entendimento jurisprudencial?".
+3. **Exibição.** Contraste discreto mas consistente, suficientemente esclarecedor, sem tirar o protagonismo da ferramenta. Ver a diretriz visual de C2.
