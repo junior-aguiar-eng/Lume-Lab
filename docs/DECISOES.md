@@ -14,6 +14,7 @@ Estas decisões orientam entregas no computador e na nuvem. Ao rever uma decisã
 - Ofereça um único acesso por destino. Na central de Sucessões, partilhas, prazos e colaterais continuam acessíveis dentro da calculadora. Preserve rotas antigas mesmo quando retirar atalhos redundantes.
 - Toda simulação, tentativa ou comparação guardada pelo estudante precisa de exclusão no próprio contexto. Identifique o que será apagado, permita cancelar e preserve os demais estudos. Explique quando o histórico contém apenas totais acumulados.
 - Para estudantes avançados, construa casos em que um fato ou uma prova mude a solução. Peça uma decisão fundamentada, apresente alternativas plausíveis e explique o efeito da premissa alterada. Diferencie erro jurídico de erro aritmético e mostre como refazer a conta.
+- A página inicial apresenta o site e as ferramentas ao estudante. Números de conferência de fontes, casos de teste, estados das normas e outras notas de desenvolvimento ficam na documentação e nas páginas sobre o projeto, não na vitrine. Decisão do mantenedor em 12/12/2026, no [PR #32](https://github.com/junior-aguiar-eng/Lume-Lab/pull/32).
 - Integre desafios à narrativa existente. Preserve a etapa guiada e a tentativa independente. Em [O arquivo da Maré](README.md#o-arquivo-da-maré), a investigação documental e o parecer ampliam a história sem abrir outra aba.
 
 ## Revisão e colaboração
