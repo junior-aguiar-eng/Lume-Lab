@@ -2,6 +2,7 @@
 
 Piloto da C4: as divergências aprovadas em Inventário (I-1 testamento, I-2 incapaz) e em Sucessão legítima
 (S-1 companheiro, S-2 maior de 70) aparecem no resultado, nas demais visões, na lei seca e na ficha da norma.
+Expansão da C5: Sucessão em geral (G-1 ato infracional) e Sucessão testamentária (T-1 testemunhas).
 O teste confere comportamento programado: sinal discreto, painel recolhido, filtro de fundamentos, faixa,
 matriz, árvore, retorno ao laboratório, teclado e 375 px. Não valida a classificação jurídica, que segue
 pendente de conferência editorial (governança).
@@ -13,11 +14,13 @@ from unittest import TestCase
 
 from playwright.sync_api import expect, sync_playwright
 
-INV, SUC = 'civil.inventario', 'civil.sucessoes'
+INV, SUC, GER, TEST = 'civil.inventario', 'civil.sucessoes', 'civil.sucessaogeral', 'civil.testamentaria'
 CENARIO = "([id, s]) => window.LUME.ui.storeFor(window.LUME.registry.get(id)).setMany(s)"
 TESTAMENTO = {'consenso': True, 'advogado': True, 'testamento': 'sim', 'autorizacao': True, 'incapaz': False}
 INCAPAZ = {'consenso': True, 'advogado': True, 'testamento': 'nao', 'incapaz': True, 'parteIdeal': True, 'mpFavor': True}
 COMPANHEIRO = {'vinculo': 'companheiro', 'filhos': 0, 'irmaosG': 1}
+INFRACIONAL = {'indigno': True, 'causa': 'homicidio', 'infracional': True}
+TESTEMUNHAS = {'forma': 'particular', 'testemunhas': 2, 'herdeiros': 'desc', 'pct': 40}
 MAIOR70 = {'vinculo': 'casado', 'regime': 'separacao_obrigatoria', 'causaObrig': 'maior70', 'afastadaVontade': True, 'filhos': 2}
 # Situação sem caso real no piloto: troca, só na memória da página, a situação de I-1 para conferir o texto da integração.
 INTEGRACAO = """() => {
@@ -168,6 +171,35 @@ class ContrasteUI(TestCase):
         expect(painel.locator('.ct-apl .chip').filter(has_text='Tema 1.236')).to_have_count(1)
         expect(painel.locator('.ct-why')).to_contain_text('interpretação conforme')
 
+    def test_g1_ato_infracional_mantem_o_rol_taxativo(self):
+        page = self.abrir(1280, GER)
+        self.cenario(page, GER, INFRACIONAL)
+        kpi = page.locator('.kpi[data-res="indig"]')
+        expect(kpi.locator('.kv')).to_contain_text('Excluído')
+        painel = kpi.locator('details.contraste')
+        painel.locator('summary').click()
+        expect(painel.locator('.ct-lei')).to_contain_text('não está no rol legal')
+        expect(painel.locator('.ct-apl .chip').filter(has_text='1.943.848')).to_have_count(1)
+        expect(painel.locator('.ct-apl .chip').filter(has_text='1.938.984')).to_have_count(1)
+        expect(painel.locator('.ct-why')).to_contain_text('sem abandonar a taxatividade do rol')
+        expect(painel.locator('.ct-why')).to_contain_text('controvérsia doutrinária')
+        expect(painel.locator('.ct-why')).to_contain_text('a aplicação amplia a letra')
+        self.cenario(page, GER, {'infracional': False})
+        expect(page.locator('details.contraste')).to_have_count(0)
+
+    def test_t1_testemunhas_abaixo_do_minimo(self):
+        page = self.abrir(1280, TEST)
+        self.cenario(page, TEST, TESTEMUNHAS)
+        painel = page.locator('.kpi[data-res="validade"] details.contraste')
+        painel.locator('summary').click()
+        expect(painel.locator('.ct-lei')).to_contain_text('Nulo: forma não observada')
+        expect(painel.locator('.ct-apl')).to_contain_text('Vício formal')
+        expect(painel.locator('.ct-apl .chip').filter(has_text='1.583.314')).to_have_count(1)
+        expect(painel.locator('.ct-why')).to_contain_text('ao público e ao cerrado')
+        expect(page.locator('.kpi[data-res="disposicoes"] details.contraste')).to_have_count(1)
+        self.cenario(page, TEST, {'testemunhas': 3})
+        expect(page.locator('details.contraste')).to_have_count(0)
+
     def test_integracao_diz_que_a_lei_nao_resolve(self):
         page = self.abrir(1280, antes=INTEGRACAO)
         self.cenario(page, INV, TESTAMENTO)
@@ -223,17 +255,34 @@ class ContrasteUI(TestCase):
         expect(q1641.locator('summary')).to_contain_text('interpretação conforme')
         expect(page.locator('.drawer article.lit[data-k="cc:1829"] details.ct-lit')).to_have_count(0)
 
-    def test_lei_seca_sem_divergencia_fica_como_antes(self):
-        page = self.abrir(1280, 'civil.testamentaria')
+    def test_lei_seca_da_testamentaria_e_da_sucessao_em_geral(self):
+        page = self.abrir(1280, TEST)
+        page.get_by_role('button', name='Lei seca do instituto').click()
+        q1876 = page.locator('.drawer article.lit[data-k="cc:1876"] details.ct-lit')
+        expect(q1876.locator('summary')).to_contain_text('a aplicação amplia a letra')
+        expect(page.locator('.drawer article.lit[data-k="cc:1973"] details.ct-lit')).to_have_count(0)
+        page = self.abrir(1280, GER)
+        page.get_by_role('button', name='Lei seca do instituto').click()
+        expect(page.locator('.drawer article.lit[data-k="cc:1814"] details.ct-lit summary')).to_contain_text('a aplicação amplia a letra')
+        expect(page.locator('.drawer article.lit[data-k="cc:1813"] details.ct-lit')).to_have_count(0)
+
+    def test_lei_seca_mostra_quadro_so_nos_artigos_com_divergencia(self):
+        # Os quatro módulos com lei seca têm divergência desde a C5; os demais artigos ficam como antes.
+        page = self.abrir(1280, TEST)
         page.get_by_role('button', name='Lei seca do instituto').click()
         expect(page.locator('.drawer article.lit').first).to_be_visible()
-        expect(page.locator('.drawer details.ct-lit')).to_have_count(0)
+        com = page.evaluate("() => [...document.querySelectorAll('.drawer article.lit')].filter(a => a.querySelector('details.ct-lit')).map(a => a.dataset.k).sort()")
+        # O art. 1.814 também aparece aqui (deserdação) e traz a G-1, com link para a Sucessão em geral.
+        self.assertEqual(com, ['cc:1814', 'cc:1864', 'cc:1868', 'cc:1876'])
+        expect(page.locator('.drawer article.lit[data-k="cc:1814"] li a.ct-mod, .drawer article.lit[data-k="cc:1814"] a.ct-mod').first).to_contain_text('Sucessão em geral')
 
     def test_ficha_da_norma_lista_os_papeis(self):
         page = self.abrir(1280)
         for norma, papel, div, lab in (('cpc610', 'Como leitura literal', 'inv-testamento-escritura', 'Inventário'),
                                        ('stj-resp1808767', 'Como aplicação', 'inv-testamento-escritura', 'Inventário'),
-                                       ('cc1790', 'Como leitura literal', 'suc-companheiro-1790', 'Sucessão legítima')):
+                                       ('cc1790', 'Como leitura literal', 'suc-companheiro-1790', 'Sucessão legítima'),
+                                       ('stj-resp1938984', 'Como aplicação', 'ger-ato-infracional', 'Sucessão em geral'),
+                                       ('stj-resp1583314', 'Como aplicação', 'test-testemunhas-minimo', 'Sucessão testamentária')):
             with self.subTest(norma=norma):
                 page.evaluate('id => window.LUME.ui.openNorma(id)', norma)
                 secao = page.locator('.drawer .dw-ct')

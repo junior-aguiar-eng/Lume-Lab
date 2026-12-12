@@ -2,7 +2,7 @@
 
 > **Fase C0** do [plano de contraste](../superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md). Levantamento jurídico, sem alteração de código. Data: 12/12/2026.
 >
-> **Estado:** as divergências abaixo estão `pendente`. A classificação depende da decisão do revisor jurídico, registrada no PR. As conferências citadas são as que já constam de `js/data/normas.js`; nenhuma fonte foi marcada como conferida neste levantamento.
+> **Estado:** em 12/12/2026, o mantenedor confirmou T-1 como `ampliacao`, também para os testamentos público e cerrado, e decidiu tratar o art. 1.973 pela leitura de "descendente sucessível", o que tira T-2 do contraste. Autorizou ainda corrigir a falta de assinatura em PR próprio ([decisão](README.md#decisão-do-revisor-para-a-expansão-c5)). T-1 segue `pendente`: a decisão define o escopo e não confere as fontes. As conferências citadas são as que já constam de `js/data/normas.js`; nenhuma fonte foi marcada como conferida neste levantamento.
 >
 > **Pesquisa auxiliar:** o índice do STJ consultado pelo ForgeLex (espelhos de acórdãos dos Dados Abertos do STJ, com hash da fonte oficial) serviu só para localizar e cruzar precedentes. Isso não substitui a conferência editorial.
 
@@ -35,7 +35,9 @@ Uma regra entra no contraste se a letra do dispositivo levar a um desfecho difer
 
 **Alcance a registrar:** os precedentes tratam do testamento particular. O laboratório aplica a mesma leitura ao público e ao cerrado. Ou o revisor confirma a extensão, ou a divergência se limita ao particular, e o resultado do público e do cerrado com testemunhas a menos passa a "Nulo" também na aplicação. Essa segunda hipótese mudaria a regra atual e exigiria PR próprio, com caso de regressão.
 
-**Substituição literal (C1):** exige um valor novo de `validade` na leitura literal (por exemplo, `nulo_forma`, com o texto "Nulo: forma não observada"). O valor `nulo` hoje carrega o texto da incapacidade. A substituição atinge `validade` e, por consequência, `eficaz`, `formaPendente`, `dispoTxt`, `deserdTxt` e `clausulaTxt`. É a divergência que mais testa o contrato de C1: o mapa de textos precisa aceitar a chave nova sem alterar a leitura padrão.
+**Implementação (C5):** a regra `contraste-testemunhas`, logo depois de `validade`, troca `testemunhas` por `nulo_forma` só na leitura literal. `rompido`, `dispoTxt`, `deserdTxt` e `clausulaTxt` passaram a tratar `nulo_forma` como `nulo`, o que não muda a aplicação, em que esse valor não ocorre. O REsp 1.583.314 foi cadastrado como `pendente`.
+
+**Substituição literal proposta na C0:** exige um valor novo de `validade` na leitura literal (por exemplo, `nulo_forma`, com o texto "Nulo: forma não observada"). O valor `nulo` hoje carrega o texto da incapacidade. A substituição atinge `validade` e, por consequência, `eficaz`, `formaPendente`, `dispoTxt`, `deserdTxt` e `clausulaTxt`. É a divergência que mais testa o contrato de C1: o mapa de textos precisa aceitar a chave nova sem alterar a leitura padrão.
 
 **Caso fictício:** Rosa escreve e assina de próprio punho um testamento particular, que lê a duas testemunhas. Ninguém duvida de sua capacidade nem de sua vontade. Ela tem dois filhos e deixa 40% a uma amiga.
 

@@ -1,14 +1,14 @@
 # Retomada do LUME Lab
 
-**Conferência de 12/12/2026** · [main em 5eb576e](https://github.com/junior-aguiar-eng/Lume-Lab/commit/5eb576e) · v0.2.40 · site desligado.
+**Conferência de 12/12/2026** · [main em d3d88c0](https://github.com/junior-aguiar-eng/Lume-Lab/commit/d3d88c0) · v0.2.41 · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
 ## Próxima ação
 
-1. **A1.2 · v0.2.41** em revisão no [PR de fix/a1-2-integracao](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fa1-2-integracao) diretamente para `main`. O [#22](https://github.com/junior-aguiar-eng/Lume-Lab/pull/22) entrou em `fix/a1-1-prazos-civis` depois da integração do [#21](https://github.com/junior-aguiar-eng/Lume-Lab/pull/21). Confira na main a versão e o bloqueio da consulta anterior ao termo inicial após integrar. A revisão humana das sínteses permanece pendente.
+1. **A1.2 · v0.2.41** foi integrada à `main` no [PR #23](https://github.com/junior-aguiar-eng/Lume-Lab/pull/23). O [#22](https://github.com/junior-aguiar-eng/Lume-Lab/pull/22) entrou em `fix/a1-1-prazos-civis` depois da integração do [#21](https://github.com/junior-aguiar-eng/Lume-Lab/pull/21). Confira na main a versão e o bloqueio da consulta anterior ao termo inicial. A revisão humana das sínteses permanece pendente.
 2. **A1 · linha 2** do [plano de evolução](superpowers/plans/2026-12-11-evolucao.md) verifica Recursos e Tutelas. Confira o PR dessa linha antes de retomar.
-3. **C5 · expansão** depende de nova decisão do revisor sobre G-1, T-1 e T-2.
+3. Em paralelo, **C5 · expansão do contraste** está em revisão no [PR #24](https://github.com/junior-aguiar-eng/Lume-Lab/pull/24), com destino à `main`. Ele altera `js/modules/civil/sucessaogeral.js` (regra `contraste-infracional`), `js/modules/civil/testamentaria.js` (regra `contraste-testemunhas` e tratamento de `nulo_forma`), `js/data/normas.js` (REsp 1.938.984 e 1.583.314), `js/tests/unit.js` e `tests/contraste_ui.py`. Coordene edições nesses trechos. Depois dele vem a correção da falta de assinatura em Testamentária, autorizada em PR próprio. As perguntas de contraste na recordação ativa e a contagem na página inicial seguem abertas na C5.
 
 ## O que já entrou
 
@@ -20,7 +20,7 @@ Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/
 
 ## Pendências e limites
 
-- A revisão humana da síntese do art. 15 da Resolução CNJ 35 continua pendente. Conferir prova de pagamento, comunicação ao fisco e ressalva de prazo tributário. No contraste, o mantenedor aprovou I-1, I-2, S-1 e S-2 para o piloto, todas `pendente` até a conferência das fontes; seguem abertas as questões listadas nos [levantamentos](contraste/README.md#decisão-do-revisor-para-o-piloto-c4).
+- A revisão humana da síntese do art. 15 da Resolução CNJ 35 continua pendente. Conferir prova de pagamento, comunicação ao fisco e ressalva de prazo tributário. No contraste, I-1, I-2, S-1, S-2, G-1 e T-1 seguem `pendente` até a conferência das fontes; as questões abertas estão nos [levantamentos](contraste/README.md).
 - Preserve a separação do LUME e o funcionamento offline. A publicação exige autorização própria. Consulte [decisões](DECISOES.md), [roteiro](ROADMAP.md) e [histórico](CHANGELOG.md).
 
 Ao encerrar a etapa, atualize a revisão, a versão, o que entrou, os PRs com destino e dependências, os testes, as pendências e a próxima ação. Mantenha este arquivo curto.

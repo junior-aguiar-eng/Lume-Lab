@@ -2,7 +2,7 @@
 
 > **Fase C0** do [plano de contraste](../superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md). Levantamento jurídico, sem alteração de código. Data: 12/12/2026.
 >
-> **Estado:** a divergência abaixo está `pendente`. A classificação depende da decisão do revisor jurídico, registrada no PR. As conferências citadas são as que já constam de `js/data/normas.js`; nenhuma fonte foi marcada como conferida neste levantamento.
+> **Estado:** a divergência abaixo está `pendente`. Em 12/12/2026, o mantenedor confirmou G-1 como `ampliacao`, com a ressalva do rol taxativo; o painel cita o REsp 1.938.984 como registro da controvérsia doutrinária, e a fraude à execução fica fora do contraste ([decisão](README.md#decisão-do-revisor-para-a-expansão-c5)). A decisão define o escopo e não confere as fontes. As conferências citadas são as que já constam de `js/data/normas.js`; nenhuma fonte foi marcada como conferida neste levantamento.
 >
 > **Pesquisa auxiliar:** o índice do STJ consultado pelo ForgeLex (espelhos de acórdãos dos Dados Abertos do STJ, com hash da fonte oficial) serviu só para localizar e cruzar precedentes. Isso não substitui a conferência editorial.
 
@@ -34,7 +34,9 @@ Uma regra entra no contraste se a letra do dispositivo levar a um desfecho difer
 
 **Consolidação:** um precedente de Turma. Não foi localizado julgamento da 2ª Seção. O painel deve dizer "entendimento da 3ª Turma do STJ", e não "jurisprudência consolidada".
 
-**Substituição literal (C1):** na regra `indignidade`, `lei: { causaLegal: ['and', ['in', '$causa', 'homicidio', 'calunia', 'fraude'], ['not', ['and', ['eq', '$causa', 'homicidio'], '$infracional']]] }`. `excluido` e `indTxt` derivam de `causaLegal` na regra seguinte, de modo que a substituição se propaga sem outra mudança.
+**Implementação (C5):** a regra `contraste-infracional`, logo depois de `indignidade`, repete `causaLegal` na aplicação e, na leitura literal, retira o ato infracional do homicídio: `['and', '$causaLegal', ['not', ['and', ['eq', '$causa', 'homicidio'], '$infracional']]]`. O efeito é o da substituição proposta abaixo, sem duplicar a lista de causas.
+
+**Substituição literal proposta na C0:** na regra `indignidade`, `lei: { causaLegal: ['and', ['in', '$causa', 'homicidio', 'calunia', 'fraude'], ['not', ['and', ['eq', '$causa', 'homicidio'], '$infracional']]] }`. `excluido` e `indTxt` derivam de `causaLegal` na regra seguinte, de modo que a substituição se propaga sem outra mudança.
 
 **Caso fictício:** Teo, com 17 anos, mata a mãe dolosamente e responde por ato infracional. O irmão propõe a ação de exclusão um ano depois da abertura da sucessão. Não há perdão.
 
