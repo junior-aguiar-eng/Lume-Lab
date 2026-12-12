@@ -75,12 +75,27 @@
       { id: 'transito', label: 'Trânsito em julgado da partilha', type: 'date', def: '2025-12-01', showWhen: ['and', ['in', '$ataque', 'vicio', 'formalidade'], ['not', '$consenso']] },
       { id: 'dataAcao', label: 'Data da ação contra a partilha', type: 'date', def: '2026-06-10', showWhen: ['ne', '$ataque', 'nenhum'] }
     ],
+    /* Contraste entre lei e jurisprudência (C4): aprovadas pelo mantenedor em 12/12/2026 a partir de docs/contraste/civil-inventario.md.
+       Estado pendente até a conferência editorial das sínteses. */
+    divergencias: [
+      { id: 'inv-testamento-escritura', situacao: 'ampliacao', lei: ['cpc610'], aplicacao: ['stj-resp1808767', 'stj-resp2181097', 'cnj-res35-12b'], textos: ['cpc:610'],
+        porque: 'O art. 610 do CPC manda ao juízo o inventário com testamento. O STJ admite a escritura se os interessados forem capazes, concordes e assistidos e o testamento estiver registrado em juízo ou houver autorização expressa; a Resolução CNJ 35 (art. 12-B) disciplina o procedimento.',
+        st: 'pendente' },
+      { id: 'inv-incapaz-escritura', situacao: 'controvertida', lei: ['cpc610', 'cc2016'], aplicacao: ['cnj-res35-12a'], textos: ['cpc:610', 'cc:2016'],
+        porque: 'O art. 610 do CPC leva ao juízo o inventário com interessado incapaz, e o art. 2.016 do CC, a partilha. A Resolução CNJ 35 (art. 12-A), norma administrativa, admite a escritura com quinhão em parte ideal e manifestação favorável do Ministério Público. Não há precedente localizado que confirme ou afaste sua compatibilidade com o CPC.',
+        st: 'pendente' }
+    ],
     rules: [
       { id: 'prazo-abertura', call: 'span', out: 'abert', with: { start: '$dataObito', term: ['lit', { m: 2 }], ref: '$dataPedido', mode: 'civil' } },
+      /* testOk e incOk ficam em regras próprias porque cada regra liga-se a uma só divergência; os valores e a ordem são os de antes. */
+      { id: 'via-testamento', div: 'inv-testamento-escritura',
+        set: { testOk: ['or', ['eq', '$testamento', 'nao'], ['and', ['eq', '$testamento', 'sim'], '$autorizacao']] },
+        lei: { testOk: ['eq', '$testamento', 'nao'] } },
+      { id: 'via-incapaz', div: 'inv-incapaz-escritura',
+        set: { incOk: ['or', ['not', '$incapaz'], ['and', '$parteIdeal', '$mpFavor']] },
+        lei: { incOk: ['not', '$incapaz'] } },
       {
         id: 'via', set: {
-          testOk: ['or', ['eq', '$testamento', 'nao'], ['and', ['eq', '$testamento', 'sim'], '$autorizacao']],
-          incOk: ['or', ['not', '$incapaz'], ['and', '$parteIdeal', '$mpFavor']],
           extraOk: ['and', '$consenso', '$advogado', '$testOk', '$incOk'],
           extraControv: ['and', '$consenso', '$advogado', ['eq', '$testamento', 'sim'], '$autorizacao', '$incapaz', '$parteIdeal', '$mpFavor'],
           rito: ['if', ['and', '$consenso', ['not', '$incapaz']], 'sumario',
@@ -226,6 +241,10 @@
       { id: 'c3', titulo: 'A partilha contestada', partes: ['Os herdeiros fizeram a partilha de comum acordo: ', { v: 'consenso' }, '. Ataque: ', { v: 'ataque' }, '. ', { t: '{ataqueTxt}.' }], pergunta: 'Compare a partilha amigável com a julgada por sentença.' }
     ],
     tests: [
+      { n: 'Contraste: testamento autorizado leva à escritura só pela aplicação', s: { testamento: 'sim' },
+        e: { testOk: true, viaTxt: 'Escritura pública ou via judicial, à escolha' }, lei: { testOk: false, viaTxt: 'Via judicial obrigatória' } },
+      { n: 'Contraste: incapaz com parte ideal e MP leva à escritura só pela resolução', s: { incapaz: true },
+        e: { incOk: true, viaTxt: 'Escritura pública, eficaz após o Ministério Público' }, lei: { incOk: false, viaTxt: 'Via judicial obrigatória' } },
       { n: 'Padrão: capazes e concordes, sem testamento: escritura ou arrolamento sumário', s: {}, e: { extraOk: true, rito: 'sumario', ritoTxt: 'Arrolamento sumário', inventarianteTxt: 'Nomeação regular', viaTxt: 'Escritura pública ou via judicial, à escolha', aberturaTxt: 'Dentro dos dois meses', abert_last: '2025-10-20' }, msgs: ['m-escritura', 'm-sumario', 'm-prazo', 'm-ordem'], nomsgs: ['m-610', 'm-atraso', 'm-judicial-partilha'] },
       { n: 'Sem advogado: só via judicial', s: { advogado: false }, e: { extraOk: false, viaTxt: 'Via judicial obrigatória' }, msgs: ['m-sem-advogado', 'm-610'] },
       { n: 'Divergência: via judicial; até mil salários, arrolamento comum', s: { consenso: false }, e: { extraOk: false, rito: 'comum', ritoTxt: 'Arrolamento comum' }, msgs: ['m-610', 'm-comum', 'm-judicial-partilha', 'm-questoes'] },
