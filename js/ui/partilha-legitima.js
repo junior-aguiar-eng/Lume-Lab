@@ -112,9 +112,10 @@
   }
 
   UI.consultaPartilha = function (mod) {
-    var titulo = 'Calcular partilha na sucessão legítima';
+    var titulo = 'Partilha com descendentes';
     var form = h('form', { class: 'consulta-partilha' });
-    var caixa = h('section', { class: 'case' }, h('h3', { text: titulo }), form);
+    var caixa = h('section', { class: 'case' }, h('h3', { text: titulo }),
+      h('p', { class: 'cs-lead', text: 'Esta aba calcula a divisão dos bens entre descendentes e eventual sobrevivente. Para irmãos, sobrinhos, tios e primos, selecione Colaterais e informe a herança líquida.' }), form);
     function campo(nome, input) { return h('label', {}, nome, input); }
     function opcao(v, l) { return h('option', { value: v, text: l }); }
     var filhos = h('input', { type: 'number', min: 1, max: mod.vars.find(function (v) { return v.id === 'filhos'; }).max, step: 1, required: true });

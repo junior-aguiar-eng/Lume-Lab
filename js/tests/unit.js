@@ -265,6 +265,41 @@
       eq(S.situacoes([{ nome: 'A', situacao: 'indigno', netos: ['a1'] }, { nome: 'B', situacao: 'premorto', netos: ['b1', 'b2'] }]).modo, 'netos_cabeca');
       throws(function () { S.situacoes([{ nome: 'A', situacao: 'ausente' }]); });
     });
+    t('Sucessão', 'vocação e cadastro usam as mesmas frações e pesos para irmãos vivos', function () {
+      for (var g = 0; g <= 3; g++) for (var u = 0; u <= 3; u++) {
+        if (!g && !u) continue;
+        var env = { classe: 'colaterais', irmaosG: g, irmaosU: u };
+        var simples = L.calc.partilha({}, env);
+        var detalhado = S.colaterais({ irmaos: S.irmaosDaVocacao(env) });
+        eq(detalhado.quotas.length, g + u);
+        eq(detalhado.somaPesos.split(' = ')[1], String(2 * g + u));
+        detalhado.quotas.forEach(function (q, i) {
+          near(q.num / q.den, simples.quinhoes[i].share);
+          near(q.num / q.den, (i < g ? 2 : 1) / (2 * g + u));
+        });
+      }
+      eq(S.irmaosDaVocacao({ classe: 'ascendentes', irmaosG: 1 }), []);
+      eq(S.irmaosDaVocacao({ classe: 'colaterais4' }), []);
+    });
+    t('Sucessão', 'família de Ana: representação, cabeça, preferência e centavo residual', function () {
+      var ana = { nome: 'Ana', bilateral: true, filhos: null };
+      var bruno = { nome: 'Bruno', bilateral: true, filhos: ['Lia', 'Rui'] };
+      function conferir(irmaos, tios, modo, valores, fora) {
+        var r = S.colaterais({ irmaos: irmaos, tios: tios, primos: ['Paulo'], total: 12000000 });
+        eq(r.modo, modo);
+        eq(r.quotas.map(function (q) { return [q.nome, q.valor]; }), valores);
+        eq(r.excluidos.map(function (p) { return p.nome; }), fora);
+        eq(r.quotas.reduce(function (s, q) { return s + q.valor; }, 0), 12000000);
+      }
+      conferir([ana, bruno], ['Teresa'], 'representacao', [['Ana', 6000000], ['Lia', 3000000], ['Rui', 3000000]], ['Teresa', 'Paulo']);
+      conferir([bruno], ['Teresa'], 'sobrinhos', [['Lia', 6000000], ['Rui', 6000000]], ['Teresa', 'Paulo']);
+      conferir([], ['Teresa'], 'tios', [['Teresa', 12000000]], ['Paulo']);
+      conferir([], [], 'quarto-grau', [['Paulo', 12000000]], []);
+      ana.bilateral = false;
+      conferir([ana, bruno], [], 'representacao', [['Ana', 4000000], ['Lia', 4000000], ['Rui', 4000000]], ['Paulo']);
+      var centavos = S.colaterais({ irmaos: [ana, bruno], total: 12000001 });
+      eq(centavos.quotas.map(function (q) { return q.valor; }), [4000001, 4000000, 4000000]);
+    });
     t('Sucessão', 'colaterais: irmãos e estirpes têm pesos próprios, com rateio exato de centavos', function () {
       var r = S.colaterais({ total: 100, irmaos: [
         { nome: 'Ana', bilateral: true, filhos: null }, { nome: 'Bruno', bilateral: false, filhos: null },
