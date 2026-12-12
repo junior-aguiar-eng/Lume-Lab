@@ -229,13 +229,16 @@
       { id: 'outrosColaterais', label: 'Há outros colaterais até o 4º grau', type: 'bool', def: false, showWhen: ['and', semAsc, ['eq', ['add', '$irmaosG', '$irmaosU'], 0]] }
     ],
     /* Contraste entre lei e jurisprudência (C4): aprovadas pelo mantenedor em 12/12/2026 a partir de docs/contraste/civil-sucessoes.md.
-       Estado pendente até a conferência editorial. A modulação dos Temas 809 e 1.236 não aparece até ser conferida no acórdão. */
+       Estado pendente até a conferência editorial. */
     divergencias: [
       { id: 'suc-companheiro-1790', situacao: 'inconstitucional', lei: ['cc1790'], aplicacao: ['stf-t809', 'stf-t498'], textos: ['cc:1790'],
-        porque: 'O art. 1.790 do CC dava ao companheiro regime próprio, restrito aos bens adquiridos onerosamente na união. O STF declarou inconstitucional a distinção entre cônjuge e companheiro e manda aplicar a ambos o art. 1.829.',
+        porque: 'O art. 1.790 do CC dava ao companheiro regime próprio, restrito aos bens adquiridos onerosamente na união. O STF declarou inconstitucional a distinção entre cônjuge e companheiro e manda aplicar a ambos o art. 1.829. Alcance temporal. A decisão alcança inventários judiciais sem trânsito em julgado da sentença de partilha e partilhas extrajudiciais ainda sem escritura pública.',
         st: 'pendente' },
       { id: 'suc-maior70-1641', situacao: 'interpretacao-conforme', lei: ['cc1641'], aplicacao: ['stf-t1236'], textos: ['cc:1641'],
-        porque: 'Pela letra do art. 1.641, II, o maior de 70 anos casa sob separação obrigatória, e o cônjuge não concorre com descendentes (art. 1.829, I). O STF admite afastar esse regime por escritura pública. O laboratório passa a tratar o casal como em separação convencional, embora a escritura possa escolher outro regime.',
+        porque: 'Pela letra do art. 1.641, II, o maior de 70 anos casa sob separação obrigatória, e o cônjuge não concorre com descendentes (art. 1.829, I). O STF admite afastar esse regime por escritura pública. O laboratório passa a tratar o casal como em separação convencional, embora a escritura possa escolher outro regime. Alcance temporal. A decisão tem efeitos prospectivos e preserva situações jurídicas definitivamente constituídas. A mudança consensual de regime segue os requisitos legais.',
+        st: 'pendente' },
+      { id: 'suc-parcial-base', situacao: 'integracao', lei: ['cc1829'], aplicacao: ['stj-resp1368123'], textos: ['cc:1829'], resultados: ['conjShare', 'dist'],
+        porque: 'Na comunhão parcial, o art. 1.829, I, exige bens particulares para a concorrência com descendentes, mas não fixa a base do quinhão. A Segunda Seção do STJ limita a concorrência aos bens particulares do falecido. A meação fica fora da herança.',
         st: 'pendente' }
     ],
     rules: [
@@ -274,6 +277,11 @@
           concorreTxt: ['if', '$temDesc', 'Concorre só nos bens adquiridos onerosamente na união (art. 1.790, I e II)', 'Concorre com um terço dos bens adquiridos onerosamente na união (art. 1.790, III)'],
           classeTxt: ['if', ['eq', '$classe', 'conjuge'], ['if', ['gt', ['add', '$irmaosG', '$irmaosU'], 0], '4ª classe: irmãos, em concorrência com o companheiro (art. 1.790, III)', '4ª classe: colaterais, em concorrência com o companheiro (art. 1.790, III)'], '$classeTxt']
         } },
+      /* Com companheiro, a leitura literal já segue o art. 1.790 (S-1). Não sobrepor duas bases incompatíveis. */
+      { id: 'base-parcial', div: 'suc-parcial-base',
+        when: ['and', ['eq', '$vinculo', 'casado'], '$concDesc', ['eq', '$regimeEf', 'comunhao_parcial'], ['not', '$indet']],
+        set: { baseParticular: true, conjShare: '$conjShare', descShare: '$descShare', quinhoes: '$quinhoes', memoriaPartilha: '$memoriaPartilha' },
+        lei: { baseParticular: false, conjShare: null, descShare: null, quinhoes: null, memoriaPartilha: null } },
       { id: 'm-desc', when: ['eq', '$classe', 'descendentes'], say: [{ k: 'lei', t: 'Descendentes são chamados primeiro', x: 'A 1ª classe exclui as demais. Entre descendentes, o grau mais próximo exclui o mais remoto, salvo representação.', b: ['cc1829', 'cc1833'] }] },
       { id: 'm-netos-res', when: ['and', '$concDesc', ['eq', '$filhos', 0], ['ge', '$netosChamados', 4]], say: [{ k: 'simpl', tone: 'alert', fm: true, t: 'Reserva de ¼ com netos: fora do modelo', x: 'Com quatro ou mais netos, o art. 1.832 garantiria ao cônjuge ao menos ¼ se ele for ascendente dos netos. O laboratório não pergunta essa ascendência e mostra a quota por cabeça ({conjShare|frac}). Se o cônjuge for avó ou avô de todos eles, o quinhão correto é ¼.', b: ['cc1832'] }] },
       { id: 'm-netos', when: ['and', ['eq', '$classe', 'descendentes'], ['eq', '$filhos', 0], ['gt', '$netosChamados', 0]], say: [{ k: 'lei', t: 'Netos herdam por cabeça', x: 'Sem filhos vivos, os netos do mesmo grau herdam por direito próprio e dividem sua parcela igualmente, inclusive quando cadastrados por ramo.', b: ['cc1833', 'cc1835'] }] },
@@ -457,6 +465,10 @@
       ] }
     ],
     recall: [
+      { id: 'q-base-lei', div: 'suc-parcial-base', leitura: 'lei', par: 'q-base', q: 'Ana deixou filhos e bens particulares na comunhão parcial. Qual base de concorrência o art. 1.829, I, fixa expressamente?',
+        opts: O([['aberta', 'A base não é expressa'], ['part', 'Só os bens particulares'], ['tudo', 'Toda a herança']]), correct: ['if', '$baseParticular', 'part', 'aberta'], expl: 'O artigo exige bens particulares para que haja concorrência. Falta definir sobre quais bens ela incide.', b: ['cc1829'] },
+      { id: 'q-base', div: 'suc-parcial-base', q: 'Sobre quais bens o cônjuge concorre com os descendentes na comunhão parcial, segundo o STJ?',
+        opts: O([['aberta', 'A base não é expressa'], ['part', 'Só os bens particulares'], ['tudo', 'Toda a herança']]), correct: ['if', '$baseParticular', 'part', 'aberta'], expl: 'A Segunda Seção limitou a concorrência aos bens particulares do falecido.', b: ['stj-resp1368123'] },
       { id: 'q-classe', q: 'Antes de olhar o resultado: qual classe é chamada a suceder neste cenário?', opts: O([['descendentes', 'Descendentes'], ['ascendentes', 'Ascendentes'], ['conjuge', 'Cônjuge ou companheiro'], ['colaterais', 'Colaterais'], ['vacante', 'Ninguém: herança vacante']]), correct: ['if', ['eq', '$classe', 'colaterais4'], 'colaterais', '$classe'], expl: '{classeTxt}.', b: ['cc1829'] },
       { id: 'q-conc', q: 'O cônjuge ou companheiro concorre com os herdeiros da classe chamada?', when: '$conjDireito', opts: O([['Concorre', 'Concorre'], ['Não concorre', 'Não concorre'], ['Indeterminada no modelo', 'Não dá para afirmar']]), correct: '$concorreTxt', expl: 'No cenário: {concorreTxt}.', b: ['cc1829'] },
       { id: 'q-conc-lei', leitura: 'lei', div: 'suc-maior70-1641', par: 'q-conc', when: ['and', ['eq', '$vinculo', 'casado'], '$temDesc', '$conjDireito'],
@@ -484,6 +496,8 @@
       }
     ],
     tests: [
+      { n: 'S-3: metade particular com dois filhos, só a aplicação quantifica a concorrência', s: { filhos: 2, pctPart: 50 },
+        e: { concorreTxt: 'Concorre', conjShare: 1 / 6 }, lei: { concorreTxt: 'Concorre', conjShare: null, quinhoes: null, descShare: null, memoriaPartilha: null } },
       { n: 'Contraste S-2: maior de 70 com separação afastada concorre só pela aplicação', s: { regime: 'separacao_obrigatoria', causaObrig: 'maior70', afastadaVontade: true },
         e: { regimeEf: 'separacao_convencional', concDesc: true, concorreTxt: 'Concorre' }, lei: { regimeEf: 'separacao_obrigatoria', concDesc: false, concorreTxt: 'Não concorre' } },
       { n: 'Contraste S-1: companheiro com irmãos herda tudo pela aplicação; pelo art. 1.790, concorreria', s: { vinculo: 'companheiro', filhos: 0, irmaosG: 1 },

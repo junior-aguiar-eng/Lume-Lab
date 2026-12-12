@@ -663,6 +663,20 @@
     inteiroTeor('stj-resp1857852', 'STJ, REsp 1.857.852 (3ª T., Rel. Min. Nancy Andrighi, j. 16/3/2021)', 'A coisa julgada da partilha não alcança terceiros, como o litisconsorte necessário não citado; a sentença homologatória é ineficaz em relação a ele.', 'Terceira Turma', '202000097505', '22/03/2021');
     inteiroTeor('stj-cc124274', 'STJ, CC 124.274/PR (2ª Seção, Rel. Min. Raul Araújo, j. 8/5/2013)', 'A sentença homologatória da partilha não faz coisa julgada em relação a herdeiro que não participou do inventário; seu meio é a ação de petição de herança.', 'Segunda Seção', '201201849037', '20/05/2013');
   })();
+  /* Acórdãos de mérito, inteiros teores na Pesquisa de Jurisprudência do STF. */
+  (function () {
+    function merito(id, processo, documento, trecho, alcance) {
+      var ficha = N[id];
+      ficha.conf = '2026-12-12';
+      ficha.fonte = 'STF, Tribunal Pleno, ' + processo + ', inteiro teor, ementa, item ' + trecho;
+      ficha.url = 'https://jurisprudencia.stf.jus.br/pages/search/' + documento + '/false';
+      ficha.obs = alcance;
+    }
+    var partilha = 'A decisão alcança inventários judiciais sem trânsito em julgado da sentença de partilha e partilhas extrajudiciais ainda sem escritura pública.';
+    merito('stf-t809', 'RE 878.694/MG, j. 10/5/2017', 'sjur379763', 4, partilha);
+    merito('stf-t498', 'RE 646.721/RS, j. 10/5/2017', 'sjur373165', 3, partilha);
+    merito('stf-t1236', 'ARE 1.309.642/SP, j. 1/2/2024', 'sjur499440', 10, 'A decisão tem efeitos prospectivos e preserva situações jurídicas definitivamente constituídas. A mudança consensual de regime segue os requisitos legais.');
+  })();
   /* Dosimetria · sínteses pedagógicas */
   [
     [11, 'Desprezam-se frações de dia na pena privativa de liberdade.'],

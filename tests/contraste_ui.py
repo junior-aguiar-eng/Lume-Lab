@@ -239,6 +239,19 @@ class ContrasteUI(TestCase):
         expect(painel.locator('.ct-apl .chip').filter(has_text='Tema 1.236')).to_have_count(1)
         expect(painel.locator('.ct-why')).to_contain_text('interpretação conforme')
 
+        expect(painel.locator('.ct-why')).to_contain_text('efeitos prospectivos')
+
+    def test_s3_base_parcial(self):
+        page = self.abrir(375, SUC)
+        painel = page.locator('details[data-ct="conjShare"]')
+        expect(painel.locator('.ct-lei')).to_contain_text('A lei não resolve expressamente')
+        expect(painel.locator('.ct-apl')).to_contain_text('1.368.123')
+        self.cenario(page, SUC, {'pctPart': 0})
+        expect(painel).to_have_count(0)
+        self.cenario(page, SUC, {'pctPart': 50, 'vinculo': 'companheiro'})
+        expect(painel).to_have_count(0)
+        expect(page.locator('details[data-ct="concorreTxt"] .ct-why')).to_contain_text('trânsito em julgado')
+
     def test_g1_ato_infracional_mantem_o_rol_taxativo(self):
         page = self.abrir(1280, GER)
         self.cenario(page, GER, INFRACIONAL)
@@ -321,7 +334,7 @@ class ContrasteUI(TestCase):
         expect(q1790).to_contain_text('Este texto não se aplica')
         q1641 = page.locator('.drawer article.lit[data-k="cc:1641"] details.ct-lit')
         expect(q1641.locator('summary')).to_contain_text('interpretação conforme')
-        expect(page.locator('.drawer article.lit[data-k="cc:1829"] details.ct-lit')).to_have_count(0)
+        expect(page.locator('.drawer article.lit[data-k="cc:1829"] details.ct-lit')).to_have_count(1)
 
     def test_lei_seca_da_testamentaria_e_da_sucessao_em_geral(self):
         page = self.abrir(1280, TEST)
@@ -359,7 +372,7 @@ class ContrasteUI(TestCase):
                 expect(secao.locator('h4')).to_contain_text(papel)
                 expect(secao.locator('li[data-div="%s"] a.ct-mod' % div)).to_contain_text(lab)
         page.evaluate("id => window.LUME.ui.openNorma(id)", 'cc1829')
-        expect(page.locator('.drawer .dw-ct')).to_have_count(0)
+        expect(page.locator('.drawer .dw-ct')).to_contain_text('1.829')
 
     def test_lei_seca_em_tela_estreita(self):
         page = self.abrir(375)
@@ -391,6 +404,8 @@ class ContrasteUI(TestCase):
         for modulo in (INV, SUC, GER, TEST):
             with self.subTest(modulo=modulo):
                 page = self.abrir(1280, modulo)
+                if modulo == SUC:
+                    self.cenario(page, SUC, {'pctPart': 0})
                 self.recordacao(page)
                 expect(page.locator('.recalls fieldset').first).to_be_visible()
                 expect(page.locator('.rq-par')).to_have_count(0)
@@ -482,7 +497,7 @@ class ContrasteUI(TestCase):
             with self.subTest(largura=largura):
                 page = self.abrir(largura)
                 stat = self.inicio(page)
-                expect(stat.locator('strong')).to_have_text('10')
+                expect(stat.locator('strong')).to_have_text('11')
                 expect(stat.locator('span')).to_have_text('pontos em que lei e aplicação divergem')
                 for bastidor in ('conferid', 'testados automaticamente', 'regras declarativas', 'a validar', 'sublaboratório', 'modelo fez', 'paráfrase'):
                     expect(page.locator('.home')).not_to_contain_text(bastidor)

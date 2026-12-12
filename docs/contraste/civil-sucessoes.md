@@ -1,8 +1,8 @@
 # Contraste · civil.sucessoes (Sucessão legítima)
 
-> **Fase C0** do [plano de contraste](../superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md). Levantamento jurídico, sem alteração de código. Data: 12/12/2026.
+> **Fases C0 e C5** do [plano de contraste](../superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md). Levantamento e revisão de 12/12/2026.
 >
-> **Estado:** todas as divergências abaixo estão `pendente`. Em 12/12/2026, o mantenedor aprovou S-1 e S-2 para o piloto (C4); as demais não entraram. A aprovação define o escopo e não confere as fontes ([decisão](README.md#decisão-do-revisor-para-o-piloto-c4)). As conferências citadas são as que já constam de `js/data/normas.js`, com a data registrada lá; nenhuma fonte foi marcada como conferida neste levantamento.
+> **Revisão de 12/12/2026** · O mantenedor confirmou S-1 apenas em texto, S-2 com a ressalva do regime escolhido e S-3 como integração. As três sínteses aguardam validação editorial. O ajuste da habitação segue em PR próprio.
 >
 > **Pesquisa auxiliar:** o índice do STJ consultado pelo ForgeLex (espelhos de acórdãos dos Dados Abertos do STJ, com hash da fonte oficial) serviu só para localizar e cruzar precedentes. Isso não substitui a conferência editorial. O índice não cobre o STF.
 
@@ -17,7 +17,7 @@ Uma regra entra no contraste se a letra do dispositivo levar a um desfecho difer
 | `base` (companheiro tratado como cônjuge) · `m-comp` | Temas 809 e 498 do STF | **Não.** O art. 1.790 do CC dá ao companheiro outro regime, sobre outra base | Divergência S-1 · `inconstitucional` |
 | `m-comp` (legítima do companheiro) | doutrina (`dout-comp-nec`) | Sim. O art. 1.845 não lista o companheiro, e o modelo não aplica a legítima em favor dele | Fora (controvérsia doutrinária) |
 | `base` → `regimeEf` · `m-t1236` | Tema 1.236 do STF | **Não.** O art. 1.641, II, impõe a separação obrigatória ao maior de 70 anos, sem exceção | Divergência S-2 · `interpretacao-conforme` |
-| `base` → `concDesc` e partilha na comunhão parcial · `m-parcial` | REsp 1.368.123 (2ª Seção) | **Sem resposta.** O art. 1.829, I, diz quando o cônjuge concorre, mas não sobre quais bens | Divergência S-3 · `integracao` (candidata nova) |
+| `base` → `concDesc` e partilha na comunhão parcial · `m-parcial` | REsp 1.368.123 (2ª Seção) | **Sem resposta.** O art. 1.829, I, diz quando o cônjuge concorre, mas não sobre quais bens | Divergência S-3 · `integracao` |
 | `m-parcial0` | REsp 1.368.123 | Sim. Sem bens particulares, a própria letra exclui a concorrência | Fora |
 | `m-sepconv` | REsp 1.472.945; REsp 992.749 (superado) | Sim. A letra só exclui a separação obrigatória | Fora |
 | `m-hib` | REsp 1.617.650; Enunciado 527 do CJF | Sim. A reserva do art. 1.832 exige que o cônjuge seja ascendente dos herdeiros com quem concorre | Fora |
@@ -35,7 +35,7 @@ Uma regra entra no contraste se a letra do dispositivo levar a um desfecho difer
 
 **Situação:** `inconstitucional`. A leitura literal aparece riscada, com o aviso de que não se aplica.
 
-**Modulação a conferir:** a tese foi modulada para alcançar os processos judiciais sem trânsito em julgado da sentença de partilha e as partilhas extrajudiciais ainda sem escritura pública. A conferência de `normas.js` registrou os acórdãos dos embargos, não o trecho da modulação no acórdão de mérito. Até essa conferência, a modulação não deve aparecer no painel como fato verificado.
+**Alcance temporal** · Em 12/12/2026, a leitura dos inteiros teores do [RE 878.694/MG](https://jurisprudencia.stf.jus.br/pages/search/sjur379763/false) (Tema 809, ementa, item 4) e do [RE 646.721/RS](https://jurisprudencia.stf.jus.br/pages/search/sjur373165/false) (Tema 498, item 3), julgados em 10/5/2017, confirmou a aplicação aos inventários judiciais sem trânsito em julgado da sentença de partilha e às partilhas extrajudiciais ainda sem escritura pública. O painel informa o limite sem inferir o estágio da partilha.
 
 **Pré-requisito de C1:** `cc1790` não existe em `js/data/normas.js` nem em `js/data/textos.js`. Precisa ser cadastrado e conferido (Planalto) antes de a divergência ser implementada, com a nota de que o texto continua publicado, mas foi declarado inconstitucional.
 
@@ -56,9 +56,9 @@ Uma regra entra no contraste se a letra do dispositivo levar a um desfecho difer
 
 **Situação:** `interpretacao-conforme`. O texto continua válido, com o sentido de regra dispositiva fixado pelo tribunal.
 
-**Modulação a conferir:** há registro de que a decisão teria efeitos prospectivos, sem alcançar situações jurídicas definitivamente constituídas. O extrato de ata conferido traz a tese; o alcance temporal precisa ser conferido no acórdão antes de aparecer no painel.
+**Alcance temporal** · Conferido em 12/12/2026 no inteiro teor do [ARE 1.309.642/SP](https://jurisprudencia.stf.jus.br/pages/search/sjur499440/false) (Tema 1.236, Pleno, 1º/2/2024, ementa, item 10). Os efeitos são prospectivos. Preservam-se as situações definitivamente constituídas. A mudança consensual segue os requisitos legais, inclusive o art. 1.639, § 2º, no casamento.
 
-**Simplificação do modelo, a registrar no painel ou em S1:** afastada a separação obrigatória, o módulo passa a tratar o casal como em separação convencional (`regimeEf`). Na realidade, a escritura escolhe o regime, que pode ser outro. A divergência é exata para o desfecho "concorre × não concorre", mas o quinhão mostrado na aplicação pressupõe a separação convencional.
+**Simplificação indicada no painel de S-2:** afastada a separação obrigatória, o módulo passa a tratar o casal como em separação convencional (`regimeEf`). Na realidade, a escritura escolhe o regime, que pode ser outro. A divergência é exata para o desfecho "concorre × não concorre", mas o quinhão mostrado na aplicação pressupõe a separação convencional.
 
 **Substituição literal (C1):** em `base`, `lei: { regimeEf: '$regime' }`.
 
@@ -69,15 +69,15 @@ Uma regra entra no contraste se a letra do dispositivo levar a um desfecho difer
 | Cônjuge concorre? | Não concorre | Concorre |
 | Quinhão do cônjuge | sem quinhão | ⅓ da herança |
 
-### S-3 · Base da concorrência na comunhão parcial (candidata nova)
+### S-3 · Base da concorrência na comunhão parcial
 
 **Dispositivo:** CC, art. 1.829, I. O cônjuge concorre com os descendentes, salvo, entre outros casos, se casado na comunhão parcial e o autor da herança não houver deixado bens particulares. A letra diz quando há concorrência, mas não sobre quais bens ela recai.
 
-**Aplicação:** STJ, REsp 1.368.123 (2ª Seção, Rel. Min. Sidnei Beneti, j. 22/4/2015, DJe 8/6/2015; conferido): na comunhão parcial, o cônjuge concorre só sobre os bens particulares, e exclusivamente sobre eles. A pesquisa auxiliar confirmou o acórdão. O julgamento pela 2ª Seção pacificou divergência anterior entre as Turmas. O Enunciado 270 do CJF, em sentido igual, é doutrina.
+**Aplicação:** STJ, REsp 1.368.123 (2ª Seção, Rel. Min. Sidnei Beneti, redator para o acórdão Min. Raul Araújo, j. 22/4/2015, DJe 8/6/2015; conferido): na comunhão parcial, o cônjuge concorre só sobre os bens particulares, e exclusivamente sobre eles. A pesquisa auxiliar confirmou o acórdão. O julgamento pela 2ª Seção pacificou divergência anterior entre as Turmas. O Enunciado 270 do CJF, em sentido igual, é doutrina.
 
 **Situação:** `integracao`. O painel diz "A lei não resolve expressamente" a base da concorrência e mostra o entendimento da 2ª Seção.
 
-**Dúvida de enquadramento:** sustenta-se também que a letra, ao condicionar a concorrência à existência de bens particulares, já sugere essa base, o que aproximaria a regra de interpretação sem divergência. A proposta é incluir, porque o quinhão mostrado (`conjShare`, `dist`) depende inteiramente do recorte e a letra não o fixa. Decisão do revisor.
+**Recorte** · A comparação quantitativa exige cônjuge com direito sucessório, descendentes, bens particulares e partilha determinável. Com companheiro, a leitura literal já segue o art. 1.790 em S-1. O quinhão aplicado segue o STJ para ambos.
 
 **Substituição literal (C1):** sem cálculo. A leitura literal mostra que há concorrência e que a lei não define a base; os quinhões ficam só na aplicação.
 
@@ -105,11 +105,3 @@ Uma regra entra no contraste se a letra do dispositivo levar a um desfecho difer
 1. **Habitação do companheiro.** `m-hab` dispara para cônjuge e companheiro (`conjDireito`), mas cita só o art. 1.831, que fala em cônjuge. A base do companheiro já está cadastrada e conferida (`l9278-7`, Lei 9.278/1996, art. 7º, parágrafo único) e aparece no mapa do laboratório, mas a mensagem não a cita. A jurisprudência que estende o art. 1.831 à união estável não está cadastrada. Não muda resultado calculado, então não é divergência; é ajuste de fundamento.
 2. **URL do Enunciado 270.** A fonte `cjf270` aponta para `cjf.jus.br/enunciados/enunciado/531`. O número pode ser só o identificador interno do portal, que não segue a numeração dos enunciados. Conferir se a página é de fato o Enunciado 270 antes de usá-lo em C3.
 3. **Tema 1.236 e regime escolhido.** Ver a simplificação descrita em S-2.
-
-## Perguntas ao revisor jurídico
-
-1. S-1: confirma `inconstitucional` e a leitura literal só em texto, sem recalcular a partilha pelo art. 1.790?
-2. S-1 e S-2: a modulação de cada tema deve aparecer no painel? Se sim, depois de conferida em qual documento?
-3. S-2: confirma `interpretacao-conforme` e a nota sobre o regime escolhido na escritura?
-4. S-3: a base da concorrência na comunhão parcial é integração ou interpretação sem divergência?
-5. Achado 1: autoriza acrescentar `l9278-7` às bases de `m-hab` em PR próprio?
