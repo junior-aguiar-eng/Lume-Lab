@@ -27,7 +27,7 @@ A classificação `restricao` decorre do alcance pessoal e quantitativo do provi
 
 ## Análise separada · termo inicial da pauliana imobiliária
 
-O [levantamento de INV-2](civil-pauliana.md) compara escritura e registro, examina ciência anterior, prenotação e ausência de registro e reproduz os dois resultados no motor. O quadriênio do art. 178, II, permanece. O marco inicial aguarda decisão própria e fica fora da aprovação de INV-1.
+O [levantamento de INV-2](civil-pauliana.md) compara escritura e registro, examina ciência anterior, prenotação e ausência de registro e reproduz os dois resultados no motor. O quadriênio do art. 178, II, permanece. O mantenedor aprovou o marco registral separadamente em INV-2 (`integracao`), para doação imobiliária registrada perante credor terceiro sem evidência de ciência anterior.
 
 ## Impacto no laboratório
 

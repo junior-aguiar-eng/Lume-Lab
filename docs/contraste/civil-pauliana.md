@@ -1,8 +1,8 @@
 # C0 · Termo inicial da ação pauliana imobiliária
 
-**INV-2 · proposta de `integracao` · decisão humana e curadoria pendentes · 12/12/2026.** [INV-1](civil-invalidade.md) trata dos efeitos da procedência. Aqui se discute quando começa a decadência para o credor que não participou da doação. O prazo continua sendo de quatro anos.
+**INV-2 · `integracao` aprovada pelo mantenedor · curadoria `pendente` · 12/12/2026.** [INV-1](civil-invalidade.md) trata dos efeitos da procedência. Aqui se discute quando começa a decadência para o credor que não participou da doação. O prazo continua sendo de quatro anos.
 
-**Recomendação ao revisor.** Para doação imobiliária registrada, com credor terceiro e sem evidência de ciência anterior, contar do registro do título na matrícula. Não deslocar o início para o dia em que o credor diz ter descoberto a doação depois do registro. Reservar situações de prova controvertida, falta de registro ou conflito de datas de prenotação para análise individual.
+**Recorte aprovado.** Para doação imobiliária registrada, com credor terceiro e sem evidência de ciência anterior, contar do registro do título na matrícula. Não deslocar o início para o dia em que o credor diz ter descoberto a doação depois do registro. Reservar situações de prova controvertida, falta de registro ou conflito de datas de prenotação para análise individual.
 
 ## Mesmo negócio, dois resultados
 
@@ -13,7 +13,7 @@ Ana era credora quirografária antes da doação real do único imóvel penhorá
 | Celebração como realização do negócio (leitura isolada do art. 178, II) | 10/03/2027 | Decadência consumada |
 | Registro como publicidade perante a credora | 12/04/2027 | Ainda cabe a ação |
 
-O [Código Civil](https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html), art. 178, II, fala no “dia em que se realizou o negócio jurídico”. Não especifica a escritura nem disciplina a ciência do terceiro. O art. 1.245 e seu § 1º vinculam a transferência do domínio ao registro. Há argumento para chegar ao registro pela leitura sistemática do próprio Código. Proponho `integracao` porque a jurisprudência define o marco oponível ao terceiro que o art. 178, II, isoladamente deixa em aberto. Se a revisão entender suficiente a leitura sistemática, manter a orientação como fundamento e dispensar um segundo contraste. Evitar apresentar a escritura como imposição expressa da lei.
+O [Código Civil](https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html), art. 178, II, fala no “dia em que se realizou o negócio jurídico”. Não especifica a escritura nem disciplina a ciência do terceiro. O art. 1.245 e seu § 1º vinculam a transferência do domínio ao registro. Há argumento para chegar ao registro pela leitura sistemática do próprio Código. A classificação é `integracao` porque a jurisprudência define o marco oponível ao terceiro que o art. 178, II, isoladamente deixa em aberto. Evitar apresentar a escritura como imposição expressa da lei.
 
 ## O que os julgados resolvem
 
@@ -25,7 +25,7 @@ O [Código Civil](https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-jan
 
 ## Limites para a simulação
 
-| Situação | Tratamento proposto para revisão |
+| Situação | Limites do recorte registral |
 |---|---|
 | Registro conhecido, publicidade regular e descoberta posterior | Usar o registro. Pedir a data do ato na matrícula, sem substituí-la pela emissão da certidão. |
 | Ciência anterior demonstrada ou discutida | Exibir a ressalva e evitar conclusão automática. Identificar o ato de ciência, a data e a prova. A ciência do credor sobre a alienação difere da ciência do adquirente sobre a insolvência. |
@@ -41,6 +41,6 @@ Os [EDcl no AREsp 2.652.745/SP](https://processo.stj.jus.br/SCON/GetInteiroTeorD
 
 Na [v0.2.49](https://github.com/junior-aguiar-eng/Lume-Lab/blob/bb4385e/js/modules/civil/invalidade.js#L82-L86), `defeito=fraude` usa `dataNegocio` em `inicioPrazo` e mostra “Celebração do negócio”. Repeti o caso com `confirmado=false` e cada data isoladamente. O motor aceitou o último dia e apontou decadência no dia seguinte em ambos os intervalos. A segunda execução é controle aritmético. O módulo não coleta registro, prenotação ou ciência prévia.
 
-**Decisão solicitada.** Aprovar o recorte registral acima e a classificação de INV-2 como `integracao`? A implementação dependerá de autorização para alterar o padrão de cálculo. Preservar entradas antigas sem inferir que toda fraude envolve imóvel. Distinguir data do negócio e data do registro, validar a cronologia, manter o quadriênio e testar a interação com INV-1 sem transformar ineficácia em nulidade sem prazo.
+**Implementação em C5.** A aprovação de 12/12/2026 abrange o recorte registral e a classificação. A conferência das fontes e das sínteses permanece pendente. Preservar entradas antigas sem inferir que toda fraude envolve imóvel. Distinguir data do negócio e data do registro, validar a cronologia, manter o quadriênio e testar a interação com INV-1 sem transformar ineficácia em nulidade sem prazo.
 
 Pesquisa em 12/12/2026 com o ForgeLex e inteiros teores oficiais do STJ. Buscas sobre pauliana, fraude contra credores, decadência, ciência inequívoca, registro e prenotação. A consulta não garante cobertura integral de publicações recentes. Não identifiquei tese repetitiva ou modulação específica no conjunto examinado. Sem promoção de fontes ou alteração de código.

@@ -6,11 +6,11 @@ Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/
 
 **C0 civil · escopo aprovado pelo mantenedor em 12/12/2026.** O [PR #33](https://github.com/junior-aguiar-eng/Lume-Lab/pull/33) integrou os levantamentos iniciais. O [PR #34](https://github.com/junior-aguiar-eng/Lume-Lab/pull/34) integrou a ineficácia relativa e a confirmação expressa da ausência de efeitos prospectivos no precedente contratual.
 
-**C0 em revisão.** O [PR de `docs/c0-marco-pauliana`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Fc0-marco-pauliana) segue para `main`, sem dependências. Documenta o marco registral em separado, com controles aritméticos no motor atual. Não altera cálculos nem a curadoria.
+**Documentação em revisão.** O [PR #39](https://github.com/junior-aguiar-eng/Lume-Lab/pull/39) (`docs/c0-marco-pauliana` → `main`, sem dependências) registra a aprovação de INV-2 como `integracao` pelo mantenedor em 12/12/2026. Não altera cálculos nem a curadoria.
 
 ## Próxima ação
 
-1. Decidir o recorte e a classificação de [INV-2](contraste/civil-pauliana.md) antes de alterar qualquer cálculo. [INV-1](contraste/civil-invalidade.md) e [PCIV-1](contraste/civil-prescricao.md) foram aprovadas como `restricao` e aguardam implementação em C5, com curadoria `pendente`. Preservar a ressalva dos prazos contratuais especiais. Recursos e Tutelas formam o próximo par para levantamento.
+1. Após integrar o #39, implementar em C5 [INV-1](contraste/civil-invalidade.md) e [PCIV-1](contraste/civil-prescricao.md) como `restricao` e [INV-2](contraste/civil-pauliana.md) como `integracao`, com curadoria `pendente`. Em INV-2, contar o quadriênio do registro da doação imobiliária apenas para credor terceiro sem evidência de ciência anterior. Preservar a ressalva dos prazos contratuais especiais. Recursos e Tutelas formam o próximo par para levantamento.
 2. Em C5, conferir as fontes das seis divergências de Sucessões e os enunciados da leitura literal na recordação ativa. O estado de conferência fica nos [levantamentos](contraste/README.md).
 
 ## O que já entrou
