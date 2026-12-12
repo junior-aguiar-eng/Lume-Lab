@@ -100,8 +100,8 @@ Uma regra entra no contraste se a letra do dispositivo levar a um desfecho difer
 
 **Art. 1.830.** O prazo de dois anos de separação de fato e a ressalva da culpa são criticados na doutrina. A busca auxiliar no índice do STJ não localizou precedente sucessório que afaste a letra; o único resultado (REsp 2.162.739, 4ª T., j. 16/3/2026) trata de partilha em divórcio e afirma que o art. 1.830 não se aplica a ela. Enquanto não houver precedente conferido, a regra segue a letra e fica fora do contraste.
 
-## Achados incidentais (não corrigidos nesta fase)
+## Achados incidentais
 
-1. **Habitação do companheiro.** `m-hab` dispara para cônjuge e companheiro (`conjDireito`), mas cita só o art. 1.831, que fala em cônjuge. A base do companheiro já está cadastrada e conferida (`l9278-7`, Lei 9.278/1996, art. 7º, parágrafo único) e aparece no mapa do laboratório, mas a mensagem não a cita. A jurisprudência que estende o art. 1.831 à união estável não está cadastrada. Não muda resultado calculado, então não é divergência; é ajuste de fundamento.
+1. **Habitação do companheiro** · A v0.2.53 separa a fundamentação de `m-hab` conforme o vínculo, com `l9278-7` para união estável e `cc1831` para casamento. O ajuste preserva o cálculo e fica fora do contraste.
 2. **URL do Enunciado 270.** A fonte `cjf270` aponta para `cjf.jus.br/enunciados/enunciado/531`. O número pode ser só o identificador interno do portal, que não segue a numeração dos enunciados. Conferir se a página é de fato o Enunciado 270 antes de usá-lo em C3.
 3. **Tema 1.236 e regime escolhido.** Ver a simplificação descrita em S-2.

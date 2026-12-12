@@ -241,6 +241,40 @@ class ContrasteUI(TestCase):
 
         expect(painel.locator('.ct-why')).to_contain_text('efeitos prospectivos')
 
+    def test_pciv_contratual_prazo_linha_do_tempo_e_recordacao(self):
+        mod = 'civil.prescricao'
+        page = self.abrir(375, mod)
+        self.cenario(page, mod, {'pretensao': 'contratual', 'dataInicio': '2022-03-10', 'referencia': '2026-12-12'})
+        for alvo, ampla, aplicada in [('prazo', '3 anos', '10 anos'), ('situ', 'Consumada', 'Em curso'),
+                                       ('limite', '10/03/2025', '10/03/2032')]:
+            painel = page.locator(f'details[data-ct="{alvo}"]')
+            expect(painel.locator('.ct-lei')).to_contain_text('leitura ampla do texto, afastada pelo STJ')
+            expect(painel.locator('.ct-lei')).to_contain_text(ampla)
+            expect(painel.locator('.ct-apl')).to_contain_text(aplicada)
+            expect(painel.locator('.ct-why')).to_contain_text('salvo prazo específico')
+        page.get_by_role('tab', name='Linha do tempo').click()
+        expect(page.locator('.tl-table')).to_contain_text('10/03/2032')
+        expect(page.locator('.strip .tag.ct')).to_contain_text('10/03/2025')
+        self.recordacao(page)
+        par = page.locator('.rq-par')
+        par.get_by_label('Três anos').first.check()
+        par.get_by_label('Dez anos').last.check()
+        expect(par.locator('.rq.right')).to_have_count(2)
+        self.confirmar_exclusao(page, 'Excluir histórico desta questão', cancelar=True)
+        expect(par.locator('.rq.right')).to_have_count(2)
+        self.confirmar_exclusao(page, 'Excluir histórico desta questão')
+        expect(par.locator('.rq.right')).to_have_count(1)
+        for pretensao in ('divida', 'extracontratual', 'geral'):
+            self.cenario(page, mod, {'pretensao': pretensao})
+            expect(par).to_have_count(0)
+
+    def test_pciv_lei_seca(self):
+        page = self.abrir(375, 'civil.prescricao')
+        page.get_by_role('button', name='Lei seca do instituto').click()
+        artigo = page.locator('.drawer article.lit[data-k="cc:206-3"]')
+        expect(artigo).to_contain_text('a pretensão de reparação civil')
+        expect(artigo.locator('details.ct-lit')).to_contain_text('1.281.594')
+
     def test_s3_base_parcial(self):
         page = self.abrir(375, SUC)
         painel = page.locator('details[data-ct="conjShare"]')
@@ -348,7 +382,7 @@ class ContrasteUI(TestCase):
         expect(page.locator('.drawer article.lit[data-k="cc:1813"] details.ct-lit')).to_have_count(0)
 
     def test_lei_seca_mostra_quadro_so_nos_artigos_com_divergencia(self):
-        # Os quatro módulos com lei seca têm divergência desde a C5; os demais artigos ficam como antes.
+        # Os artigos sem contraste preservam as referências existentes.
         page = self.abrir(1280, TEST)
         page.get_by_role('button', name='Lei seca do instituto').click()
         expect(page.locator('.drawer article.lit').first).to_be_visible()
@@ -497,7 +531,7 @@ class ContrasteUI(TestCase):
             with self.subTest(largura=largura):
                 page = self.abrir(largura)
                 stat = self.inicio(page)
-                expect(stat.locator('strong')).to_have_text('11')
+                expect(stat.locator('strong')).to_have_text('12')
                 expect(stat.locator('span')).to_have_text('pontos em que lei e aplicação divergem')
                 for bastidor in ('conferid', 'testados automaticamente', 'regras declarativas', 'a validar', 'sublaboratório', 'modelo fez', 'paráfrase'):
                     expect(page.locator('.home')).not_to_contain_text(bastidor)

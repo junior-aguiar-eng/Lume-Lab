@@ -1,6 +1,6 @@
 # Retomada do LUME Lab
 
-**Conferência de 12/12/2026** · [main em 014b3bf](https://github.com/junior-aguiar-eng/Lume-Lab/commit/014b3bf) · v0.2.51 · site desligado.
+**Conferência de 12/12/2026** · [main em a0ff09f](https://github.com/junior-aguiar-eng/Lume-Lab/commit/a0ff09f) · v0.2.52 · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
@@ -12,12 +12,14 @@ O [PR #40](https://github.com/junior-aguiar-eng/Lume-Lab/pull/40) integrou INV-1
 
 O [PR #41](https://github.com/junior-aguiar-eng/Lume-Lab/pull/41) integrou I-1 a I-4 em Inventário e manteve o Tema 1.200 fora do contraste.
 
-**C5 em revisão · v0.2.52** · [Sucessão legítima](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afeat%2Fc5-sucessao-legitima) parte da main, sem dependências. S-1 e S-2 trazem os limites temporais conferidos no STF. S-3 inclui o contraste da base na comunhão parcial. Consulte os [casos e fontes](contraste/civil-sucessoes.md) e os resultados de `npm run verify` no PR.
+O [PR #42](https://github.com/junior-aguiar-eng/Lume-Lab/pull/42) integrou S-1, S-2 e S-3 na main. Veja os [casos e fontes](contraste/civil-sucessoes.md).
+
+**C5 em revisão · v0.2.54** · O [PR #43](https://github.com/junior-aguiar-eng/Lume-Lab/pull/43) corrigiu a fundamentação da habitação na branch de Sucessão legítima. O [PR #44](https://github.com/junior-aguiar-eng/Lume-Lab/pull/44) incluiu [PCIV-1](contraste/civil-prescricao.md) na branch de Habitação. Ambos foram mesclados depois do fechamento das respectivas bases. As duas alterações seguem juntas no [PR de integração](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fintegrar-c5-civil), de `fix/integrar-c5-civil` diretamente para `main`. O conteúdo reproduz o commit `f91929d` do #44, com atualização apenas deste registro. Confira no PR os resultados de `npm run check` e `npm run verify`.
 
 ## Próxima ação
 
-1. Corrigir a habitação do companheiro em PR próprio e implementar [PCIV-1](contraste/civil-prescricao.md) como `restricao`, com a legenda “leitura ampla do texto, afastada pelo STJ” e ressalva dos prazos específicos. Recursos e Tutelas formam o próximo par de levantamentos C0.
-2. Conferir fontes e enunciados das onze divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
+1. Conferir o PR de integração e, após o merge, confirmar a v0.2.54 e a CI da main. Recursos e Tutelas formam o próximo par de levantamentos C0.
+2. Conferir fontes e enunciados das doze divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 
 ## O que já entrou
 
@@ -35,11 +37,11 @@ O [PR #41](https://github.com/junior-aguiar-eng/Lume-Lab/pull/41) integrou I-1 a
 - **Sucessões** · [S1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/9) liga a vocação à partilha. [S2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/10) conecta o Caso Maré aos quatro laboratórios e inclui o desafio. O [PR #13](https://github.com/junior-aguiar-eng/Lume-Lab/pull/13) registra o padrão horizontal.
 - **P1 e exclusão de testes** · O [PR #16](https://github.com/junior-aguiar-eng/Lume-Lab/pull/16) entrou na branch do [PR #15](https://github.com/junior-aguiar-eng/Lume-Lab/pull/15). A integração do #15 levou à main a comparação de fases e prazos por crime e a exclusão de cenários e tentativas. O título do #15 menciona 0.2.37. Os arquivos integrados já indicam 0.2.38.
 - **Contraste** · C0 levantou as divergências. [C1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/11) implementou a leitura literal, [C2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/14) levou o contraste à interface e [C3](https://github.com/junior-aguiar-eng/Lume-Lab/pull/18), à lei seca e à ficha da norma. O [piloto C4](https://github.com/junior-aguiar-eng/Lume-Lab/pull/20) entrou na main. O [PR #24](https://github.com/junior-aguiar-eng/Lume-Lab/pull/24) expandiu o contraste para Sucessão Geral e Testamentária.
-- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49035270138) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
+- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49036839576) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
 
 ## Pendências e limites
 
-- A revisão humana da síntese do art. 15 da Resolução CNJ 35 continua pendente. Conferir prova de pagamento, comunicação ao fisco e ressalva de prazo tributário. No contraste, I-1, I-2, I-3, I-4, S-1, S-2, S-3, G-1, T-1, INV-1 e INV-2 seguem `pendente` até a revisão final das sínteses e fontes. As questões abertas estão nos [levantamentos](contraste/README.md).
+- A revisão humana da síntese do art. 15 da Resolução CNJ 35 continua pendente. Conferir prova de pagamento, comunicação ao fisco e ressalva de prazo tributário. No contraste, I-1, I-2, I-3, I-4, S-1, S-2, S-3, G-1, T-1, INV-1, INV-2 e PCIV-1 seguem `pendente` até a revisão final das sínteses e fontes. As questões abertas estão nos [levantamentos](contraste/README.md).
 - **Prazos sucessórios.** Continuam pendentes: a prorrogação do vencimento em fim de semana nos laboratórios sucessórios e na calculadora (CC, art. 132, § 1º); a intimação eletrônica em dia não útil em Recursos (Lei 11.419/2006, art. 5º, § 2º); a eventual incidência da Lei 14.010 sobre o prazo da rescisória; e os prazos de outros laboratórios para fatos anteriores a 2003.
 - Preserve a separação do LUME e o funcionamento offline. A publicação exige autorização própria. Consulte [decisões](DECISOES.md), [roteiro](ROADMAP.md) e [histórico](CHANGELOG.md).
 

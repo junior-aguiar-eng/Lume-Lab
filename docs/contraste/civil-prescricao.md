@@ -24,9 +24,9 @@ Uma empresa contratou outra para adequar uma linha de produção. Em 10/03/2022,
 | “leitura ampla do texto, afastada pelo STJ” (art. 206, § 3º, V) | 3 anos · 10/03/2025 | Prescrição consumada |
 | Aplicação do art. 205 conforme a Corte Especial | 10 anos · 10/03/2032 | Em curso |
 
-Em `#civil-prescricao`, use `pretensao=contratual`, `dataInicio=2022-03-10`, `referencia=2026-12-12`, `interrompe=false` e `suspensao=false`. O motor retornou **10 anos, em curso, 10/03/2032**. A primeira linha é um contrafactual jurídico calculado para os mesmos fatos. A interface ainda não oferece essa segunda leitura.
+Em `#civil-prescricao`, use `pretensao=contratual`, `dataInicio=2022-03-10`, `referencia=2026-12-12`, `interrompe=false` e `suspensao=false`. O motor retornou **10 anos, em curso, 10/03/2032**. A primeira linha é um contrafactual jurídico calculado para os mesmos fatos. A v0.2.54 mostra essa comparação no painel. A linha do tempo exibe o prazo aplicado e a faixa de resultados identifica a hipótese afastada.
 
-Como controles independentes, mantendo as datas, o motor retornou 10/03/2025 para `extracontratual` e 10/03/2027 para `divida`. Alterar a natureza da pretensão muda o caso. Em eventual implementação, preservar `contratual` nas duas leituras e conferir prazo, vencimento, situação e linha do tempo.
+Como controles independentes, mantendo as datas, o motor retornou 10/03/2025 para `extracontratual` e 10/03/2027 para `divida`. Alterar a natureza da pretensão muda o caso. Os testes mantêm `contratual` nas duas leituras e conferem prazo, vencimento, situação e linha do tempo. Um ato interruptivo em 10/03/2026 reinicia apenas o prazo decenal, pois o triênio hipotético já teria terminado.
 
 ## Fundamento e limites
 
@@ -35,6 +35,6 @@ Como controles independentes, mantendo as datas, o motor retornou 10/03/2025 par
 3. O [REsp 2.099.022/RS](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202303441158&dt_publicacao=27/11/2025), Terceira Turma, rel. Min. Humberto Martins, 24/11/2025, publicação em 27/11/2025, reafirma a distinção e afasta a prescrição trienal na pretensão indenizatória contratual.
 4. **Vigência e modulação.** O exemplo começa sob o CC de 2002, depois do julgamento de 2019 e da pausa do RJET. O item 2 da ementa do [AgInt nos EREsp 1.602.681/ES](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=201503204500&dt_publicacao=27/05/2021), Corte Especial, rel. Min. Luis Felipe Salomão, 25/05/2021, DJe 27/05/2021, registra expressamente que a Corte Especial não concedeu efeitos prospectivos ao EREsp 1.281.594/SP. O item 3 afasta a modulação pedida naquele caso diante da oscilação jurisprudencial anterior. O julgamento de 2019 não reinicia a contagem.
 
-**Decisão do mantenedor.** PCIV-1 aprovada como `restricao` do art. 206, § 3º, V, com a legenda “leitura ampla do texto, afastada pelo STJ”. Explicitar em revisão própria a ressalva “salvo prazo específico” em `pz-contratual` e na ficha `stj-eresp1281594`. A identificação final da ficha já corrige a data para 15/05/2019.
+**Decisão do mantenedor.** PCIV-1 aprovada como `restricao` do art. 206, § 3º, V, com a legenda “leitura ampla do texto, afastada pelo STJ”. A v0.2.54 explicita a ressalva “salvo prazo específico” em `pz-contratual` e na ficha `stj-eresp1281594`. A identificação final da ficha já corrige a data para 15/05/2019.
 
 Pesquisa em 12/12/2026 com apoio do ForgeLex e leitura dos inteiros teores oficiais vinculados. A classificação aprovada não altera o estado das fontes no laboratório.

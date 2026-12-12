@@ -1,5 +1,13 @@
 # Registro de alterações
 
+## 0.2.54 — Contraste na prescrição civil
+
+- PCIV-1 mantém a pretensão contratual nas duas leituras. Sem prazo específico, o laboratório aplica o decênio do art. 205 e identifica o triênio como leitura ampla do art. 206, § 3º, V, afastada pelo STJ. A simulação, a linha do tempo e a recordação usam o mesmo cenário. A lei seca traz os dois dispositivos.
+
+## 0.2.53 — Habitação do companheiro
+
+- A mensagem de habitação em Sucessão legítima cita o art. 7º, parágrafo único, da Lei 9.278/1996 na união estável e o art. 1.831 do CC no casamento. Os quinhões permanecem iguais.
+
 ## 0.2.52 — Sucessão legítima
 
 - Os painéis dos Temas 809, 498 e 1.236 indicam o alcance temporal conferido nos acórdãos de mérito. S-3 compara a lacuna do art. 1.829, I, com a concorrência sobre bens particulares. O quinhão permanece quantificado só na aplicação.

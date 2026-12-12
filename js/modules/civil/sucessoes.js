@@ -307,7 +307,10 @@
       { id: 'm-col', when: ['eq', '$classe', 'colaterais'], say: [{ k: 'lei', t: 'Colaterais: irmãos', x: 'Entre irmãos, o bilateral recebe o dobro do unilateral quando concorrem. Para cadastrar filhos de irmãos pré-mortos, use a aba 4ª classe · Colaterais.', b: ['cc1839', 'cc1840', 'cc1841'] }] },
       { id: 'm-col4', when: ['eq', '$classe', 'colaterais4'], say: [{ k: 'simpl', tone: 'warn', fm: true, t: 'Colaterais além dos irmãos', x: 'O quadro identifica a classe. Use a aba 4ª classe · Colaterais para comparar sobrinhos, tios e primos com a divisão individual.', b: ['cc1839'] }] },
       { id: 'm-vac', when: ['eq', '$classe', 'vacante'], say: [{ k: 'lei', t: 'Herança vacante', x: 'Sem herdeiros sucessíveis, os bens são arrecadados e passam ao ente público; em regra, só depois de cinco anos da abertura da sucessão.', b: ['cc1844', 'cc1822'] }] },
-      { id: 'm-hab', when: '$conjDireito', say: [{ k: 'lei', t: 'Direito real de habitação', x: 'Independe do regime de bens e do quinhão, se o imóvel residencial da família for o único do gênero a inventariar.', b: ['cc1831'] }] },
+      { id: 'm-hab', when: '$conjDireito', say: [
+        { k: 'lei', when: ['eq', '$vinculo', 'casado'], t: 'Direito real de habitação', x: 'Independe do regime de bens e do quinhão, se o imóvel residencial da família for o único do gênero a inventariar.', b: ['cc1831'] },
+        { k: 'lei', when: ['eq', '$vinculo', 'companheiro'], t: 'Direito real de habitação', x: 'Na união estável dissolvida por morte, o art. 7º, parágrafo único, da Lei 9.278/1996 assegura ao companheiro sobrevivente o direito real de habitação sobre o imóvel destinado à residência da família.', b: ['l9278-7'] }
+      ] },
       { id: 'm-leg', when: '$herdNec', say: [{ k: 'lei', t: 'Legítima', x: 'Há herdeiros necessários: metade da herança lhes pertence de pleno direito, e só a outra metade pode ser objeto de testamento.', b: ['cc1845', 'cc1846'] }] }
     ],
     results: [
