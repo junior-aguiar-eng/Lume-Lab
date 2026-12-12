@@ -51,3 +51,7 @@ Cada divergência no contraste ganhou, na recordação ativa do seu sublaborató
 | T-1 | `q-val-lei` · testemunhas abaixo do mínimo da forma | `q-val` |
 
 Incertezas registradas: em I-2, a aplicação vem de norma administrativa (Res. CNJ 35, art. 12-A) sem precedente localizado, e o rótulo "Qual o entendimento jurisprudencial?" foi mantido por uniformidade, com a situação `controvertida` explicada no painel do resultado; em S-1, as alternativas literais resumem os incisos I a III do art. 1.790 (quota nos bens onerosos com descendentes, um terço dos onerosos com os demais parentes), sem a distinção entre filhos comuns e só do autor da herança. As perguntas seguem o estado `pendente` das divergências: o teste técnico confere as respostas nas duas leituras, e não a redação jurídica dos enunciados.
+
+## Contagem na página inicial (C5)
+
+A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "6 pontos em que lei e tribunais divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: hoje, as seis estão `pendente`, nenhuma conferida.
