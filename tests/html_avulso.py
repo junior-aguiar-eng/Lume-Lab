@@ -473,6 +473,58 @@ class HtmlAvulso(TestCase):
         expect(page.locator('[role=tab][aria-selected=true]')).to_have_text(anterior)
         self.assertEqual(page.evaluate("LUME.ui.stores['civil.sucessaogeral'].value('ato')"), 'nada')
 
+    def test_desafio_dentro_da_mare(self):
+        page = self.abrir('sucessoes-caso', 375)
+        page.set_default_timeout(4000)
+        page.emulate_media(reduced_motion='reduce')
+        area = page.locator('.mare .desafio')
+        def acao(nome):
+            area.get_by_role('button', name=nome).press('Enter')
+        def escolher(nome, indice):
+            area.locator(f'input[name="{nome}"]').nth(indice).check()
+        page.locator('.mare .opt').first.click()
+        acao('Aceitar desafio')
+        expect(page.locator('.mare-retorno')).to_contain_text('Reveja')
+        for tentativa in range(2):
+            escolher('ato', 1 if not tentativa else 0)
+            acao('Protocolar diligências')
+            expect(area.get_by_role('status')).to_contain_text('exatamente duas')
+            expect(area).not_to_contain_text('15h32')
+            for i in ([0, 3] if not tentativa else [1, 2]):
+                area.get_by_role('checkbox').nth(i).check()
+            acao('Protocolar diligências')
+            expect(area).to_contain_text('15h54' if tentativa else '15h32')
+            escolher('titulo', 2 if not tentativa else 0)
+            escolher('via', 0)
+            escolher('variacao', 1)
+            valores = (['450000', '450.000', '225000', '0', '112.500,00', 'R$ 112500'] if not tentativa
+                       else ['300000', '600000', '240000', '60000', '150000', '150000'])
+            entradas = area.locator('input[type=text]')
+            for i, valor in enumerate(valores):
+                entradas.nth(i).fill(valor)
+            if not tentativa:
+                area.locator('textarea').fill('<b>Minuta</b>')
+                acao('Voltar à etapa do caso')
+                expect(page.locator('.mare .case h2').first).to_be_focused()
+                page.get_by_role('button', name='Tentar de novo').click()
+                expect(area.locator('textarea')).to_have_value('<b>Minuta</b>')
+                entradas.first.fill('4.50')
+                acao('Entregar parecer')
+                expect(area).not_to_contain_text('Espelho comentado')
+                entradas.first.fill(valores[0])
+            acao('Entregar parecer')
+            expect(area).to_contain_text('Sua conta fecha')
+            expect(area).to_contain_text('0 de 2 identificadas' if tentativa else '2 de 2 identificadas')
+            expect(area).to_contain_text('Revise a minuta' if tentativa else 'Minuta correta')
+            expect(area).to_contain_text('R$ 112.500')
+            self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 375)
+            if not tentativa:
+                expect(area.locator('blockquote')).to_have_text('<b>Minuta</b>')
+                expect(area.locator('blockquote b')).to_have_count(0)
+                expect(area.locator('h3').filter(has_text='Acertou')).to_have_count(4)
+                acao('Refazer apenas o desafio')
+                expect(area.locator('input:checked')).to_have_count(0)
+
     def test_caso_mare(self):
         page = self.abrir('sucessoes', 375)
         page.emulate_media(reduced_motion='reduce')

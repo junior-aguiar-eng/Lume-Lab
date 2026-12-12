@@ -2,6 +2,7 @@
 
 ## 0.2.36 — Caso Maré e os quatro laboratórios
 
+- O desafio opcional “A escritura das 16h” abre dentro do caso, com diligências, documentos supervenientes, revisão da minuta e espelho comentado. A tentativa é independente das três variantes.
 - Cada etapa abre uma simulação temporária com os fatos da variante escolhida. Ao sair, o laboratório recupera os dados e a aba do estudo livre.
 - O cartão de Sucessões indica onde retomar. Cada variante mostra seu próprio progresso. O retorno por teclado leva à explicação da resposta.
 - Na compra do estúdio, a ficha diferencia a aproximação de 53% no controle inteiro dos 53⅓% do legado real do caso. Os cálculos da partilha permanecem os mesmos.

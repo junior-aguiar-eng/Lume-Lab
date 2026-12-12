@@ -608,3 +608,15 @@ input:not([type]),input[inputmode]{font:inherit;color:var(--ink);background:var(
 /* v0.2.21 · "O que fazer" absorve o antigo "Como explorar"; a ajuda de cada visão aparece no topo do painel */
 .mod-head .oque p{margin:0}.mod-head .oque .oque-dica{margin-top:6px;font-size:.84rem;color:var(--mute)}
 .view-hint{margin:0 0 12px;font-size:.84rem;color:var(--mute);max-width:90ch}
+
+/* Desafio dentro do Caso Maré */
+.mare .desafio{border-top:3px solid var(--lume);overflow-wrap:anywhere}
+.desafio .rq,.desafio .seg,.desafio details{margin-block:var(--s2)}
+.desafio .rq{min-width:0;margin-block:var(--s4)}
+.desafio .seg{padding:var(--s2) var(--s3);font-size:1rem}
+.desafio .seg input{flex:none;accent-color:var(--accent)}
+.desafio-valores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:var(--s3)}
+.desafio-valores input{display:block;width:100%;font-variant-numeric:tabular-nums}
+.desafio blockquote{white-space:pre-wrap;margin:var(--s3) 0}
+.desafio .mare-linha{gap:var(--s1) var(--s3)}
+.desafio .mare-linha strong{margin-left:auto}

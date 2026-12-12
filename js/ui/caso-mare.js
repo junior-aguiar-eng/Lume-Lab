@@ -253,6 +253,7 @@
         resposta !== undefined ? botao('Tentar de novo', function () { delete t.respostas[i]; ir(i); }) : null,
         resposta !== undefined && i < 3 ? botao('Próxima etapa →', function () { ir(i + 1); }, 'btn primary') : null));
       if (i === 3 && resposta !== undefined) page.appendChild(botao('Refazer este cenário', function () { delete tentativas[atual]; mudar(atual); }));
+      page.appendChild(UI.desafioMare(reais, escritura));
       if (foco) {
         var alvo = page.querySelector(foco);
         alvo.focus({ preventScroll: true });
