@@ -40,7 +40,7 @@ No segundo ambiente, faça `git fetch origin`, `git switch feat/nome-da-melhoria
 1. Descreva a seção e um exemplo que demonstre a mudança. Em correções, reproduza o defeito com um teste.
 2. Confirme o comportamento anterior das outras áreas e registre o resultado de `npm run verify`.
 3. Nas regras jurídicas, confira fonte oficial e datas, documente divergências e teste a regra e suas exceções.
-4. Para a interface, verifique celular, teclado, links diretos e versão offline.
+4. Para a interface, verifique celular, teclado, links diretos e versão offline. Confira o [padrão de ações horizontais](docs/README.md#padrão-de-ações-horizontais) em cada estado da tarefa, inclusive após o envio.
 5. Revise o diff, inclusive arquivos gerados intencionalmente. Resolva as discussões e integre por squash após a conferência.
 
 Quando a pessoa responsável é a própria autora do PR, ela registra a autorrevisão. A aprovação jurídica requer análise humana identificável.
