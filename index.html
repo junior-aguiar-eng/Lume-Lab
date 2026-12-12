@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUME Lab · Laboratório Jurídico Interativo</title>
+<meta name="description" content="Laboratório jurídico interativo com catorze módulos, simuladores, calculadoras de sucessões e exercícios de recordação ativa.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/lab.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar"><button id="menu" type="button" aria-label="Abrir navegação">☰ Menu</button><strong style="font-family:var(--serif);letter-spacing:.08em">LUME Lab</strong></header>
+  <aside id="side" aria-label="Navegação"></aside>
+  <main id="main"></main>
+</div>
+<div class="scrim" id="scrim"></div>
+<script src="js/kernel.js"></script>
+<script src="js/data/normas.js"></script>
+<script src="js/data/textos.js"></script>
+<script src="js/domain/calc.js"></script>
+<script src="js/domain/dosimetria.js"></script>
+<script src="js/domain/dose-historico.js"></script>
+<script src="js/domain/dose-segunda.js"></script>
+<script src="js/domain/dose-terceira.js"></script>
+<script src="js/domain/dose-efeitos.js"></script>
+<script src="js/domain/dose-prazos.js"></script>
+<script src="js/domain/sucessao.js"></script>
+<script src="js/modules/_h.js"></script>
+<script src="js/modules/civil/sucessaogeral.js"></script>
+<script src="js/modules/civil/sucessoes.js"></script>
+<script src="js/modules/civil/testamentaria.js"></script>
+<script src="js/modules/civil/inventario.js"></script>
+<script src="js/modules/civil/prescricao.js"></script>
+<script src="js/modules/civil/invalidade.js"></script>
+<script src="js/modules/pc/tutelas.js"></script>
+<script src="js/modules/pc/recursos.js"></script>
+<script src="js/modules/penal/concurso.js"></script>
+<script src="js/modules/penal/prescricao.js"></script>
+<script src="js/modules/penal/erro.js"></script>
+<script src="js/modules/pp/cautelares.js"></script>
+<script src="js/modules/ca/controle.js"></script>
+<script src="js/modules/ca/pad.js"></script>
+<script src="js/tests/unit.js"></script>
+<script src="js/tests/mutation.js"></script>
+<script src="js/ui/core.js"></script>
+<script src="js/ui/simulator.js"></script>
+<script src="js/ui/graph.js"></script>
+<script src="js/ui/timeline.js"></script>
+<script src="js/ui/tables.js"></script>
+<script src="js/data/julgados-partilha.js"></script>
+<script src="js/ui/partilha-legitima.js"></script>
+<script src="js/ui/calc-sucessao.js"></script>
+<script src="js/ui/recall.js"></script>
+<script src="js/ui/shell.js"></script>
+<script src="js/ui/dose-historico.js"></script>
+<script src="js/ui/dose-segunda.js"></script>
+<script src="js/ui/dose-terceira.js"></script>
+<script src="js/ui/dose-efeitos.js"></script>
+<script src="js/ui/dose-prazos.js"></script>
+<script src="js/ui/dosimetria.js"></script>
+<script src="js/ui/sucessoes.js"></script>
+<script src="js/ui/caso-mare.js"></script>
+<script src="js/ui/infra.js"></script>
+<script src="js/ui/infra2.js"></script>
+<script>LUME.ui.boot();</script>
+</body>
+</html>

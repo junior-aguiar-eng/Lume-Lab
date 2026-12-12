@@ -1,0 +1,16 @@
+name: Propor melhoria
+description: Nova hipótese de estudo ou melhoria de uma ferramenta
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual pergunta o estudante ainda não consegue responder?
+    validations:
+      required: true
+  - type: textarea
+    id: criterio
+    attributes:
+      label: Seção sugerida, exemplo fictício e critério de aceite
+    validations:
+      required: true

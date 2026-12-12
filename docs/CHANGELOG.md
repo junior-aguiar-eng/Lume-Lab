@@ -1,0 +1,268 @@
+# Registro de alterações
+
+## 0.2.30 — LUME Lab independente
+
+- Navegação e testes próprios no site e no HTML offline. Removidos os atalhos ao outro projeto e o plano de integração.
+- Os identificadores dos módulos e as chaves de progresso foram preservados.
+
+## 0.2.29 — Piloto web do LUME Lab
+
+- Site estático com ativos versionados e HTML avulso em distribuições separadas.
+- Links de leitura para aceitação e renúncia e indignidade no LUME. Progresso e conferência editorial independentes.
+- Testes de rotas na raiz e em subdiretório. Publicação manual pelo GitHub Pages.
+
+## 0.2.28 — Dosimetria integrada
+
+Entrega conjunta das seis etapas planejadas após 0.2.22.
+
+- Histórico por condenação e por data do fato, revisão dos vetores e ponderação de agravantes e atenuantes.
+- Múltiplas causas, multa nominal, concurso, detração, regime, substituição e sursis.
+- Dois casos de estudo, auditoria das premissas e comparação A/B. Prazos individuais com marcos e suspensões. Uma prescrição sinalizada pede revisão e não remove o crime automaticamente.
+- Para as verificações complementares, execute os arquivos tests/dose_*.js com Node. O teste do HTML avulso cobre os percursos no navegador.
+
+## 0.2.22 — Dosimetria da pena
+
+- Cálculo trifásico de até oito crimes dolosos comuns de reclusão. O caso A estreia interrompida permite testar o piso da segunda fase.
+- Memória por crime, comparação A/B, concurso com penas distintas, reflexos em tese e prazos de referência individuais.
+- As frações de concurso são compartilhadas com o laboratório existente. Os novos enunciados do STJ aguardam conferência editorial.
+
+## 0.2.21 — O arquivo da Maré
+
+- Caso integrado de Sucessões com quatro etapas, duas variações independentes, fundamentos consultáveis e memória de partilha por massa patrimonial.
+- O exercício usa um acordo de pagamento proporcional do legado. O progresso de cada cenário permanece durante a navegação interna e se perde ao recarregar o HTML.
+
+## 0.2.20 — navegação dos prazos sucessórios
+
+- O acesso a Prazos fica na central de calculadoras. Foram removidos os atalhos redundantes dos sublaboratórios.
+
+## 0.2.19 — integração dos quatro sublaboratórios de Sucessões
+
+Esta edição usa como base o ZIP que acrescentou Sucessão em geral e Inventário e partilha. Incorpora as melhorias de interface e cálculo da revisão paralela até a v0.2.18.
+
+- **Sucessão em geral.** A árvore da legitimação tem editor, respostas testáveis e fundamentos por etapa. O quadro de aceitação e renúncia mostra o ato escolhido e seus efeitos, com filtro de diferenças. Inclui atalho para prazos.
+- **Sucessão legítima.** Preserva as matrizes, a árvore de vocação, o mapa ampliado e a simulação nominativa da 4ª classe. A calculadora de colaterais mostra quinhões, representação e memória em frações ou reais.
+- **Sucessão testamentária.** Preserva a árvore guiada da deserdação, a comparação de formas, a assinatura a rogo no testamento público e os termos distintos para o prazo de deserdação e de impugnação da validade. Inclui acesso à legítima, colação, redução e prazos.
+- **Inventário e partilha.** A árvore e o quadro de ritos agora permitem editar o cenário no próprio contexto, com acesso à partilha com valores e aos prazos.
+- **Distribuição.** Um HTML avulso reúne os 14 laboratórios. Cada calculadora tem um endereço próprio e permanece acessível pela página de ferramentas.
+
+## 0.2.17 — 11/12/2026 — sublaboratório de Inventário e partilha
+
+Quarto sublaboratório de Sucessões (`#civil-inventario`), que fecha a etapa 2 da família.
+
+- **Via do inventário.** Escritura pública com todos capazes, concordes e assistidos por advogado ou defensor (CPC 610). Com testamento, escritura só com autorização expressa do juízo sucessório e vedada se o testamento reconhecer filho ou contiver declaração irrevogável (REsp 1.808.767; Resolução CNJ 35, art. 12-B). Com incapaz, escritura com quinhão em parte ideal e Ministério Público favorável (art. 12-A), com a tensão entre a resolução e os arts. 610 do CPC e 2.016 do CC marcada como controvérsia; testamento e incapaz juntos também.
+- **Rito judicial.** Arrolamento sumário entre capazes concordes (659 e 662), arrolamento comum até mil salários mínimos, também com incapaz se todos e o MP concordarem (664 e 665), e inventário pelo procedimento comum (654), com o limite exato de mil salários testado.
+- **Prazo de instauração** em dois meses da abertura, calculado, e multa estadual (611; Súmula 542 do STF).
+- **Inventariante:** ordem do art. 617 e flexibilização excepcional fundamentada (REsp 2.082.386). Credor do espólio (642), questões de alta indagação (612), partilha judicial, igualdade e bens indivisíveis (CC 2.016, 2.017 e 2.019).
+- **Sobrepartilha:** sonegados, descobertos, litigiosos e remotos (CPC 669; CC 2.021, 2.022 e 1.992).
+- **Ataque à partilha:** anulação da amigável em um ano (CPC 657; CC 2.027; REsp 2.181.097), rescisória da julgada em dois anos (658 e 975) e herdeiro preterido, não alcançado pela coisa julgada, com petição de herança em dez anos da abertura (CC 124.274; REsp 1.857.852; Tema 1.200). Preterição de formalidade na partilha amigável aparece como simplificação, sem prazo calculado.
+- **Base normativa:** 21 normas novas conferidas em 11/12/2026 (5 artigos do Código Civil e 9 do CPC pelo normas.leg.br; arts. 12-A e 12-B da Resolução CNJ 35, com a redação da Resolução 571/2024, pelo texto oficial do CNJ; cinco acórdãos do STJ pelo Portal de Dados Abertos). Lei seca do instituto com sete blocos; o gerador passou a 162 dispositivos.
+- **Testes:** 29 casos do módulo (todas as 30 regras condicionais cobertas), quatro rodadas de casos práticos, referência de 86 cenários só para o módulo novo (as demais idênticas) e `tests/inventario_ui.py`, com 6 testes de interface.
+
+## 0.2.16 — 11/12/2026 — sublaboratório de Sucessão em geral
+
+Terceiro sublaboratório de Sucessões (`#civil-sucessaogeral`), primeiro na ordem da página de Sucessões e do menu, porque trata do que vem antes da ordem de vocação e do testamento.
+
+- **Abertura e legitimação.** Saisine, lugar e lei da abertura (CC 1.784, 1.785 e 1.787). Pessoa nascida e nascituro, este sob a condição de nascer com vida (2º e 1.798). Prole eventual, pessoa jurídica e fundação a criar só por testamento (1.799); a prole exige pessoa indicada viva na abertura e concepção em dois anos, com frutos desde a morte ou devolução aos legítimos (1.800).
+- **Aceitação e renúncia.** Expressa, tácita (REsp 1.622.331: pedir o inventário com advogado é aceitar), atos oficiosos que não aceitam, silêncio e interpelação (1.805, 1.807 e 1.809). Renúncia por instrumento público ou termo judicial (1.806), vedação de aceitar ou renunciar em parte, sob condição ou a termo (1.808), irrevogabilidade (1.812), efeitos (1.804, 1.810 e 1.811). Renúncia translativa como cessão, com escritura pública (REsp 1.402.675); cessão gratuita a todos os coerdeiros (1.805, § 2º), com a equiparação à renúncia marcada como doutrina.
+- **Credores.** Aceitação pelos credores do renunciante, com habilitação em trinta dias calculada (1.813); proteção estendida à renúncia translativa e fraude à execução do devedor já citado (REsp 1.252.353; CPC 792).
+- **Indignidade.** Rol taxativo sem leitura literal, com o ato infracional análogo ao homicídio (REsp 1.943.848); exclusão imediata pela condenação penal transitada (1.815-A); ação em quatro anos da abertura, calculada, e legitimidade do Ministério Público só no homicídio (1.815); reabilitação expressa e perdão tácito no limite da deixa (1.818); efeitos pessoais e atos anteriores à sentença (1.816 e 1.817).
+- **Cessão de direitos hereditários.** Escritura pública (80, II, e 1.793), bem singular com eficácia suspensa até a partilha (REsp 1.809.548), preferência do coerdeiro em cento e oitenta dias, calculada (1.794 e 1.795).
+- **Base normativa:** 20 normas novas conferidas em 11/12/2026 (14 artigos do Código Civil e o art. 792 do CPC pelo normas.leg.br; cinco acórdãos do STJ pelo Portal de Dados Abertos). Lei seca do instituto com sete blocos; o gerador passou a 147 dispositivos.
+- **Árvores:** o desenho das árvores ganhou uma passada final de cima para baixo, que mantém os filhos sob o próprio pai. Além da árvore nova, a de Invalidade do negócio jurídico deixou de ter linhas cruzadas; as demais ficaram idênticas.
+- **Testes:** 47 casos do módulo (todas as 36 regras condicionais cobertas), quatro rodadas de casos práticos, referência de 87 cenários só para o módulo novo (as demais idênticas) e `tests/sucessaogeral_ui.py`, com 7 testes de interface. Os testes de interface passaram a marcar opções em botões de rádio.
+
+## 0.2.15 — 11/12/2026 — sublaboratório de Sucessão testamentária
+
+Segundo sublaboratório de Sucessões (`#civil-testamentaria`), com a mesma estrutura dos demais: simulador, árvore, quadro comparativo, recordação ativa com casos práticos e microcasos.
+
+- **Validade.** Capacidade para testar apurada no ato (CC 1.860 e 1.861); forma pública, cerrada, particular e particular excepcional, com o mínimo de testemunhas de cada uma (1.864, 1.868, 1.876 e 1.879). Testemunhas abaixo do mínimo e falta de assinatura não são dadas como nulidade categórica: o resultado fica condicional e traz a orientação do STJ (formalidade a serviço da vontade; impressão digital admitida; assinatura a rogo inadmissível no particular).
+- **Parte disponível e redução.** Metade com herdeiro necessário, tudo sem ele; o excesso reduz as disposições, primeiro as quotas dos herdeiros instituídos e depois os legados (1.967 e 1.968); a sobra da disponível vai aos legítimos (1.966).
+- **Rompimento.** Descendente superveniente desconhecido e herdeiro necessário ignorado rompem o testamento por inteiro (1.973 e 1.974; REsp 2.221.439). Testador que conhecia o descendente: não rompe, reduz (1.975; REsp 1.615.054). Testador que já tinha descendentes ao testar: o novo filho não rompe, salvo prova em contrário (REsp 1.169.639), marcado como jurisprudência.
+- **Cláusulas restritivas.** Sobre a legítima, só com justa causa declarada; conversão vedada; livre sobre a disponível (1.848).
+- **Deserdação.** Causa do art. 1.814 para todos e dos arts. 1.962 e 1.963 para descendentes e ascendentes; o cônjuge só pelas do 1.814. Exige causa declarada (1.964) e provada em quatro anos da abertura (1.965), com o prazo calculado. Injúria grave com a orientação do REsp 1.185.122. A representação pelos descendentes do deserdado aparece como controvérsia.
+- **Prazo de impugnação da validade:** cinco anos do registro (1.859), calculado.
+- **Base normativa:** 25 normas novas conferidas em 11/12/2026 (17 artigos do Código Civil e o art. 736 do CPC pelo normas.leg.br; sete acórdãos do STJ pelo Portal de Dados Abertos, sem UF onde o espelho não a traz). Lei seca do instituto com sete blocos; o gerador passou a 131 dispositivos.
+- **Testes:** 37 casos do módulo (todas as 29 regras condicionais cobertas), quatro rodadas de casos práticos, referência de 77 cenários só para o módulo novo (as demais referências ficaram idênticas) e `tests/testamentaria_ui.py`, com 7 testes de interface. `ui_smoke` passou a contar 12 laboratórios e a abrir o cartão do início pelo endereço, não pela posição.
+
+## 0.2.14 — 11/12/2026 — laboratório-mãe de Sucessões e página própria das calculadoras
+
+Reorganização, sem regra nova.
+
+- "Sucessões" passou a ser um laboratório-mãe (`L.registry.familias`), com página de entrada em `#sucessoes`. Sucessão legítima é o primeiro sublaboratório e mantém o endereço `#civil-sucessoes`. No menu lateral, os sublaboratórios aparecem aninhados sob Sucessões, e a migalha do sublaboratório leva de volta ao laboratório-mãe.
+- As calculadoras de partilha, legítima e prazos saíram do diálogo da aba Microcasos e ganharam página própria, "Calculadoras de sucessões" (`#sucessoes-calculadoras`), com abas que têm endereço próprio (`#sucessoes-calculadoras/legitima`). Elas são comuns a todos os sublaboratórios: a legítima e os prazos não são matéria só de sucessão legítima.
+- Acesso às calculadoras: cartão destacado no Início e na página de Sucessões, botão no cabeçalho do sublaboratório e atalho na aba Microcasos. As calculadoras de Maria e de Pedro (microcasos com estado próprio) voltaram para a própria aba, sem diálogo.
+- As páginas aceitam argumento no endereço (`#pagina/aba`).
+- Testes de interface ajustados para a nova localização e um teste novo de rotas e navegação.
+
+## 0.2.13 — 11/12/2026 — calculadoras de legítima e de prazos; partilha com renúncia e exclusão
+
+O diálogo "Abrir calculadoras", em Sucessão legítima, passou a ter três abas: Partilha, Legítima e Prazos. O cálculo fica em `js/domain/sucessao.js`, separado da interface.
+
+- **Legítima.** Herdeiros necessários de todas as classes (descendentes, com ou sem cônjuge e piso de 1/4; ascendentes, com ou sem cônjuge; só o cônjuge; nenhum). Bens, dívidas e funeral (CC 1.847), herança insuficiente (1.792), doações em vida com colação, dispensa (2.005 e 2.006), doação a descendente que não seria herdeiro, gastos ordinários e remuneratórias (2.010 e 2.011), doação dos dois cônjuges (2.012), doação a terceiro testada no momento da liberalidade (549 e 2.007), igualação das legítimas, excesso imputado na disponível e redução do que passa da legítima mais a disponível, a partir da última doação. Testamento com herdeiros instituídos (percentual) e legados, redução na ordem do art. 1.967 e preferência do testador.
+- **Valor da colação** pelo critério temporal do STJ: antes do CC/2002, valor ao óbito; entre o CC/2002 e o CPC/2015, valor do ato corrigido; depois do CPC/2015, valor na abertura ou, alienado o bem, valor da alienação corrigido (REsp 2.057.707 e 2.189.038; Enunciado 644 do CJF).
+- **Partilha ampliada.** No cadastro por ramo, a situação do filho pode ser vivo, pré-morto, comoriente, excluído por indignidade, deserdado ou renunciante. Renunciante não é representado (1.811) e, se todos renunciam, os netos herdam por direito próprio e por cabeça; indigno é representado (1.816); deserdado e comoriente seguem a mesma leitura, marcada como controvérsia; sem descendente chamado, a calculadora explica a devolução à classe seguinte. A renúncia com cônjuge concorrente traz as duas leituras (recontagem do art. 1.804 e acréscimo literal do art. 1.810).
+- **Prazos.** Vinte prazos: inventário (CPC 611, com a Lei 14.010/2020, art. 16), interpelação para aceitar, credores do renunciante, preferência do coerdeiro, indignidade, deserdação, validade e vícios do testamento, prole eventual, anulação e rescisão da partilha, petição de herança (Tema 1.200 do STJ), sonegados, doação inoficiosa, herança jacente e reserva de quinhão. Contagem do art. 132, aviso de vencimento em fim de semana, transição do art. 2.028, suspensão da Lei 14.010/2020 (art. 3º, também para a decadência) e adiamento para o titular menor de 16 anos (198, I, e 208).
+- **Base normativa:** 65 normas novas, conferidas em 11/12/2026 (Código Civil e CPC pelo normas.leg.br; Lei 14.010/2020 pelo Planalto; Súmulas 149 e 542 pelo portal do STF; seis acórdãos e um tema repetitivo do STJ pelo Portal de Dados Abertos; Enunciado 644 pelo CJF). A lei seca de Sucessão ganhou seis blocos e passou a 114 dispositivos.
+- **Gerador de textos:** baixado de novo do normas.leg.br em 11/12/2026. Os textos dos regimes de bens que tinham sido editados à mão na v0.2.9 voltaram ao formato do gerador (mesmo conteúdo; travessão oficial no lugar do hífen).
+- **Testes:** 16 unitários novos (incluindo 400 cenários aleatórios de conservação de valores na legítima) e `tests/calculadoras_sucessao.py`, com 8 testes de interface.
+
+## 0.2.12 — 11/12/2026 — correções da depuração
+
+Depuração completa: todas as rotas e abas a 1440 e 375 px, estresse aleatório de 250 mudanças por laboratório, armazenamento bloqueado, rotas inválidas, teclado e foco. Cinco defeitos corrigidos; nenhuma regra jurídica alterada.
+
+- Campo numérico vazio (Sucessão legítima: filhos vivos e premortos) aparecia como "erro interno do motor". A condição de exibição da variável dependente lia o valor inválido antes de o erro de entrada ser reportado. Agora só o erro de entrada aparece, apontando o campo.
+- Data aceita que, somada a um prazo, passa de 2199 (Prescrição civil, Invalidade, Prescrição penal, PAD) também aparecia como erro interno. Agora é tratada como limite do domínio de datas, com explicação própria (`kind: 'limite'`).
+- Regressão da v0.2.11: com as abas em duas linhas, a barra fixa cobria o topo do Resultado. O recuo do painel passou a usar a altura real da barra (`--tabs-h`, medida no navegador).
+- Menu no celular: Esc fecha e devolve o foco ao botão; o botão informa se o menu está aberto (`aria-expanded`); ao trocar de página, o foco vai para o título.
+- Abas: Home e End levam à primeira e à última aba.
+- Testes: três unitários novos (todo campo numérico vazio, em todos os laboratórios, é erro de entrada; datas no limite nunca geram erro interno) e `tests/regressao_v0212.py`, com 14 verificações; rodado contra a v0.2.11, reproduz os cinco defeitos.
+
+## 0.2.11 — 10/12/2026 — organização visual e paleta
+
+Somente apresentação: nenhuma regra, caso, norma ou ferramenta nova.
+
+- Paleta revista por tokens, em claro e escuro: papel neutro mais limpo, tinta azul mais firme como único acento, âmbar restrito a marcadores e destaques, roxo da exceção convertido em token (`--excecao`). Contraste conferido pelo axe-core nos dois temas.
+- Tokens novos: `--excecao`, `--excecao-soft`, `--r-s`, `--r-l` e a escala de espaçamento `--s1` a `--s7` (4 a 48 px).
+- Menu lateral mais largo, marca em bloco único (versão em selo) e indicador de item ativo; os nomes dos laboratórios deixam de quebrar em duas linhas a partir de 1440 px.
+- Cabeçalho do laboratório: "O que fazer" em cartão neutro; abas em barra segmentada que quebra linha no desktop (nenhuma aba fica escondida), acompanha a rolagem e, no celular, rola na horizontal.
+- Painel de variáveis com ações secundárias alinhadas à direita; botões e campos com altura única (36 px).
+- Resultado: cartões em grade sem a sobra 2+1 e rótulos em caixa normal; fundamentos com menos camadas de borda.
+- Recordação ativa: enunciado da pergunta dentro do cartão (antes cortava a borda) e seletor de modo alinhado.
+- Correções encontradas na inspeção: barras de quinhão sumiam com o painel da norma aberto em telas largas; tabela rolável da página de validação não era alcançável por teclado no celular.
+
+## 0.2.10 — 10/12/2026 — precedentes do STJ conferidos no Portal de Dados Abertos
+
+Somente dados da base normativa.
+
+- Sete precedentes do STJ foram conferidos no espelho oficial do acórdão (Portal de Dados Abertos do STJ, licença CC BY): REsp 992.749, 1.617.650, 1.760.966, 1.368.123, 1.472.945 e 1.797.365 e EREsp 1.281.594. O espelho confirmou registro, órgão, relator e datas, e a ementa foi comparada com a síntese.
+- Todos ganharam link de inteiro teor montado pelo registro e pela data de publicação. Não resta referência conferida sem URL: 164 conferidas, todas com URL, de 175 normas.
+- Correção: o EREsp 1.281.594 foi julgado em 15/5/2019, e não em 14/5/2019.
+- Contexto acrescentado:
+  - REsp 992.749: a orientação foi superada, e a Segunda Seção a confirmou no AgRg nos EREsp 1.472.945, em 24/6/2015.
+  - REsp 1.797.365: embargos de declaração acolhidos em 2023 sem efeitos modificativos; a tese foi mantida.
+
+## 0.2.9 — 10/12/2026 — sincronização com as alterações do Codex
+
+Detalhes em RELATORIO-v0.2.9.md.
+
+- Do Codex:
+  - casos práticos na recordação ativa dos onze laboratórios;
+  - calculadora de partilha em Sucessão legítima;
+  - microcasos com estado próprio;
+  - lei seca de Sucessão ampliada aos regimes de bens;
+  - normas novas e revistas;
+  - correções de mérito no PAD, na prescrição civil, nos recursos e no erro de proibição;
+  - gerador de HTML avulso.
+- Correções desta sincronização:
+  - o PAD com datas fora de ordem não afirma mais conclusão;
+  - caso novo fecha uma lacuna de teste no prazo em dobro;
+  - ajuste visual na calculadora.
+- Referência de regressão: 44 diferenças do Codex e 6 desta sincronização, todas documentadas individualmente.
+
+## 0.2.8 — 10/12/2026 — texto literal e lei seca (piloto: Sucessão legítima)
+
+- Novo arquivo `js/data/textos.js`, gerado por `tools/gerar_textos.py` a partir do normas.leg.br (CF, CC e CPC: texto por dispositivo, versão vigente e histórico). A Lei 9.278/1996 e as teses dos Temas 809 e 1.236 entram com fonte conferida (Planalto e peças do STF). São 37 dispositivos.
+- O painel lateral de norma passou a ter duas abas. Em **Norma**, o texto oficial fica acima da síntese do laboratório, com rótulos distintos. Em **Lei seca do instituto**, há o recorte inteiro com critério explícito e sumário, os dispositivos que sustentam o cenário atual realçados, remissões navegáveis entre artigos, a indicação de quem interpreta cada dispositivo (ligações “interpreta” do mapa) e o histórico de redação (art. 1.641, II: sessenta → setenta anos, Lei 12.344/2010).
+- A partir de 1360 px o painel fica fixo ao lado e o laboratório cede espaço; abaixo disso, sobrepõe como antes; no celular, ocupa a tela.
+- Mapa: o card mostra a literalidade e o botão “Ler no contexto do instituto”. O cabeçalho do laboratório ganhou o botão “Lei seca do instituto”, só onde há recorte (por ora, Sucessão legítima).
+- Ao trocar de laboratório, o painel fecha. O elemento do painel deixou de ser `aside` com papel de diálogo (violação ARIA que vinha das versões anteriores).
+- Testes: teste unitário de integridade dos textos (rótulos, fonte, datas, histórico ordenado e coerente com a redação vigente, vínculos com a base, cobertura de toda norma legal citada em Sucessão); 27 verificações novas de interface. Regras, normas e resultados não mudaram.
+
+## 0.2.7 — 10/12/2026 — página inicial comercial
+
+- Início reescrito para o candidato: promessa no topo, um único botão principal, exemplo interativo (Tema 1.236) logo abaixo, faixa de credibilidade com números calculados da própria base, cartões de laboratório que começam pela pergunta que cada um responde e nota de responsabilidade atualizada. O exemplo usa um estado próprio, que não é salvo e não altera o laboratório de Sucessão.
+- Menu lateral: o grupo “Infraestrutura” passou a se chamar “Sobre o projeto”.
+- Correção de defeito existente desde a v0.2.0: o clique na trilha dos interruptores sim/não não alternava o valor (a trilha ficava por cima da caixa invisível). Só o teclado e o texto ao lado funcionavam.
+- Correções de acessibilidade no celular: a gaveta fechada não recebe mais foco do teclado, e a barra superior passou a ser um landmark (`header`).
+- Microcasos: controles embutidos no texto alinhados à linha.
+- Testes: 327 verificações de interface, incluindo clique real na trilha (reprova sem a correção), números da faixa de credibilidade, exemplo isolado do laboratório e gaveta no celular. Regras, normas e resultados não mudaram.
+
+## 0.2.6 — 10/12/2026 — mapas de correlação nas prescrições
+
+Escopo definido pelo usuário: mapa de correlação normativa em Prescrição da pretensão punitiva e em Prescrição e decadência (civil). Os demais laboratórios não mudaram.
+
+- Prescrição penal: 14 itens (CF, CP, CPP, Leis 12.234/2010 e 15.160/2025, HC 176.473 e Súmulas 415, 438 e 220) e 11 ligações.
+- Prescrição civil: 14 itens (arts. 132, 178, 189, 197 a 199, 202, 205 a 208 e 210 do CC; arts. 240 e 487 do CPC; art. 27 do CDC; EREsp 1.281.594) e 12 ligações.
+- Três tipos novos de ligação, exigidos pelas relações reais entre as normas: “altera a redação de” (lei alteradora), “limita a aplicação de” (CF, art. 5º, XL; CC, art. 207) e “prevalece, por especialidade, sobre” (CC, art. 206, sobre o art. 205; CDC, art. 27, sobre o CC, art. 206).
+- A legenda de cada mapa mostra só os tipos usados nele, e cada amostra tem o mesmo traço da ligação. O painel de detalhes descreve também a relação inversa (por exemplo, “é alterado por”).
+- Testes: teste unitário de integridade dos quatro mapas (colunas, normas, ligações e tipos); 23 verificações novas de interface, inclusive o acionamento por cenário. Referência de regressão inalterada.
+
+## 0.2.5 — 10/12/2026 — segundo lote de documentos oficiais
+
+Dados da base normativa e um ajuste de texto no laboratório de Sucessão. Detalhes em RELATORIO-v0.2.3.md, seção 6.
+
+- Tema 1.236: tese conferida no extrato de 1º/2/2024. A síntese, a mensagem `m-t1236` e o rótulo do controle passam a exigir escritura pública, requisito expresso da tese. Ids, regras e resultados não mudaram.
+- REsp 1.368.123 e REsp 1.472.945 conferidos no inteiro teor e na ementa/acórdão. O REsp 1.797.365 ganhou número de registro.
+- Três impressos tinham números de outros processos e foram descartados como fonte.
+- Conferidas sem URL: de 8 para 4.
+
+## 0.2.4 — 10/12/2026 — rastreabilidade com documentos oficiais
+
+Somente dados da base normativa. Detalhes em RELATORIO-v0.2.3.md, seção 5.
+
+- Peças oficiais do STF (HC 176.473; ED no RE 878.694; segundos ED no RE 646.721; extratos das ADI 6.581 e 6.582) registradas com código e senha de autenticação.
+- Súmulas 676 e 635 e Enunciado 527 conferidos em impressos do SCON.
+- Tema 988 aponta para o Portal de Precedentes do STJ.
+- Conferidas sem URL: de 11 para 8.
+
+## 0.2.3 — 10/12/2026 — patch de estabilização temporal
+
+Sem alteração de interface, laboratórios, DSL ou resultados de referência. Detalhes em RELATORIO-v0.2.3.md.
+
+- `wd` (núcleo) e `biz` (dias úteis) normalizam o dia da semana para 0–6 antes de 1970, por meio do novo auxiliar `U.wdn`.
+- `addTerm` recusa ano intermediário fora de 1900–2199.
+- Rastreabilidade: 5 das 16 referências conferidas sem URL receberam endereço; as 11 restantes registram na fonte o motivo da ausência.
+- Testes: 3 unitários novos (281 no total); reprovam o código da v0.2.2.
+
+## 0.2.2 — 10/12/2026 — ajuste de interface
+
+Sem alteração de regras, normas, cálculos ou resultados.
+
+- Painel de variáveis do laboratório em faixa horizontal acima do resultado: controles distribuídos em colunas, sem rolagem interna; ações na mesma linha do título. Resultado e fundamentos lado a lado a partir de 1100 px.
+- Menu lateral retrátil em telas largas (botão no topo do menu; estado lembrado no navegador). Em telas estreitas continua a gaveta do botão Menu.
+- Teste de interface: 292 verificações, incluindo ausência de rolagem interna no painel, disposição horizontal e recolhimento do menu (com reabertura pelo teclado e persistência).
+
+## 0.2.1 — 10/12/2026 — estabilização
+
+Sem ampliação de escopo. Detalhes em RELATORIO-v0.2.1.md.
+
+- Núcleo temporal: domínio 1900–2199; `addDays` e `fromDn` validam a entrada; bissexto sem `Date`.
+- Executor: falha em módulo inexistente (código 2), em execução sem testes e na ausência da referência (código 1).
+- Resultados condicionais: campos `cond` e `condWhen` nos resultados; marcados em preventiva, tutelas, sucessão (art. 1.830) e erro.
+- Acessibilidade: nomes acessíveis, linha do tempo com papéis corretos, hierarquia de títulos, contraste, alternativa textual dos grafos; axe-core sem violações.
+- Testes: 6 unitários e 22 casos novos; 135/135 regras condicionais com caso; 28 mutantes antes sobreviventes agora detectados; ui_smoke com 240 asserções.
+- Normas: 8 pendências resolvidas, 10 atualizadas com motivo, autores ou precedentes; URL individual das súmulas; nova norma CJF Enunciado 270.
+- Referência de regressão preservada sem alteração.
+
+## 0.2.0 — 10/12/2026 — consolidação
+
+Sem novos laboratórios, componentes ou mecanismos. A v0.1.0 foi preservada como versão anterior do artefato e em `lume-lab-v0.1.0/`.
+
+### Núcleo
+- DSL estrita: referência indefinida, tipo errado, aridade errada, divisão por zero, resultado não finito, chave ausente em `map` e condição não booleana geram erro explícito (`LumeError`).
+- Verificação estática de forma (`L.dsl.check`) e catálogo documentado de operadores (`L.dsl.DOC`).
+- Datas: `U.isDate` estrito; `U.dn` e `U.addTerm` recusam data inexistente e prazo fracionário.
+- Motor: validação de entradas por tipo e limite; resultado oculto não é avaliado; erro vira estado inválido (ou é relançado com `strict`).
+- Validador: checa padrão, limites, sondagens, opções repetidas, sobrescrita de entrada, contrato das calculadoras, definição condicional e as expressões das visões, da recordação e dos microcasos; mede cobertura de regras por casos.
+- `store.diff` informa variáveis alteradas e mensagens que entraram e saíram.
+
+### Calculadoras
+- Guardas explícitas na partilha e nos dias úteis; ordem cronológica verificada na prescrição civil, penal e disciplinar; interrupção anterior ao termo inicial sinalizada.
+- Redução etária da prescrição penal condicionada pela Lei 15.160/2025, decidida no módulo.
+
+### Módulos
+- Correções D8–D11 e D17 do relatório (recordação, textos, árvore, frações exatas, forma de prazo).
+- Correções jurídicas J1–J13.
+- 86 novos casos jurídicos (fronteiras, negativos, mensagens proibidas).
+
+### Base normativa
+- 144 de 162 normas conferidas em fonte oficial, com data, fonte e link; 18 pendentes com motivo. Novas: Lei 15.160/2025, Súmula 659 do STJ, CF, art. 5º, XL.
+
+### Testes
+- `js/tests/unit.js` (40), `js/tests/mutation.js` (mutação e referência), `js/tests/referencia.js`, executor `js/tests/run.js` publicado.
+
+### Interface
+- Estado inválido em todas as visões, com motivo no campo e `aria-invalid`; sem correção silenciosa de números ou datas.
+- “O que mudou” explicativo; gaveta de norma com fonte e motivo de pendência; páginas Testes, Validação, Limitações e Versão 0.2.0 atualizadas.
+
+## 0.1.0 — 10/12/2026 — protótipo inicial

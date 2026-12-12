@@ -1,0 +1,25 @@
+name: Relatar erro
+description: Falha de interface, cálculo ou comportamento inesperado
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Use exemplos fictícios. Não inclua documentos, nomes reais ou informações sigilosas.
+  - type: input
+    id: local
+    attributes:
+      label: Versão, navegador e seção
+    validations:
+      required: true
+  - type: textarea
+    id: reproduzir
+    attributes:
+      label: Passos, dados de entrada e resultado observado
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado e memória de cálculo, se aplicável
+    validations:
+      required: true

@@ -1,0 +1,186 @@
+# LUME Lab v0.2.8 — gramática, contratos e convenções
+
+Este documento descreve o que o código faz hoje. A tabela de operadores é gerada a partir de `L.dsl.DOC` em `js/kernel.js`, e um teste unitário falha se algum operador ficar sem documentação.
+
+## 1. Gramática da DSL
+
+```
+expr      := literal | referência | [operador, arg1, …, argN]
+literal   := número finito | true | false | null | texto que não começa com "$"
+referência:= "$" identificador          (identificador: [A-Za-z][A-Za-z0-9_]*)
+```
+
+Avaliação estrita:
+
+- referência a nome inexistente, ou a valor `undefined`, lança `LumeError('ref')`;
+- operador desconhecido ou aridade fora do intervalo lança `LumeError('dsl')`;
+- operadores lógicos e `if` exigem condição booleana (não há “verdadeiro por conveniência”);
+- aritmética exige números finitos e recusa resultado não finito; divisão por zero é erro;
+- comparação de ordem exige dois números ou dois textos (datas ISO `AAAA-MM-DD` comparam como texto);
+- `map` sem chave e sem valor padrão é erro; os valores da tabela são literais e não são avaliados;
+- `and`, `or` e `if` avaliam só o necessário (curto-circuito), o que permite proteger leituras condicionais.
+
+A mesma verificação de forma (operador, aridade, formato de `map` e `step`) roda de modo estático em `L.dsl.check`, chamado pelo validador em todas as expressões do módulo, inclusive as das visões.
+
+## 2. Catálogo de operadores
+
+| Operador | Forma | Resultado | Erro quando |
+|---|---|---|---|
+| `lit` | `["lit", x]` | devolve x sem avaliar (inclusive textos com $ e objetos) | — |
+| `and` | `["and", c1, c2, …]` | verdadeiro se todas forem; curto-circuito | condição não booleana |
+| `or` | `["or", c1, c2, …]` | verdadeiro se alguma for; curto-circuito | condição não booleana |
+| `not` | `["not", c]` | negação | condição não booleana |
+| `if` | `["if", c, a, b?]` | a se c, senão b (ou null se b faltar); só o ramo escolhido é avaliado | condição não booleana |
+| `eq` | `["eq", a, b]` | igualdade estrita entre escalares | operando indefinido, não finito ou objeto |
+| `ne` | `["ne", a, b]` | desigualdade estrita entre escalares | idem |
+| `gt` | `["gt", a, b]` | a > b; dois números ou dois textos (datas ISO comparam como texto) | tipos mistos, nulo ou não finito |
+| `ge` | `["ge", a, b]` | a ≥ b | idem |
+| `lt` | `["lt", a, b]` | a < b | idem |
+| `le` | `["le", a, b]` | a ≤ b | idem |
+| `in` | `["in", x, v1, v2, …]` | x é igual a algum vi | operando não escalar |
+| `add` | `["add", a, b, …]` | soma | operando não numérico; resultado não finito |
+| `sub` | `["sub", a, b]` | a − b | idem |
+| `mul` | `["mul", a, b, …]` | produto | idem |
+| `div` | `["div", a, b]` | a ÷ b | b = 0 (divisão por zero); operando não numérico |
+| `min` | `["min", a, …]` | menor valor | operando não numérico |
+| `max` | `["max", a, …]` | maior valor | operando não numérico |
+| `floor` | `["floor", a]` | arredonda para baixo | não numérico |
+| `ceil` | `["ceil", a]` | arredonda para cima | não numérico |
+| `round` | `["round", a]` | arredonda ao inteiro mais próximo (0,5 para cima) | não numérico |
+| `abs` | `["abs", a]` | valor absoluto | não numérico |
+| `between` | `["between", x, min, max]` | min ≤ x ≤ max, limites incluídos | não numérico |
+| `map` | `["map", chave, {tabela}, padrão?]` | valor da tabela para a chave; os valores da tabela são literais | chave ausente sem padrão |
+| `step` | `["step", x, [[limite, valor, "gt"\|"ge"], …], padrão?]` | primeira faixa satisfeita (x > limite, ou ≥ com "ge") | x não numérico; nenhuma faixa sem padrão |
+| `cat` | `["cat", a, b, …]` | concatena textos e números | nulo, objeto ou não finito |
+| `sumf` | `["sumf", lista, "campo"]` | soma do campo numérico nos itens da lista | não é lista; campo não numérico |
+| `len` | `["len", x]` | tamanho de lista ou texto | não é lista nem texto |
+| `count` | `["count", lista, "campo", valor]` | quantos itens têm campo igual a valor | não é lista |
+
+
+## 3. Entradas
+
+Cada variável declara `type`: `select`, `bool`, `int`, `num` ou `date`. Antes de qualquer regra, o motor verifica:
+
+| Tipo | Aceita | Recusa |
+|---|---|---|
+| `select` | um `v` de `options` | qualquer outro valor |
+| `bool` | `true`, `false` | texto, número |
+| `int` | número inteiro entre `min` e `max` | fracionário, fora dos limites, vazio |
+| `num` | número finito entre `min` e `max` | fora dos limites, vazio, texto |
+| `date` | `AAAA-MM-DD` existente no calendário gregoriano, de 1900-01-01 a 2199-12-31 | 30/02, 31/04, 29/02 de ano comum, vazio, formato parcial, fora do domínio |
+
+Variável oculta (`showWhen` falso) usa o padrão `def`, e um valor guardado inválido nela não bloqueia o cálculo. Com qualquer entrada visível inválida, `engine.run` devolve `{ invalid: true, errors: [...] }`, sem resultados nem mensagens. A interface mostra o motivo no próprio campo (com `aria-invalid`) e não exibe resultado em nenhuma visão.
+
+## 4. Motor
+
+`L.engine.run(mod, state, { strict })`:
+
+1. calcula visibilidade e entradas em ordem de declaração;
+2. executa as regras em ordem: `when` → `call`/`with`/`out` → `set` → `say`;
+3. avalia os resultados; resultado com `hideWhen` verdadeiro não é avaliado (valor `null`).
+
+Erro de configuração ou de cálculo vira `{ invalid: true, errors: [{ kind: 'motor', where, msg }] }`. Desde a v0.2.12, data calculada fora de 1900–2199 vira `kind: 'limite'` (consequência do cenário, não defeito), e a falha de `showWhen` causada por entrada já recusada não é registrada: a variável dependente fica oculta e só o erro de entrada aparece. Com `strict: true` (usado nos testes), o erro é relançado.
+
+## 5. Contrato das calculadoras
+
+Uma calculadora é `L.calc[nome] = function (args, env, mod) { return { … } }`, pura e sem DOM. Ela:
+
+- recebe em `args` os valores de `with` já avaliados, e pode ler `env` (entradas e derivados anteriores);
+- devolve um objeto cujas chaves estão todas em `L.calcMeta[nome].provides` (o validador usa essa lista para checar dependências);
+- não decide questão jurídica: qual prazo, regime ou regra incide vem do módulo;
+- lança `LumeError('calc')` diante de entrada impossível (divisão por zero, contagem sem fim, prazo não inteiro), em vez de devolver número;
+- não devolve número não finito (o motor rejeita).
+
+| Calculadora | Fornece |
+|---|---|
+| `span` | `last`, `over`, `restam` |
+| `prescPenal` | `tlBars`, `tlMarks`, `prescrita`, `segPrescrita`, `termoAbs`, `termoCon`, `usaConcreta`, `metade`, `etaria`, `ordemOk`, `limite`, `termoTxt`, `pausa` |
+| `prescCivil` | `tlBars`, `tlMarks`, `prescrita`, `limite`, `restam`, `efInt`, `efSusp`, `intTarde`, `pausa`, `termoTxt`, `interrompeNaoAplica`, `suspNaoAplica`, `intAntes`, `ordemOk` |
+| `padClock` | `tlBars`, `tlMarks`, `prescrita`, `limite`, `termoTxt`, `seg140`, `ordemOk` |
+| `diasUteis` | `fim`, `fimUtil`, `corridos`, `fdsDias`, `recDias`, `tlBars`, `tlMarks` |
+| `partilha` | `indet`, `faixa`, `quinhoes`, `conjShare`, `descShare` |
+
+
+Domínio temporal: 1900-01-01 a 2199-12-31 (`U.MIN_DATE`, `U.MAX_DATE`). `U.dn` e `U.fromDn` recusam datas fora dele; `U.addDays` exige número inteiro de dias; `U.addTerm` exige anos, meses e dias inteiros e recusa (erro `data`) o prazo cujo ano intermediário, antes do ajuste em dias, sai do domínio. `U.wd(data)` e `U.wdn(número de dia)` devolvem o dia da semana sempre em 0–6 (0 = domingo), inclusive antes de 1970. O intervalo cobre qualquer fato ou prazo útil nos laboratórios e evita a interpretação de anos 0–99 pelo calendário nativo.
+
+Convenções de tempo: `U.addTerm` aplica o art. 132, §3º, do CC (dia de igual número ou o imediato); o modo `penal` de `span` inclui o dia do começo (CP, art. 10); dias úteis excluem sábados, domingos e o recesso de 20/12 a 20/01 (CPC, arts. 219 e 220), sem feriados.
+
+
+### 5.1 Calculadoras de sucessão (v0.2.13)
+
+`js/domain/sucessao.js` expõe `L.suc`, fora do motor de regras, porque trabalha com listas (doações, legados, filhos por ramo) que a DSL não expressa. As funções são puras e testadas em `js/tests/unit.js`:
+
+- `L.suc.legitima(entrada)`: legítima, parte disponível, colação (critério de valor pela data da abertura, segundo o STJ), doações imputadas à disponível e testadas no momento da liberalidade, igualação das legítimas, redução das disposições testamentárias (CC 1.967) e conferência de que todo valor tem destino.
+- `L.suc.situacoes(ramos)`: resolve vivo, pré-morto, comoriente, indigno, deserdado e renunciante no formato de família da calculadora de partilha.
+- `L.suc.prazos(entrada)`: catálogo `L.suc.CATALOGO` de prazos sucessórios, com contagem do art. 132, transição do art. 2.028, suspensão da Lei 14.010/2020 e adiamento para o titular absolutamente incapaz.
+
+Valores em centavos (inteiros) e rateio pelo maior resto, sem perda de centavo. Cada resultado traz `fund`: lista de fundamentos com o tipo da afirmação (regra legal, jurisprudência, controvérsia, simplificação) e as normas da base.
+
+## 6. Estrutura de um módulo
+
+| Campo | Conteúdo |
+|---|---|
+| `id`, `area`, `titulo`, `sub`, `oque` | identificação e instrução de uma linha |
+| `vars[]` | `id`, `label`, `type`, `def`, `options`, `min`, `max`, `step`, `probe`, `showWhen`, `help` |
+| `rules[]` | `id`, `when`, `call`, `with`, `out`, `set`, `say[{k, tone, t, x, b, fm, when}]` |
+| `results[]` | `id`, `label`, `type` (`kpi`, `row`, `dist`), `expr` ou `var`, `fmt`, `hideWhen`, `cond` (texto da premissa valorativa) e `condWhen` (quando o resultado é condicional; sem ele, sempre) |
+| `key`, `predict` | resultados-chave; pergunta de previsão |
+| `invariants[]` | `id`, `t`, `when`, `expr` |
+| `views[]` | `simulator`, `timeline`, `tree`, `combiner`, `comparison`, `organogram`, `map`, `recall`, `microcase` |
+| `recall[]`, `cases[]` | perguntas (`correct` deve dar um dos `opts`) e microcasos (`{t}` só com nomes existentes no ambiente) |
+| `tests[]` | `n`, `s`, `e`, `shares`, `msgs`, `nomsgs`, `invalid` |
+
+Natureza do resultado: **determinado** (padrão); **condicional** (`cond`: depende de premissa que o aluno afirma e que, no caso real, exige prova ou juízo do julgador); **controvertido** (mensagem `controversia`, com a corrente escolhida declarada); **indeterminado** (`indet: true` no ambiente; o modelo mostra faixa ou aviso, nunca número).
+
+Proveniência (`say.k`): `lei`, `excecao`, `juris`, `doutrina`, `controversia`, `simpl`. `fm: true` marca hipótese fora do modelo. O ambiente expõe `indet: true` quando o resultado é juridicamente indeterminado.
+
+## 7. Convenções de identificação
+
+- Módulo: `area.instituto` (`civil.sucessoes`); rota: o mesmo com hífen (`#civil-sucessoes`).
+- Variáveis, derivados e resultados: camelCase ASCII; resultados não são visíveis no ambiente das regras. Valores derivados usados em textos, recordação ou microcasos devem ser criados em `set` (convenção: regra final `sintese`).
+- Regras: prefixo `m-` para regras que só emitem mensagem; `pz-`, `sus-` e semelhantes para famílias.
+- Normas: `cc1832`, `cpc1003`, `cp109`, `l8112-142-3`, `stj-sum659`, `stf-t809`, `dout-…` para doutrina.
+
+## 8. Dependências entre componentes
+
+```
+index.html → kernel.js → data/normas.js → domain/calc.js → modules/*/*.js
+          → tests/unit.js, tests/mutation.js (para a página Testes)
+          → ui/core.js → ui/{simulator,graph,timeline,tables,recall}.js → ui/shell.js → ui/infra*.js
+```
+
+O núcleo (`kernel`, `normas`, `calc`, `modules`, `tests`) não usa DOM e roda no Node. A interface depende do núcleo; o núcleo não depende da interface. Nenhuma biblioteca externa; só as fontes Inter e Source Serif 4 do Google Fonts, com alternativas locais.
+
+## 9. Testes
+
+```
+node js/tests/run.js                    # unitários + casos + varredura + visões + referência
+node js/tests/run.js civil.sucessoes    # um módulo
+node js/tests/run.js --mutacao          # teste de mutação (regras e calculadoras)
+AVISOS=1 node js/tests/run.js           # avisos do validador e regras sem caso
+node js/tests/run.js --gerar-referencia # regrava a referência, só depois de revisar a mudança
+python3 tests/ui_smoke.py               # interface: 240 asserções, saída 1 em falha (opcional; requer Playwright)
+```
+
+O executor sai com código 1 em qualquer falha, inclusive execução sem testes, módulo sem casos ou ausência de `js/tests/referencia.js`; com identificador de módulo inexistente, sai com código 2. A página Testes roda os mesmos arquivos no navegador.
+
+## 10. Política de validação normativa
+
+| Status | Significado | Quem atribui |
+|---|---|---|
+| `pendente` | síntese sem conferência; campo `pend` explica o motivo | padrão |
+| `conferida` | síntese comparada com a fonte oficial; grava `conf` (data), `fonte` e `url` | rotina de conferência |
+| `validada` | revisão editorial humana do enunciado, do enquadramento e das exceções | editor jurídico |
+
+Regras: nada é marcado `validada` por automação; texto doutrinário e orientação sem precedente indicado permanecem `pendente`; mudança de lei, súmula ou tema que toque a norma deve voltar o status a `pendente` (revalidação por gatilho ainda não implementada). A interface sempre mostra o status ao lado da afirmação.
+
+
+## 11. Texto literal e lei seca (v0.2.8)
+
+`js/data/textos.js` é gerado por `tools/gerar_textos.py`; não se edita à mão. Ele define três estruturas:
+
+- `L.textos[chave]` — um dispositivo (`cc:1829`, `cf:5-xxx`, `tese:809`): `dip`, `sigla`, `rot`, `urn`, `partes[{id, rot, txt, hist?, desde?}]`, `fonte`, `url`, `conf`, `nota?`. `hist` lista as versões em ordem de data (`data`, `tipo`, `txt`, `por`); a última é a vigente e igual a `txt`.
+- `L.normaTexto[idDaNorma]` — liga um registro da base normativa aos dispositivos que têm texto literal.
+- `L.leiSeca[idDoMódulo]` — `titulo`, `criterio` e `blocos[{t, itens[chave]}]`: o recorte de leitura do instituto.
+
+A síntese da base (`L.normas[id].sint`) continua sendo paráfrase pedagógica e nunca substitui nem se mistura com o texto literal. O realce “no cenário atual” vem das normas citadas pelas mensagens disparadas, e “interpretado por” vem das ligações `interpreta` do mapa do laboratório.

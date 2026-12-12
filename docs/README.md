@@ -1,0 +1,65 @@
+# LUME Lab v0.2.30
+
+Em Direito Penal, a calculadora de dosimetria fica em `#penal-dosimetria`. A lógica está em `js/domain/dosimetria.js` e a interface em `js/ui/dosimetria.js`. O cálculo é pedagógico e adota 30 dias por mês. As extensões dose-*.js tratam do histórico, das fases, do regime e da prescrição por crime. A linha do tempo pressupõe consumação como termo inicial, causas suspensivas previamente delimitadas e fatos desde 06/05/2010. A parte executória é restrita ao recorte indicado na tela. Não abrange a liquidação da execução nem leis especiais.
+
+Projeto independente de estudo jurídico interativo. Catorze laboratórios em cinco áreas (Sucessões reúne quatro sublaboratórios e as calculadoras), motor de regras declarativo, base normativa com status de conferência e quatro camadas de teste.
+
+## Estudar Sucessões
+
+- **Sucessão em geral** trata da abertura, da legitimação, da aceitação e renúncia, da indignidade e da cessão.
+- **Sucessão legítima** trata da ordem de vocação. Inclui as matrizes de cenários, o mapa normativo, as memórias de cálculo e a simulação nominativa da 4ª classe.
+- **Sucessão testamentária** trata da validade, das formas e da deserdação. O quadro de formas e a árvore compartilham o cenário. O instituto tem acesso à calculadora de legítima, colação e redução.
+- **Inventário e partilha** trata dos procedimentos e dos ritos. A árvore da via extrajudicial e o quadro de ritos compartilham os fatos editados. O instituto tem acesso à partilha com valores.
+
+A aba **Prazos** fica na central **Calculadoras de sucessões** (`#sucessoes-calculadoras`).
+
+## Estrutura
+
+```
+index.html                 página única; abre por arquivo local ou servidor estático
+css/lab.css                estilos (claro/escuro, responsivo, movimento reduzido)
+js/kernel.js               utilidades, DSL, motor, store, registro, validador
+js/data/normas.js          base normativa e registro de conferência
+js/domain/calc.js          calculadoras puras (prazos, dias úteis, partilha)
+js/domain/sucessao.js      calculadoras de sucessão: legítima, situação dos herdeiros, colaterais e prazos
+js/ui/calc-sucessao.js     interface das calculadoras de legítima, colaterais e prazos
+js/ui/sucessoes.js         laboratório-mãe de Sucessões e página das calculadoras (#sucessoes, #sucessoes-calculadoras)
+js/modules/*/*.js            catorze laboratórios (configuração, regras, visões, testes)
+js/ui/*.js                 componentes e páginas
+js/tests/run.js            executor no Node
+js/tests/unit.js           unitários do núcleo
+js/tests/mutation.js       teste de mutação e regressão de referência
+js/tests/referencia.js     referência gerada (não editar à mão)
+tests/html_avulso.py       fluxos de Sucessões em arquivo único e sem rede (Playwright)
+tests/ui_smoke.py          teste de interface com asserções (Playwright, opcional)
+tests/regressao_v0212.py   regressão dos defeitos da depuração de 11/12/2026 (Playwright)
+tests/calculadoras_sucessao.py  partilha ampliada, legítima e prazos pela interface (Playwright)
+tests/testamentaria_ui.py   sublaboratório de Sucessão testamentária pela interface (Playwright)
+tests/sucessaogeral_ui.py   sublaboratório de Sucessão em geral pela interface (Playwright)
+tests/inventario_ui.py      sublaboratório de Inventário e partilha pela interface (Playwright)
+tools/gerar_textos.py      gerador editorial do texto literal (rede; fora do Lab)
+js/data/textos.js          texto literal e lei seca por instituto (gerado)
+docs/                      esta documentação
+```
+
+## Executar
+
+Abra `index.html` no navegador. Para os testes: `node js/tests/run.js` (Node 24 ou superior, sem instalar nada). Detalhes em [DSL.md](DSL.md), seção 9. Relatórios: [v0.2.0](RELATORIO-v0.2.0.md), [v0.2.1](RELATORIO-v0.2.1.md), [v0.2.3](RELATORIO-v0.2.3.md), [v0.2.9](RELATORIO-v0.2.9.md); mutantes: [classificação](MUTANTES-v0.2.1.md).
+
+## Gerar o HTML avulso
+
+Edite os arquivos da pasta do projeto e abra `index.html` para acompanhar as alterações. Para gerar a distribuição em arquivo único, execute na raiz do projeto com Node.js 18 ou superior:
+
+```sh
+node scripts/gerar-html.js
+```
+
+O comando grava `dist/LUME-Lab.html` com o CSS e os scripts locais na ordem de `index.html`. A cada execução, o arquivo gerado recebe as alterações da fonte.
+
+## Acrescentar um instituto
+
+1. Cadastre as normas em `js/data/normas.js` (ficam `pendente` até a conferência).
+2. Escreva o módulo em `js/modules/<área>/` e inclua o script em index.html.
+3. Escreva casos a partir da lei, com `msgs`, `nomsgs` e pelo menos um caso negativo.
+4. Rode `AVISOS=1 node js/tests/run.js` até zerar erros e avisos; rode `--mutacao` e escreva casos para os sobreviventes relevantes.
+5. Revise o resultado e gere a referência com `node js/tests/run.js --gerar-referencia`. Examine as diferenças e rode `npm run verify`.

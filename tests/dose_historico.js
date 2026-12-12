@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+require('../js/kernel.js');
+require('../js/domain/dosimetria.js');
+require('../js/domain/dose-historico.js');
+const anterior = { tipo: 'doloso', fato: '2016-05-02', transito: '2018-09-15', fim: '2020-06-01' };
+const avaliar = (dataFato, t = {}, extras = []) => LUME.dose.historico({ historico: [{ ...anterior, ...t }, ...extras] }, { dataFato });
+assert.equal(avaliar('2024-03-10').reincidencias, 1);
+assert.equal(avaliar('2024-03-10', { prova: '2019-01-01' }).reincidencias, 0);
+assert.equal(avaliar('2025-06-02').reincidencias, 0);
+assert.equal(avaliar('2025-06-02', { uso: 'antecedente' }).antecedentes, true);
+assert.equal(avaliar('2018-08-01').reincidencias, 0);
+assert.equal(avaliar('2018-08-01', { uso: 'antecedente' }).antecedentes, true);
+assert.equal(avaliar('2016-05-01', { uso: 'antecedente' }).antecedentes, false);
+assert.equal(avaliar('2024-03-10', {}, [anterior]).reincidencias, 1);
+assert.equal(avaliar('2024-03-10', { exterior: true }).reincidencias, 0);
+for (const tipo of ['pendente', 'contravencao', 'militar', 'politico']) assert.equal(avaliar('2024-03-10', { tipo }).reincidencias, 0);

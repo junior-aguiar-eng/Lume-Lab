@@ -1,0 +1,23 @@
+name: Revisão jurídica
+description: Correção de fundamento, regra, vigência ou interpretação
+labels: [juridico]
+body:
+  - type: input
+    id: instituto
+    attributes:
+      label: Instituto, rota e regra em discussão
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte oficial, dispositivo ou precedente e período de vigência
+    validations:
+      required: true
+  - type: textarea
+    id: exemplo
+    attributes:
+      label: Caso fictício, resultado atual e solução proposta
+      description: Indique exceções ou divergências relevantes. Não inclua dados de processos reais.
+    validations:
+      required: true
