@@ -12,7 +12,7 @@
     p.appendChild(h('h2', { text: 'Estratégia' }));
     p.appendChild(table(['Nível', 'O que garante', 'Quem faz', 'Estado atual'], [
       ['1. Auditoria estática', 'Variável indefinida, norma inexistente, tipo de proveniência inválido, regra que nunca dispara, invariante violada.', 'Automática, a cada abertura desta página e na página de testes.', 'Ativa'],
-      ['2. Conferência em fonte oficial', 'Redação da síntese comparada com o texto vigente (Planalto) ou com o enunciado no portal do tribunal; data e fonte ficam gravadas na norma.', 'Pessoa ou rotina de consulta, com data.', 'Feita em 10/12/2026 para ' + Object.keys(L.normas).filter(function (k) { return L.normas[k].st === 'conferida'; }).length + ' de ' + Object.keys(L.normas).length + ' normas. As demais trazem o motivo da pendência.'],
+      ['2. Conferência em fonte oficial', 'Redação da síntese comparada com o texto vigente (Planalto) ou com o enunciado no portal do tribunal; data e fonte ficam gravadas na norma.', 'Pessoa ou rotina de consulta, com data.', 'Feita para ' + Object.keys(L.normas).filter(function (k) { return L.normas[k].st === 'conferida'; }).length + ' de ' + Object.keys(L.normas).length + ' normas. As demais trazem o motivo da pendência.'],
       ['3. Validação por editor jurídico', 'Revisão do enunciado simplificado, do enquadramento e das exceções, com responsável e versão.', 'Editor jurídico do LUME.', 'Nenhuma norma validada ainda.'],
       ['4. Revalidação por gatilho', 'Nova lei, súmula, tema ou informativo que toque a norma volta o status para “a validar”.', 'Rotina editorial.', 'Proposto; não implementado.']
     ]));
@@ -128,7 +128,7 @@
     var nc = Object.keys(L.normas).filter(function (k) { return L.normas[k].st === 'conferida'; }).length, nt = Object.keys(L.normas).length;
     p.appendChild(h('h2', { text: 'Jurídicas e editoriais' }));
     p.appendChild(list([
-      nc + ' de ' + nt + ' normas foram conferidas em fonte oficial em 10/12/2026. Nenhuma está validada editorialmente: isso depende de revisão humana.',
+      nc + ' de ' + nt + ' normas foram conferidas em fonte oficial. Consulte a data em cada ficha. Nenhuma está validada editorialmente: isso depende de revisão humana.',
       'A conferência foi feita por leitura assistida das páginas oficiais (Planalto, STF, STJ), que compara a síntese com o texto da página. Ela localiza divergências, mas não substitui a leitura integral pelo editor antes da validação.',
       'As sínteses continuam sendo paráfrases do laboratório, não o texto oficial.',
       'Pendências com motivo registrado (v0.2.1): três orientações do STF cujos precedentes representativos foram localizados só em fontes secundárias; seis posições doutrinárias, agora com autores identificados quando possível; o julgamento da Corte Especial do STJ sobre o art. 304 do CPC, iniciado em 5/8/2026 e sem desfecho localizado; e a nota sobre o estatuto estadual.',
@@ -138,7 +138,7 @@
       'Prazos processuais: só fins de semana e o recesso de 20/12 a 20/01. Feriados nacionais, locais e pontos facultativos não entram.',
       'Recomeço da prescrição civil interrompida dentro de um processo: a lei manda contar do último ato do processo; o modelo conta da data informada e avisa.',
       'Processo disciplinar: o estatuto estadual aplicável a servidor militar não foi incorporado; os prazos penais emprestados pelo art. 142, §2º, são contados como os demais prazos do laboratório disciplinar (exclui o dia do começo), escolha que não foi validada.',
-      'Mudanças de lei e de jurisprudência posteriores a 10/12/2026 não são acompanhadas.'
+      'Verifique se houve mudanças legislativas ou jurisprudenciais após a data indicada em cada ficha.'
     ]));
     p.appendChild(h('h2', { text: 'Técnicas' }));
     p.appendChild(list([

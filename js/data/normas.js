@@ -575,13 +575,11 @@
     cpc('cpc669', 'art. 669', 'Sujeitam-se à sobrepartilha os bens sonegados, os descobertos após a partilha, os litigiosos ou de liquidação difícil ou morosa e os situados em lugar remoto.');
     function cnj(id, ref, sint) {
       n(id, ref, 'lei', sint, 'conferida'); N[id].conf = D17;
-      N[id].fonte = 'CNJ, texto compilado da Resolução 35/2007 em atos.cnj.jus.br (consultado em 11/12/2026)'; N[id].url = 'https://atos.cnj.jus.br/atos/detalhar/179';
+      N[id].fonte = 'CNJ, Resolução 35/2007, texto compilado até a Resolução 695/2026'; N[id].url = 'https://atos.cnj.jus.br/files/compilado133356202608286a918e449c75c.pdf#page=' + (id === 'cnj-res35-15' ? 6 : 5);
     }
     cnj('cnj-res35-12a', 'Resolução CNJ 35/2007, art. 12-A (Res. 571/2024)', 'Admite inventário por escritura com interessado menor ou incapaz se o quinhão ou a meação dele forem pagos em parte ideal de cada bem, sem ato de disposição sobre esses bens, e se o Ministério Público se manifestar a favor, condição de eficácia; impugnação leva ao juízo.');
     cnj('cnj-res35-12b', 'Resolução CNJ 35/2007, art. 12-B (Res. 571/2024)', 'Admite inventário por escritura com testamento se todos estiverem assistidos por advogado, houver autorização expressa do juízo sucessório na ação de abertura e cumprimento, por sentença transitada, e todos forem capazes e concordes, observado o art. 12-A se houver incapaz; vedada se o testamento reconhecer filho ou contiver declaração irrevogável.');
-    n('cnj-res35-15', 'Resolução CNJ 35/2007, art. 15 (Res. 695/2026)', 'lei', 'A escritura dispensa a prova de recolhimento prévio do ITCMD. Isso não dispensa o imposto devido. As partes declaram ciência das obrigações tributárias. Já recolhido o imposto, não se aplica a comunicação do § 2º. Sem recolhimento prévio, o tabelião comunica a lavratura ao fisco em cinco dias ou conforme a legislação tributária.');
-    N['cnj-res35-15'].pend = 'A síntese segue a cópia do acervo de 11/12/2026. Falta reconferir a redação vigente no portal do CNJ e registrar a revisão jurídica.';
-    N['cnj-res35-15'].url = 'https://atos.cnj.jus.br/atos/detalhar/179';
+    cnj('cnj-res35-15', 'Resolução CNJ 35/2007, art. 15 (Res. 695/2026)', 'A escritura dispensa a prova de recolhimento prévio do ITCMD. Isso não dispensa o imposto devido. O tabelião registra a declaração das partes sobre as obrigações tributárias, a apuração e o recolhimento conforme a lei estadual ou distrital, inclusive eventuais isenções ou não incidências. Já recolhido o imposto, não se aplica a comunicação do § 2º. Sem recolhimento prévio, o tabelião comunica a lavratura ao fisco em cinco dias ou conforme a legislação tributária.');
     function stj(id, ref, sint, orgao, reg, pub) {
       n(id, ref, 'juris', sint, 'conferida'); N[id].conf = D17; N[id].url = IT + reg + '&dt_publicacao=' + pub;
       N[id].fonte = 'STJ, Portal de Dados Abertos, espelho do acórdão (' + orgao + '), registro ' + reg.slice(0, 4) + '/' + reg.slice(4, 11) + '-' + reg.slice(11) + ', publicação ' + pub;

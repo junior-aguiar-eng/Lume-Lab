@@ -1,5 +1,11 @@
 # Registro de alterações
 
+## 0.2.33 — Conferência documental do ITCMD
+
+Em 11/12/2026, os 16 trechos dos arts. 12-A, 12-B e 15 foram comparados com o [compilado do CNJ até a Resolução 695/2026](https://atos.cnj.jus.br/files/compilado133356202608286a918e449c75c.pdf#page=5), páginas 5 a 7. O texto do acervo coincide com o PDF fornecido. SHA-256 do arquivo conferido — `ccc4dd56210111c15c5c9f479fa4e457cc2d6400a893078ca576a7e921f6ce91`.
+
+O quadro de Inventário diferencia prova prévia e imposto devido. A ficha do art. 15 detalha a declaração das partes e a comunicação ao fisco. Cada ficha usa sua data de conferência. A revisão editorial humana da síntese continua aberta.
+
 ## 0.2.32 — Etapa 0 em revisão
 
 - As fichas dos arts. 1.659 e 1.660 do Código Civil agora abrem o texto do acervo no Caso Maré. Os testes também protegem os vínculos dos arts. 1.842, 1.843 e 1.853.
