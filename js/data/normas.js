@@ -53,6 +53,7 @@
   n('cc1852', 'CC, art. 1.852', 'lei', 'A representação dá-se na linha reta descendente, nunca na ascendente.');
   n('cc1855', 'CC, art. 1.855', 'lei', 'O quinhão do representado parte-se por igual entre os representantes.');
   n('cc1641', 'CC, art. 1.641', 'lei', 'Regime obrigatório da separação de bens, entre outros casos, para o maior de 70 anos.');
+  n('cc1790', 'CC, art. 1.790', 'lei', 'Regime sucessório próprio do companheiro, restrito aos bens adquiridos onerosamente na união estável. Declarado inconstitucional pelo STF (Temas 809 e 498); o texto continua publicado e serve só à leitura literal.');
   n('cpc610', 'CPC, art. 610', 'lei', 'Inventário judicial se houver testamento ou interessado incapaz; se todos forem capazes e concordes, pode ser feito por escritura pública.');
   n('l9278-7', 'Lei 9.278/1996, art. 7º, parágrafo único', 'lei', 'Dissolvida a união por morte, o companheiro sobrevivente tem direito real de habitação sobre o imóvel da residência da família, enquanto não constituir nova união ou casamento.');
   n('stf-t809', 'STF, Tema 809 (RE 878.694)', 'tema', 'Inconstitucional a distinção de regimes sucessórios entre cônjuges e companheiros; aplica-se o art. 1.829 do CC a ambos. Art. 1.790 declarado inconstitucional.', 'conferida', 'Julgado em conjunto com o Tema 498 (RE 646.721).');
@@ -235,6 +236,7 @@
   pend('cpp315', 'Não conferido nesta rodada; texto não foi localizado no trecho examinado da página compilada.');
   pend('cpp319', 'Não conferido nesta rodada; o laboratório cita apenas a existência do rol.');
   pend('cpc610', 'Não conferido nesta rodada; dispositivo não determina cálculo.');
+  pend('cc1790', 'Cadastrado na C4 do contraste para a leitura literal riscada. Texto exibido a partir do normas.leg.br, sem conferência editorial desta ficha.');
   pend('lei12234', 'A página da Lei 12.234/2010 no Planalto não respondeu. Os efeitos (CP, arts. 109, VI, e 110, §1º) foram conferidos no texto compilado do CP.');
   pend('stf-perda-objeto', 'Orientação descrita sem precedente identificado; requer indicação de acórdão representativo pelo editor.');
   pend('stf-pertinencia', 'Orientação descrita sem precedente identificado; requer indicação de acórdão representativo pelo editor.');
