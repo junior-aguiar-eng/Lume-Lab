@@ -91,10 +91,10 @@
         var a = !!isOn(n), b = !!litOn[n.id]; if (a === b || (mode !== 'path' && n.a === undefined)) return;
         var lado = a ? 'aplicacao' : 'lei', el = nodeEls[n.id];
         el.classList.add('ct', 'ct-' + lado);
-        el.setAttribute('aria-label', el.getAttribute('aria-label') + (a ? ' — só pela jurisprudência' : ' — pela letra da lei'));
+        el.setAttribute('aria-label', el.getAttribute('aria-label') + (a ? ' — só na aplicação' : ' — pela letra da lei'));
         if (a) so.push(n.label);
       });
-      if (so.length) alt.textContent += ' Só pela jurisprudência: ' + so.join('; ') + '.';
+      if (so.length) alt.textContent += ' Só na aplicação: ' + so.join('; ') + '.';
     }
 
     function update() {

@@ -275,7 +275,7 @@
         h('h2', { class: 'sr', id: 'trust-t', text: 'O LUME Lab em números' }),
         h('ul', { class: 'stats' },
           [[nPraticos, 'casos práticos com correção comentada'], [(UI.calcSucessoes || []).length + 1, 'calculadoras, da partilha à dosimetria da pena'], [nTextos, 'artigos de lei em texto integral']]
-            .concat(nDivs ? [[nDivs, 'pontos em que lei e tribunais divergem', 'stat-ct']] : [])
+            .concat(nDivs ? [[nDivs, 'pontos em que lei e aplicação divergem', 'stat-ct']] : [])
             .map(function (x) { return h('li', x[2] ? { class: x[2] } : {}, h('strong', { text: String(x[0]) }), h('span', { text: x[1] })); })),
         h('p', { class: 'hm-src', text: 'Simulador, árvore de decisão, linha do tempo, lei seca e recordação ativa trabalham sobre o mesmo caso.' })),
 
@@ -293,7 +293,7 @@
         h('div', { class: 'hm-prov-txt' },
           h('p', { class: 'eyebrow', text: 'Fundamentação' }),
           h('h2', { id: 'prov-t', text: 'Cada conclusão acompanhada do seu fundamento' }),
-          h('p', { text: 'O laboratório distingue o texto da lei, a interpretação dos tribunais e as questões ainda em disputa. Quando a jurisprudência se afasta da letra da lei, o laboratório mostra as duas respostas.' })),
+          h('p', { text: 'O laboratório distingue o texto da lei, a interpretação dos tribunais e as questões ainda em disputa. Quando a jurisprudência ou uma norma administrativa se afasta da letra da lei, o laboratório mostra as duas respostas.' })),
         h('ul', { class: 'hm-kinds' }, Object.keys(UI.KIND).map(function (k) { return h('li', { class: 'k-' + k }, UI.kindTag(k), h('span', { text: NATUREZA[k] })); }))),
 
       /* 5. ferramentas */

@@ -33,7 +33,7 @@ Exemplo: em Inventário, `testOk` libera a escritura com testamento quando há a
 | `interpretacao-conforme` | Texto mantido, com sentido fixado pelo tribunal | CC 1.641, II × Tema 1.236 do STF |
 | `ampliacao` | A aplicação admite hipótese que a letra exclui | CPC 610 × REsp 1.808.767 e Res. CNJ 35, art. 12-B |
 | `restricao` | A aplicação exclui hipótese que a letra abrange | A identificar na fase C0 |
-| `integracao` | A lei não resolve; a jurisprudência fixa a solução | Prazo da petição de herança × Tema 1.200 do STJ |
+| `integracao` | A lei não resolve; a jurisprudência fixa a solução | Marco registral da pauliana imobiliária (INV-2) |
 | `controvertida` | Não há posição dominante; o laboratório escolhe uma corrente e a declara | CPC 610 e CC 2.016 × Res. CNJ 35, art. 12-A (incapaz) |
 
 Os exemplos são hipóteses de trabalho. A classificação de cada um passa pela fase C0.
@@ -107,9 +107,9 @@ Motor e contratos entregues sem divergência real em módulo: os testes usam um 
 
 ### C2 · Contraste no resultado
 
-- [x] Em `js/ui/simulator.js`, marcar o resultado que diverge com um sinal discreto ("⚖ lei e jurisprudência divergem"), no mesmo lugar e no mesmo formato em todos os resultados. O sinal abre um painel recolhido com duas perguntas, sempre nesta ordem:
+- [x] Em `js/ui/simulator.js`, marcar o resultado que diverge com um sinal discreto ("⚖ lei e aplicação divergem"), no mesmo lugar e no mesmo formato em todos os resultados. O sinal abre um painel recolhido com duas perguntas, sempre nesta ordem:
   - **O que a lei diz?** O desfecho pela letra do dispositivo, com o artigo citado. Na situação `integracao`, "A lei não resolve expressamente".
-  - **Qual o entendimento jurisprudencial?** O desfecho aplicado, com o precedente. Quando a diferença vier também de ato normativo, como a Resolução CNJ 35, citá-lo pelo nome. Na situação `controvertida`, dizer que não há entendimento consolidado e qual corrente o laboratório adota.
+  - **Como se aplica na prática?** O desfecho aplicado, com o precedente ou a norma administrativa pertinente. Identificar expressamente a origem administrativa em I-2. Na situação `controvertida`, dizer que não há entendimento consolidado e qual corrente o laboratório adota.
   - Uma linha com a razão da diferença, a situação do dispositivo e o estado da divergência.
 - [x] Na situação `inconstitucional`, mostrar a leitura literal riscada, com o aviso de que não se aplica.
 - [x] Corrigir o filtro de fundamentos. Se o estudante esconder a jurisprudência enquanto o resultado depende dela, exibir um aviso que leve ao contraste.
@@ -124,7 +124,7 @@ Interface entregue em `js/ui/contraste.js`, com ganchos no simulador, na faixa (
 
 ### C3 · Lei seca com aplicação
 
-- [x] Em `js/ui/core.js`, mostrar em cada artigo da lei seca um quadro recolhido "Qual o entendimento jurisprudencial?", vindo de `L.divergencias`, com a situação, os precedentes e o link para o laboratório que usa a divergência.
+- [x] Em `js/ui/core.js`, mostrar em cada artigo da lei seca um quadro recolhido "Como se aplica na prática?", vindo de `L.divergencias`, com a situação, os precedentes e o link para o laboratório que usa a divergência.
 - [x] Manter as ligações `interpreta` dos mapas como fonte adicional e eliminar duplicatas.
 - [x] Na ficha da norma, listar as divergências em que ela participa, como leitura literal ou como aplicação.
 
@@ -150,9 +150,9 @@ Notas de implementação: em Inventário, `testOk` e `incOk` passaram a regras p
 
 ### C5 · Expansão e treino
 
-- [ ] Estender, módulo a módulo, a Sucessão em geral, Testamentária e depois as demais áreas, na ordem da A1 do plano de evolução. Feito em Sucessão em geral (G-1) e Testamentária (T-1), por decisão de 12/12/2026; T-2 saiu do contraste. Os levantamentos C0 de [Invalidade](../../contraste/civil-invalidade.md) e [Prescrição Civil](../../contraste/civil-prescricao.md) tiveram o escopo aprovado em 12/12/2026. A v0.2.50 implementa INV-1 (`restricao`) e [INV-2](../../contraste/civil-pauliana.md) (`integracao`). O marco registral vale apenas para a doação imobiliária registrada perante credor terceiro sem evidência de ciência anterior. PCIV-1 (`restricao`) aguarda implementação. Curadoria pendente. Próximo levantamento na ordem de A1 — Recursos e Tutelas.
-- [x] Nos módulos com recordação ativa, acrescentar perguntas de contraste: "pela letra da lei" e "como se aplica hoje". Usar casos fictícios e distratores plausíveis. Feito nos cinco laboratórios com divergência (I-1, I-2, S-1, S-2, G-1, T-1, INV-1, INV-2), com o botão "Sortear cenário com divergência"; ver [docs/contraste](../../contraste/README.md#recordação-ativa-do-contraste-c5).
-- [x] Na página inicial, contar as divergências conferidas junto aos números existentes. Por decisão do mantenedor (12/12/2026), o início mostra o total como recurso da ferramenta, "8 pontos em que lei e tribunais divergem", sem o estado de conferência; a contagem por estado fica nos [levantamentos](../../contraste/README.md).
+- [ ] Estender, módulo a módulo, a Sucessão em geral, Testamentária e depois as demais áreas, na ordem da A1 do plano de evolução. Feito em Sucessão em geral (G-1) e Testamentária (T-1), por decisão de 12/12/2026; T-2 saiu do contraste. Os levantamentos C0 de [Invalidade](../../contraste/civil-invalidade.md) e [Prescrição Civil](../../contraste/civil-prescricao.md) tiveram o escopo aprovado em 12/12/2026. A v0.2.50 implementa INV-1 (`restricao`) e [INV-2](../../contraste/civil-pauliana.md) (`integracao`). O marco registral vale apenas para a doação imobiliária registrada perante credor terceiro sem evidência de ciência anterior. A [revisão de Inventário](../../contraste/civil-inventario.md) na v0.2.51 atualiza I-1 e I-2, inclui I-3 e I-4 e mantém o Tema 1.200 fora do contraste. PCIV-1 (`restricao`) aguarda implementação. Curadoria pendente. Próximo levantamento na ordem de A1 — Recursos e Tutelas.
+- [x] Nos módulos com recordação ativa, acrescentar perguntas de contraste: "pela letra da lei" e "como se aplica hoje". Usar casos fictícios e distratores plausíveis. Feito nos cinco laboratórios com divergência (I-1, I-2, I-3, I-4, S-1, S-2, G-1, T-1, INV-1, INV-2), com o botão "Sortear cenário com divergência"; ver [docs/contraste](../../contraste/README.md#recordação-ativa-do-contraste-c5).
+- [x] Na página inicial, contar as divergências conferidas junto aos números existentes. Por decisão do mantenedor (12/12/2026), o início mostra o total como recurso da ferramenta, "10 pontos em que lei e aplicação divergem", sem o estado de conferência; a contagem por estado fica nos [levantamentos](../../contraste/README.md).
 
 **Aceite** — Cada módulo com divergência aprovada tem contraste, teste das duas leituras e evidência de revisão jurídica no PR.
 
@@ -171,5 +171,5 @@ Notas de implementação: em Inventário, `testOk` e `incOk` passaram a regras p
 Registradas em 12/12/2026.
 
 1. **Escopo.** Aprovado. C0 em paralelo a S1; C1 em diante após S1.
-2. **Rótulos.** Perguntas didáticas: "O que a lei diz?" e "Qual o entendimento jurisprudencial?".
+2. **Rótulos.** Perguntas didáticas: "O que a lei diz?" e "Como se aplica na prática?".
 3. **Exibição.** Contraste discreto mas consistente, suficientemente esclarecedor, sem tirar o protagonismo da ferramenta. Ver a diretriz visual de C2.

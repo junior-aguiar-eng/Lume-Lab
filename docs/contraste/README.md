@@ -6,12 +6,13 @@ Resultados da fase C0 do [plano de contraste](../superpowers/plans/2026-12-12-co
 
 Em 12/12/2026, o mantenedor aprovou para o piloto **I-1, I-2, S-1 e S-2**. As quatro entram com estado `pendente`: a aprovação define o escopo do piloto e não confere as fontes nem as sínteses. I-3, I-4 e S-3 não foram aprovadas para o piloto. G-1, T-1 e T-2 ficam para a C5.
 
-Pontos que seguem abertos: as fontes adicionais de I-1 (REsp 1.951.456 e AgInt nos EDcl no AREsp 2.460.192) não foram cadastradas; a modulação dos Temas 809 e 1.236 não aparece no painel até ser conferida no acórdão; a exclusão do Tema 1.200 segue como proposta, sem decisão expressa; o art. 1.790 foi cadastrado em `normas.js` como `pendente`.
+Continuam pendentes a conferência da modulação dos Temas 809 e 1.236 e a ficha do art. 1.790 do CC.
 
 ## Decisão do revisor para a expansão (C5)
 
 Em 12/12/2026, o mantenedor decidiu:
 
+- **Inventário** · A [revisão](civil-inventario.md) confirmou I-1 e I-2, incluiu I-3 e I-4 e manteve o Tema 1.200 como `juris` comum. As quatro sínteses aguardam validação.
 - **G-1** confirmada como `ampliacao`, com a ressalva de que o rol do art. 1.814 continua taxativo. O painel cita o REsp 1.938.984 como registro da controvérsia doutrinária.
 - **T-1** confirmada como `ampliacao`. A leitura vale também para os testamentos público e cerrado, embora os precedentes tratem do particular.
 - **T-2** sai do contraste. O laboratório lê o art. 1.973 com o pronome referido a "descendente sucessível" em sentido genérico, que é a leitura do STJ. Sem leitura literal com outro desfecho, não há divergência.
@@ -30,8 +31,8 @@ G-1 e T-1 entram com estado `pendente`. Os REsp 1.938.984 e 1.583.314 foram cada
 | | T-2 · Descendente superveniente com prole anterior (CC 1.973 × REsp 1.169.639) | fora: o laboratório adota a leitura do STJ |
 | [Inventário](civil-inventario.md) | I-1 · Escritura com testamento (CPC 610 × REsp 1.808.767 e Res. CNJ 35, art. 12-B) | `ampliacao` · **no piloto** |
 | | I-2 · Escritura com incapaz (CPC 610 e CC 2.016 × Res. CNJ 35, art. 12-A) | `controvertida` · **no piloto** |
-| | I-3 · Ordem do inventariante (CPC 617 × REsp 2.082.386) | `ampliacao`, com dúvida |
-| | I-4 · Herdeiro preterido na partilha julgada (CPC 658, III × CC 124.274) | `restricao` |
+| | I-3 · Ordem do inventariante (CPC 617 × REsp 2.082.386) | `ampliacao` · **no contraste (C5)** |
+| | I-4 · Preterido sem citação na partilha julgada (CPC 658, III × CPC 506 e CC 1.824) | `restricao` · **no contraste (C5)** |
 
 **Saiu do contraste:** o prazo da petição de herança (Tema 1.200), que o plano listava como `integracao`. A letra dos arts. 189, 205 e 1.784 do CC já leva ao mesmo desfecho. Também saíram T-2 e a fraude à execução, por decisão do revisor na C5.
 
@@ -55,6 +56,8 @@ Cada divergência no contraste ganhou, na recordação ativa do seu sublaborató
 |---|---|---|
 | I-1 | `q-via-lei-test` · testamento com autorização do juízo, pela letra do art. 610 do CPC | `q-via` |
 | I-2 | `q-via-lei-inc` · incapaz com quinhão em parte ideal e MP de acordo, pela letra do CPC e do CC | `q-via` |
+| I-3 | `q-ordem-lei` · viúva internada e filho que administra os bens | `q-ordem` |
+| I-4 | `q-ataque-lei` · filha não citada na partilha julgada | `q-ataque` |
 | S-1 | `q-1790-lei` · como o companheiro sucede pela letra do art. 1.790 | `q-1790-hoje`, nova, com as mesmas alternativas |
 | S-2 | `q-conc-lei` · casamento aos 72 anos com a separação obrigatória afastada por escritura | `q-conc` |
 | G-1 | `q-indig-lei` · ato infracional análogo ao homicídio, pela letra do art. 1.814, I | `q-indig` |
@@ -62,8 +65,8 @@ Cada divergência no contraste ganhou, na recordação ativa do seu sublaborató
 | INV-1 | `q-efeito-lei` · alcance da anulação na pauliana | `q-efeito` |
 | INV-2 | `q-marco-lei` · celebração como hipótese de leitura isolada | `q-marco` |
 
-Incertezas registradas: em I-2, a aplicação vem de norma administrativa (Res. CNJ 35, art. 12-A) sem precedente localizado, e o rótulo "Qual o entendimento jurisprudencial?" foi mantido por uniformidade, com a situação `controvertida` explicada no painel do resultado; em S-1, as alternativas literais resumem os incisos I a III do art. 1.790 (quota nos bens onerosos com descendentes, um terço dos onerosos com os demais parentes), sem a distinção entre filhos comuns e só do autor da herança. As perguntas seguem o estado `pendente` das divergências: o teste técnico confere as respostas nas duas leituras, e não a redação jurídica dos enunciados.
+O rótulo “Como se aplica na prática?” abrange a norma administrativa do CNJ em I-2. Em S-1, as alternativas resumem os incisos I a III do art. 1.790 sem distinguir filhos comuns e exclusivos. Os testes conferem as respostas nas duas leituras. A redação jurídica das perguntas continua pendente de validação.
 
 ## Contagem na página inicial (C5)
 
-A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "8 pontos em que lei e tribunais divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: hoje, as oito estão `pendente`, nenhuma conferida.
+A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "10 pontos em que lei e aplicação divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: hoje, as dez estão `pendente`, nenhuma conferida.

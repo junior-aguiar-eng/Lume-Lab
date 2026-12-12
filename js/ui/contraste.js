@@ -1,4 +1,4 @@
-/* LUME Lab — UI/contraste: sinal discreto e painel recolhido quando a jurisprudência muda o desfecho que a letra da lei daria.
+/* LUME Lab — UI/contraste: sinal discreto e painel recolhido quando a aplicação muda o desfecho que a letra da lei daria.
    Lê só o que o motor já calculou (store.contraste e store.resultLei); módulo sem divergências não exibe nada. */
 (function (G) {
   'use strict';
@@ -12,7 +12,7 @@
     integracao: 'lacuna integrada pela jurisprudência',
     controvertida: 'questão controvertida'
   };
-  var SINAL = 'lei e jurisprudência divergem';
+  var SINAL = 'lei e aplicação divergem';
 
   function uniq(arr) { var o = []; arr.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; }
   function tem(divs, sit) { return divs.some(function (d) { return d.situacao === sit; }); }
@@ -48,7 +48,7 @@
 
   function valor(v, fmt, oculto) { return oculto || v === null || v === undefined ? null : U.fmt(v, fmt); }
 
-  /* Painel recolhido: "O que a lei diz?", "Qual o entendimento jurisprudencial?" e uma linha por divergência. */
+  /* Painel recolhido: "O que a lei diz?", "Como se aplica na prática?" e uma linha por divergência. */
   function doResultado(divs, id) {
     return divs.filter(function (d) { return !d.resultados || d.resultados.indexOf(id) >= 0; });
   }
@@ -65,13 +65,13 @@
     else if (tem(divs, 'inconstitucional')) leiTxt = [h('s', { text: lit }), h('span', { text: ' Não se aplica: o dispositivo foi declarado inconstitucional.' })];
     else leiTxt = [h('span', { text: lit })];
     var aplTxt = apl === null ? 'Sem resultado pela aplicação neste cenário.' : apl;
-    if (tem(divs, 'controvertida')) aplTxt = 'Não há entendimento consolidado. O laboratório adota a corrente que leva a: ' + aplTxt + '.';
+    if (tem(divs, 'controvertida')) aplTxt = 'Não há entendimento consolidado. Resultado adotado pelo laboratório: ' + aplTxt + '.';
     var d = h('details', { class: 'contraste', 'data-ct': alvo.id, open: !!(abertos && abertos[alvo.id]) },
       h('summary', {}, h('span', { class: 'g', 'aria-hidden': 'true', text: '⚖' }), h('span', { text: SINAL }),
         h('span', { class: 'sr', text: ' em ' + alvo.label })),
       h('div', { class: 'ct-body' },
         h('p', { class: 'ct-q ct-lei' }, h('strong', { text: 'O que a lei diz?' }), leiTxt, ' ', UI.basisChips(uniq([].concat.apply([], divs.map(function (x) { return x.lei || []; }))))),
-        h('p', { class: 'ct-q ct-apl' }, h('strong', { text: 'Qual o entendimento jurisprudencial?' }), h('span', { text: aplTxt }), ' ', UI.basisChips(uniq([].concat.apply([], divs.map(function (x) { return x.aplicacao || []; }))))),
+        h('p', { class: 'ct-q ct-apl' }, h('strong', { text: 'Como se aplica na prática?' }), h('span', { text: aplTxt }), ' ', UI.basisChips(uniq([].concat.apply([], divs.map(function (x) { return x.aplicacao || []; }))))),
         divs.map(function (x) {
           return h('p', { class: 'ct-why' }, h('span', { text: x.porque + ' ' }), h('span', { class: 'ct-sit', text: SITUACAO[x.situacao] || x.situacao }), ' ', UI.statusTag(x.st));
         })));
@@ -89,7 +89,7 @@
 
   /* Marca de coluna ou ramo: só pela aplicação, ou só pela letra. */
   function marca(lado) {
-    return h('span', { class: 'tag ct', text: lado === 'lei' ? '⚖ pela letra da lei' : '⚖ só pela jurisprudência' });
+    return h('span', { class: 'tag ct', text: lado === 'lei' ? '⚖ pela letra da lei' : '⚖ só na aplicação' });
   }
 
   /* Aviso do filtro de fundamentos: a jurisprudência foi escondida, mas o resultado depende dela. */
@@ -97,7 +97,7 @@
     var a = alvos(store); if (!a || !ocultos.length) return null;
     var nomes = ocultos.map(function (k) { return (UI.KIND[k] || { l: k }).l.toLowerCase(); }).join(' e ');
     return h('li', { class: 'ct-aviso', role: 'note' },
-      h('span', { text: 'Você ocultou ' + nomes + ', mas o resultado deste cenário depende da jurisprudência. ' }),
+      h('span', { text: 'Você ocultou ' + nomes + ', mas o resultado deste cenário depende da interpretação ou norma aplicada. ' }),
       h('button', { type: 'button', class: 'btn ghost', on: { click: function () {
         var d = resHost.querySelector('details.contraste'); if (!d) return;
         d.open = true; var s = d.querySelector('summary'); s.focus(); if (s.scrollIntoView) s.scrollIntoView({ block: 'nearest' });
@@ -138,7 +138,7 @@
     var extra = (interp || []).filter(function (n) { return !citadas[n]; });
     var sits = uniq(divs.map(function (d) { return SITUACAO[d.situacao] || d.situacao; }));
     return h('details', { class: 'contraste ct-lit', 'data-ct-texto': k },
-      h('summary', {}, h('span', { class: 'g', 'aria-hidden': 'true', text: '⚖' }), h('span', { text: 'Qual o entendimento jurisprudencial?' }),
+      h('summary', {}, h('span', { class: 'g', 'aria-hidden': 'true', text: '⚖' }), h('span', { text: 'Como se aplica na prática?' }),
         h('span', { class: 'ct-sit', text: ' · ' + sits.join('; ') })),
       h('div', { class: 'ct-body' },
         divs.map(function (d) {
@@ -159,10 +159,10 @@
         return h('li', { 'data-div': d.id }, h('span', { text: d.porque + ' ' }), h('span', { class: 'ct-sit', text: SITUACAO[d.situacao] || d.situacao }), ' ', UI.statusTag(d.st), ' ', linkModulo(d));
       }))];
     }
-    return h('section', { class: 'dw-ct', 'aria-label': 'Contraste entre lei e jurisprudência' },
-      h('h3', { class: 'dw-sec' }, h('span', { 'aria-hidden': 'true', text: '⚖ ' }), 'Contraste entre lei e jurisprudência'),
+    return h('section', { class: 'dw-ct', 'aria-label': 'Contraste entre lei e aplicação' },
+      h('h3', { class: 'dw-sec' }, h('span', { 'aria-hidden': 'true', text: '⚖ ' }), 'Contraste entre lei e aplicação'),
       grupo('Como leitura literal (o que a lei diz)', o.lei),
-      grupo('Como aplicação (entendimento jurisprudencial)', o.aplicacao));
+      grupo('Como aplicação', o.aplicacao));
   }
 
   UI.contraste = { ev: ev, envLei: envLei, alvos: alvos, painel: painel, tag: tag, marca: marca, aviso: aviso, SITUACAO: SITUACAO,

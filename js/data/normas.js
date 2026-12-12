@@ -627,6 +627,9 @@
     cc('cc2019', 'art. 2.019', 'Bens insuscetíveis de divisão cômoda que não caibam num só quinhão são vendidos judicialmente, salvo adjudicação a todos ou a quem a requerer, repondo a diferença em dinheiro; havendo mais de um interessado, faz-se licitação.');
     cc('cc2021', 'art. 2.021', 'Bens remotos, litigiosos ou de liquidação morosa ou difícil podem ser reservados para sobrepartilha, partilhando-se os demais, com o consentimento da maioria dos herdeiros.');
     cc('cc2022', 'art. 2.022', 'Ficam sujeitos a sobrepartilha os bens sonegados e quaisquer outros da herança de que se tiver ciência após a partilha.');
+    cpc('cpc506', 'art. 506', 'A sentença faz coisa julgada entre as partes e não prejudica terceiros.');
+    N.cpc506.conf = '2026-12-12';
+    N.cpc506.fonte = 'normas.leg.br (Congresso Nacional), texto por dispositivo, versão vigente em 12/12/2026';
     cpc('cpc612', 'art. 612', 'O juiz do inventário decide as questões de direito cujos fatos estejam provados por documento; as que dependem de outras provas vão às vias ordinárias.');
     cpc('cpc617', 'art. 617', 'Ordem de nomeação do inventariante: cônjuge ou companheiro que convivia com o falecido, herdeiro na posse, qualquer herdeiro, herdeiro menor por seu representante, testamenteiro, cessionário, inventariante judicial e pessoa estranha idônea.');
     cpc('cpc642', 'art. 642', 'Antes da partilha, o credor do espólio com prova literal pode pedir o pagamento de dívida vencida; concordando as partes, separam-se dinheiro ou bens suficientes.');
@@ -649,9 +652,16 @@
     }
     stj('stj-resp1808767', 'STJ, REsp 1.808.767 (4ª T., Rel. Min. Luis Felipe Salomão, j. 15/10/2019)', 'Cabe inventário extrajudicial mesmo havendo testamento, se os interessados forem capazes, concordes e assistidos por advogado, desde que o testamento tenha sido registrado judicialmente ou haja autorização expressa do juízo.', 'Quarta Turma', '201901146094', '03/12/2019');
     stj('stj-resp2181097', 'STJ, REsp 2.181.097 (4ª T., Rel. Min. João Otávio de Noronha, j. 28/4/2025)', 'A anulação de partilha amigável por vício de consentimento sujeita-se ao prazo decadencial de um ano; a partilha extrajudicial vale mesmo com testamento, se os herdeiros forem capazes e concordes.', 'Quarta Turma', '202404239657', '05/05/2025');
-    stj('stj-resp2082386', 'STJ, REsp 2.082.386 (3ª T., Rel. Min. Nancy Andrighi, j. 12/9/2023)', 'A ordem do art. 617 do CPC deve ser observada, sem discricionariedade, mas pode ser alterada excepcionalmente se houver razões fundadas.', 'Terceira Turma', '202301617550', '15/09/2023');
-    stj('stj-resp1857852', 'STJ, REsp 1.857.852 (3ª T., Rel. Min. Nancy Andrighi, j. 16/3/2021)', 'A coisa julgada da partilha não alcança terceiros, como o litisconsorte necessário não citado; a sentença homologatória é ineficaz em relação a ele.', 'Terceira Turma', '202000097505', '22/03/2021');
-    stj('stj-cc124274', 'STJ, CC 124.274 (2ª Seção, Rel. Min. Raul Araújo, j. 8/5/2013)', 'A sentença homologatória da partilha não faz coisa julgada em relação a herdeiro que não participou do inventário; seu meio é a ação de petição de herança.', 'Segunda Seção', '201201849037', '20/05/2013');
+    function inteiroTeor(id, ref, sint, orgao, reg, pub) {
+      stj(id, ref, sint, orgao, reg, pub);
+      N[id].conf = '2026-12-12';
+      N[id].fonte = 'STJ, inteiro teor do acórdão (' + orgao + '), registro ' + reg + ', publicação ' + pub;
+    }
+    inteiroTeor('stj-resp1951456', 'STJ, REsp 1.951.456/RS (3ª T., Rel. Min. Nancy Andrighi, j. 23/8/2022)', 'Com interessados capazes e concordes, admite-se inventário extrajudicial se houver prévio registro judicial do testamento ou autorização expressa do juízo competente.', 'Terceira Turma', '202102372993', '25/08/2022');
+    inteiroTeor('stj-aresp2460192', 'STJ, AgInt nos EDcl no AREsp 2.460.192/RN (3ª T., Rel. Min. Marco Aurélio Bellizze, j. 20/5/2024)', 'Reitera a possibilidade de escritura com testamento nas condições indicadas pelo STJ. O agravo foi desprovido com incidência das Súmulas 7 e 83.', 'Terceira Turma', '202302916076', '23/05/2024');
+    inteiroTeor('stj-resp2082386', 'STJ, REsp 2.082.386 (3ª T., Rel. Min. Nancy Andrighi, j. 12/9/2023)', 'A ordem do art. 617 do CPC deve ser observada, sem discricionariedade, mas pode ser alterada excepcionalmente se houver razões fundadas.', 'Terceira Turma', '202301617550', '15/09/2023');
+    inteiroTeor('stj-resp1857852', 'STJ, REsp 1.857.852 (3ª T., Rel. Min. Nancy Andrighi, j. 16/3/2021)', 'A coisa julgada da partilha não alcança terceiros, como o litisconsorte necessário não citado; a sentença homologatória é ineficaz em relação a ele.', 'Terceira Turma', '202000097505', '22/03/2021');
+    inteiroTeor('stj-cc124274', 'STJ, CC 124.274/PR (2ª Seção, Rel. Min. Raul Araújo, j. 8/5/2013)', 'A sentença homologatória da partilha não faz coisa julgada em relação a herdeiro que não participou do inventário; seu meio é a ação de petição de herança.', 'Segunda Seção', '201201849037', '20/05/2013');
   })();
   /* Dosimetria · sínteses pedagógicas */
   [
