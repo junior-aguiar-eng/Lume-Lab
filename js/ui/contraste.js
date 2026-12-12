@@ -49,10 +49,18 @@
   function valor(v, fmt, oculto) { return oculto || v === null || v === undefined ? null : U.fmt(v, fmt); }
 
   /* Painel recolhido: "O que a lei diz?", "Qual o entendimento jurisprudencial?" e uma linha por divergência. */
+  function doResultado(divs, id) {
+    return divs.filter(function (d) { return !d.resultados || d.resultados.indexOf(id) >= 0; });
+  }
   function painel(alvo, divs, abertos) {
+    divs = doResultado(divs, alvo.id);
     var lit = valor(alvo.lei, alvo.fmt, alvo.ocultoLei), apl = valor(alvo.aplicacao, alvo.fmt, alvo.ocultoAplicacao);
     var leiTxt;
-    if (tem(divs, 'integracao')) leiTxt = [h('span', { text: 'A lei não resolve expressamente.' })];
+    if (tem(divs, 'integracao')) {
+      var dHip = divs.find(function (d) { return d.hipotese; });
+      leiTxt = [h('span', { text: 'A lei não resolve expressamente.' })];
+      if (dHip && lit !== null) leiTxt.push(' ', h('span', { text: dHip.hipotese + ' · ' + lit }));
+    }
     else if (lit === null) leiTxt = [h('span', { text: 'A letra do dispositivo não dá resposta neste cenário.' })];
     else if (tem(divs, 'inconstitucional')) leiTxt = [h('s', { text: lit }), h('span', { text: ' Não se aplica: o dispositivo foi declarado inconstitucional.' })];
     else leiTxt = [h('span', { text: lit })];
@@ -74,7 +82,7 @@
   /* Rótulo da faixa de resultados das demais visões. */
   function tag(store) {
     var a = alvos(store); if (!a) return null;
-    var det = Object.keys(a.by).map(function (id) { var x = a.by[id]; return x.label + ': pela letra da lei, ' + (valor(x.lei, x.fmt, x.ocultoLei) || 'sem resposta'); }).join('; ');
+    var det = Object.keys(a.by).map(function (id) { var x = a.by[id], hip = doResultado(a.divs, id).find(function (d) { return d.hipotese; }); return x.label + (hip ? ' · ' + hip.hipotese + ' · ' : ': pela letra da lei, ') + (valor(x.lei, x.fmt, x.ocultoLei) || 'sem resposta'); }).join('; ');
     return h('span', { class: 'tag ct', title: det, 'data-ct-tag': '' },
       h('span', { class: 'g', 'aria-hidden': 'true', text: '⚖' }), SINAL, h('span', { class: 'sr', text: '. ' + det + '.' }));
   }

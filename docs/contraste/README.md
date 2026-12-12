@@ -45,7 +45,7 @@ G-1 e T-1 entram com estado `pendente`. Os REsp 1.938.984 e 1.583.314 foram cada
 | [Invalidade · pauliana imobiliária](civil-pauliana.md) | INV-2 · `integracao` · `pendente` | Contar quatro anos do registro da doação na matrícula para o credor terceiro sem evidência de ciência anterior. Reservar os casos fora desse recorte para análise individual. |
 | [Prescrição Civil](civil-prescricao.md) | PCIV-1 · `restricao` · `pendente` | Usar a legenda “leitura ampla do texto, afastada pelo STJ” para o triênio do art. 206, § 3º, V. Ressalvar prazo específico ao aplicar o decênio contratual. |
 
-A aprovação de escopo preserva o estado `pendente` das fontes e sínteses. As três divergências ainda não integram o motor, as perguntas pareadas ou a contagem de divergências conferidas.
+A aprovação de escopo preserva o estado `pendente` das fontes e sínteses. A v0.2.50 inclui INV-1 e INV-2. PCIV-1 aguarda implementação.
 
 ## Recordação ativa do contraste (C5)
 
@@ -59,9 +59,11 @@ Cada divergência no contraste ganhou, na recordação ativa do seu sublaborató
 | S-2 | `q-conc-lei` · casamento aos 72 anos com a separação obrigatória afastada por escritura | `q-conc` |
 | G-1 | `q-indig-lei` · ato infracional análogo ao homicídio, pela letra do art. 1.814, I | `q-indig` |
 | T-1 | `q-val-lei` · testemunhas abaixo do mínimo da forma | `q-val` |
+| INV-1 | `q-efeito-lei` · alcance da anulação na pauliana | `q-efeito` |
+| INV-2 | `q-marco-lei` · celebração como hipótese de leitura isolada | `q-marco` |
 
 Incertezas registradas: em I-2, a aplicação vem de norma administrativa (Res. CNJ 35, art. 12-A) sem precedente localizado, e o rótulo "Qual o entendimento jurisprudencial?" foi mantido por uniformidade, com a situação `controvertida` explicada no painel do resultado; em S-1, as alternativas literais resumem os incisos I a III do art. 1.790 (quota nos bens onerosos com descendentes, um terço dos onerosos com os demais parentes), sem a distinção entre filhos comuns e só do autor da herança. As perguntas seguem o estado `pendente` das divergências: o teste técnico confere as respostas nas duas leituras, e não a redação jurídica dos enunciados.
 
 ## Contagem na página inicial (C5)
 
-A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "6 pontos em que lei e tribunais divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: hoje, as seis estão `pendente`, nenhuma conferida.
+A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "8 pontos em que lei e tribunais divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: hoje, as oito estão `pendente`, nenhuma conferida.

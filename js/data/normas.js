@@ -106,7 +106,7 @@
   n('cc172', 'CC, art. 172', 'lei', 'O negócio anulável pode ser confirmado pelas partes, salvo direito de terceiro.');
   n('cc174', 'CC, art. 174', 'lei', 'É escusada a confirmação expressa quando o negócio já foi cumprido em parte pelo devedor ciente do vício.');
   n('cc177', 'CC, art. 177', 'lei', 'A anulabilidade não tem efeito antes de julgada por sentença, não se pronuncia de ofício e só os interessados a podem alegar.');
-  n('cc178', 'CC, art. 178', 'lei', 'É de quatro anos o prazo decadencial para pleitear a anulação: coação, do dia em que cessar; erro, dolo, fraude, estado de perigo e lesão, do dia da celebração; incapaz, do dia em que cessar a incapacidade.');
+  n('cc178', 'CC, art. 178', 'lei', 'É de quatro anos o prazo decadencial para pleitear a anulação: coação, do dia em que cessar; erro, dolo, fraude, estado de perigo e lesão, do dia em que se realizou o negócio jurídico; incapaz, do dia em que cessar a incapacidade.');
   n('cc179', 'CC, art. 179', 'lei', 'Sem prazo legal para anular, será de dois anos, a contar da data da conclusão do ato.');
   n('cc182', 'CC, art. 182', 'lei', 'Anulado o negócio, as partes são restituídas ao estado anterior; se impossível, indenizam-se com o equivalente.');
   n('cc158', 'CC, art. 158', 'lei', 'Negócios gratuitos de devedor insolvente, ou por ele reduzido à insolvência, podem ser anulados pelos credores quirografários anteriores.');
@@ -252,6 +252,28 @@
   N.cpc1070.url = 'https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html';
   /* conferidas na v0.1.0 em fontes públicas; mantidas, com a origem registrada */
   ['stf-t809', 'stf-t498', 'stf-t1236', 'stf-hc176473', 'stf-adi6581', 'stj-resp1368123', 'stj-resp1472945', 'stj-resp992749', 'stj-resp1617650', 'stj-eresp1281594', 'stj-resp1760966', 'stj-resp1797365', 'stj-t988', 'stj-sum676', 'stj-sum635', 'cjf-enun527'].forEach(function (id) { var x = N[id]; x.conf = x.conf || DIA; x.fonte = x.fonte || 'Conferência v0.1.0 em portais dos tribunais e notícias institucionais'; });
+  /* C5 · escopo aprovado, fichas ainda pendentes de curadoria (docs/contraste/civil-*.md). */
+  n('cc165', 'CC, art. 165', 'lei', 'Anulado o negócio fraudulento, a vantagem reverte ao acervo sobre o qual se efetua o concurso de credores.');
+  n('cc1245', 'CC, art. 1.245', 'lei', 'A propriedade imobiliária entre vivos se transfere com o registro do título. Até o registro, o alienante continua havido como dono.');
+  n('cc1246', 'CC, art. 1.246', 'lei', 'O registro produz efeitos desde a apresentação e prenotação do título no protocolo.');
+  n('cpc790', 'CPC, art. 790, VI', 'lei', 'Respondem pela execução os bens cuja alienação ou oneração em fraude contra credores foi anulada em ação autônoma.');
+  ['cc165', 'cc1245', 'cc1246', 'cpc790'].forEach(function (id) {
+    var fonte = F[id === 'cpc790' ? 'cpc' : 'cc'];
+    N[id].fonte = fonte[0]; N[id].url = fonte[1];
+    pend(id, 'Texto literal disponível na lei seca. Síntese da ação pauliana aguarda conferência editorial.');
+  });
+  function pauliana(id, ref, sintese, registro, publicacao) {
+    n(id, 'STJ, ' + ref, 'juris', sintese);
+    N[id].url = 'https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=' + registro + '&dt_publicacao=' + publicacao;
+    N[id].fonte = 'STJ, inteiro teor do acórdão publicado em ' + publicacao;
+    pend(id, 'Precedente localizado no levantamento C0. A síntese e seus limites aguardam conferência editorial.');
+  }
+  pauliana('stj-resp971884', 'REsp 971.884/PR (3ª T., 22/03/2011)', 'O voto retificado limitou a ineficácia das doações à credora e ao montante do débito. Fatos sob o CC/1916.', '200701780294', '16/02/2012');
+  pauliana('stj-resp1100525', 'REsp 1.100.525/RS (4ª T., 16/04/2013)', 'A pauliana busca a ineficácia relativa até o valor do débito perante o autor. O caso envolve alienações sucessivas e indenização por equivalente.', '200802351775', '23/04/2013');
+  pauliana('stj-agint1561103', 'AgInt no REsp 1.561.103/SP (4ª T., 29/06/2020)', 'Reitera a ineficácia relativa limitada ao crédito do autor. No caso, determinou novo exame da má-fé na subaquisição.', '201501222835', '03/08/2020');
+  pauliana('stj-resp118051', 'REsp 118.051/SP (3ª T., 08/06/2000)', 'Na doação de imóveis, prevaleceu o registro sobre a lavratura da escritura para iniciar a decadência sob o CC/1916.', '199700072444', '01/08/2000');
+  pauliana('stj-agint2206778', 'AgInt no AREsp 2.206.778/SP (4ª T., 02/10/2023)', 'O voto manteve o registro da doação como marco do quadriênio. Cabia a quem alegou ciência anterior do credor prová-la.', '202202857174', '05/10/2023');
+  pauliana('stj-agint2206114', 'AgInt no AREsp 2.206.114/SP (4ª T., 12/03/2024)', 'Manteve o registro como marco. O tribunal local não estabeleceu que o credor soubesse ou pudesse saber da alienação antes dele.', '202202847508', '14/03/2024');
   pend('cf226-3', 'Não conferido nesta rodada: dispositivo não determina cálculo; aguarda conferência no texto compilado da CF.');
   pend('cpp315', 'Não conferido nesta rodada; texto não foi localizado no trecho examinado da página compilada.');
   pend('cpp319', 'Não conferido nesta rodada; o laboratório cita apenas a existência do rol.');

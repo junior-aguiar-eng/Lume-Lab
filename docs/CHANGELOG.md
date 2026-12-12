@@ -1,5 +1,11 @@
 # Registro de alterações
 
+## 0.2.50 — Ação pauliana em Invalidade
+
+- INV-1 compara a anulação legal com a ineficácia relativa perante o credor vencedor, até o valor do crédito. A confirmação pelas partes preserva o direito de terceiro.
+- INV-2 compara a hipótese da celebração com a data do registro para a doação imobiliária no [recorte aprovado](contraste/civil-pauliana.md). Em análise individual, o simulador não exibe vencimento. A contagem antiga pela celebração continua disponível no caso geral.
+- A árvore, a comparação, a lei seca e os dois pares de recordação acompanham a simulação. Cada painel mostra os fundamentos de seu resultado. A página inicial conta oito divergências. A curadoria permanece pendente.
+
 ## 0.2.49 — Resumo dos prazos na transição do art. 2.028 do CC
 
 - A calculadora de Sucessões exibe vinte anos desde o início original quando prevalece o CC/1916 e dez anos desde 11/01/2003 quando o prazo recomeça na vigência do CC/2002. A correção abrange petição de herança, sonegados e redução de doação inoficiosa.

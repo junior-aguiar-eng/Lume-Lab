@@ -42,6 +42,11 @@ DISPOSITIVOS = [('cf:5-xxx', 'cf', 'art5_cpt_inc30', 'Art. 5º, XXX'), ('cf:226-
     + [('cc:3', 'cc', 'art3', 'Art. 3º'), ('cc:4', 'cc', 'art4', 'Art. 4º'), ('cc:151', 'cc', 'art151', 'Art. 151'), ('cpc:949', 'cpc', 'art949', 'Art. 949'),
        ('cf:220-6', 'cf', 'art220_par6', 'Art. 220, § 6º')]
 
+# C5 · Invalidade e ação pauliana
+CC_INVALIDADE = [158, 165, 167, 168, 169, 170, 171, 172, 177, 178, 182, 1245, 1246]
+DISPOSITIVOS += [('cc:%d' % a, 'cc', 'art%d' % a, 'Art. ' + format(a, ',').replace(',', '.')) for a in CC_INVALIDADE]
+DISPOSITIVOS.append(('cpc:790', 'cpc', 'art790', 'Art. 790'))
+
 # Diplomas sem texto estruturado no normas.leg.br: usa-se a compilação vigente que o próprio normas.leg.br serve
 # (versão 'Current', mantida pela Câmara dos Deputados) e recorta-se o artigo.
 COMPILACOES = {
@@ -72,7 +77,8 @@ TEXTO_MANUAL = {
 NOTAS = {'cc:1790': 'Nota do laboratório: dispositivo declarado inconstitucional pelo STF (Temas 809 e 498). Aplica-se ao companheiro o regime do art. 1.829. O texto permanece publicado e é exibido para estudo.'}
 
 # norma da base -> dispositivos com texto literal
-NORMA_TEXTO = {'cc1815a': ['cc:1815-A'], 'cc1800': ['cc:1800'],
+NORMA_TEXTO = {**{'cc%d' % a: ['cc:%d' % a] for a in CC_INVALIDADE}, 'cpc790': ['cpc:790'],
+               'cc1815a': ['cc:1815-A'], 'cc1800': ['cc:1800'],
                **{'cc%d' % a: ['cc:%d' % a] for a in [8, 132, 198, 205, 208, 544, 549, 1792, 1795, 1796, 1804, 1806, 1807, 1810, 1811, 1813, 1814, 1815, 1816, 1820, 1824, 1847, 1849, 1850,
                                                        1854, 1857, 1859, 1909, 1961, 1964, 1965, 1966, 1967, 1992, 1994, 1996, *range(2002, 2008), 2010, 2011, 2012, 2027, 2028]},
                **{'cpc%d' % a: ['cpc:%d' % a] for a in [611, 615, 628, 639, 640, 657, 658, 668, 736, 975]},
@@ -88,7 +94,15 @@ NORMA_TEXTO = {'cc1815a': ['cc:1815-A'], 'cc1800': ['cc:1800'],
 for a in [1659, 1660, 1829, 1830, 1831, 1832, 1833, 1835, 1836, 1837, 1838, 1839, 1840, 1841, 1842, 1843, 1844, 1851, 1852, 1853, 1855]:  # só as que existem na base
     NORMA_TEXTO['cc%d' % a] = ['cc:%d' % a]
 
-LEI_SECA = {'civil.inventario': {
+LEI_SECA = {'civil.invalidade': {
+    'titulo': 'Lei seca do instituto: invalidade do negócio jurídico',
+    'criterio': 'Regras de invalidade, efeitos da ação pauliana e publicidade da transmissão imobiliária.',
+    'blocos': [
+        {'t': 'Código Civil · Nulidade e anulabilidade', 'itens': ['cc:166', 'cc:167', 'cc:168', 'cc:169', 'cc:170', 'cc:171', 'cc:172', 'cc:177', 'cc:182']},
+        {'t': 'Fraude contra credores e responsabilidade patrimonial', 'itens': ['cc:158', 'cc:165', 'cpc:790']},
+        {'t': 'Código Civil · Prazo e registro imobiliário', 'itens': ['cc:132', 'cc:178', 'cc:1245', 'cc:1246']},
+    ]},
+    'civil.inventario': {
     'titulo': 'Lei seca do instituto: inventário e partilha',
     'criterio': 'Artigos que o laboratório de inventário e partilha usa: via e prazo do inventário, inventariante, ritos, dívidas, sobrepartilha e ataque à partilha.',
     'blocos': [

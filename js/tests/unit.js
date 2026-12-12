@@ -774,6 +774,8 @@
       m = divMod(); m.divergencias[0].st = 'aprovada'; eq(temErro(m, /estado inválido/), true);
       m = divMod(); m.divergencias[0].aplicacao = ['norma-que-nao-existe']; eq(temErro(m, /norma "norma-que-nao-existe" inexistente/), true);
       m = divMod(); m.divergencias[0].textos = ['cpc:99999']; eq(temErro(m, /texto literal "cpc:99999" inexistente/), true);
+      m = divMod(); m.divergencias[0].resultados = ['desconhecido']; eq(temErro(m, /IDs de resultados/), true);
+      m = divMod(); m.divergencias[0].hipotese = 'Texto'; eq(temErro(m, /hipótese exige/), true);
       m = divMod(); m.divergencias[0].porque = ''; eq(temErro(m, /falta a razão/), true);
       m = divMod(); m.divergencias.push(JSON.parse(JSON.stringify(m.divergencias[0]))); eq(temErro(m, /Divergência duplicada/), true);
     });
@@ -857,6 +859,8 @@
         return String(L.dsl.ev(q.correct, r.env));
       }
       var casos = [
+        ['civil.invalidade', { defeito: 'fraude' }, 'q-efeito-lei', 'acervo', 'q-efeito', 'relativa'],
+        ['civil.invalidade', { defeito: 'fraude', casoFraude: 'registro' }, 'q-marco-lei', 'celebracao', 'q-marco', 'registro'],
         ['civil.testamentaria', { forma: 'particular', testemunhas: 2 }, 'q-val-lei', 'nao', 'q-val', 'depende'],
         ['civil.sucessaogeral', { indigno: true, infracional: true }, 'q-indig-lei', 'nao', 'q-indig', 'sim'],
         ['civil.inventario', { testamento: 'sim' }, 'q-via-lei-test', 'nao', 'q-via', 'sim'],
@@ -869,7 +873,7 @@
     });
     t('Contraste', 'índice global de divergências', function () {
       eq(Object.keys(L.divergencias).sort().map(function (k) { return k + '@' + L.divergencias[k].modulo; }),
-        ['ger-ato-infracional@civil.sucessaogeral', 'inv-incapaz-escritura@civil.inventario', 'inv-testamento-escritura@civil.inventario', 'suc-companheiro-1790@civil.sucessoes', 'suc-maior70-1641@civil.sucessoes', 'test-testemunhas-minimo@civil.testamentaria'], 'divergências do piloto (C4) e da expansão (C5)');
+        ['ger-ato-infracional@civil.sucessaogeral', 'inv-incapaz-escritura@civil.inventario', 'inv-testamento-escritura@civil.inventario', 'pauliana-efeitos@civil.invalidade', 'pauliana-registro@civil.invalidade', 'suc-companheiro-1790@civil.sucessoes', 'suc-maior70-1641@civil.sucessoes', 'test-testemunhas-minimo@civil.testamentaria'], 'divergências do piloto (C4) e da expansão (C5)');
       var idx = L.indexarDivergencias(divMod(), {});
       eq([idx['fx-escritura'].modulo, idx['fx-escritura'].situacao], ['teste.contraste', 'ampliacao']);
       throws(function () { L.indexarDivergencias(divMod(), idx); }, undefined, /Divergência duplicada/);

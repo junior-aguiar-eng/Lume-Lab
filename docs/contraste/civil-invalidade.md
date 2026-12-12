@@ -31,9 +31,9 @@ O [levantamento de INV-2](civil-pauliana.md) compara escritura e registro, exami
 
 ## Impacto no laboratório
 
-- `classe` e `sintese` exibem hoje anulabilidade para `defeito=fraude`. Em `#civil-invalidade`, com `dataNegocio=2023-03-10` e `confirmado=false`, o motor indicou ação disponível em 12/12/2026 e 10/03/2027, e decadência em 11/03/2027. A leitura aprovada de ineficácia relativa aguarda implementação.
-- `relogio` depende de `anulavel`. Em `derivados`, negar essa condição conduz à saída de nulidade sem prazo. Antes de implementar INV-1, separar a natureza do provimento da contagem e revisar `m-anul`, `m-prazo`, `m-conf`, `m-efeitos`, legitimidade e confirmação. O laboratório não recebe valores dos créditos nem identifica os credores. Os valores ilustram o alcance da decisão.
-- `m-efeitos` menciona a discussão doutrinária sobre a eficácia temporal da anulação. Esse debate é distinto do alcance subjetivo da pauliana. A confirmação, a conversão substancial e a pausa de 2020 decorrem da legislação. Não há outra mensagem `juris`, `controversia` ou exceção infralegal além da questão processual abaixo.
+Na C5, a regra `classe` conserva a anulabilidade legal. A regra `efeito-pauliana` define a ineficácia relativa na leitura aplicada. O resultado indica o alcance de eventual procedência, inclusive quando o prazo já terminou. O laboratório pressupõe os requisitos da fraude e não calcula valores de créditos.
+
+A confirmação entre as partes preserva o direito do terceiro (CC, art. 172). A decadência continua sujeita ao quadriênio, ao RJET e ao calendário civil. A confirmação mantém seu efeito para os demais vícios anuláveis. A discussão doutrinária de `m-efeitos` fica restrita às outras hipóteses.
 
 ## Embargos de terceiro · fora de INV-1
 
@@ -41,4 +41,4 @@ A [Súmula 195 do STJ](https://www.stj.jus.br/docs_internet/revista/eletronica/s
 
 O [REsp 2.258.979/SC](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202600530064&dt_publicacao=08/10/2026), Quarta Turma, rel. Min. João Otávio de Noronha, j. 06/10/2026, aplica na tese 5 a Súmula 83 por considerar o acórdão recorrido alinhado à jurisprudência. A ementa reúne simulação e fraude como nulidade de ordem pública. Os precedentes invocados nesse ponto versam sobre **simulação**, nulidade cognoscível de ofício nos termos dos arts. 167 a 169. Estender essa qualificação à fraude contraria os arts. 171, II, e 177. Excluir esse acórdão da fundamentação da leitura aplicada. Ele tampouco decide a extensão patrimonial da sentença pauliana.
 
-Fontes consultadas em 12/12/2026 — [CC vigente](https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html), [CPC vigente](https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html) e inteiros teores oficiais vinculados, localizados com apoio do ForgeLex. Sem alteração de código ou de estado de curadoria.
+Fontes consultadas em 12/12/2026 — [CC vigente](https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html), [CPC vigente](https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html) e inteiros teores oficiais vinculados, localizados com apoio do ForgeLex. Curadoria pendente.

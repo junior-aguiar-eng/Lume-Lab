@@ -74,6 +74,44 @@ class ContrasteUI(TestCase):
         page.get_by_role('tab', name='Escritura, arrolamentos e inventário').click()
         expect(page.locator('.tag.ct')).to_have_count(0)
 
+    def test_pauliana_efeito_e_prazo_com_fundamentos_separados(self):
+        for largura in (375, 1280):
+            with self.subTest(largura=largura):
+                page = self.abrir(largura, 'civil.invalidade')
+                page.get_by_label('Vício do negócio').select_option('fraude')
+                page.get_by_label('Data da celebração').fill('2023-03-10')
+                page.get_by_role('radio', name='Doação de imóvel registrada').press('Space')
+                page.get_by_label('Data do registro da doação na matrícula').fill('2023-04-12')
+                page.get_by_label('Data de referência (hoje)').fill('2027-03-15')
+                expect(page.locator('[data-res="situacao"] .kv')).to_contain_text('Ainda cabe')
+                efeito = page.locator('details[data-ct="espTxt"]')
+                prazo = page.locator('details[data-ct="last"]')
+                efeito.locator('summary').press('Enter')
+                prazo.locator('summary').press('Enter')
+                expect(efeito.locator('.ct-lei')).to_contain_text('Anulabilidade')
+                expect(efeito.locator('.ct-apl')).to_contain_text('Ineficácia relativa')
+                expect(efeito.locator('.ct-why')).to_have_count(1)
+                expect(prazo.locator('.ct-lei')).to_contain_text('10/03/2027')
+                expect(prazo.locator('.ct-apl')).to_contain_text('12/04/2027')
+                expect(prazo.locator('.ct-why')).to_have_count(1)
+                self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), largura)
+                self.recordacao(page)
+                expect(page.locator('.rq-par')).to_have_count(2)
+                for q, resposta in [('efeito-lei', 'acervo'), ('efeito', 'relativa'),
+                                    ('marco-lei', 'celebracao'), ('marco', 'registro')]:
+                    campo = page.locator(f'fieldset[data-q="q-{q}"]')
+                    campo.locator(f'input[value="{resposta}"]').check()
+                    expect(campo).to_have_class('rq right')
+
+    def test_pauliana_sem_marco_seguro_e_lei_seca(self):
+        page = self.abrir(375, 'civil.invalidade')
+        self.cenario(page, 'civil.invalidade', {'defeito': 'fraude', 'casoFraude': 'revisao'})
+        expect(page.locator('[data-res="last"]')).to_have_count(0)
+        expect(page.locator('[data-res="situacao"] .kv')).to_contain_text('análise individual')
+        page.get_by_role('button', name='Lei seca do instituto').click()
+        for artigo in ('cc:171', 'cc:165', 'cpc:790', 'cc:178'):
+            expect(page.locator(f'.drawer article.lit[data-k="{artigo}"] details.ct-lit')).to_have_count(1)
+
     def test_i1_sinal_painel_recolhido_e_teclado(self):
         page = self.abrir(1280)
         self.cenario(page, INV, TESTAMENTO)
@@ -414,7 +452,7 @@ class ContrasteUI(TestCase):
             with self.subTest(largura=largura):
                 page = self.abrir(largura)
                 stat = self.inicio(page)
-                expect(stat.locator('strong')).to_have_text('6')
+                expect(stat.locator('strong')).to_have_text('8')
                 expect(stat.locator('span')).to_have_text('pontos em que lei e tribunais divergem')
                 for bastidor in ('conferid', 'testados automaticamente', 'regras declarativas', 'a validar', 'sublaboratório', 'modelo fez', 'paráfrase'):
                     expect(page.locator('.home')).not_to_contain_text(bastidor)
