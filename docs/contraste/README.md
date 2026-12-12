@@ -46,7 +46,7 @@ G-1 e T-1 entram com estado `pendente`. Os REsp 1.938.984 e 1.583.314 foram cada
 | [Invalidade · pauliana imobiliária](civil-pauliana.md) | INV-2 · `integracao` · `pendente` | Contar quatro anos do registro da doação na matrícula para o credor terceiro sem evidência de ciência anterior. Reservar os casos fora desse recorte para análise individual. |
 | [Prescrição Civil](civil-prescricao.md) | PCIV-1 · `restricao` · `pendente` | Usar a legenda “leitura ampla do texto, afastada pelo STJ” para o triênio do art. 206, § 3º, V. Ressalvar prazo específico ao aplicar o decênio contratual. |
 
-A aprovação de escopo preserva o estado `pendente` das fontes e sínteses. A v0.2.50 inclui INV-1 e INV-2. PCIV-1 aguarda implementação.
+A aprovação de escopo preserva o estado `pendente` das fontes e sínteses. A v0.2.50 inclui INV-1 e INV-2. A v0.2.54 implementa PCIV-1 sem mudar a pretensão.
 
 ## Recordação ativa do contraste (C5)
 
@@ -64,10 +64,11 @@ Cada divergência no contraste ganhou, na recordação ativa do seu sublaborató
 | G-1 | `q-indig-lei` · ato infracional análogo ao homicídio, pela letra do art. 1.814, I | `q-indig` |
 | T-1 | `q-val-lei` · testemunhas abaixo do mínimo da forma | `q-val` |
 | INV-1 | `q-efeito-lei` · alcance da anulação na pauliana | `q-efeito` |
+| PCIV-1 | `q-pciv-lei` · triênio pela leitura ampla afastada pelo STJ | `q-pciv` |
 | INV-2 | `q-marco-lei` · celebração como hipótese de leitura isolada | `q-marco` |
 
 O rótulo “Como se aplica na prática?” abrange a norma administrativa do CNJ em I-2. Em S-1, as alternativas resumem os incisos I a III do art. 1.790 sem distinguir filhos comuns e exclusivos. Os testes conferem as respostas nas duas leituras. A redação jurídica das perguntas continua pendente de validação.
 
 ## Contagem na página inicial (C5)
 
-A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "11 pontos em que lei e aplicação divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: hoje, as onze estão `pendente`, nenhuma conferida.
+A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "12 pontos em que lei e aplicação divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: hoje, as doze estão `pendente`, nenhuma conferida.

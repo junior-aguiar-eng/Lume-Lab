@@ -4,7 +4,7 @@
   var L = G.LUME, O = L.h.O;
   var P = [
     ['geral', 'Pretensão pessoal geral (art. 205)', 10, 'prescricao', 'cc205'],
-    ['contratual', 'Reparação por inadimplemento contratual', 10, 'prescricao', 'stj-eresp1281594'],
+    ['contratual', 'Reparação por inadimplemento contratual sem prazo específico', 10, 'prescricao', 'stj-eresp1281594'],
     ['extracontratual', 'Reparação civil extracontratual (art. 206, §3º, V)', 3, 'prescricao', 'cc206-3-v'],
     ['aluguel', 'Aluguéis (art. 206, §3º, I)', 3, 'prescricao', 'cc206-3-i'],
     ['enriquecimento', 'Enriquecimento sem causa (art. 206, §3º, IV)', 3, 'prescricao', 'cc206-3-iv'],
@@ -16,8 +16,11 @@
   var anos = {}, nat = {};
   P.forEach(function (p) { anos[p[0]] = p[2]; nat[p[0]] = p[3]; });
   var prazoRules = P.map(function (p) {
-    var k = p[0] === 'contratual' ? 'juris' : 'lei';
-    return { id: 'pz-' + p[0], when: ['eq', '$pretensao', p[0]], say: [{ k: k, t: 'Prazo de ' + p[2] + (p[2] === 1 ? ' ano' : ' anos'), x: p[0] === 'contratual' ? 'A Corte Especial aplicou o prazo geral do art. 205 ao inadimplemento contratual, por maioria apertada (7 a 5). O prazo trienal do art. 206, §3º, V, ficou para a responsabilidade extracontratual.' : (p[3] === 'decadencia' ? 'Prazo decadencial: fulmina o direito potestativo de anular.' : 'Prazo prescricional da pretensão.'), b: p[0] === 'contratual' ? ['stj-eresp1281594', 'cc205'] : [p[4]] }] };
+    if (p[0] === 'contratual') return { id: 'pz-contratual', when: ['eq', '$pretensao', 'contratual'], say: [
+      { k: 'juris', when: ['eq', '$prazoAnos', 10], t: 'Prazo de 10 anos', x: 'A Corte Especial aplicou o prazo geral do art. 205 ao inadimplemento contratual, salvo prazo específico. O prazo trienal do art. 206, § 3º, V, ficou para a responsabilidade extracontratual.', b: ['stj-eresp1281594', 'cc205'] },
+      { k: 'lei', when: ['eq', '$prazoAnos', 3], t: 'Prazo de 3 anos na leitura ampla do texto, afastada pelo STJ', x: 'Esta leitura hipotética inclui a reparação contratual no art. 206, § 3º, V.', b: ['cc206-3-v'] }
+    ] };
+    return { id: 'pz-' + p[0], when: ['eq', '$pretensao', p[0]], say: [{ k: 'lei', t: 'Prazo de ' + p[2] + (p[2] === 1 ? ' ano' : ' anos'), x: (p[3] === 'decadencia' ? 'Prazo decadencial: fulmina o direito potestativo de anular.' : 'Prazo prescricional da pretensão.'), b: [p[4]] }] };
   });
   var sus = function (c, nid, t) { return { id: 'sus-' + c, when: ['and', '$efSusp', ['eq', '$causaSusp', c]], say: [{ k: 'lei', t: t, x: 'O prazo não corre durante a causa suspensiva: a pausa total, incluído eventual RJET, soma {pausa|int} dias.', b: [nid] }] }; };
 
@@ -85,8 +88,15 @@
       { id: 'suspFim', label: 'Fim da suspensão', type: 'date', def: '2021-01-10', notBefore: 'suspIni', probe: ['2021-01-10', '2020-01-10'], showWhen: ['and', '$suspensao', ['not', '$suspAberta']] },
       { id: 'referencia', label: 'Data de referência (hoje)', type: 'date', def: '2026-12-10', notBefore: 'dataInicio' }
     ],
+    divergencias: [
+      { id: 'pciv-reparacao-contratual', situacao: 'restricao', st: 'pendente', hipotese: 'leitura ampla do texto, afastada pelo STJ',
+        lei: ['cc206-3-v'], aplicacao: ['cc205', 'stj-eresp1281594'], textos: ['cc:206-3'],
+        porque: 'Uma leitura ampla de “reparação civil” incluiria o dano contratual no triênio do art. 206, § 3º, V. A Corte Especial do STJ restringe esse dispositivo à responsabilidade extracontratual. No inadimplemento contratual vale o prazo de dez anos do art. 205, salvo prazo específico, como o da cobrança de dívida líquida em instrumento público ou particular.' }
+    ],
     rules: [
-      { id: 'prazo', set: { prazoAnos: ['map', '$pretensao', anos], natureza: ['map', '$pretensao', nat] } },
+      { id: 'prazo', div: 'pciv-reparacao-contratual',
+        lei: { prazoAnos: ['if', ['eq', '$pretensao', 'contratual'], 3, ['map', '$pretensao', anos]] },
+        set: { prazoAnos: ['map', '$pretensao', anos], natureza: ['map', '$pretensao', nat] } },
       { id: 'relogio', call: 'prescCivil', with: { anos: '$prazoAnos', natureza: '$natureza' } }
     ].concat(prazoRules, [
       { id: 'm-rjet', when: ['gt', '$diasRjet', 0], say: [{ k: 'lei', t: 'Suspensão extraordinária de 2020', x: 'De 12/06 a 30/10/2020, o RJET impediu ou suspendeu a contagem, inclusive na decadência. Dias acrescentados sem duplicar causas específicas: {diasRjet|int}.', b: ['l14010-3'] }] },
@@ -166,11 +176,19 @@
       ] }
     ],
     recall: [
+      { id: 'q-pciv-lei', leitura: 'lei', div: 'pciv-reparacao-contratual', par: 'q-pciv', q: 'Ana pede reparação por inadimplemento contratual sem prazo especial. Que prazo resultaria da leitura ampla do texto do art. 206, § 3º, V, afastada pelo STJ?',
+        opts: O([['3', 'Três anos'], ['5', 'Cinco anos'], ['10', 'Dez anos']]), correct: '$prazoAnos', expl: 'A hipótese inclui toda reparação civil no prazo trienal.', b: ['cc206-3-v'] },
+      { id: 'q-pciv', div: 'pciv-reparacao-contratual', q: 'Segundo a Corte Especial, qual é o prazo para reparar o dano contratual sem prazo específico?',
+        opts: O([['3', 'Três anos'], ['5', 'Cinco anos'], ['10', 'Dez anos']]), correct: '$prazoAnos', expl: 'Sem prazo específico, aplica-se o prazo residual do art. 205.', b: ['cc205', 'stj-eresp1281594'] },
       { id: 'q-sit', q: 'No cenário atual, o prazo já se esgotou?', opts: O([['Consumada', 'Sim, consumou-se'], ['Em curso', 'Não, ainda corre']]), correct: '$situacao', expl: 'Último dia: {limite|date}. Referência: {referencia|date}.', b: ['cc132'] },
       { id: 'q-int', q: 'Um ato tardio, por si só, interrompe a prescrição consumada?', when: ['eq', '$natureza', 'prescricao'], opts: O([['nao', 'Não'], ['sim', 'Sim']]), correct: 'nao', expl: 'O prazo esgotado não se interrompe. Examine separadamente eventual renúncia após a consumação, sem prejuízo de terceiro.', b: ['cc202', 'cc191'] }
     ],
     cases: [{ id: 'c1', titulo: 'Quando a interrupção salva a pretensão', partes: ['A pretensão de ', { v: 'pretensao' }, ' nasceu em ', { v: 'dataInicio' }, '. ', { t: 'Prazo: {termoTxt}. Último dia: {limite|date}. Situação: ' }, { t: '{prescrita|bool}' }, { t: ' (sim = prescrita).' }], pergunta: 'Ative a interrupção e mude a data para antes e depois do último dia.' }],
     tests: [
+      { n: 'PCIV-1: a mesma pretensão contratual após o triênio e antes do decênio', s: { pretensao: 'contratual', dataInicio: '2022-03-10', referencia: '2026-12-12' },
+        e: { prazoAnos: 10, limite: '2032-03-10', situacao: 'Em curso' }, lei: { pretensao: 'contratual', prazoAnos: 3, limite: '2025-03-10', situacao: 'Consumada' } },
+      { n: 'PCIV-1: ato de 2026 só interrompe o decênio', s: { pretensao: 'contratual', dataInicio: '2022-03-10', referencia: '2026-12-12', interrompe: true, dataInterrupcao: '2026-03-10' },
+        e: { efInt: true, limite: '2036-03-10' }, lei: { efInt: false, intTarde: true, limite: '2025-03-10' } },
       { n: 'Referência anterior à pretensão não gera conclusão', s: { referencia: '2019-03-14' }, invalid: 'referencia' },
       { n: 'Referência no termo inicial é válida', s: { referencia: '2021-01-11', dataInicio: '2021-01-11' }, e: { situacao: 'Em curso' } },
       { n: 'Fim incoerente oculto não bloqueia a consulta', s: { suspensao: false, suspFim: '2018-01-01' }, e: { situacao: 'Consumada' } },
