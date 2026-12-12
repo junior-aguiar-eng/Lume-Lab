@@ -23,7 +23,7 @@
     var kp = res.filter(function (r) { return r.def.type === 'kpi' && !r.hidden; }), rows = res.filter(function (r) { return r.def.type === 'row' && !r.hidden; }), ds = res.filter(function (r) { return r.def.type === 'dist' && !r.hidden; });
     if (masked) { host.appendChild(h('div', { class: 'masked', text: 'Resultado oculto até você registrar a previsão.' })); return; }
     var nCond = res.filter(function (r) { return r.cond; }).length;
-    if (env.indet) host.appendChild(h('div', { class: 'indet', role: 'note' }, h('strong', { text: 'Resultado indeterminado no modelo. ' }), 'A questão depende de controvérsia ou de fato que o laboratório não decide. Aparece uma faixa, e não um número.'));
+    if (env.indet) host.appendChild(h('div', { class: 'indet', role: 'note' }, h('strong', { text: 'Resultado indeterminado no modelo. ' }), 'A questão depende de controvérsia ou de fato que o laboratório não decide.'));
     if (kp.length) host.appendChild(h('div', { class: 'kpis' }, kp.map(function (r) { return h('div', { class: 'kpi' + (r.cond ? ' cond' : ''), 'data-res': r.id }, h('span', { class: 'kl', text: r.def.label }), h('span', { class: 'kv', text: UI.fmtResult(r) }), r.cond ? h('span', { class: 'kcond' }, h('strong', { text: 'Condicional: ' }), r.def.cond) : null, pn(r.id)); })));
     var dl = rows.length ? host.appendChild(h('dl', { class: 'rows' }, rows.map(function (r) { return [h('dt', { text: r.def.label }), h('dd', { 'data-res': r.id }, UI.fmtResult(r), pn(r.id))]; }))) : null;
     /* resultado que só a leitura literal mostra: entra como linha, sem valor na aplicação */

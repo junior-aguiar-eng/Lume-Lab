@@ -87,7 +87,7 @@
       { id: 'conta', call: 'prazoRecursal', with: { start: '$dataIntimacao', n: '$dias', recesso: true } },
       { id: 'derivados', set: { recursoTxt: ['map', '$recurso', { apelacao: 'Apelação', agravo: 'Agravo de instrumento', embargos: 'Embargos de declaração', especial: 'Recurso especial ou extraordinário', preliminar: 'Preliminar de apelação ou contrarrazões' }] } },
       { id: 'm-ap', when: ['eq', '$recurso', 'apelacao'], say: [{ k: 'lei', t: 'Apelação', x: 'Cabe da sentença, com efeito suspensivo como regra. Prazo de 15 dias úteis.', b: ['cpc1009', 'cpc1012', 'cpc1003'] }] },
-      { id: 'm-ai', when: ['and', ['eq', '$decisao', 'int_tutela']], say: [{ k: 'lei', t: 'Agravo contra decisão sobre tutela', x: 'O art. 1.015, I, prevê o agravo de instrumento. Não há efeito suspensivo automático: o relator pode atribuí-lo.', b: ['cpc1015', 'cpc1019', 'cpc1070'] }] },
+      { id: 'm-ai', when: ['and', ['eq', '$decisao', 'int_tutela']], say: [{ k: 'lei', t: 'Agravo contra decisão sobre tutela', x: 'O art. 1.015, I, prevê o agravo de instrumento. O prazo comum é de 15 dias úteis (art. 1.003, § 5º). Não há efeito suspensivo automático: o relator pode atribuí-lo.', b: ['cpc1015', 'cpc1019', 'cpc1003'] }] },
       { id: 'm-988', when: ['and', ['eq', '$decisao', 'int_fora_rol'], '$inutilidade'], say: [{ k: 'juris', t: 'Taxatividade mitigada', x: 'O rol do art. 1.015 admite agravo quando a urgência decorre da inutilidade do julgamento da questão na apelação.', b: ['stj-t988'] }] },
       { id: 'm-pre', when: ['and', ['eq', '$decisao', 'int_fora_rol'], ['not', '$inutilidade']], say: [{ k: 'lei', t: 'Fora do rol e sem urgência', x: 'A questão não é agravável: impugna-se em preliminar de apelação ou nas contrarrazões. Não há prazo próprio a contar agora.', b: ['cpc1009', 'cpc1015'] }] },
       { id: 'm-ed', when: ['eq', '$recurso', 'embargos'], say: [{ k: 'lei', t: 'Embargos de declaração', x: 'Prazo de cinco dias; não suspendem os efeitos da decisão e interrompem o prazo dos demais recursos.', b: ['cpc1023', 'cpc1026'] }] },
@@ -119,7 +119,7 @@
           { id: 'embargos', label: 'Embargos de declaração', a: ['eq', '$recurso', 'embargos'] }, { id: 'especial', label: 'Recurso especial', a: ['eq', '$recurso', 'especial'] }
         ],
         rows: [
-          { l: 'Prazo', v: { apelacao: '15 dias úteis', agravo: '15 dias úteis', embargos: '5 dias úteis', especial: '15 dias úteis' }, b: ['cpc1003', 'cpc1023', 'cpc1070'] },
+          { l: 'Prazo', v: { apelacao: '15 dias úteis', agravo: '15 dias úteis', embargos: '5 dias úteis', especial: '15 dias úteis' }, b: ['cpc1003', 'cpc1023', 'cpc219'] },
           { l: 'Efeito suspensivo', v: { apelacao: 'Automático, como regra', agravo: 'Não automático; o relator pode conceder', embargos: 'Não tem; interrompe o prazo dos demais', especial: 'Só por pedido ao tribunal competente' }, b: ['cpc1012', 'cpc1019', 'cpc1026', 'cpc1029'] },
           { l: 'Cabimento', v: { apelacao: 'Sentença', agravo: 'Interlocutórias do rol do art. 1.015, e Tema 988', embargos: 'Decisão com omissão, contradição, obscuridade ou erro material', especial: 'Acórdão, nas hipóteses constitucionais' }, b: ['cpc1009', 'cpc1015', 'stj-t988'] }
         ]

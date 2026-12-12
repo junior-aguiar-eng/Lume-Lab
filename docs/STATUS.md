@@ -1,22 +1,24 @@
 # Retomada do LUME Lab
 
-**Conferência de 12/12/2026** · [main em b69d135](https://github.com/junior-aguiar-eng/Lume-Lab/commit/b69d135) · v0.2.41 · site desligado.
+**Conferência de 12/12/2026** · [main em ac67ed9](https://github.com/junior-aguiar-eng/Lume-Lab/commit/ac67ed9) · v0.2.42 · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
+
+**Processo Civil · v0.2.42** foi integrado à `main` no [PR #25](https://github.com/junior-aguiar-eng/Lume-Lab/pull/25). Confira o fundamento do agravo e as duas correntes sobre contestação. O desfecho na Corte Especial sobre o art. 304 aguarda conferência. Avance à linha 3, variando a espécie de concurso e comparando as duas aquisições de Helena em Erro.
 
 ## Próxima ação
 
 1. **A1.2 · v0.2.41** foi integrada à `main` no [PR #23](https://github.com/junior-aguiar-eng/Lume-Lab/pull/23). O [#22](https://github.com/junior-aguiar-eng/Lume-Lab/pull/22) entrou em `fix/a1-1-prazos-civis` depois da integração do [#21](https://github.com/junior-aguiar-eng/Lume-Lab/pull/21). Confira na main a versão e o bloqueio da consulta anterior ao termo inicial. A revisão humana das sínteses permanece pendente.
-2. **A1 · linha 2** do [plano de evolução](superpowers/plans/2026-12-11-evolucao.md) verifica Recursos e Tutelas. Confira o PR dessa linha antes de retomar.
-3. Em paralelo, a **correção da falta de assinatura** em Testamentária está em revisão no PR do Claude, com destino à `main`. Ela altera `js/modules/civil/testamentaria.js` (variável `digital`, valores `sem_assinatura` e `nulo_assinatura`, derivado `invalido`), `js/data/normas.js` (REsp 2.115.909 e 163.617) e a referência de regressão de Testamentária, regenerada pela ferramenta: 121 cenários viraram 91. Coordene edições nesses trechos. Na C5 seguem abertas as perguntas de contraste na recordação ativa, a contagem na página inicial e o levantamento C0 das outras áreas.
+2. **A1 · linha 3** do [plano de evolução](superpowers/plans/2026-12-11-evolucao.md): varie a espécie de concurso e compare as duas aquisições de Helena em Erro. A linha 2 (Recursos e Tutelas) entrou no #25.
+3. Em paralelo, a **correção da falta de assinatura** em Testamentária está em revisão no [PR #26](https://github.com/junior-aguiar-eng/Lume-Lab/pull/26), com destino à `main`. Ela altera `js/modules/civil/testamentaria.js` (variável `digital`, valores `sem_assinatura` e `nulo_assinatura`, derivado `invalido`), `js/data/normas.js` (REsp 2.115.909 e 163.617) e a referência de regressão de Testamentária, regenerada pela ferramenta: 121 cenários viraram 91. Coordene edições nesses trechos. Na C5 seguem abertas as perguntas de contraste na recordação ativa, a contagem na página inicial e o levantamento C0 das outras áreas.
 
 ## O que já entrou
 
-- **Civil** · O [PR #19](https://github.com/junior-aguiar-eng/Lume-Lab/pull/19) retirou o reinício após ato tardio. O #21 aplicou o RJET e ajustou vencimentos em dias não úteis. Gere a referência por módulo. A geração global removeria 40 cenários de Testamentária e exige revisão separada.
+- **Civil** · O [PR #19](https://github.com/junior-aguiar-eng/Lume-Lab/pull/19) retirou o reinício após ato tardio. O #21 aplicou o RJET e ajustou vencimentos em dias não úteis. O [#23](https://github.com/junior-aguiar-eng/Lume-Lab/pull/23) trouxe à main as explicações e o bloqueio de datas incompatíveis do #22. A validação humana das sínteses continua pendente. Gere a referência por módulo. A geração global removeria 40 cenários de Testamentária e exige revisão separada.
 - **Sucessões** · [S1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/9) liga a vocação à partilha. [S2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/10) conecta o Caso Maré aos quatro laboratórios e inclui o desafio. O [PR #13](https://github.com/junior-aguiar-eng/Lume-Lab/pull/13) registra o padrão horizontal.
 - **P1 e exclusão de testes** · O [PR #16](https://github.com/junior-aguiar-eng/Lume-Lab/pull/16) entrou na branch do [PR #15](https://github.com/junior-aguiar-eng/Lume-Lab/pull/15). A integração do #15 levou à main a comparação de fases e prazos por crime e a exclusão de cenários e tentativas. O título do #15 menciona 0.2.37. Os arquivos integrados já indicam 0.2.38.
 - **Contraste** · C0 levantou as divergências. [C1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/11) implementou a leitura literal, [C2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/14) levou o contraste à interface e [C3](https://github.com/junior-aguiar-eng/Lume-Lab/pull/18), à lei seca e à ficha da norma. O [piloto C4](https://github.com/junior-aguiar-eng/Lume-Lab/pull/20) e a [primeira parte da C5](https://github.com/junior-aguiar-eng/Lume-Lab/pull/24), com G-1 e T-1, entraram na main.
-- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/48930905100) passou na revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
+- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/48931660329) passou na revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
 
 ## Pendências e limites
 
