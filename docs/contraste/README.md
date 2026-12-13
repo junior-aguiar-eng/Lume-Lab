@@ -9,7 +9,7 @@ Resultados da fase C0 do [plano de contraste](../superpowers/plans/2026-12-12-co
 | [Concurso de crimes](penal-concurso.md) | CON-1 e CON-2 · faixa legal e fração pelo número de delitos. CON-3 · aferição do limite da suspensão condicional do processo. Três integrações aprovadas. Ajustes editoriais na v0.2.58. |
 | [Erro de tipo e de proibição](penal-erro.md) | Fora da C5. A v0.2.58 explicita os requisitos da culpa. |
 
-O levantamento não modifica as 14 divergências da C5. A implementação cabe a PR próprio.
+A v0.2.59 integra CON-1, CON-2 e CON-3 na C5. O índice passa a 17 divergências. As três sínteses ficam pendentes de conferência editorial.
 
 ## C0 de Processo Civil · escopo aprovado em 13/12/2026
 
@@ -82,6 +82,9 @@ Cada divergência no contraste ganhou, na recordação ativa do seu sublaborató
 | G-1 | `q-indig-lei` · ato infracional análogo ao homicídio, pela letra do art. 1.814, I | `q-indig` |
 | T-1 | `q-val-lei` · testemunhas abaixo do mínimo da forma | `q-val` |
 | INV-1 | `q-efeito-lei` · alcance da anulação na pauliana | `q-efeito` |
+| CON-1 | `q-formal-lei` · intervalo com teto da soma | `q-formal` |
+| CON-2 | `q-cont-lei` · intervalo na continuidade comum | `q-cont` |
+| CON-3 | `q-limite-lei` · agregação dos mínimos | `q-limite` |
 | REC-1 | `q-rec-lei` · impugnação diferida pelo rol estrito | `q-rec` |
 | TUT-1 | `q-estab-lei` · estabilização por ausência de recurso | `q-estab` |
 | PCIV-1 | `q-pciv-lei` · triênio pela leitura ampla afastada pelo STJ | `q-pciv` |
@@ -91,4 +94,4 @@ O rótulo “Como se aplica na prática?” abrange a norma administrativa do CN
 
 ## Contagem na página inicial (C5)
 
-A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "14 pontos em que lei e aplicação divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: hoje, as doze estão `pendente`, nenhuma conferida.
+A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "17 pontos em que lei e aplicação divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: hoje, as doze estão `pendente`, nenhuma conferida.

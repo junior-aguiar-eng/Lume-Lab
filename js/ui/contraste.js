@@ -43,7 +43,11 @@
       var keys = store.mod.key || r.results.filter(function (x) { return x.def.type !== 'dist'; }).map(function (x) { return x.id; });
       r.results.forEach(function (x) { if (keys.indexOf(x.id) >= 0 && !x.hidden) by[x.id] = { id: x.id, label: x.def.label, fmt: x.def.fmt, aplicacao: x.value, lei: null, ocultoAplicacao: false, ocultoLei: false, semResposta: true }; });
     }
-    return Object.keys(by).length ? { by: by, divs: c.divs } : null;
+    if (!Object.keys(by).length) return null;
+    return { by: by, divs: c.divs.map(function (d) {
+      if (!d.hipotese) return d;
+      return Object.assign({}, d, { hipotese: c.ok ? U.tpl(d.hipotese, store.resultLei.env) : null });
+    }) };
   }
 
   function valor(v, fmt, oculto) { return oculto || v === null || v === undefined ? null : U.fmt(v, fmt); }
@@ -57,7 +61,7 @@
     var lit = valor(alvo.lei, alvo.fmt, alvo.ocultoLei), apl = valor(alvo.aplicacao, alvo.fmt, alvo.ocultoAplicacao);
     var leiTxt, dHip = divs.find(function (d) { return d.hipotese; });
     if (tem(divs, 'integracao')) {
-      leiTxt = [h('span', { text: 'A lei não resolve expressamente.' })];
+      leiTxt = [h('span', { text: dHip && alvo.semResposta ? dHip.hipotese : 'A lei não resolve expressamente.' })];
       if (dHip && lit !== null) leiTxt.push(' ', h('span', { text: dHip.hipotese + ' · ' + lit }));
     }
     else if (lit === null) leiTxt = [h('span', { text: 'A letra do dispositivo não dá resposta neste cenário.' })];
@@ -81,7 +85,11 @@
   /* Rótulo da faixa de resultados das demais visões. */
   function tag(store) {
     var a = alvos(store); if (!a) return null;
-    var det = Object.keys(a.by).map(function (id) { var x = a.by[id], hip = doResultado(a.divs, id).find(function (d) { return d.hipotese; }); return x.label + (hip ? ' · ' + hip.hipotese + ' · ' : ': pela letra da lei, ') + (valor(x.lei, x.fmt, x.ocultoLei) || 'sem resposta'); }).join('; ');
+    var det = Object.keys(a.by).map(function (id) {
+      var x = a.by[id], hip = doResultado(a.divs, id).find(function (d) { return d.hipotese; });
+      if (hip && x.semResposta) return x.label + ' · ' + hip.hipotese;
+      return x.label + (hip ? ' · ' + hip.hipotese + ' · ' : ': pela letra da lei, ') + (valor(x.lei, x.fmt, x.ocultoLei) || 'sem resposta');
+    }).join('; ');
     return h('span', { class: 'tag ct', title: det, 'data-ct-tag': '' },
       h('span', { class: 'g', 'aria-hidden': 'true', text: '⚖' }), SINAL, h('span', { class: 'sr', text: '. ' + det + '.' }));
   }

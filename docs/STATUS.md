@@ -1,6 +1,6 @@
 # Retomada do LUME Lab
 
-**Conferência de 13/12/2026** · [main em 9cc4248](https://github.com/junior-aguiar-eng/Lume-Lab/commit/9cc4248) · v0.2.57 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49162461418) · site desligado.
+**Conferência de 13/12/2026** · [main em 424f72d](https://github.com/junior-aguiar-eng/Lume-Lab/commit/424f72d) · v0.2.58 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49163881380) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
@@ -18,12 +18,12 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 **C5 de Processo Civil** · Os PRs #47 a #49 integraram a modulação, a revisão editorial e os contrastes REC-1 e TUT-1.
 
-[PR de `fix/revisao-penal-c0`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Frevisao-penal-c0) para a main · Revisão editorial da v0.2.58 após o [PR #50](https://github.com/junior-aguiar-eng/Lume-Lab/pull/50). O mantenedor aprovou as três integrações de [Concurso](contraste/penal-concurso.md) e manteve [Erro](contraste/penal-erro.md) fora da C5. Testes no PR. A consulta direta aos verbetes 497 e 723 do STF continua pendente.
+[PR de `feat/c5-concurso`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afeat%2Fc5-concurso) para a main · O [PR #51](https://github.com/junior-aguiar-eng/Lume-Lab/pull/51) integrou a revisão editorial. A v0.2.59 implementa [CON-1, CON-2 e CON-3](contraste/penal-concurso.md) conforme aprovação de 13/12/2026. [Erro](contraste/penal-erro.md) permanece fora da C5. Conferidos 1.512 cenários, 38 casos e 74 referências de Concurso. Suíte completa no PR. Consulta direta às Súmulas 497 e 723 do STF pendente.
 
 ## Próxima ação
 
-1. Implementar CON-1 e CON-2 com faixa legal e CON-3 apenas para o requisito objetivo. Depois, levantar Medidas Cautelares no Processo Penal.
-2. Conferir fontes e enunciados das 14 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
+1. Levantar Medidas Cautelares no Processo Penal na C0 e submeter os recortes à decisão jurídica.
+2. Conferir fontes e enunciados das 17 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 3. Decidir o escopo do [levantamento L0 das linhas do tempo](linhas/README.md#3-decisões-solicitadas-ao-mantenedor). Só então implementar L1 (Sucessão legítima).
 
 ## O que já entrou

@@ -6,6 +6,18 @@
     formal: { 2: 10, 3: 12, 4: 15, 5: 20, 6: 30 },
     cont: { 2: 10, 3: 12, 4: 15, 5: 20, 6: 30, 7: 40 }
   };
+  function parPena(id, div, fonte, precedente, instituto) {
+    var opcoes = O([['faixa', 'Uma faixa de penas possíveis'], ['valor', 'Um valor determinado para este cenário']]);
+    var resposta = ['if', '$faixaLegal', 'faixa', 'valor'];
+    return [
+      { id: id + '-lei', leitura: 'lei', div: div, par: id, q: 'Considerando só o Código Penal, o que se obtém neste caso de ' + instituto + '?',
+        opts: opcoes, correct: resposta, expl: 'O intervalo vai de {pisoLegal|meses} a {tetoLegal|meses}.', b: [fonte] },
+      { id: id, div: div, q: 'Com a escala do STJ para ' + instituto + ', o que se obtém?',
+        opts: opcoes, correct: resposta, expl: 'A gradação pelo número de crimes leva a {penaFinal|meses}.', b: [precedente] }
+    ];
+  }
+  var opcoesLimite = O([['aberto', 'Falta o critério de agregação'], ['sim', 'Sim'], ['nao', 'Não']]);
+  var respostaLimite = ['if', ['eq', '$sursis', null], 'aberto', ['if', '$sursis', 'sim', 'nao']];
   function acervo(autonomos) {
     return {
       id: autonomos ? 'acervo-dois-fins' : 'acervo-fim-unico', title: 'As obras em depósito',
@@ -64,6 +76,20 @@
       { id: 'penaMinima', label: 'Pena mínima cominada a cada crime (meses)', type: 'num', def: 12, min: 1, max: 120, step: 1, probe: [6, 12, 24] },
       { id: 'especifico', label: 'Dolosos com violência ou grave ameaça contra vítimas diferentes', type: 'bool', def: false, showWhen: ['eq', '$especie', 'continuado'] }
     ],
+    divergencias: [
+      { id: 'con-formal', situacao: 'integracao', st: 'pendente', resultados: ['penaFinal'],
+        lei: ['cp70', 'cp69'], aplicacao: ['juris-fracoes'], textos: ['cp:70', 'cp:69'],
+        hipotese: 'Faixa legal de {pisoLegal|meses} a {tetoLegal|meses}, limitada à soma das penas.',
+        porque: 'O art. 70 permite aumento de 1/6 a 1/2. O STJ usa o número de crimes para escolher a fração. A soma das penas limita também o resultado aplicado.' },
+      { id: 'con-continuidade', situacao: 'integracao', st: 'pendente', resultados: ['penaFinal'],
+        lei: ['cp71'], aplicacao: ['stj-sum659'], textos: ['cp:71'],
+        hipotese: 'Faixa legal de {pisoLegal|meses} a {tetoLegal|meses}.',
+        porque: 'O art. 71, caput, permite aumento de 1/6 a 2/3. A Súmula 659 do STJ gradua a fração pelo número de infrações reconhecidas na continuidade comum.' },
+      { id: 'con-suspensao', situacao: 'integracao', st: 'pendente', resultados: ['sursis'],
+        lei: ['lei9099-89'], aplicacao: ['stj-sum243'], textos: ['l9099:89'],
+        hipotese: 'critério de agregação não explicitado no art. 89',
+        porque: 'Para o limite de um ano, somam-se as mínimas no concurso material e no formal impróprio. No formal próprio e na continuidade, aplica-se o aumento mínimo de 1/6. O resultado trata apenas desse limite e não garante a suspensão.' }
+    ],
     rules: [
       {
         id: 'base', set: {
@@ -80,11 +106,35 @@
         }
       },
       {
+        // Fatores totais em sextos: 7/6 no piso, 9/6 ou 10/6 no teto.
+        id: 'intervalo', set: {
+          formal: ['eq', '$especie', 'formal_proprio'],
+          comum: ['and', ['eq', '$especie', 'continuado'], ['not', '$especifico']],
+          pisoLegal: ['min', '$soma', ['div', ['mul', '$penaGrave', 7], 6]],
+          tetoLegal: ['min', '$soma', ['div', ['mul', '$penaGrave', ['if', '$formal', 9, 10]], 6]]
+        }
+      },
+      { id: 'escala-formal', div: 'con-formal',
+        set: { graduarFormal: ['and', '$formal', ['lt', '$pisoLegal', '$tetoLegal']] },
+        lei: { graduarFormal: false } },
+      { id: 'escala-comum', div: 'con-continuidade', set: { graduarComum: '$comum' }, lei: { graduarComum: false } },
+      {
         id: 'final', set: {
-          penaMin: ['if', ['in', '$especie', 'material', 'formal_improprio'], '$soma', ['if', ['eq', '$especie', 'formal_proprio'], ['min', '$exasFormal', '$soma'], ['if', '$especifico', ['div', ['mul', '$penaGrave', 70], 60], ['div', ['mul', '$penaGrave', ['add', 60, '$frac60Cont']], 60]]]],
-          penaMax: ['if', '$indet', ['min', ['mul', '$penaGrave', 3], '$soma'], '$penaMin'],
-          penaFinal: '$penaMin',
-          limite40: ['gt', '$penaMax', 480],
+          faixaLegal: ['and', ['or', '$formal', '$comum'], ['lt', '$pisoLegal', '$tetoLegal'], ['not', ['or', '$graduarFormal', '$graduarComum']]],
+          penaGraduada: ['if', ['in', '$especie', 'material', 'formal_improprio'], '$soma',
+            ['if', '$formal', ['min', '$exasFormal', '$soma'],
+              ['if', '$especifico', '$pisoLegal', ['div', ['mul', '$penaGrave', ['add', 60, '$frac60Cont']], 60]]]],
+          penaMin: ['if', '$faixaLegal', '$pisoLegal', '$penaGraduada'],
+          penaMax: ['if', '$faixaLegal', '$tetoLegal', ['if', '$indet', ['min', ['mul', '$penaGrave', 3], '$soma'], '$penaMin']],
+          penaFinal: ['if', '$faixaLegal', null, '$penaMin'],
+          // O alerta de cumprimento acompanha a condenação simulada nas duas leituras.
+          limite40: ['gt', ['if', '$indet', '$penaMax', '$penaGraduada'], 480]
+        }
+      },
+      {
+        id: 'requisito', div: 'con-suspensao',
+        lei: { sursis: ['if', ['gt', '$penaMinima', 12], false, null] },
+        set: {
           minTotal: ['if', ['in', '$especie', 'material', 'formal_improprio'], ['mul', '$nCrimes', '$penaMinima'], ['div', ['mul', '$penaMinima', 70], 60]],
           sursis: ['le', '$minTotal', 12]
         }
@@ -98,8 +148,8 @@
       { id: 'm-497', when: ['eq', '$especie', 'continuado'], say: [{ k: 'juris', t: 'Prescrição na continuidade', x: 'Para a prescrição, não se computa o acréscimo da continuação: usa-se a pena imposta na sentença.', b: ['stf-sum497'] }] },
       { id: 'm-119', say: [{ k: 'lei', t: 'Extinção da punibilidade no concurso', x: 'A extinção da punibilidade, a prescrição inclusive, incide sobre a pena de cada crime isoladamente, e não sobre a pena resultante do concurso.', b: ['cp119'] }] },
       { id: 'm-40', when: '$limite40', say: [{ k: 'lei', tone: 'warn', t: 'Limite de 40 anos', x: 'O cumprimento das penas privativas de liberdade não pode ultrapassar 40 anos, ainda que a soma seja maior.', b: ['cp75'] }] },
-      { id: 'm-sursis', when: '$sursis', say: [{ k: 'lei', t: 'Suspensão condicional do processo em tese cabível', x: 'Pena mínima efetiva de {minTotal|meses}, não superior a um ano. Os demais requisitos do art. 89 não são examinados.', b: ['lei9099-89', 'stj-sum243'] }] },
-      { id: 'm-nsursis', when: ['not', '$sursis'], say: [
+      { id: 'm-sursis', when: ['eq', '$sursis', true], say: [{ k: 'lei', t: 'Suspensão condicional do processo em tese cabível', x: 'Pena mínima efetiva de {minTotal|meses}, não superior a um ano. Os demais requisitos do art. 89 não são examinados.', b: ['lei9099-89', 'stj-sum243'] }] },
+      { id: 'm-nsursis', when: ['eq', '$sursis', false], say: [
         { when: ['ne', '$especie', 'continuado'], k: 'juris', t: 'Suspensão do processo afastada pelo concurso', x: 'A soma ou a exasperação da pena mínima ({minTotal|meses}) ultrapassa um ano.', b: ['stj-sum243'] },
         { when: ['eq', '$especie', 'continuado'], k: 'juris', t: 'Suspensão do processo afastada pela continuidade', x: 'A pena mínima com o aumento mínimo de 1/6 ({minTotal|meses}) ultrapassa um ano.', b: ['stj-sum243', 'stf-sum723'] }
       ] }
@@ -141,11 +191,21 @@
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [acervo(false), retiradas(2), acervo(true), retiradas(3)] }
     ],
     recall: [
+      ...parPena('q-formal', 'con-formal', 'cp70', 'juris-fracoes', 'concurso formal próprio'),
+      ...parPena('q-cont', 'con-continuidade', 'cp71', 'stj-sum659', 'continuidade comum'),
+      { id: 'q-limite-lei', leitura: 'lei', div: 'con-suspensao', par: 'q-limite', q: 'Só pelo art. 89, o conjunto dos crimes atende ao limite de um ano?',
+        opts: opcoesLimite, correct: respostaLimite, expl: 'O dispositivo fixa o limite, mas não diz como agregar as penas mínimas.', b: ['lei9099-89'] },
+      { id: 'q-limite', div: 'con-suspensao', q: 'Pelo critério da Súmula 243 do STJ, o conjunto atende ao limite de um ano?',
+        opts: opcoesLimite, correct: respostaLimite, expl: 'O mínimo considerado é de {minTotal|meses}. Ainda é preciso examinar os demais requisitos.', b: ['stj-sum243'] },
       { id: 'q-sist', q: 'Qual é o sistema de aplicação da pena nesta espécie?', opts: O([['cumulo', 'Cúmulo material'], ['exas', 'Exasperação']]), correct: ['if', ['in', '$especie', 'material', 'formal_improprio'], 'cumulo', 'exas'], expl: 'Material e formal impróprio somam; formal próprio e continuado exasperam.', b: ['cp69', 'cp70', 'cp71'] },
       { id: 'q-ben', q: 'O cúmulo material benéfico altera a pena neste cenário?', when: ['eq', '$especie', 'formal_proprio'], opts: O([['sim', 'Sim, a soma é menor'], ['nao', 'Não']]), correct: ['if', '$cumuloBenefico', 'sim', 'nao'], expl: 'Soma: {soma|meses}. Exasperada: {exasFormal|meses}.', b: ['cp70'] }
     ],
     cases: [{ id: 'c1', titulo: 'Mesma pena, números diferentes', partes: ['Foram ', { v: 'nCrimes' }, ' crimes, o mais grave com ', { v: 'penaGrave' }, ' meses, em ', { v: 'especie' }, '. ', { t: 'Pena: {penaMin|meses}. Soma: {soma|meses}.' }], pergunta: 'Aumente o número de crimes e veja em que ponto a regra de exasperação encosta na soma.' }],
     tests: [
+      { n: 'CON-1 · três crimes', s: { especie: 'formal_proprio', penaGrave: 60, penaDemais: 60, nCrimes: 3 }, e: { penaFinal: 72 }, lei: { penaMin: 70, penaMax: 90, penaFinal: null } },
+      { n: 'CON-1 · teto absorve a faixa', s: { especie: 'formal_proprio', penaGrave: 60, penaDemais: 6, nCrimes: 2 }, e: { penaFinal: 66 }, lei: { penaFinal: 66 } },
+      { n: 'CON-2 · sete delitos, mínimo abstrato distinto da pena concreta', s: { especie: 'continuado', nCrimes: 7, penaGrave: 60, penaMinima: 10 }, e: { penaFinal: 100, sursis: true }, lei: { penaMin: 70, penaMax: 100, penaFinal: null, sursis: null } },
+      { n: 'CON-3 · dois mínimos de oito meses', s: { especie: 'material', nCrimes: 2, penaMinima: 8 }, e: { minTotal: 16, sursis: false }, lei: { sursis: null } },
       { n: 'v0.2.1 · Fração do continuado exibida: três crimes, 1/5', s: { especie: 'continuado', nCrimes: 3, penaGrave: 60 }, e: { fracCont: 0.2 } },
       { n: 'v0.2.1 · Art. 75: 40 anos e meio mês excedem o limite', s: { especie: 'material', nCrimes: 2, penaGrave: 240, penaDemais: 240.5 }, e: { limite40: true } },
       { n: 'v0.2.1 · Súm. 723: mínimo de 10 meses + 1/6 = 11,67 admite', s: { especie: 'continuado', nCrimes: 2, penaMinima: 10 }, e: { minTotal: 70 / 6, sursis: true } },

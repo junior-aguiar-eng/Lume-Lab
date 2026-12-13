@@ -241,6 +241,39 @@ class ContrasteUI(TestCase):
 
         expect(painel.locator('.ct-why')).to_contain_text('efeitos prospectivos')
 
+    def test_concurso_faixa_limite_e_recordacao(self):
+        mod = 'penal.concurso'
+        for largura in (375, 1280):
+            page = self.abrir(largura, mod)
+            pena = page.locator('details[data-ct="penaFinal"]')
+            limite = page.locator('details[data-ct="sursis"]')
+            expect(pena.locator('.ct-lei')).to_contain_text('5 anos, 10 meses a 7 anos, 6 meses')
+            expect(pena.locator('.ct-apl')).to_contain_text('6 anos')
+            expect(pena).not_to_contain_text('Súmula 243')
+            expect(limite.locator('.ct-lei')).to_contain_text('critério de agregação não explicitado no art. 89')
+            expect(limite.locator('.ct-apl')).to_contain_text('não')
+            expect(limite).not_to_contain_text('Súmula 723')
+            self.cenario(page, mod, {'nCrimes': 2, 'penaDemais': 6})
+            expect(pena).to_have_count(0)
+            self.cenario(page, mod, {'especie': 'continuado', 'nCrimes': 7, 'penaMinima': 10})
+            expect(pena.locator('.ct-lei')).to_contain_text('5 anos, 10 meses a 8 anos, 4 meses')
+            expect(pena.locator('.ct-apl')).to_contain_text('8 anos, 4 meses')
+            expect(limite.locator('.ct-apl')).to_contain_text('sim')
+            self.recordacao(page)
+            par = page.locator('.rq-par').filter(has=page.locator('[data-q="q-cont"]'))
+            par.get_by_label('Uma faixa de penas possíveis').first.check()
+            par.get_by_label('Um valor determinado').last.check()
+            expect(par.locator('.rq.right')).to_have_count(2)
+            self.confirmar_exclusao(page, 'Excluir histórico desta questão', cancelar=True)
+            expect(par.locator('.rq.right')).to_have_count(2)
+            self.confirmar_exclusao(page, 'Excluir histórico desta questão')
+            expect(par.locator('.rq.right')).to_have_count(1)
+            self.cenario(page, mod, {'especifico': True, 'penaMinima': 13})
+            expect(page.locator('.rq-par')).to_have_count(0)
+            page.get_by_role('button', name='Lei seca do instituto').click()
+            for artigo in ('cp:69', 'cp:70', 'cp:71', 'l9099:89'):
+                expect(page.locator(f'.drawer article.lit[data-k="{artigo}"]')).to_have_count(1)
+
     def test_pc_contrastes_e_recordacao(self):
         for largura in (375, 1280):
             mod = 'pc.recursos'
@@ -574,7 +607,7 @@ class ContrasteUI(TestCase):
             with self.subTest(largura=largura):
                 page = self.abrir(largura)
                 stat = self.inicio(page)
-                expect(stat.locator('strong')).to_have_text('14')
+                expect(stat.locator('strong')).to_have_text('17')
                 expect(stat.locator('span')).to_have_text('pontos em que lei e aplicação divergem')
                 for bastidor in ('conferid', 'testados automaticamente', 'regras declarativas', 'a validar', 'sublaboratório', 'modelo fez', 'paráfrase'):
                     expect(page.locator('.home')).not_to_contain_text(bastidor)

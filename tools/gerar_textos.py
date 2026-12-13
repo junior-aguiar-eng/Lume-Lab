@@ -53,12 +53,14 @@ DISPOSITIVOS.append(('cpc:790', 'cpc', 'art790', 'Art. 790'))
 # Diplomas sem texto estruturado no normas.leg.br: usa-se a compilação vigente que o próprio normas.leg.br serve
 # (versão 'Current', mantida pela Câmara dos Deputados) e recorta-se o artigo.
 COMPILACOES = {
+    'l9099': {'urn': 'urn:lex:br:federal:lei:1995-09-26;9099', 'nome': 'Lei 9.099/1995', 'sigla': 'Lei 9.099/1995'},
     'cp': {'urn': 'urn:lex:br:federal:decreto.lei:1940-12-07;2848', 'nome': 'Código Penal', 'sigla': 'CP'},
     'cpp': {'urn': 'urn:lex:br:federal:decreto.lei:1941-10-03;3689', 'nome': 'Código de Processo Penal', 'sigla': 'CPP'},
     'l8112': {'urn': 'urn:lex:br:federal:lei:1990-12-11;8112', 'nome': 'Lei 8.112/1990', 'sigla': 'Lei 8.112/1990'},
     'l9605': {'urn': 'urn:lex:br:federal:lei:1998-02-12;9605', 'nome': 'Lei 9.605/1998', 'sigla': 'Lei 9.605/1998'},
 }
-DISP_COMPILADOS = [('cp:10', 'cp', '10', 'Art. 10'), ('cp:180', 'cp', '180', 'Art. 180'), ('cpp:282', 'cpp', '282', 'Art. 282'), ('cpp:310', 'cpp', '310', 'Art. 310'),
+DISP_COMPILADOS = [('cp:69', 'cp', '69', 'Art. 69'), ('cp:70', 'cp', '70', 'Art. 70'), ('cp:71', 'cp', '71', 'Art. 71'),
+                   ('l9099:89', 'l9099', '89', 'Art. 89'), ('cp:10', 'cp', '10', 'Art. 10'), ('cp:180', 'cp', '180', 'Art. 180'), ('cpp:282', 'cpp', '282', 'Art. 282'), ('cpp:310', 'cpp', '310', 'Art. 310'),
                    ('cpp:312', 'cpp', '312', 'Art. 312'), ('cpp:319', 'cpp', '319', 'Art. 319'), ('l8112:238', 'l8112', '238', 'Art. 238'), ('l9605:34', 'l9605', '34', 'Art. 34')]
 
 TEXTO_MANUAL = {
@@ -80,7 +82,8 @@ TEXTO_MANUAL = {
 NOTAS = {'cc:1790': 'Nota do laboratório: dispositivo declarado inconstitucional pelo STF (Temas 809 e 498). Aplica-se ao companheiro o regime do art. 1.829. O texto permanece publicado e é exibido para estudo.'}
 
 # norma da base -> dispositivos com texto literal
-NORMA_TEXTO = {**{'cpc%d' % a: ['cpc:%d' % a] for a in CPC_CONTRASTE}, **{k: ['cc:206-3'] for k in ['cc206-3-i', 'cc206-3-iv', 'cc206-3-v']}, **{'cc%d' % a: ['cc:%d' % a] for a in CC_INVALIDADE}, 'cpc790': ['cpc:790'],
+NORMA_TEXTO = {'cp69': ['cp:69'], 'cp70': ['cp:70'], 'cp71': ['cp:71'], 'lei9099-89': ['l9099:89'],
+               **{'cpc%d' % a: ['cpc:%d' % a] for a in CPC_CONTRASTE}, **{k: ['cc:206-3'] for k in ['cc206-3-i', 'cc206-3-iv', 'cc206-3-v']}, **{'cc%d' % a: ['cc:%d' % a] for a in CC_INVALIDADE}, 'cpc790': ['cpc:790'],
                'cc1815a': ['cc:1815-A'], 'cc1800': ['cc:1800'],
                **{'cc%d' % a: ['cc:%d' % a] for a in [8, 132, 198, 205, 208, 544, 549, 1792, 1795, 1796, 1804, 1806, 1807, 1810, 1811, 1813, 1814, 1815, 1816, 1820, 1824, 1847, 1849, 1850,
                                                        1854, 1857, 1859, 1909, 1961, 1964, 1965, 1966, 1967, 1992, 1994, 1996, *range(2002, 2008), 2010, 2011, 2012, 2027, 2028]},
@@ -98,6 +101,12 @@ for a in [1659, 1660, 1829, 1830, 1831, 1832, 1833, 1835, 1836, 1837, 1838, 1839
     NORMA_TEXTO['cc%d' % a] = ['cc:%d' % a]
 
 LEI_SECA = {
+    'penal.concurso': {
+        'titulo': 'Lei seca do concurso de crimes',
+        'criterio': 'Compare os intervalos de aumento e o requisito objetivo da suspensão condicional do processo.',
+        'blocos': [
+            {'t': 'Código Penal · Concurso e continuidade', 'itens': ['cp:69', 'cp:70', 'cp:71']},
+            {'t': 'Lei 9.099/1995 · Suspensão do processo', 'itens': ['l9099:89']}]},
     'pc.recursos': {
         'titulo': 'Lei seca do contraste de recursos',
         'criterio': 'Impugnação imediata e diferida na fase de conhecimento.',
