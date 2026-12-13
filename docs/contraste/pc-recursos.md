@@ -1,6 +1,6 @@
 # Recursos e prazos · contraste C0
 
-Levantamento de 13/12/2026 sobre [pc.recursos](../../js/modules/pc/recursos.js) na main `ce8f7d2`, v0.2.54. O mantenedor aprovou o escopo em 13/12/2026. A v0.2.55 implementa a premissa contemporânea explícita e exige prolação nos casos históricos. Até 19/12/2018 inclusive, não se deduzem via, prazo ou preclusão pelo Tema 988. As perguntas abaixo documentam o levantamento original.
+Levantamento de 13/12/2026 sobre [pc.recursos](../../js/modules/pc/recursos.js) na main `ce8f7d2`, v0.2.54. O mantenedor aprovou o escopo em 13/12/2026. A v0.2.55 implementa a premissa contemporânea explícita e exige prolação nos casos históricos. Até 19/12/2018 inclusive, não se deduzem via, prazo ou preclusão pelo Tema 988. A v0.2.56 inclui as duas vias diferidas na recordação e atualiza a ficha do Tema 988. As perguntas abaixo documentam o levantamento original.
 
 ## REC-1 · Agravo fora do rol por inutilidade do exame posterior
 

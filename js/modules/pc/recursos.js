@@ -137,7 +137,7 @@
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [provaNaFabrica(true), apelacaoConjunta(false), provaNaFabrica(false), apelacaoConjunta(true)] }
     ],
     recall: [
-      { id: 'q-rec', when: ['not', '$historico'], q: 'Qual recurso cabe contra esta decisão?', opts: O([['apelacao', 'Apelação'], ['agravo', 'Agravo de instrumento'], ['embargos', 'Embargos de declaração'], ['especial', 'Recurso especial ou extraordinário'], ['preliminar', 'Preliminar de apelação']]), correct: '$recurso', expl: '{recursoTxt}.', b: ['cpc1009', 'cpc1015', 'stj-t988'] },
+      { id: 'q-rec', when: ['not', '$historico'], q: 'Qual é a via de impugnação desta decisão?', opts: O([['apelacao', 'Apelação'], ['agravo', 'Agravo de instrumento'], ['embargos', 'Embargos de declaração'], ['especial', 'Recurso especial ou extraordinário'], ['preliminar', 'Preliminar de apelação ou contrarrazões']]), correct: '$recurso', expl: '{recursoTxt}.', b: ['cpc1009', 'cpc1015', 'stj-t988'] },
       { id: 'q-rec2', q: 'O recesso de dezembro suspende o curso do prazo?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: 'sim', expl: 'Suspende de 20 de dezembro a 20 de janeiro.', b: ['cpc220'] }
     ],
     cases: [{ id: 'c1', titulo: 'Intimação em dezembro', partes: ['Intimado em ', { v: 'dataIntimacao' }, ' de ', { v: 'decisao' }, '. ', { t: '{resumoPrazo}' }], pergunta: 'Mude a data para novembro e para março e compare.' }],
