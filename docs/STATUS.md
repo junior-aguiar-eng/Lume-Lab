@@ -1,6 +1,6 @@
 # Retomada do LUME Lab
 
-**Conferência de 13/12/2026** · [main em b05646b](https://github.com/junior-aguiar-eng/Lume-Lab/commit/b05646b) · v0.2.57 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49161992665) · site desligado.
+**Conferência de 13/12/2026** · [main em 9cc4248](https://github.com/junior-aguiar-eng/Lume-Lab/commit/9cc4248) · v0.2.57 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49162461418) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
@@ -16,13 +16,13 @@ O [PR #42](https://github.com/junior-aguiar-eng/Lume-Lab/pull/42) integrou S-1, 
 
 O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na main as entregas dos PRs #43 e #44, que haviam sido mesclados em branches intermediárias. A v0.2.54 inclui o fundamento da habitação do companheiro e [PCIV-1](contraste/civil-prescricao.md). A CI da main passou.
 
-**C0 de Processo Civil** · [PR #46](https://github.com/junior-aguiar-eng/Lume-Lab/pull/46). O mantenedor aprovou [REC-1](contraste/pc-recursos.md) e [TUT-1](contraste/pc-tutelas.md) em 13/12/2026. Os PRs [#47](https://github.com/junior-aguiar-eng/Lume-Lab/pull/47), [#48](https://github.com/junior-aguiar-eng/Lume-Lab/pull/48) e [#49](https://github.com/junior-aguiar-eng/Lume-Lab/pull/49) integraram a modulação, a revisão editorial e os dois contrastes. A conferência editorial permanece independente.
+**C5 de Processo Civil** · Os PRs #47 a #49 integraram a modulação, a revisão editorial e os contrastes REC-1 e TUT-1.
 
-[PR de `docs/c0-concurso-erro`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Fc0-concurso-erro) para a main · A C0 penal registra os casos e as fontes. Sem alteração de código ou versão. Verificados 44 casos e 96 referências penais em Concurso e Erro. Resultados de `npm run verify` no PR. Os verbetes 497 e 723 do STF ainda exigem consulta direta.
+[PR de `fix/revisao-penal-c0`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Frevisao-penal-c0) para a main · Revisão editorial da v0.2.58 após o [PR #50](https://github.com/junior-aguiar-eng/Lume-Lab/pull/50). O mantenedor aprovou as três integrações de [Concurso](contraste/penal-concurso.md) e manteve [Erro](contraste/penal-erro.md) fora da C5. Testes no PR. A consulta direta aos verbetes 497 e 723 do STF continua pendente.
 
 ## Próxima ação
 
-1. Decidir sobre [CON-1 a CON-3](contraste/penal-concurso.md), a proposta de manter [Erro](contraste/penal-erro.md) sem contraste e as ressalvas editoriais. Só então implementar o escopo aprovado. O próximo levantamento na ordem de A1 é Medidas Cautelares no Processo Penal.
+1. Implementar CON-1 e CON-2 com faixa legal e CON-3 apenas para o requisito objetivo. Depois, levantar Medidas Cautelares no Processo Penal.
 2. Conferir fontes e enunciados das 14 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 
 ## O que já entrou
@@ -34,7 +34,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 - **Controle e PAD** · A ADPF usa fundamentos próprios e o PAD bloqueia cronologias inválidas. A síntese da Lei 9.882 aguarda validação humana. Os vencimentos do PAD federal são nominais.
 - **C5** · O [PR #29](https://github.com/junior-aguiar-eng/Lume-Lab/pull/29) integrou as perguntas pareadas de lei e aplicação na recordação ativa.
 - **Processo Penal** · O [PR #28](https://github.com/junior-aguiar-eng/Lume-Lab/pull/28) distinguiu admissibilidade e cabimento da preventiva e verificou o art. 312. A síntese do art. 313 aguarda validação humana. Os incisos V e VI estão fora da simulação.
-- **Penal** · O [PR #27](https://github.com/junior-aguiar-eng/Lume-Lab/pull/27) limitou a continuidade específica à soma e verificou os casos de Erro. A validação humana da síntese do art. 71 e a conferência da tabela de frações do concurso formal seguem pendentes.
+- **Penal** · O [PR #27](https://github.com/junior-aguiar-eng/Lume-Lab/pull/27) limitou a continuidade específica à soma e verificou os casos de Erro. A síntese do art. 71 aguarda validação humana. A tabela do concurso formal consta do REsp 2.046.123/MT.
 - **Testamentária** · O [PR #26](https://github.com/junior-aguiar-eng/Lume-Lab/pull/26) distinguiu a impressão digital da falta de assinatura. A referência preserva os 91 cenários de Testamentária.
 - **Processo Civil** · O [PR #25](https://github.com/junior-aguiar-eng/Lume-Lab/pull/25) integrou Recursos e Tutelas. O desfecho na Corte Especial sobre o art. 304 aguarda conferência.
 - **Civil** · O [PR #19](https://github.com/junior-aguiar-eng/Lume-Lab/pull/19) retirou o reinício após ato tardio. O #21 aplicou o RJET e ajustou vencimentos em dias não úteis. O [#23](https://github.com/junior-aguiar-eng/Lume-Lab/pull/23) trouxe à main as explicações e o bloqueio de datas incompatíveis do #22. A validação humana das sínteses continua pendente. Antes de regenerar a referência de cada módulo, confira as diferenças.

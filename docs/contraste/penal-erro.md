@@ -1,6 +1,6 @@
 # Erro de tipo e erro de proibição · C0
 
-Levantamento em 13/12/2026 sobre [penal.erro](../../js/modules/penal/erro.js) na main `b05646b`, v0.2.57. **Sem proposta de contraste no recorte atual.** Não há regra marcada como jurisprudência, controvérsia ou exceção infralegal. Examinei também o cálculo, as explicações e os dois pares de casos. A conclusão fica para revisão jurídica.
+Levantamento em 13/12/2026 sobre [penal.erro](../../js/modules/penal/erro.js) na main `b05646b`, v0.2.57. **Sem proposta de contraste no recorte atual.** Não há regra marcada como jurisprudência, controvérsia ou exceção infralegal. Examinei também o cálculo, as explicações e os dois pares de casos. O mantenedor confirmou em 13/12/2026 a exclusão deste recorte da C5 e aprovou a ressalva sobre a culpa concreta, incorporada na v0.2.58.
 
 ## Regras examinadas
 
@@ -18,4 +18,4 @@ Fontes oficiais consultadas em 13/12/2026 — [CP compilado](https://www2.camara
 
 Em `#penal-erro`, reproduzi com o motor as cinco saídas. Em erro de tipo, com modalidade culposa prevista, alternar a evitabilidade muda o resultado de fato atípico para responsabilidade culposa. Em erro de proibição, muda de isenção para possível redução. Em erro sobre a pessoa, permanece a responsabilidade. As diferenças decorrem dos fatos ou do tipo de erro. Não identifiquei tese com modulação que altere essas saídas.
 
-**Para o revisor.** Manter Erro fora da C5 neste recorte? Recomendo explicitar, em ajuste separado, que `previstoCulposo` e evitabilidade não substituem o exame dos requisitos da culpa no caso concreto. Não criar automaticamente uma nova hipótese para descriminantes putativas (CP, art. 20, § 1º) ou para erro de execução.
+**Pergunta original.** Manter Erro fora da C5 neste recorte? Recomendo explicitar, em ajuste separado, que `previstoCulposo` e evitabilidade não substituem o exame dos requisitos da culpa no caso concreto. Não criar automaticamente uma nova hipótese para descriminantes putativas (CP, art. 20, § 1º) ou para erro de execução.

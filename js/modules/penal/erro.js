@@ -70,7 +70,7 @@
         }
       },
       { "id": "m-tipo", "when": ["eq", "$natureza", "tipo"], "say": [{ "k": "lei", "t": "Erro de tipo exclui o dolo", "x": "O agente não sabe que realiza elemento do tipo. Faltando o dolo, o fato não é punido como doloso.", "b": ["cp20"] }] },
-      { "id": "m-culposo", "when": "$culposo", "say": [{ "k": "lei", "t": "Responde por culpa", "x": "O erro era evitável, e a lei prevê a modalidade culposa. O agente responde por ela.", "b": ["cp20"] }] },
+      { "id": "m-culposo", "when": "$culposo", "say": [{ "k": "lei", "t": "Responde por culpa", "x": "O erro era evitável, e a lei prevê a modalidade culposa. O cenário pressupõe culpa demonstrada. A evitabilidade e a previsão legal, por si sós, não bastam. Verifique no caso concreto a imprudência, a negligência ou a imperícia (CP, art. 18, II).", "b": ["cp20"] }] },
       { "id": "m-atipico", "when": "$atipico", "say": [{ "k": "lei", "t": "Fato atípico", "x": "Erro inevitável, ou sem modalidade culposa: não há crime doloso nem culposo.", "b": ["cp20"] }] },
       { "id": "m-prob", "when": ["eq", "$natureza", "proibicao"], "say": [{ "k": "lei", "t": "Erro de proibição atua na culpabilidade", "x": "O agente sabe o que faz, mas ignora que é proibido. A potencial consciência da ilicitude é elemento da culpabilidade.", "b": ["cp21"] }, { "k": "lei", "tone": "warn", "t": "Desconhecer a lei não basta", "x": "O simples desconhecimento da lei é inescusável. Ele pode, no máximo, atenuar a pena.", "b": ["cp21"] }] },
       { "id": "m-isenta", "when": "$isenta", "say": [{ "k": "lei", "t": "Erro inevitável", "x": "Quem, com a diligência exigível, não teria como saber da ilicitude fica isento de pena.", "b": ["cp21"] }] },

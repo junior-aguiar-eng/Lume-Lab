@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## 0.2.58 — Revisão jurídica penal
+
+- Concurso distingue a escala do concurso formal da Súmula 659, explicita a unidade de desígnios e limita a Súmula 723 à continuidade. Erro explicita a necessidade de verificar a culpa concreta. Cálculos preservados.
+
 ## 0.2.57 — Contraste em Recursos e Tutelas
 
 - REC-1 e TUT-1 elevam o índice a 14 divergências. Incluem a leitura dos arts. 303, 304, 1.009 e 1.015 do CPC e recordação pareada. A escolha da corrente permanece com o estudante.
