@@ -1,6 +1,6 @@
 # Retomada do LUME Lab
 
-**Conferência de 13/12/2026** · [main em a716001](https://github.com/junior-aguiar-eng/Lume-Lab/commit/a716001) · v0.2.56 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49161556594) · site desligado.
+**Conferência de 13/12/2026** · [main em b05646b](https://github.com/junior-aguiar-eng/Lume-Lab/commit/b05646b) · v0.2.57 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49161992665) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
@@ -16,13 +16,13 @@ O [PR #42](https://github.com/junior-aguiar-eng/Lume-Lab/pull/42) integrou S-1, 
 
 O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na main as entregas dos PRs #43 e #44, que haviam sido mesclados em branches intermediárias. A v0.2.54 inclui o fundamento da habitação do companheiro e [PCIV-1](contraste/civil-prescricao.md). A CI da main passou.
 
-**C0 de Processo Civil** · [PR #46](https://github.com/junior-aguiar-eng/Lume-Lab/pull/46). O mantenedor aprovou [REC-1](contraste/pc-recursos.md) e [TUT-1](contraste/pc-tutelas.md) em 13/12/2026. A conferência editorial permanece independente.
+**C0 de Processo Civil** · [PR #46](https://github.com/junior-aguiar-eng/Lume-Lab/pull/46). O mantenedor aprovou [REC-1](contraste/pc-recursos.md) e [TUT-1](contraste/pc-tutelas.md) em 13/12/2026. Os PRs [#47](https://github.com/junior-aguiar-eng/Lume-Lab/pull/47), [#48](https://github.com/junior-aguiar-eng/Lume-Lab/pull/48) e [#49](https://github.com/junior-aguiar-eng/Lume-Lab/pull/49) integraram a modulação, a revisão editorial e os dois contrastes. A conferência editorial permanece independente.
 
-[PR de `feat/c5-recursos-tutelas`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afeat%2Fc5-recursos-tutelas) para a main · Após os PRs #47 e #48, a v0.2.57 incorpora REC-1 e TUT-1 na C5, com lei seca e recordação ativa.
+[PR de `docs/c0-concurso-erro`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Fc0-concurso-erro) para a main · A C0 penal registra os casos e as fontes. Sem alteração de código ou versão. Verificados 44 casos e 96 referências penais em Concurso e Erro. Resultados de `npm run verify` no PR. Os verbetes 497 e 723 do STF ainda exigem consulta direta.
 
 ## Próxima ação
 
-1. Levantar Concurso de Crimes e Erro na C0. A decisão sobre os recortes seguintes cabe ao revisor jurídico.
+1. Decidir sobre [CON-1 a CON-3](contraste/penal-concurso.md), a proposta de manter [Erro](contraste/penal-erro.md) sem contraste e as ressalvas editoriais. Só então implementar o escopo aprovado. O próximo levantamento na ordem de A1 é Medidas Cautelares no Processo Penal.
 2. Conferir fontes e enunciados das 14 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 
 ## O que já entrou

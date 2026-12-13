@@ -2,6 +2,15 @@
 
 Resultados da fase C0 do [plano de contraste](../superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md). Cada arquivo traz a tabela das regras examinadas, as divergências com caso fictício nas duas leituras e as perguntas ao revisor jurídico.
 
+## C0 penal · revisão solicitada em 13/12/2026
+
+| Levantamento | Decisão solicitada |
+|---|---|
+| [Concurso de crimes](penal-concurso.md) | CON-1 e CON-2 · faixa legal e fração pelo número de delitos. CON-3 · aferição do limite da suspensão condicional do processo. Revisar as três propostas de `integracao` e os ajustes de fontes. |
+| [Erro de tipo e de proibição](penal-erro.md) | Confirmar a ausência de contraste no recorte atual e avaliar a ressalva sobre os requisitos da culpa. |
+
+O levantamento não modifica as 14 divergências da C5. A incorporação depende da decisão do mantenedor.
+
 ## C0 de Processo Civil · escopo aprovado em 13/12/2026
 
 | Levantamento | Escopo aprovado | Ponto para decisão |
