@@ -150,7 +150,7 @@
   n('cp71', 'CP, art. 71', 'lei', 'Crime continuado: pena de um só crime aumentada de um sexto a dois terços; em crimes dolosos com violência ou grave ameaça contra vítimas diferentes, até o triplo, respeitada a soma das penas (art. 70, parágrafo único) e o limite de cumprimento (art. 75).');
   n('cp75', 'CP, art. 75', 'lei', 'O tempo de cumprimento das penas privativas de liberdade não pode ser superior a 40 anos.');
   n('cp119', 'CP, art. 119', 'lei', 'No concurso de crimes, a extinção da punibilidade incide sobre a pena de cada um, isoladamente.');
-  n('juris-fracoes', 'Parâmetros jurisprudenciais de exasperação no concurso formal', 'juris', 'No concurso formal próprio, a jurisprudência gradua o aumento pelo número de crimes (2: 1/6; 3: 1/5; 4: 1/4; 5: 1/3; 6 ou mais: 1/2). Não há enunciado sumulado para o concurso formal; para o crime continuado, ver a Súmula 659 do STJ.', 'pendente', 'Conferir tribunal e precedente de referência antes de citar.');
+  n('juris-fracoes', 'STJ, REsp 2.046.123/MT e HC 352.613/SP', 'juris', 'No concurso formal próprio, o STJ gradua o aumento pelo número de crimes. Para dois, 1/6. Para três, 1/5. Para quatro, 1/4. Para cinco, 1/3. Para seis ou mais, 1/2. Respeita-se o teto da soma.', 'conferida');
   n('stj-sum243', 'STJ, Súmula 243', 'sumula', 'O benefício da suspensão do processo não é aplicável em concurso de crimes quando a soma ou a exasperação da pena mínima ultrapassar um ano.');
   n('stf-sum723', 'STF, Súmula 723', 'sumula', 'Não se admite suspensão condicional do processo por crime continuado se a soma da pena mínima da infração mais grave com o aumento mínimo de um sexto superar um ano.');
   n('lei9099-89', 'Lei 9.099/1995, art. 89', 'lei', 'Suspensão condicional do processo: crimes com pena mínima igual ou inferior a um ano.');
@@ -234,7 +234,7 @@
   conf('cdc', ['cdc27']);
   conf('l15160', ['lei15160']);
   conf('stj', ['stj-sum195', 'stj-sum220', 'stj-sum243', 'stj-sum415', 'stj-sum438', 'stj-sum659']);
-  conf('stf', ['stf-sum497', 'stf-sum723', 'sv10']);
+  conf('stf', ['sv10']);
   ['lei9882-10', 'lei9882-11'].forEach(function (id) {
     N[id].st = 'conferida';
     N[id].conf = '2026-12-12';
@@ -285,14 +285,12 @@
   pend('stf-adpf-municipal', 'Orientação descrita sem precedente identificado; requer indicação de acórdão representativo pelo editor.');
   pend('stf-recepcao', 'Orientação descrita sem precedente identificado; requer indicação de acórdão representativo pelo editor.');
   pend('stj-ce304', 'Julgamento iniciado em 5/8/2026 na Corte Especial; nenhum desfecho localizado em busca de 10/12/2026.');
-  pend('juris-fracoes', 'Prática jurisprudencial sem enunciado; requer seleção de precedentes representativos pelo editor.');
   ['dout-hibrido', 'dout-pf', 'dout-repr', 'dout-comp-nec', 'dout-inexist', 'dout-efeitos-anul', 'est-pmal'].forEach(function (id) { pend(id, 'Posição doutrinária ou nota do modelo: não há fonte oficial a conferir; depende de revisão editorial e indicação de autores.'); });
 
   /* ---- v0.2.1 (10/12/2026): pendências revisadas ---- */
   F.cpp2 = F.cpp; F.stfPortal = ['STF — Publicação temática (portal oficial)', 'https://portal.stf.jus.br/publicacaotematica/vertema.asp?lei=5235'];
   F.l12234 = ['Planalto — Lei 12.234/2010', 'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12234.htm'];
   F.cjf270 = ['CJF — Enunciado 270 (III Jornada de Direito Civil)', 'https://www.cjf.jus.br/enunciados/enunciado/531'];
-  F.stjJT23 = ['STJ — Jurisprudência em Teses, ed. 23 (Concurso formal), item 4', 'https://scon.stj.jus.br/SCON/GetPDFJT?edicao=23'];
   /* resolvidas por conferência em fonte oficial */
   conf('cf', ['cf226-3']); conf('cpp', ['cpp315', 'cpp319']); conf('cpc', ['cpc610']); conf('l12234', ['lei12234']);
   N.cpp319.sint = 'Entre as cautelares diversas da prisão, o inciso II permite restringir o acesso a lugares determinados para evitar novas infrações e o III permite proibir contato com pessoa determinada quando circunstâncias do fato justificam o afastamento.';
@@ -381,10 +379,19 @@
     stj('stj-resp1472945', null, 'Terceira Turma', '201303350033', '19/11/2014', 'Orientação confirmada pela Segunda Seção no AgRg nos EREsp 1.472.945 (j. 24/6/2015, DJe 29/6/2015)');
     stj('stj-resp1797365', 'STJ, REsp 1.797.365/RS (1ª T., red. p/ acórdão Min. Regina Helena Costa, vencido o relator Min. Sérgio Kukina, j. 3/10/2019)', 'Primeira Turma', '201900408487', '22/10/2019', 'Embargos de declaração acolhidos em 26/6/2023 (DJe 28/6/2023), sem efeitos modificativos, só para corrigir a consequência do provimento (restabelecimento da sentença); a tese foi mantida');
   })();
-  /* parâmetro do concurso formal: critério conferido; valores da tabela só em julgados reproduzidos por repositório secundário */
-  conf('stjJT23', ['juris-fracoes']);
-  N['juris-fracoes'].sint = 'No concurso formal próprio, o STJ gradua o aumento pelo número de infrações. O laboratório usa a escala 2: 1/6; 3: 1/5; 4: 1/4; 5: 1/3; 6 ou mais: 1/2. Não há súmula; no crime continuado vale a Súmula 659.';
-  N['juris-fracoes'].obs = 'Conferido em fonte do STJ só o critério (número de infrações). Os valores 1/6 para dois e 1/5 para três crimes aparecem em julgados reproduzidos por repositórios secundários; os demais degraus seguem a prática descrita em doutrina e não foram localizados em acórdão.';
+  N['juris-fracoes'].obs = 'REsp 2.046.123/MT, 6ª Turma, itens 10 e 11, DJe 27/10/2023. O HC 352.613/SP, 5ª Turma, DJe 05/04/2017, aplica 1/5 para três crimes. A Súmula 659 trata da continuidade comum.';
+  N['juris-fracoes'].fonte = 'STJ, inteiro teor do REsp 2.046.123/MT';
+  N['juris-fracoes'].url = 'https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202204019615&dt_publicacao=27/10/2023';
+  N['juris-fracoes'].conf = '2026-12-13';
+  N['stj-sum659'].fonte = 'STJ, Terceira Seção, j. 13/09/2023. O campo de publicação e a referência da ficha completa indicam DJe 18/09/2023. O resumo exibe 8/9 por engano.';
+  N['stj-sum659'].url = 'https://scon.stj.jus.br/SCON/sumstj/doc.jsp?livre=%22659%22.num.&b=SUMU&p=false&l=10&i=1&operador=AND';
+  N['stj-sum659'].conf = '2026-12-13';
+  n('stj-hc1117534', 'STJ, AgRg no HC 1.117.534/SC', 'juris', 'Além das condições objetivas semelhantes, a continuidade delitiva exige unidade de desígnios.', 'pendente');
+  N['stj-hc1117534'].fonte = 'STJ, Sexta Turma, item 5, DJEN 30/11/2026';
+  N['stj-hc1117534'].url = 'https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202603166180&dt_publicacao=30/11/2026';
+  ['stf-sum497', 'stf-sum723'].forEach(function (id) {
+    pend(id, 'Consulta direta ao verbete pendente. Aplicação corroborada em acórdão do STJ no levantamento de 13/12/2026.');
+  });
   N['stj-resp1617650'].ref = 'STJ, REsp 1.617.650/RS (3ª T., Rel. Min. Paulo de Tarso Sanseverino, j. 11/6/2019, Inf. 651)';
   ['cc138', 'cc167', 'cc168', 'cpc240'].forEach(function (id) {
     pend(id, 'Síntese da revisão de Civil. Aguardando conferência editorial da redação e das ressalvas.');
