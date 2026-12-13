@@ -12,8 +12,8 @@
     }
     return {
       fim: null, fimUtil: false, corridos: null, fdsDias: 0, recDias: 0,
-      tlBars: [], tlMarks: [{ id: 'int', label: 'Intimação · impugnação diferida', date: args.start }],
-      resumoPrazo: 'A intimação da interlocutória não abre prazo recursal autônomo. A questão será suscitada na apelação ou nas contrarrazões.'
+      tlBars: [], tlMarks: [{ id: 'int', label: args.historico ? 'Intimação · caso histórico' : 'Intimação · impugnação diferida', date: args.start }],
+      resumoPrazo: args.historico ? 'O Tema 988 não alcança esta decisão. Verifique o cabimento segundo o regime da época.' : 'A intimação da interlocutória não abre prazo recursal autônomo. A questão será suscitada na apelação ou nas contrarrazões.'
     };
   };
   L.calcMeta.prazoRecursal = { provides: L.calcMeta.diasUteis.provides.concat('resumoPrazo') };
@@ -73,22 +73,32 @@
       { id: 'inutilidade', label: 'Discutir só na apelação inutilizaria a questão (urgência)', type: 'bool', def: false, showWhen: ['eq', '$decisao', 'int_fora_rol'] },
       { id: 'viaAcordao', label: 'Via contra o acórdão', type: 'select', def: 'especial', options: O([['especial', 'Recurso especial ou extraordinário'], ['embargos', 'Embargos de declaração']]), showWhen: ['eq', '$decisao', 'acordao'] },
       { id: 'dataIntimacao', label: 'Data da intimação', type: 'date', def: '2026-12-10' },
+      { id: 'marco988', label: 'Prolação da interlocutória', type: 'select', def: 'posterior',
+        options: O([['posterior', 'Caso contemporâneo · decisão proferida após 19/12/2018'], ['historico', 'Caso histórico ou de transição · informar a data']]),
+        showWhen: ['and', ['eq', '$decisao', 'int_fora_rol'], '$inutilidade', ['gt', '$dataIntimacao', '2018-12-19']] },
+      { id: 'dataProlacao', label: 'Data da prolação da interlocutória', type: 'date', def: '', notAfter: 'dataIntimacao',
+        probe: ['2018-12-19', '2018-12-20'], help: 'A prolação define a incidência do Tema 988. A intimação inicia a contagem do prazo.',
+        showWhen: ['and', ['eq', '$decisao', 'int_fora_rol'], '$inutilidade', ['or', ['le', '$dataIntimacao', '2018-12-19'], ['eq', '$marco988', 'historico']]] },
       { id: 'prerrogativa', label: 'Prerrogativa de prazo', type: 'select', def: 'nenhuma', options: O([['nenhuma', 'Nenhuma'], ['dobro_publico', 'Prazo em dobro: MP, Fazenda ou Defensoria'], ['dobro_litis', 'Prazo em dobro: litisconsortes com advogados de escritórios diferentes (autos físicos)']]) }
     ],
     rules: [
+      { id: 'modulacao', set: {
+        historico: ['and', ['eq', '$decisao', 'int_fora_rol'], '$inutilidade', ['ne', '$dataProlacao', ''], ['le', '$dataProlacao', '2018-12-19']]
+      } },
       {
         id: 'base', set: {
-          recurso: ['if', ['eq', '$decisao', 'sentenca'], 'apelacao', ['if', ['eq', '$decisao', 'int_tutela'], 'agravo', ['if', ['eq', '$decisao', 'int_fora_rol'], ['if', '$inutilidade', 'agravo', 'preliminar'], ['if', ['eq', '$viaAcordao', 'embargos'], 'embargos', 'especial']]]],
-          diasBase: ['map', '$recurso', { apelacao: 15, agravo: 15, embargos: 5, especial: 15, preliminar: 0 }],
+          recurso: ['if', ['eq', '$decisao', 'sentenca'], 'apelacao', ['if', ['eq', '$decisao', 'int_tutela'], 'agravo', ['if', ['eq', '$decisao', 'int_fora_rol'], ['if', '$historico', 'historico', ['if', '$inutilidade', 'agravo', 'preliminar']], ['if', ['eq', '$viaAcordao', 'embargos'], 'embargos', 'especial']]]],
+          diasBase: ['map', '$recurso', { apelacao: 15, agravo: 15, embargos: 5, especial: 15, historico: 0, preliminar: 0 }],
           mult: ['if', ['eq', '$prerrogativa', 'nenhuma'], 1, 2],
           dias: ['mul', '$diasBase', '$mult']
         }
       },
-      { id: 'conta', call: 'prazoRecursal', with: { start: '$dataIntimacao', n: '$dias', recesso: true } },
-      { id: 'derivados', set: { recursoTxt: ['map', '$recurso', { apelacao: 'Apelação', agravo: 'Agravo de instrumento', embargos: 'Embargos de declaração', especial: 'Recurso especial ou extraordinário', preliminar: 'Preliminar de apelação ou contrarrazões' }] } },
+      { id: 'conta', call: 'prazoRecursal', with: { start: '$dataIntimacao', n: '$dias', historico: '$historico', recesso: true } },
+      { id: 'derivados', set: { recursoTxt: ['map', '$recurso', { apelacao: 'Apelação', agravo: 'Agravo de instrumento', embargos: 'Embargos de declaração', especial: 'Recurso especial ou extraordinário', historico: 'Tema 988 inaplicável · verificar a via histórica', preliminar: 'Preliminar de apelação ou contrarrazões' }] } },
       { id: 'm-ap', when: ['eq', '$recurso', 'apelacao'], say: [{ k: 'lei', t: 'Apelação', x: 'Cabe da sentença, com efeito suspensivo como regra. Prazo de 15 dias úteis.', b: ['cpc1009', 'cpc1012', 'cpc1003'] }] },
       { id: 'm-ai', when: ['and', ['eq', '$decisao', 'int_tutela']], say: [{ k: 'lei', t: 'Agravo contra decisão sobre tutela', x: 'O art. 1.015, I, prevê o agravo de instrumento. O prazo comum é de 15 dias úteis (art. 1.003, § 5º). Não há efeito suspensivo automático: o relator pode atribuí-lo.', b: ['cpc1015', 'cpc1019', 'cpc1003'] }] },
-      { id: 'm-988', when: ['and', ['eq', '$decisao', 'int_fora_rol'], '$inutilidade'], say: [{ k: 'juris', t: 'Taxatividade mitigada', x: 'O rol do art. 1.015 admite agravo quando a urgência decorre da inutilidade do julgamento da questão na apelação.', b: ['stj-t988'] }] },
+      { id: 'm-historico', when: '$historico', say: [{ k: 'juris', tone: 'warn', t: 'Decisão anterior ou contemporânea à publicação', x: 'O Tema 988 só alcança interlocutórias proferidas após 19/12/2018. O laboratório não determina a via, o prazo nem eventual preclusão neste caso.', b: ['stj-t988'] }] },
+      { id: 'm-988', when: ['and', ['eq', '$decisao', 'int_fora_rol'], ['eq', '$recurso', 'agravo']], say: [{ k: 'juris', t: 'Taxatividade mitigada', x: 'Para interlocutórias proferidas após 19/12/2018, o rol do art. 1.015 admite agravo quando a urgência decorre da inutilidade do julgamento da questão na apelação.', b: ['stj-t988'] }] },
       { id: 'm-pre', when: ['and', ['eq', '$decisao', 'int_fora_rol'], ['not', '$inutilidade']], say: [{ k: 'lei', t: 'Fora do rol e sem urgência', x: 'A questão não é agravável: impugna-se em preliminar de apelação ou nas contrarrazões. Não há prazo próprio a contar agora.', b: ['cpc1009', 'cpc1015'] }] },
       { id: 'm-ed', when: ['eq', '$recurso', 'embargos'], say: [{ k: 'lei', t: 'Embargos de declaração', x: 'Prazo de cinco dias; não suspendem os efeitos da decisão e interrompem o prazo dos demais recursos.', b: ['cpc1023', 'cpc1026'] }] },
       { id: 'm-esp', when: ['eq', '$recurso', 'especial'], say: [{ k: 'lei', t: 'Recurso especial ou extraordinário', x: 'Prazo de 15 dias. Efeito suspensivo só por pedido ao tribunal competente.', b: ['cpc1003', 'cpc1029'] }] },
@@ -100,9 +110,9 @@
     ],
     results: [
       { id: 'recursoTxt', label: 'Recurso cabível', expr: '$recursoTxt', type: 'kpi' },
-      { id: 'dias', label: 'Prazo', expr: ['if', ['eq', '$recurso', 'preliminar'], 'Sem prazo autônomo', '$dias'], type: 'kpi' },
+      { id: 'dias', label: 'Prazo', expr: ['if', '$historico', 'Inconclusivo', ['if', ['eq', '$recurso', 'preliminar'], 'Sem prazo autônomo', '$dias']], type: 'kpi' },
       { id: 'fim', label: 'Último dia', expr: '$fim', fmt: 'date', type: 'kpi' },
-      { id: 'corridos', label: 'Dias corridos até o vencimento', expr: '$corridos', fmt: 'int', type: 'row', hideWhen: ['eq', '$recurso', 'preliminar'] }
+      { id: 'corridos', label: 'Dias corridos até o vencimento', expr: '$corridos', fmt: 'int', type: 'row', hideWhen: ['eq', '$dias', 0] }
     ],
     key: ['recursoTxt', 'dias', 'fim'],
     predict: { result: 'recursoTxt', pergunta: 'Qual é o recurso cabível contra esta decisão?' },
@@ -127,11 +137,14 @@
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [provaNaFabrica(true), apelacaoConjunta(false), provaNaFabrica(false), apelacaoConjunta(true)] }
     ],
     recall: [
-      { id: 'q-rec', q: 'Qual recurso cabe contra esta decisão?', opts: O([['apelacao', 'Apelação'], ['agravo', 'Agravo de instrumento'], ['embargos', 'Embargos de declaração'], ['especial', 'Recurso especial ou extraordinário'], ['preliminar', 'Preliminar de apelação']]), correct: '$recurso', expl: '{recursoTxt}.', b: ['cpc1009', 'cpc1015', 'stj-t988'] },
+      { id: 'q-rec', when: ['not', '$historico'], q: 'Qual recurso cabe contra esta decisão?', opts: O([['apelacao', 'Apelação'], ['agravo', 'Agravo de instrumento'], ['embargos', 'Embargos de declaração'], ['especial', 'Recurso especial ou extraordinário'], ['preliminar', 'Preliminar de apelação']]), correct: '$recurso', expl: '{recursoTxt}.', b: ['cpc1009', 'cpc1015', 'stj-t988'] },
       { id: 'q-rec2', q: 'O recesso de dezembro suspende o curso do prazo?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: 'sim', expl: 'Suspende de 20 de dezembro a 20 de janeiro.', b: ['cpc220'] }
     ],
     cases: [{ id: 'c1', titulo: 'Intimação em dezembro', partes: ['Intimado em ', { v: 'dataIntimacao' }, ' de ', { v: 'decisao' }, '. ', { t: '{resumoPrazo}' }], pergunta: 'Mude a data para novembro e para março e compare.' }],
     tests: [
+      { n: 'Prolação na publicação e intimação posterior', s: { decisao: 'int_fora_rol', inutilidade: true, marco988: 'historico', dataProlacao: '2018-12-19', dataIntimacao: '2019-01-21' }, e: { recurso: 'historico', fim: null, corridos: null }, msgs: ['m-historico'], nomsgs: ['m-988', 'm-pre'] },
+      { n: 'Prolação no dia seguinte, prazo pela intimação', s: { decisao: 'int_fora_rol', inutilidade: true, marco988: 'historico', dataProlacao: '2018-12-20', dataIntimacao: '2019-01-21' }, e: { recurso: 'agravo', fim: '2019-02-11' }, msgs: ['m-988'] },
+      { n: 'Intimação antes da publicação', s: { decisao: 'int_fora_rol', inutilidade: true, dataProlacao: '2018-12-14', dataIntimacao: '2018-12-17' }, e: { recurso: 'historico', fim: null }, nomsgs: ['m-988'] },
       { n: 'v0.2.1 · Um único dia de recesso já gera o aviso (intimação em 19/01)', s: { dataIntimacao: '2027-01-19' }, e: { recDias: 1, fim: '2027-02-10' }, msgs: ['m-rec'] },
       { n: 'v0.2.1 · Litisconsortes com procuradores distintos: prazo em dobro', s: { prerrogativa: 'dobro_litis', dataIntimacao: '2026-03-06' }, e: { dias: 30 }, msgs: ['m-lit'] },
       { n: 'Recurso especial: 15 dias úteis', s: { decisao: 'acordao', viaAcordao: 'especial', dataIntimacao: '2026-03-06' }, e: { dias: 15, fim: '2026-03-27' }, msgs: ['m-esp'] },

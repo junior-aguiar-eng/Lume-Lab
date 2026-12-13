@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## 0.2.55 — Modulação do Tema 988
+
+- Recursos distingue a prolação da intimação e suspende a conclusão histórica até 19/12/2018, inclusive. Datas condicionais podem exigir preenchimento e limite superior.
+
 ## 0.2.54 — Contraste na prescrição civil
 
 - PCIV-1 mantém a pretensão contratual nas duas leituras. Sem prazo específico, o laboratório aplica o decênio do art. 205 e identifica o triênio como leitura ampla do art. 206, § 3º, V, afastada pelo STJ. A simulação, a linha do tempo e a recordação usam o mesmo cenário. A lei seca traz os dois dispositivos.

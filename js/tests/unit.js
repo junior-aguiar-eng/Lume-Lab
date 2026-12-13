@@ -172,6 +172,19 @@
   });
   t('Motor', 'execução normal', function () { var r = L.engine.run(MINI, {}); eq(r.ok, true); eq(r.env.q, 2); eq(r.results[1].hidden, true); eq(r.results[1].value, null); });
   t('Motor', 'resultado oculto não é avaliado (sem ler valor indefinido)', function () { var r = L.engine.run(MINI, { on: false }); eq(r.ok, true); });
+  t('Motor', 'Tema 988 exige prolação histórica até a intimação', function () {
+    var mod = L.registry.get('pc.recursos');
+    var s = { decisao: 'int_fora_rol', inutilidade: true, dataIntimacao: '2018-12-17' };
+    function bloqueia() {
+      var r = L.engine.run(mod, s);
+      eq(r.errors[0].kind, 'entrada'); eq(r.errors[0].var, 'dataProlacao'); eq(r.results.length, 0);
+    }
+    bloqueia();
+    s.dataProlacao = '2018-12-18'; bloqueia();
+    s.dataIntimacao = '2019-01-21'; s.marco988 = 'historico'; s.dataProlacao = ''; bloqueia();
+    s.decisao = 'int_tutela'; eq(L.engine.run(mod, s).env.recurso, 'agravo');
+  });
+
   t('Motor', 'entrada fora dos limites é recusada sem calcular', function () {
     var r = L.engine.run(MINI, { a: 11 }); eq(r.invalid, true); eq(r.errors[0].var, 'a'); eq(r.results.length, 0); eq(r.msgs.length, 0);
     eq(L.engine.run(MINI, { a: 1.5 }).errors[0].var, 'a'); eq(L.engine.run(MINI, { b: NaN }).errors[0].var, 'b'); eq(L.engine.run(MINI, { b: '2' }).errors[0].var, 'b');
