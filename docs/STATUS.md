@@ -1,6 +1,6 @@
 # Retomada do LUME Lab
 
-**Conferência de 13/12/2026** · [main em ce8f7d2](https://github.com/junior-aguiar-eng/Lume-Lab/commit/ce8f7d2) · v0.2.54 · site desligado.
+**Conferência de 13/12/2026** · [main em 15026ad](https://github.com/junior-aguiar-eng/Lume-Lab/commit/15026ad) · v0.2.54 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49062783087) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
@@ -16,11 +16,13 @@ O [PR #42](https://github.com/junior-aguiar-eng/Lume-Lab/pull/42) integrou S-1, 
 
 O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na main as entregas dos PRs #43 e #44, que haviam sido mesclados em branches intermediárias. A v0.2.54 inclui o fundamento da habitação do companheiro e [PCIV-1](contraste/civil-prescricao.md). A CI da main passou.
 
-**C0 de Processo Civil · em revisão** · O [PR de `docs/c0-recursos-tutelas`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Fc0-recursos-tutelas) segue diretamente para a main. Levantamento documental, sem alteração de código, versão ou estado editorial. Conferidos no motor 16 casos e 56 referências em Recursos e 19 casos e 59 referências em Tutelas. Os resultados de `npm run verify` estão no PR.
+**C0 de Processo Civil** · [PR #46](https://github.com/junior-aguiar-eng/Lume-Lab/pull/46). O mantenedor aprovou [REC-1](contraste/pc-recursos.md) e [TUT-1](contraste/pc-tutelas.md) em 13/12/2026. A conferência editorial permanece independente.
+
+[PR de `fix/prolacao-tema988`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fprolacao-tema988) para a main · v0.2.55 · Modulação do Tema 988 pela prolação.
 
 ## Próxima ação
 
-1. Registrar no PR a decisão jurídica sobre [REC-1](contraste/pc-recursos.md) e [TUT-1](contraste/pc-tutelas.md), incluindo a modulação, o recorte da contestação e os ajustes separados. Implementar em C5 apenas o escopo aprovado. Concurso de Crimes e Erro formam o próximo par C0 na ordem de A1.
+1. Revisar os enunciados e precedentes em PR próprio, implementar os dois contrastes na C5 e levantar Concurso de Crimes e Erro na C0.
 2. Conferir fontes e enunciados das doze divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 
 ## O que já entrou

@@ -1,10 +1,10 @@
 # Recursos e prazos · contraste C0
 
-Levantamento de 13/12/2026 sobre [pc.recursos](../../js/modules/pc/recursos.js) na main `ce8f7d2`, v0.2.54. A classificação aguarda decisão humana. A simulação continua inalterada.
+Levantamento de 13/12/2026 sobre [pc.recursos](../../js/modules/pc/recursos.js) na main `ce8f7d2`, v0.2.54. O mantenedor aprovou o escopo em 13/12/2026. A v0.2.55 implementa a premissa contemporânea explícita e exige prolação nos casos históricos. Até 19/12/2018 inclusive, não se deduzem via, prazo ou preclusão pelo Tema 988. As perguntas abaixo documentam o levantamento original.
 
 ## REC-1 · Agravo fora do rol por inutilidade do exame posterior
 
-**Proposta · `ampliacao` · `pendente`.** O Tema 988 do STJ permite impugnar imediatamente uma interlocutória que, pela leitura estrita do rol, só seria discutida na apelação ou nas contrarrazões. A diferença está no cabimento e no momento da impugnação. A duração do prazo decorre da lei.
+**Escopo aprovado · `ampliacao` · `pendente`.** O Tema 988 do STJ permite impugnar imediatamente uma interlocutória que, pela leitura estrita do rol, só seria discutida na apelação ou nas contrarrazões. A diferença está no cabimento e no momento da impugnação. A duração do prazo decorre da lei.
 
 ### Regras examinadas
 

@@ -69,6 +69,8 @@ Cada variável declara `type`: `select`, `bool`, `int`, `num` ou `date`. Antes d
 | `num` | número finito entre `min` e `max` | fora dos limites, vazio, texto |
 | `date` | `AAAA-MM-DD` existente no calendário gregoriano, de 1900-01-01 a 2199-12-31 | 30/02, 31/04, 29/02 de ano comum, vazio, formato parcial, fora do domínio |
 
+Uma data condicional com `showWhen` e `def: ''` exige preenchimento quando visível. Use `notAfter` para limitar a data à de outro campo anterior visível, inclusive.
+
 Uma data pode declarar `notBefore: 'dataInicio'` com o ID de outra data já declarada. Quando ambas estão visíveis, a segunda aceita a mesma data ou uma posterior. Uma inversão torna o cenário inconclusivo e indica o campo a corrigir antes de avaliar as regras.
 
 Variável oculta (`showWhen` falso) usa o padrão `def`, e um valor guardado inválido nela não bloqueia o cálculo. Com qualquer entrada visível inválida, `engine.run` devolve `{ invalid: true, errors: [...] }`, sem resultados nem mensagens. A interface mostra o motivo no próprio campo (com `aria-invalid`) e não exibe resultado em nenhuma visão.
@@ -129,7 +131,7 @@ Valores em centavos (inteiros) e rateio pelo maior resto, sem perda de centavo. 
 | Campo | Conteúdo |
 |---|---|
 | `id`, `area`, `titulo`, `sub`, `oque` | identificação e instrução de uma linha |
-| `vars[]` | `id`, `label`, `type`, `def`, `options`, `min`, `max`, `step`, `probe`, `showWhen`, `notBefore`, `help` |
+| `vars[]` | `id`, `label`, `type`, `def`, `options`, `min`, `max`, `step`, `probe`, `showWhen`, `notBefore`, `notAfter`, `help` |
 | `rules[]` | `id`, `when`, `call`, `with`, `out`, `set`, `say[{k, tone, t, x, b, fm, when}]`, `div`, `lei` (seção 6.1) |
 | `results[]` | `id`, `label`, `type` (`kpi`, `row`, `dist`), `expr` ou `var`, `fmt`, `hideWhen`, `cond` (texto da premissa valorativa) e `condWhen` (quando o resultado é condicional; sem ele, sempre) |
 | `key`, `predict` | resultados-chave; pergunta de previsão |

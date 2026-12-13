@@ -1,10 +1,10 @@
 # Tutelas provisórias · contraste C0
 
-Levantamento de 13/12/2026 sobre [pc.tutelas](../../js/modules/pc/tutelas.js) na main `ce8f7d2`, v0.2.54. A classificação e a redação aguardam revisão humana.
+Levantamento de 13/12/2026 sobre [pc.tutelas](../../js/modules/pc/tutelas.js) na main `ce8f7d2`, v0.2.54. O mantenedor aprovou o escopo em 13/12/2026. Preservar as duas correntes e limitar o contraste à contestação tempestiva com oposição inequívoca, sem agravo. As perguntas abaixo documentam o levantamento original.
 
 ## TUT-1 · Contestação sem agravo e estabilização
 
-**Proposta · `controvertida` · `pendente`.** Pela leitura estrita do art. 304, o réu precisa recorrer para impedir a estabilização. Uma linha do STJ admite que a oposição inequívoca em contestação também impeça a estabilização. Outra exige o agravo. Recomenda-se preservar o seletor de corrente e marcar a diferença apenas quando a escolha efetivamente mudar o resultado.
+**Escopo aprovado · `controvertida` · `pendente`.** Pela leitura estrita do art. 304, o réu precisa recorrer para impedir a estabilização. Uma linha do STJ admite que a oposição inequívoca em contestação também impeça a estabilização. Outra exige o agravo. Recomenda-se preservar o seletor de corrente e marcar a diferença apenas quando a escolha efetivamente mudar o resultado.
 
 ### Regras examinadas
 

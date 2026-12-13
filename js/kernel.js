@@ -3,7 +3,7 @@
 (function (G) {
   'use strict';
   var L = G.LUME = G.LUME || {};
-  L.version = '0.2.54';
+  L.version = '0.2.55';
   L.calc = L.calc || {};
   L.calcMeta = L.calcMeta || {};
   L.normas = L.normas || {};
@@ -254,12 +254,18 @@
             try { visible[v.id] = bool(ev(v.showWhen, env), v.showWhen); } catch (e2) { if (!e2 || e2.name !== 'LumeError') throw e2; visible[v.id] = false; env[v.id] = v.def; continue; }
           }
           var use = visible[v.id] && has(state, v.id), val = use ? state[v.id] : v.def;
-          var bad = checkInput(v, val);
-          if (bad) errors.push({ kind: use ? 'entrada' : 'config', var: v.id, label: v.label, msg: bad });
+          var pedirData = v.type === 'date' && v.def === '' && v.showWhen && val === '';
+          var bad = pedirData ? (visible[v.id] ? 'Informe a data para calcular.' : null) : checkInput(v, val);
+          if (bad) errors.push({ kind: use || pedirData ? 'entrada' : 'config', var: v.id, label: v.label, msg: bad });
           else if (!errors.length && visible[v.id] && v.notBefore && visible[v.notBefore] && val < env[v.notBefore]) {
             var anterior = mod.vars.find(function (item) { return item.id === v.notBefore; });
             errors.push({ kind: use || has(state, v.notBefore) ? 'entrada' : 'config', var: v.id, label: v.label,
               msg: 'Resultado inconclusivo. Informe uma data igual ou posterior a “' + anterior.label + '” (' + U.fmtDate(env[v.notBefore]) + ')' });
+          }
+          if (!errors.length && visible[v.id] && v.notAfter && visible[v.notAfter] && val > env[v.notAfter]) {
+            var limite = mod.vars.find(function (item) { return item.id === v.notAfter; });
+            errors.push({ kind: use || has(state, v.notAfter) ? 'entrada' : 'config', var: v.id, label: v.label,
+              msg: 'Informe uma data igual ou anterior a “' + limite.label + '” (' + U.fmtDate(env[v.notAfter]) + ')' });
           }
           env[v.id] = val;
         }
@@ -524,7 +530,8 @@
       if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(v.id)) errors.push('Identificador inválido de variável: ' + v.id);
       if (v.showWhen) { chk(v.showWhen, 'showWhen de ' + v.id); var r0 = U.refs(v.showWhen); for (var k0 in r0) if (!known[k0]) errors.push('showWhen de "' + v.id + '" usa "' + k0 + '" antes de declarada'); }
       if (v.notBefore && (v.type !== 'date' || known[v.notBefore] !== 'date')) errors.push('notBefore de "' + v.id + '" exige duas datas e referência já declarada');
-      var bad = checkInput(v, v.def); if (bad) errors.push('Padrão de "' + v.id + '": ' + bad);
+      if (v.notAfter && (v.type !== 'date' || known[v.notAfter] !== 'date')) errors.push('notAfter de "' + v.id + '" exige duas datas e referência já declarada');
+      var bad = v.type === 'date' && v.showWhen && v.def === '' ? null : checkInput(v, v.def); if (bad) errors.push('Padrão de "' + v.id + '": ' + bad);
       if ((v.type === 'int' || v.type === 'num') && !(v.min <= v.max)) errors.push('Limites de "' + v.id + '" ausentes ou invertidos');
       if (v.type === 'select') { var seen = {}; v.options.forEach(function (op) { if (seen[op.v]) errors.push('Opção repetida em "' + v.id + '": ' + op.v); seen[op.v] = 1; }); }
       (v.probe || []).forEach(function (pv) { var pb = checkInput(v, pv); if (pb) errors.push('Valor de sondagem de "' + v.id + '": ' + pb); });
