@@ -872,6 +872,8 @@
         return String(L.dsl.ev(q.correct, r.env));
       }
       var casos = [
+        ['pc.recursos', { decisao: 'int_fora_rol', inutilidade: true }, 'q-rec-lei', 'preliminar', 'q-rec', 'agravo'],
+        ['pc.tutelas', { reacao: 'contestacao' }, 'q-estab-lei', 'sim', 'q-estab', 'nao'],
         ['civil.prescricao', { pretensao: 'contratual' }, 'q-pciv-lei', '3', 'q-pciv', '10'],
         ['civil.invalidade', { defeito: 'fraude' }, 'q-efeito-lei', 'acervo', 'q-efeito', 'relativa'],
         ['civil.invalidade', { defeito: 'fraude', casoFraude: 'registro' }, 'q-marco-lei', 'celebracao', 'q-marco', 'registro'],
@@ -909,7 +911,7 @@
     });
     t('Contraste', 'índice global de divergências', function () {
       eq(Object.keys(L.divergencias).sort().map(function (k) { return k + '@' + L.divergencias[k].modulo; }),
-        ['ger-ato-infracional@civil.sucessaogeral', 'inv-incapaz-escritura@civil.inventario', 'inv-ordem-fundada@civil.inventario', 'inv-preterido-julgada@civil.inventario', 'inv-testamento-escritura@civil.inventario', 'pauliana-efeitos@civil.invalidade', 'pauliana-registro@civil.invalidade', 'pciv-reparacao-contratual@civil.prescricao', 'suc-companheiro-1790@civil.sucessoes', 'suc-maior70-1641@civil.sucessoes', 'suc-parcial-base@civil.sucessoes', 'test-testemunhas-minimo@civil.testamentaria'], 'divergências do piloto (C4) e da expansão (C5)');
+        ['ger-ato-infracional@civil.sucessaogeral', 'inv-incapaz-escritura@civil.inventario', 'inv-ordem-fundada@civil.inventario', 'inv-preterido-julgada@civil.inventario', 'inv-testamento-escritura@civil.inventario', 'pauliana-efeitos@civil.invalidade', 'pauliana-registro@civil.invalidade', 'pciv-reparacao-contratual@civil.prescricao', 'rec-agravo-urgente@pc.recursos', 'suc-companheiro-1790@civil.sucessoes', 'suc-maior70-1641@civil.sucessoes', 'suc-parcial-base@civil.sucessoes', 'test-testemunhas-minimo@civil.testamentaria', 'tut-contestacao@pc.tutelas'], 'divergências do piloto (C4) e da expansão (C5)');
       var idx = L.indexarDivergencias(divMod(), {});
       eq([idx['fx-escritura'].modulo, idx['fx-escritura'].situacao], ['teste.contraste', 'ampliacao']);
       throws(function () { L.indexarDivergencias(divMod(), idx); }, undefined, /Divergência duplicada/);

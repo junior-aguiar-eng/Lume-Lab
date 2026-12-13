@@ -1,6 +1,6 @@
 # Tutelas provisórias · contraste C0
 
-Levantamento de 13/12/2026 sobre [pc.tutelas](../../js/modules/pc/tutelas.js) na main `ce8f7d2`, v0.2.54. O mantenedor aprovou o escopo em 13/12/2026. Preservar as duas correntes e limitar o contraste à contestação tempestiva com oposição inequívoca, sem agravo. A v0.2.56 distingue a oposição tempestiva sem agravo e o aditamento após intimação específica. A árvore reserva o nó `seg` à linha A e a ficha da Corte Especial segue pendente. As perguntas abaixo documentam o levantamento original.
+Levantamento de 13/12/2026 sobre [pc.tutelas](../../js/modules/pc/tutelas.js) na main `ce8f7d2`, v0.2.54. O mantenedor aprovou o escopo em 13/12/2026. Preservar as duas correntes e limitar o contraste à contestação tempestiva com oposição inequívoca, sem agravo. A v0.2.56 distingue a oposição tempestiva sem agravo e o aditamento após intimação específica. A árvore reserva o nó `seg` à linha A e a ficha da Corte Especial segue pendente. A v0.2.57 incorpora o contraste. TUT-1 altera apenas a estabilização na linha A. A linha B coincide com a leitura estrita e conserva o alerta de controvérsia. O par de recordação acompanha a diferença efetiva. As perguntas abaixo documentam o levantamento original.
 
 ## TUT-1 · Contestação sem agravo e estabilização
 
