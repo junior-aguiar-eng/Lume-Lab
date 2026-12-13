@@ -2,6 +2,15 @@
 
 Resultados da fase C0 do [plano de contraste](../superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md). Cada arquivo traz a tabela das regras examinadas, as divergências com caso fictício nas duas leituras e as perguntas ao revisor jurídico.
 
+## C0 de Processo Civil · revisão solicitada em 13/12/2026
+
+| Levantamento | Proposta pendente | Ponto para decisão |
+|---|---|---|
+| [Recursos e prazos](pc-recursos.md) | REC-1 · `ampliacao` | Tema 988, urgência por inutilidade da apelação e marco da prolação após 19/12/2018. |
+| [Tutelas provisórias](pc-tutelas.md) | TUT-1 · `controvertida` | Art. 304, contestação tempestiva com oposição expressa e ausência de agravo. Só a linha A diverge da leitura estrita. |
+
+O revisor decide os recortes no PR. As duas propostas ficam fora da contagem da ferramenta até implementação. Os levantamentos também identificam ajustes independentes sobre cronologia, enunciados e fontes.
+
 ## Decisão do revisor para o piloto (C4)
 
 Em 12/12/2026, o mantenedor aprovou para o piloto **I-1, I-2, S-1 e S-2**. As quatro entram com estado `pendente`: a aprovação define o escopo do piloto e não confere as fontes nem as sínteses. I-3, I-4 e S-3 não foram aprovadas para o piloto. G-1, T-1 e T-2 ficam para a C5.
