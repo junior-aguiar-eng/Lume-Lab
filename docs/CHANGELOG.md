@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## 0.2.56 — Impugnação diferida e aditamento da tutela antecedente
+
+- Recursos inclui as contrarrazões na recordação. Tutelas distingue as duas correntes, a intimação específica para aditar e a extinção sem estabilização por inércia. O desfecho da Corte Especial segue pendente.
+
 ## 0.2.55 — Modulação do Tema 988
 
 - Recursos distingue a prolação da intimação e suspende a conclusão histórica até 19/12/2018, inclusive. Datas condicionais podem exigir preenchimento e limite superior.

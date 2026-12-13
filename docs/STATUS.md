@@ -1,6 +1,6 @@
 # Retomada do LUME Lab
 
-**Conferência de 13/12/2026** · [main em 15026ad](https://github.com/junior-aguiar-eng/Lume-Lab/commit/15026ad) · v0.2.54 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49062783087) · site desligado.
+**Conferência de 13/12/2026** · [main em 890f699](https://github.com/junior-aguiar-eng/Lume-Lab/commit/890f699) · v0.2.55 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49161002590) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
@@ -18,11 +18,11 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 **C0 de Processo Civil** · [PR #46](https://github.com/junior-aguiar-eng/Lume-Lab/pull/46). O mantenedor aprovou [REC-1](contraste/pc-recursos.md) e [TUT-1](contraste/pc-tutelas.md) em 13/12/2026. A conferência editorial permanece independente.
 
-[PR de `fix/prolacao-tema988`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fprolacao-tema988) para a main · v0.2.55 · Modulação do Tema 988 pela prolação.
+[PR de `fix/fontes-recursos-tutelas`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Ffontes-recursos-tutelas) para a main · O PR #47 integrou a modulação. A v0.2.56 ajusta a via de impugnação, os acórdãos e a árvore de Tutelas.
 
 ## Próxima ação
 
-1. Revisar os enunciados e precedentes em PR próprio, implementar os dois contrastes na C5 e levantar Concurso de Crimes e Erro na C0.
+1. Implementar REC-1 e TUT-1 na C5 e levantar Concurso de Crimes e Erro na C0.
 2. Conferir fontes e enunciados das doze divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 
 ## O que já entrou

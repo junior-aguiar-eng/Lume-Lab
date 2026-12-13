@@ -314,7 +314,7 @@
     function src(id, fonte, url) { N[id].fonte = fonte; if (url) N[id].url = url; }
     src('cjf-enun527', 'CJF, publicação oficial da V Jornada de Direito Civil (2012), enunciado 527', 'https://cjf.jus.br/cjf/corregedoria-da-justica-federal/centro-de-estudos-judiciarios-1/publicacoes-1/jornadas-cej/vjornadadireitocivil2012.pdf/@@download/file/VJornadadireitocivil2012.pdf');
     src('stf-adi6581', 'Senado Federal, LexML/Legis: acórdão da ADI 6.581 de 8/3/2022 (julgada com a ADI 6.582)', 'https://legis.senado.leg.br/norma/35565743');
-    src('stj-t988', 'STJ, página do Tema 988 no sistema de repetitivos (endereço no padrão oficial de consulta por tema; página não aberta nesta rodada porque o portal recusa acesso automatizado)', 'https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=988&cod_tema_final=988');
+    src('stj-t988', 'STJ, Tema 988 no sistema de repetitivos', 'https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=988&cod_tema_final=988');
     [['stj-sum676', 676], ['stj-sum635', 635]].forEach(function (x) { src(x[0], 'STJ, SCON, súmula ' + x[1] + ' (mesmo padrão de endereço das demais súmulas do STJ na base; página não aberta nesta rodada)', 'https://scon.stj.jus.br/SCON/sumstj/toc.jsp?sumula=' + x[1] + '.num.'); });
     var SEM = 'Conferência v0.1.0 em portais dos tribunais e notícias institucionais. URL oficial direta não cadastrada: ';
     ['stf-t809', 'stf-t498', 'stf-t1236'].forEach(function (id) { src(id, SEM + 'a página do tema no portal do STF depende do número de incidente, não localizado em fonte verificável nesta rodada'); });
@@ -337,8 +337,8 @@
       N[x[0]].fonte = 'STJ, SCON, súmula ' + x[1] + ' (' + x[2] + '); enunciado conferido em impresso do SCON de 10/12/2026'; N[x[0]].conf = DIA;
     });
     N['cjf-enun527'].fonte += '; texto conferido também em impresso do SCON/STJ, Enunciados Científicos, V Jornada de Direito Civil, Família e Sucessões (10/12/2026)';
-    N['stj-t988'].fonte = 'STJ, Portal de Precedentes, pesquisa pelo REsp 1.696.396 (endereço informado pelo usuário; a página é gerada no navegador e não pôde ser lida automaticamente)';
-    N['stj-t988'].url = 'https://sistemas.web.stj.jus.br/precedentes/pesquisa?processo=%22REsp1696396%22&tipo=%5B%22T%22%5D';
+    N['stj-t988'].fonte = 'STJ, Tema 988. Inteiros teores dos REsp 1.696.396/MT e 1.704.520/MT, Corte Especial, DJe 19/12/2018. A tese só alcança interlocutórias proferidas após a publicação.';
+    N['stj-t988'].conf = '2026-12-13';
   })();
 
   /* ---- v0.2.5: segundo lote de documentos enviados pelo usuário (10/12/2026) ----
@@ -379,7 +379,7 @@
     N['stj-eresp1281594'].fonte = 'STJ, inteiro teor do EREsp 1.281.594/SP, registro 2011/0211890-7, DJe 23/5/2019, ementa e voto vencedor';
     stj('stj-resp1368123', null, 'Segunda Seção', '201201031033', '08/06/2015');
     stj('stj-resp1472945', null, 'Terceira Turma', '201303350033', '19/11/2014', 'Orientação confirmada pela Segunda Seção no AgRg nos EREsp 1.472.945 (j. 24/6/2015, DJe 29/6/2015)');
-    stj('stj-resp1797365', 'STJ, REsp 1.797.365/RS (1ª T., Rel. Min. Sérgio Kukina, j. 3/10/2019)', 'Primeira Turma', '201900408487', '22/10/2019', 'Embargos de declaração acolhidos em 26/6/2023 (DJe 28/6/2023), sem efeitos modificativos, só para corrigir a consequência do provimento (restabelecimento da sentença); a tese foi mantida');
+    stj('stj-resp1797365', 'STJ, REsp 1.797.365/RS (1ª T., red. p/ acórdão Min. Regina Helena Costa, vencido o relator Min. Sérgio Kukina, j. 3/10/2019)', 'Primeira Turma', '201900408487', '22/10/2019', 'Embargos de declaração acolhidos em 26/6/2023 (DJe 28/6/2023), sem efeitos modificativos, só para corrigir a consequência do provimento (restabelecimento da sentença); a tese foi mantida');
   })();
   /* parâmetro do concurso formal: critério conferido; valores da tabela só em julgados reproduzidos por repositório secundário */
   conf('stjJT23', ['juris-fracoes']);
@@ -394,7 +394,7 @@
   pend('stf-perda-objeto', 'Representativos identificados só em fontes secundárias: ADI 709 (leading case citado em estudo da BDJur/STJ), ADI 3.306 (exceção por fraude processual) e ADI 951 (Inf. 845, revogação não comunicada). Acórdãos não abertos no portal do STF.');
   pend('stf-pertinencia', 'Representativos identificados só em fontes secundárias: ADI 1.157-MC e ADI 1.307-MC (citadas em coluna do Migalhas sobre a ADC 62), ADI 3.906-AgR. Acórdãos não abertos no portal do STF.');
   pend('stf-adpf-municipal', 'Representativos identificados em votos de ministros reproduzidos por terceiros: ADPF 33 (Pleno, DJ 27/10/2006) e ADPF 388 (Pleno, j. 9/3/2016). Acórdãos não abertos no portal do STF.');
-  pend('stj-ce304', 'Embargos de divergência na Corte Especial com julgamento iniciado em 5/8/2026. Nova busca em 10/12/2026 não localizou desfecho. Enquanto isso, o laboratório mantém as duas linhas (REsp 1.760.966/SP e REsp 1.797.365/RS) como controvérsia.');
+  pend('stj-ce304', 'Embargos de divergência na Corte Especial com julgamento iniciado em 5/8/2026. Os espelhos consultados em 13/12/2026 (janeiro a novembro) não confirmaram desfecho. Enquanto isso, o laboratório mantém as duas linhas (REsp 1.760.966/SP e REsp 1.797.365/RS) como controvérsia.');
   pend('dout-hibrido', 'Doutrina. Autor identificado: Francisco José Cahali (atribuição feita por Flávio Tartuce, GenJurídico, 28/2/2020). A corrente majoritária, contrária à reserva, é atribuída a Tartuce, Caio Mário e Maria Helena Diniz. Obras originais não consultadas.');
   pend('dout-pf', 'Doutrina. Uma corrente está documentada em fonte oficial: o Enunciado 270 do CJF equipara a participação final à comunhão parcial (concorrência só sobre bens particulares). A corrente que admite concorrência sobre todo o acervo foi localizada só em textos secundários, sem autor identificado com segurança.');
   pend('dout-repr', 'Doutrina. Nenhum autor que trate especificamente da quota do cônjuge com descendentes por estirpe foi localizado em busca de 10/12/2026. A indeterminação do modelo é mantida.');
@@ -402,6 +402,9 @@
   pend('dout-inexist', 'Doutrina. Autores identificados: Pontes de Miranda (Tratado de Direito Privado, t. IV) e Antônio Junqueira de Azevedo (Negócio jurídico: existência, validade e eficácia, 4. ed., Saraiva). Sumário e trechos vistos em repositório da USP; obras não consultadas na íntegra.');
   pend('dout-efeitos-anul', 'Doutrina. Pela eficácia ex tunc, com base no art. 182: Zeno Veloso (Invalidade do negócio jurídico, Del Rey, 2005) e Anderson Schreiber (Código Civil comentado). A corrente ex nunc, fundada no art. 177, é discutida por Flávio Tartuce (Migalhas, 30/6/2021). Obras originais não consultadas.');
   pend('est-pmal', 'Nota do modelo, não referência: o estatuto estadual não foi incorporado por decisão de escopo.');
+  n('stj-resp1938645', 'STJ, REsp 1.938.645/CE (4ª Turma, rel. Min. Maria Isabel Gallotti, j. 4/6/2024)', 'juris', 'A oposição em contestação impede a estabilização. O autor deve ser intimado especificamente para aditar a inicial.', 'pendente');
+  N['stj-resp1938645'].fonte = 'STJ, inteiro teor, DJe 6/9/2024, consulta de 13/12/2026';
+  N['stj-resp1938645'].url = 'https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202101489065&dt_publicacao=06/09/2024';
   n('stj-resp2025626', 'STJ, REsp 2.025.626/RS (4ª Turma)', 'juris', 'A contestação que manifesta oposição à tutela antecipada antecedente impede sua estabilização.');
   F.stj2025626 = ['STJ — inteiro teor do REsp 2.025.626/RS', 'https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202202850493&dt_publicacao=05/09/2024'];
   F.stj1760966 = ['STJ — inteiro teor do REsp 1.760.966/SP', 'https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=201801452716&dt_publicacao=07/12/2018'];

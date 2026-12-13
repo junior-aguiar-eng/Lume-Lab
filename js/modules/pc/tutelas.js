@@ -62,7 +62,7 @@
       { id: 'perigo', label: 'Perigo de dano ou risco ao resultado útil', type: 'bool', def: true, showWhen: ['ne', '$natureza', 'evidencia'] },
       { id: 'irreversivel', label: 'Efeitos da decisão seriam irreversíveis', type: 'bool', def: false, showWhen: ['eq', '$natureza', 'urgencia_antecipada'] },
       { id: 'hipotese', label: 'Hipótese de evidência', type: 'select', def: 'repetitivo', options: O([['abuso', 'I: abuso do direito de defesa'], ['repetitivo', 'II: tese repetitiva ou súmula vinculante'], ['deposito', 'III: pedido reipersecutório de depósito'], ['documental', 'IV: prova documental sem contraprova']]), showWhen: ['eq', '$natureza', 'evidencia'] },
-      { id: 'reacao', label: 'Reação do réu à decisão concedida', type: 'select', def: 'nenhuma', options: O([['nenhuma', 'Nenhuma'], ['agravo', 'Agravo de instrumento'], ['contestacao', 'Apenas contestação']]), showWhen: anteAnt },
+      { id: 'reacao', label: 'Reação do réu à decisão concedida', type: 'select', def: 'nenhuma', options: O([['nenhuma', 'Nenhuma'], ['agravo', 'Agravo de instrumento'], ['contestacao', 'Contestação tempestiva com oposição inequívoca (sem agravo)']]), showWhen: anteAnt },
       { id: 'corrente', label: 'Orientação do STJ adotada', type: 'select', def: 'a', options: O([['a', 'A contestação também impede (REsp 1.760.966/SP)'], ['b', 'Só o agravo impede (REsp 1.797.365/RS)']]), showWhen: ['and', anteAnt, ['eq', '$reacao', 'contestacao']] }
     ],
     rules: [
@@ -75,7 +75,7 @@
           estabiliza: ['and', '$estavelPossivel', ['or', ['eq', '$reacao', 'nenhuma'], ['and', ['eq', '$reacao', 'contestacao'], ['eq', '$corrente', 'b']]]],
           resultado: ['if', '$concedida', 'Tutela concedida', 'Tutela não concedida'],
           motivo: ['if', ['eq', '$natureza', 'evidencia'], 'Hipótese do art. 311 configurada', ['if', ['not', '$probabilidade'], 'Falta a probabilidade do direito', ['if', ['not', '$perigo'], 'Falta o perigo de dano', ['if', ['and', ['eq', '$natureza', 'urgencia_antecipada'], '$irreversivel'], 'Perigo de irreversibilidade (art. 300, §3º)', 'Requisitos do art. 300 presentes']]]],
-          estabTxt: ['if', ['not', anteAnt], 'Não se aplica', ['if', ['not', '$concedida'], 'Sem decisão a estabilizar', ['if', '$estabiliza', 'Estabiliza; processo extinto', 'Não estabiliza; processo segue']]],
+          estabTxt: ['if', ['not', anteAnt], 'Não se aplica', ['if', ['not', '$concedida'], 'Sem decisão a estabilizar', ['if', '$estabiliza', 'Estabiliza; processo extinto', 'Não estabiliza · prosseguimento depende de aditamento']]],
           indet: ['and', '$estavelPossivel', ['eq', '$reacao', 'contestacao']]
         }
       },
@@ -85,10 +85,10 @@
       { id: 'm-ev-lim', when: '$liminarEv', say: [{ k: 'lei', t: 'Liminar possível', x: 'Nas hipóteses dos incisos II e III o juiz pode decidir liminarmente.', b: ['cpc311'] }] },
       { id: 'm-ev-nolim', when: ['and', ['eq', '$natureza', 'evidencia'], ['not', '$liminarEv']], say: [{ k: 'lei', tone: 'warn', t: 'Sem liminar', x: 'Nas hipóteses dos incisos I e IV, a evidência depende de contraditório prévio: a liminar só é prevista nos incisos II e III.', b: ['cpc311'] }] },
       { id: 'm-cau', when: ['eq', '$natureza', 'urgencia_cautelar'], say: [{ k: 'lei', t: 'Cautelar não estabiliza', x: 'A estabilização do art. 304 é própria da tutela antecipada antecedente. A cautelar antecedente segue o art. 305 e o pedido principal.', b: ['cpc305', 'cpc304'] }] },
-      { id: 'm-ante', when: '$estavelPossivel', say: [{ k: 'lei', t: 'Antecedente: aditar em 15 dias', x: 'Concedida a tutela antecipada antecedente, o autor adita a inicial em 15 dias, ou prazo maior que o juiz fixar, sob pena de extinção sem resolução do mérito.', b: ['cpc303'] }] },
-      { id: 'm-estab', when: '$estabiliza', say: [{ k: 'lei', t: 'Estabilização', x: 'Sem recurso, a decisão se estabiliza e o processo é extinto. Qualquer das partes pode propor ação para rever, reformar ou invalidar a tutela em dois anos. A estabilidade não faz coisa julgada.', b: ['cpc304'] }] },
+      { id: 'm-ante', when: '$estavelPossivel', say: [{ k: 'lei', t: 'Aditamento para a tutela definitiva', x: 'Se afastada a estabilização, o prosseguimento depende de aditamento em 15 dias ou no prazo maior fixado pelo juiz. A 4ª Turma exige intimação específica do autor. Sua inércia após essa intimação extingue o processo sem resolução do mérito e sem estabilização.', b: ['cpc303', 'stj-resp1938645', 'stj-resp2025626'] }] },
+      { id: 'm-estab', when: '$estabiliza', say: [{ k: 'lei', t: 'Estabilização', x: 'Sem recurso, a decisão se estabiliza e o processo é extinto. Qualquer das partes pode propor ação para rever, reformar ou invalidar a tutela em dois anos da ciência da decisão que extinguiu o processo. A estabilidade não faz coisa julgada.', b: ['cpc304'] }] },
       { id: 'm-ag', when: ['and', '$estavelPossivel', ['eq', '$reacao', 'agravo']], say: [{ k: 'lei', t: 'Agravo impede a estabilização', x: 'A interposição do recurso previsto afasta a estabilidade.', b: ['cpc304'] }] },
-      { id: 'm-cont', when: ['and', '$estavelPossivel', ['eq', '$reacao', 'contestacao']], say: [{ k: 'controversia', tone: 'alert', t: 'Contestação basta?', x: 'O STJ tem decisões em sentidos opostos. Segundo uma linha, a contestação manifesta resistência e impede a estabilização; segundo outra, só o agravo a impede. O laboratório mostra as duas e deixa você escolher.', b: ['stj-resp1760966', 'stj-resp1797365', 'stj-ce304'] }] }
+      { id: 'm-cont', when: ['and', '$estavelPossivel', ['eq', '$reacao', 'contestacao']], say: [{ k: 'controversia', tone: 'alert', t: 'Contestação basta?', x: 'Na linha A (3ª e 4ª Turmas), a oposição inequívoca em contestação tempestiva impede a estabilização. Na linha B (1ª Turma, acórdão redigido pela Min. Regina Helena Costa, vencido o relator Min. Sérgio Kukina), só o agravo impede. O desfecho na Corte Especial ainda precisa de confirmação oficial.', b: ['stj-resp1760966', 'stj-resp2025626', 'stj-resp1938645', 'stj-resp1797365', 'stj-ce304'] }] }
     ],
     results: [
       { id: 'resultado', label: 'Resultado', expr: '$resultado', type: 'kpi', cond: 'probabilidade do direito, perigo de dano e irreversibilidade são juízos do julgador, aqui tomados como premissas.', condWhen: ['ne', '$natureza', 'evidencia'] },
@@ -108,16 +108,17 @@
           { id: 'no', label: 'Tutela negada', kind: 'end', text: 'Falta requisito.', b: ['cpc300'] },
           { id: 'c', label: 'Antecipada antecedente?', kind: 'q', ask: 'momento', text: 'Só a antecipada requerida em caráter antecedente pode estabilizar.', b: ['cpc303'] },
           { id: 'ok', label: 'Tutela concedida; processo segue', kind: 'end', text: 'Cautelar, incidental ou evidência: sem estabilização.', b: ['cpc305'] },
-          { id: 'd', label: 'Autor adita em 15 dias', kind: 'q', text: 'Art. 303, §1º, I.', b: ['cpc303'] },
-          { id: 'e', label: 'Como reage o réu?', kind: 'q', ask: 'reacao', text: 'Silêncio, agravo ou apenas contestação.', b: ['cpc304'] },
-          { id: 'ag', label: 'Agravo: não estabiliza', kind: 'end', text: 'O recurso afasta a estabilidade.', b: ['cpc304'] },
+          { id: 'd', label: 'Intimação para aditar', kind: 'end', text: 'Após intimação específica, aditar em 15 dias ou prazo maior fixado pelo juiz. A inércia extingue o processo sem resolução do mérito e sem estabilização.', b: ['cpc303', 'stj-resp1938645', 'stj-resp2025626'] },
+          { id: 'e', label: 'Como reage o réu?', kind: 'q', ask: 'reacao', text: 'Silêncio, agravo ou contestação tempestiva com oposição inequívoca sem agravo.', b: ['cpc304'] },
+          { id: 'ag', label: 'Agravo: não estabiliza', kind: 'q', text: 'O recurso afasta a estabilidade.', b: ['cpc304'] },
           { id: 'ct', label: 'Contestação: depende da orientação', kind: 'q', ask: 'corrente', text: 'Controvérsia no STJ.', b: ['stj-resp1760966', 'stj-resp1797365'] },
-          { id: 'seg', label: 'Não estabiliza; processo segue', kind: 'end', text: 'Aplica-se a linha que exige recurso, ou a que aceita a contestação como resistência.', b: ['stj-resp1760966'] },
-          { id: 'st', label: 'Estabiliza; processo extinto', kind: 'end', text: 'Art. 304, §1º. Ação para rever em dois anos (§5º); sem coisa julgada (§6º).', b: ['cpc304'] }
+          { id: 'seg', label: 'Linha A · não estabiliza', kind: 'q', text: 'A 3ª e a 4ª Turmas aceitam a oposição inequívoca em contestação tempestiva, mesmo sem agravo.', b: ['stj-resp1760966', 'stj-resp1938645', 'stj-resp2025626'] },
+          { id: 'st', label: 'Estabiliza; processo extinto', kind: 'end', text: 'Art. 304, §1º. Ação para rever em dois anos da ciência da decisão extintiva (§5º); sem coisa julgada (§6º).', b: ['cpc304'] }
         ],
         edges: [
           { f: 'a', t: 'b' }, { f: 'b', t: 'no', l: 'Não', w: ['not', '$concedida'] }, { f: 'b', t: 'c', l: 'Sim', w: '$concedida' },
-          { f: 'c', t: 'ok', l: 'Não', w: ['not', anteAnt] }, { f: 'c', t: 'd', l: 'Sim', w: anteAnt }, { f: 'd', t: 'e', w: anteAnt },
+          { f: 'c', t: 'ok', l: 'Não', w: ['not', anteAnt] }, { f: 'c', t: 'e', l: 'Sim', w: anteAnt },
+          { f: 'ag', t: 'd', w: ['eq', '$reacao', 'agravo'] }, { f: 'seg', t: 'd', w: ['and', ['eq', '$reacao', 'contestacao'], ['eq', '$corrente', 'a']] },
           { f: 'e', t: 'ag', l: 'Agravo', w: ['eq', '$reacao', 'agravo'] }, { f: 'e', t: 'ct', l: 'Contestação', w: ['eq', '$reacao', 'contestacao'] }, { f: 'e', t: 'st', l: 'Silêncio', w: ['eq', '$reacao', 'nenhuma'] },
           { f: 'ct', t: 'st', l: 'Só o agravo impede', w: ['eq', '$corrente', 'b'] }, { f: 'ct', t: 'seg', l: 'Contestação impede', w: ['eq', '$corrente', 'a'] }
         ]
