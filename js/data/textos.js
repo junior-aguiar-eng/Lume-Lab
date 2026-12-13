@@ -1,4 +1,4 @@
-/* Gerado por tools/gerar_textos.py em 2026-12-12. Não editar à mão: rode o gerador.
+/* Gerado por tools/gerar_textos.py em 2026-12-13. Não editar à mão: rode o gerador.
    Texto literal das normas (fonte oficial, versão vigente e histórico) e lei seca por instituto. */
 (function (G) {
   var L = G.LUME = G.LUME || {};
@@ -4899,10 +4899,260 @@
   "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 12/12/2026",
   "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2002-01-10;10406",
   "conf": "2026-12-12"
+ },
+ "cpc:303": {
+  "dip": "Código de Processo Civil",
+  "sigla": "CPC",
+  "rot": "Art. 303",
+  "urn": "urn:lex:br:federal:lei:2015-03-16;13105!art303",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Nos casos em que a urgência for contemporânea à propositura da ação, a petição inicial pode limitar-se ao requerimento da tutela antecipada e à indicação do pedido de tutela final, com a exposição da lide, do direito que se busca realizar e do perigo de dano ou do risco ao resultado útil do processo."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "Concedida a tutela antecipada a que se refere o caput deste artigo:"
+   },
+   {
+    "id": "par1_inc1",
+    "rot": "I –",
+    "txt": "o autor deverá aditar a petição inicial, com a complementação de sua argumentação, a juntada de novos documentos e a confirmação do pedido de tutela final, em 15 (quinze) dias ou em outro prazo maior que o juiz fixar;"
+   },
+   {
+    "id": "par1_inc2",
+    "rot": "II –",
+    "txt": "o réu será citado e intimado para a audiência de conciliação ou de mediação na forma do art. 334;"
+   },
+   {
+    "id": "par1_inc3",
+    "rot": "III –",
+    "txt": "não havendo autocomposição, o prazo para contestação será contado na forma do art. 335."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Não realizado o aditamento a que se refere o inciso I do § 1º deste artigo, o processo será extinto sem resolução do mérito."
+   },
+   {
+    "id": "par3",
+    "rot": "§ 3º",
+    "txt": "O aditamento a que se refere o inciso I do § 1º deste artigo dar-se-á nos mesmos autos, sem incidência de novas custas processuais."
+   },
+   {
+    "id": "par4",
+    "rot": "§ 4º",
+    "txt": "Na petição inicial a que se refere o caput deste artigo, o autor terá de indicar o valor da causa, que deve levar em consideração o pedido de tutela final."
+   },
+   {
+    "id": "par5",
+    "rot": "§ 5º",
+    "txt": "O autor indicará na petição inicial, ainda, que pretende valer-se do benefício previsto no caput deste artigo."
+   },
+   {
+    "id": "par6",
+    "rot": "§ 6º",
+    "txt": "Caso entenda que não há elementos para a concessão de tutela antecipada, o órgão jurisdicional determinará a emenda da petição inicial em até 5 (cinco) dias, sob pena de ser indeferida e de o processo ser extinto sem resolução de mérito."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 13/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2015-03-16;13105",
+  "conf": "2026-12-13"
+ },
+ "cpc:304": {
+  "dip": "Código de Processo Civil",
+  "sigla": "CPC",
+  "rot": "Art. 304",
+  "urn": "urn:lex:br:federal:lei:2015-03-16;13105!art304",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "A tutela antecipada, concedida nos termos do art. 303, torna-se estável se da decisão que a conceder não for interposto o respectivo recurso."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "No caso previsto no caput, o processo será extinto."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Qualquer das partes poderá demandar a outra com o intuito de rever, reformar ou invalidar a tutela antecipada estabilizada nos termos do caput."
+   },
+   {
+    "id": "par3",
+    "rot": "§ 3º",
+    "txt": "A tutela antecipada conservará seus efeitos enquanto não revista, reformada ou invalidada por decisão de mérito proferida na ação de que trata o § 2º."
+   },
+   {
+    "id": "par4",
+    "rot": "§ 4º",
+    "txt": "Qualquer das partes poderá requerer o desarquivamento dos autos em que foi concedida a medida, para instruir a petição inicial da ação a que se refere o § 2º, prevento o juízo em que a tutela antecipada foi concedida."
+   },
+   {
+    "id": "par5",
+    "rot": "§ 5º",
+    "txt": "O direito de rever, reformar ou invalidar a tutela antecipada, previsto no § 2º deste artigo, extingue-se após 2 (dois) anos, contados da ciência da decisão que extinguiu o processo, nos termos do § 1º."
+   },
+   {
+    "id": "par6",
+    "rot": "§ 6º",
+    "txt": "A decisão que concede a tutela não fará coisa julgada, mas a estabilidade dos respectivos efeitos só será afastada por decisão que a revir, reformar ou invalidar, proferida em ação ajuizada por uma das partes, nos termos do § 2º deste artigo."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 13/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2015-03-16;13105",
+  "conf": "2026-12-13"
+ },
+ "cpc:1009": {
+  "dip": "Código de Processo Civil",
+  "sigla": "CPC",
+  "rot": "Art. 1.009",
+  "urn": "urn:lex:br:federal:lei:2015-03-16;13105!art1009",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Da sentença cabe apelação."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "As questões resolvidas na fase de conhecimento, se a decisão a seu respeito não comportar agravo de instrumento, não são cobertas pela preclusão e devem ser suscitadas em preliminar de apelação, eventualmente interposta contra a decisão final, ou nas contrarrazões."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Se as questões referidas no § 1º forem suscitadas em contrarrazões, o recorrente será intimado para, em 15 (quinze) dias, manifestar-se a respeito delas."
+   },
+   {
+    "id": "par3",
+    "rot": "§ 3º",
+    "txt": "O disposto no caput deste artigo aplica-se mesmo quando as questões mencionadas no art. 1.015 integrarem capítulo da sentença."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 13/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2015-03-16;13105",
+  "conf": "2026-12-13"
+ },
+ "cpc:1015": {
+  "dip": "Código de Processo Civil",
+  "sigla": "CPC",
+  "rot": "Art. 1.015",
+  "urn": "urn:lex:br:federal:lei:2015-03-16;13105!art1015",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Cabe agravo de instrumento contra as decisões interlocutórias que versarem sobre:"
+   },
+   {
+    "id": "cpt_inc1",
+    "rot": "I –",
+    "txt": "tutelas provisórias;"
+   },
+   {
+    "id": "cpt_inc2",
+    "rot": "II –",
+    "txt": "mérito do processo;"
+   },
+   {
+    "id": "cpt_inc3",
+    "rot": "III –",
+    "txt": "rejeição da alegação de convenção de arbitragem;"
+   },
+   {
+    "id": "cpt_inc4",
+    "rot": "IV –",
+    "txt": "incidente de desconsideração da personalidade jurídica;"
+   },
+   {
+    "id": "cpt_inc5",
+    "rot": "V –",
+    "txt": "rejeição do pedido de gratuidade da justiça ou acolhimento do pedido de sua revogação;"
+   },
+   {
+    "id": "cpt_inc6",
+    "rot": "VI –",
+    "txt": "exibição ou posse de documento ou coisa;"
+   },
+   {
+    "id": "cpt_inc7",
+    "rot": "VII –",
+    "txt": "exclusão de litisconsorte;"
+   },
+   {
+    "id": "cpt_inc8",
+    "rot": "VIII –",
+    "txt": "rejeição do pedido de limitação do litisconsórcio;"
+   },
+   {
+    "id": "cpt_inc9",
+    "rot": "IX –",
+    "txt": "admissão ou inadmissão de intervenção de terceiros;"
+   },
+   {
+    "id": "cpt_inc10",
+    "rot": "X –",
+    "txt": "concessão, modificação ou revogação do efeito suspensivo aos embargos à execução;"
+   },
+   {
+    "id": "cpt_inc11",
+    "rot": "XI –",
+    "txt": "redistribuição do ônus da prova nos termos do art. 373, § 1º;"
+   },
+   {
+    "id": "cpt_inc12",
+    "rot": "XII –",
+    "txt": "(VETADO);"
+   },
+   {
+    "id": "cpt_inc13",
+    "rot": "XIII –",
+    "txt": "outros casos expressamente referidos em lei."
+   },
+   {
+    "id": "par1u",
+    "rot": "Parágrafo único.",
+    "txt": "Também caberá agravo de instrumento contra decisões interlocutórias proferidas na fase de liquidação de sentença ou de cumprimento de sentença, no processo de execução e no processo de inventário."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 13/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2015-03-16;13105",
+  "conf": "2026-12-13"
  }
 };
-  L.normaTexto = {"cc206-3-i": ["cc:206-3"], "cc206-3-iv": ["cc:206-3"], "cc206-3-v": ["cc:206-3"], "cc158": ["cc:158"], "cc165": ["cc:165"], "cc167": ["cc:167"], "cc168": ["cc:168"], "cc169": ["cc:169"], "cc170": ["cc:170"], "cc171": ["cc:171"], "cc172": ["cc:172"], "cc177": ["cc:177"], "cc178": ["cc:178"], "cc182": ["cc:182"], "cc1245": ["cc:1245"], "cc1246": ["cc:1246"], "cpc790": ["cpc:790"], "cc1815a": ["cc:1815-A"], "cc1800": ["cc:1800"], "cc8": ["cc:8"], "cc132": ["cc:132"], "cc198": ["cc:198"], "cc205": ["cc:205"], "cc208": ["cc:208"], "cc544": ["cc:544"], "cc549": ["cc:549"], "cc1792": ["cc:1792"], "cc1795": ["cc:1795"], "cc1796": ["cc:1796"], "cc1804": ["cc:1804"], "cc1806": ["cc:1806"], "cc1807": ["cc:1807"], "cc1810": ["cc:1810"], "cc1811": ["cc:1811"], "cc1813": ["cc:1813"], "cc1814": ["cc:1814"], "cc1815": ["cc:1815"], "cc1816": ["cc:1816"], "cc1820": ["cc:1820"], "cc1824": ["cc:1824"], "cc1847": ["cc:1847"], "cc1849": ["cc:1849"], "cc1850": ["cc:1850"], "cc1854": ["cc:1854"], "cc1857": ["cc:1857"], "cc1859": ["cc:1859"], "cc1909": ["cc:1909"], "cc1961": ["cc:1961"], "cc1964": ["cc:1964"], "cc1965": ["cc:1965"], "cc1966": ["cc:1966"], "cc1967": ["cc:1967"], "cc1992": ["cc:1992"], "cc1994": ["cc:1994"], "cc1996": ["cc:1996"], "cc2002": ["cc:2002"], "cc2003": ["cc:2003"], "cc2004": ["cc:2004"], "cc2005": ["cc:2005"], "cc2006": ["cc:2006"], "cc2007": ["cc:2007"], "cc2010": ["cc:2010"], "cc2011": ["cc:2011"], "cc2012": ["cc:2012"], "cc2027": ["cc:2027"], "cc2028": ["cc:2028"], "cpc506": ["cpc:506"], "cpc611": ["cpc:611"], "cpc615": ["cpc:615"], "cpc628": ["cpc:628"], "cpc639": ["cpc:639"], "cpc640": ["cpc:640"], "cpc657": ["cpc:657"], "cpc658": ["cpc:658"], "cpc668": ["cpc:668"], "cpc736": ["cpc:736"], "cpc975": ["cpc:975"], "cc1848": ["cc:1848"], "cc1860": ["cc:1860"], "cc1861": ["cc:1861"], "cc1864": ["cc:1864"], "cc1865": ["cc:1865"], "cc1868": ["cc:1868"], "cc1875": ["cc:1875"], "cc1876": ["cc:1876"], "cc1877": ["cc:1877"], "cc1878": ["cc:1878"], "cc1879": ["cc:1879"], "cc1962": ["cc:1962"], "cc1963": ["cc:1963"], "cc1968": ["cc:1968"], "cc1973": ["cc:1973"], "cc1974": ["cc:1974"], "cc1975": ["cc:1975"], "cc2": ["cc:2"], "cc80": ["cc:80"], "cc166": ["cc:166"], "cc1784": ["cc:1784"], "cc1785": ["cc:1785"], "cc1787": ["cc:1787"], "cc1793": ["cc:1793"], "cc1794": ["cc:1794"], "cc1798": ["cc:1798"], "cc1799": ["cc:1799"], "cc1805": ["cc:1805"], "cc1808": ["cc:1808"], "cc1809": ["cc:1809"], "cc1812": ["cc:1812"], "cc1817": ["cc:1817"], "cc1818": ["cc:1818"], "cpc792": ["cpc:792"], "cc2016": ["cc:2016"], "cc2017": ["cc:2017"], "cc2019": ["cc:2019"], "cc2021": ["cc:2021"], "cc2022": ["cc:2022"], "cpc612": ["cpc:612"], "cpc617": ["cpc:617"], "cpc642": ["cpc:642"], "cpc654": ["cpc:654"], "cpc659": ["cpc:659"], "cpc662": ["cpc:662"], "cpc664": ["cpc:664"], "cpc665": ["cpc:665"], "cpc669": ["cpc:669"], "cc3": ["cc:3"], "cc4": ["cc:4"], "cc151": ["cc:151"], "cpc949": ["cpc:949"], "cf220-6": ["cf:220-6"], "cp10": ["cp:10"], "cp180-3": ["cp:180"], "cpp282": ["cpp:282"], "cpp310": ["cpp:310"], "cpp312": ["cpp:312"], "cpp319": ["cpp:319"], "l8112-238": ["l8112:238"], "lei9605-art34": ["l9605:34"], "cnj-res35-12a": ["res35:12-A"], "cnj-res35-12b": ["res35:12-B"], "cnj-res35-15": ["res35:15"], "cf5-xxx": ["cf:5-xxx"], "cf226-3": ["cf:226-3"], "cc1641": ["cc:1641"], "cc1790": ["cc:1790"], "cc1822": ["cc:1822"], "cpc610": ["cpc:610"], "l9278-7": ["l9278:7"], "cc1845": ["cc:1845"], "cc1846": ["cc:1846"], "stf-t809": ["tese:809"], "stf-t498": ["tese:809"], "stf-t1236": ["tese:1236"], "cc1659": ["cc:1659"], "cc1660": ["cc:1660"], "cc1829": ["cc:1829"], "cc1830": ["cc:1830"], "cc1831": ["cc:1831"], "cc1832": ["cc:1832"], "cc1833": ["cc:1833"], "cc1835": ["cc:1835"], "cc1836": ["cc:1836"], "cc1837": ["cc:1837"], "cc1838": ["cc:1838"], "cc1839": ["cc:1839"], "cc1840": ["cc:1840"], "cc1841": ["cc:1841"], "cc1842": ["cc:1842"], "cc1843": ["cc:1843"], "cc1844": ["cc:1844"], "cc1851": ["cc:1851"], "cc1852": ["cc:1852"], "cc1853": ["cc:1853"], "cc1855": ["cc:1855"]};
+  L.normaTexto = {"cpc303": ["cpc:303"], "cpc304": ["cpc:304"], "cpc1009": ["cpc:1009"], "cpc1015": ["cpc:1015"], "cc206-3-i": ["cc:206-3"], "cc206-3-iv": ["cc:206-3"], "cc206-3-v": ["cc:206-3"], "cc158": ["cc:158"], "cc165": ["cc:165"], "cc167": ["cc:167"], "cc168": ["cc:168"], "cc169": ["cc:169"], "cc170": ["cc:170"], "cc171": ["cc:171"], "cc172": ["cc:172"], "cc177": ["cc:177"], "cc178": ["cc:178"], "cc182": ["cc:182"], "cc1245": ["cc:1245"], "cc1246": ["cc:1246"], "cpc790": ["cpc:790"], "cc1815a": ["cc:1815-A"], "cc1800": ["cc:1800"], "cc8": ["cc:8"], "cc132": ["cc:132"], "cc198": ["cc:198"], "cc205": ["cc:205"], "cc208": ["cc:208"], "cc544": ["cc:544"], "cc549": ["cc:549"], "cc1792": ["cc:1792"], "cc1795": ["cc:1795"], "cc1796": ["cc:1796"], "cc1804": ["cc:1804"], "cc1806": ["cc:1806"], "cc1807": ["cc:1807"], "cc1810": ["cc:1810"], "cc1811": ["cc:1811"], "cc1813": ["cc:1813"], "cc1814": ["cc:1814"], "cc1815": ["cc:1815"], "cc1816": ["cc:1816"], "cc1820": ["cc:1820"], "cc1824": ["cc:1824"], "cc1847": ["cc:1847"], "cc1849": ["cc:1849"], "cc1850": ["cc:1850"], "cc1854": ["cc:1854"], "cc1857": ["cc:1857"], "cc1859": ["cc:1859"], "cc1909": ["cc:1909"], "cc1961": ["cc:1961"], "cc1964": ["cc:1964"], "cc1965": ["cc:1965"], "cc1966": ["cc:1966"], "cc1967": ["cc:1967"], "cc1992": ["cc:1992"], "cc1994": ["cc:1994"], "cc1996": ["cc:1996"], "cc2002": ["cc:2002"], "cc2003": ["cc:2003"], "cc2004": ["cc:2004"], "cc2005": ["cc:2005"], "cc2006": ["cc:2006"], "cc2007": ["cc:2007"], "cc2010": ["cc:2010"], "cc2011": ["cc:2011"], "cc2012": ["cc:2012"], "cc2027": ["cc:2027"], "cc2028": ["cc:2028"], "cpc506": ["cpc:506"], "cpc611": ["cpc:611"], "cpc615": ["cpc:615"], "cpc628": ["cpc:628"], "cpc639": ["cpc:639"], "cpc640": ["cpc:640"], "cpc657": ["cpc:657"], "cpc658": ["cpc:658"], "cpc668": ["cpc:668"], "cpc736": ["cpc:736"], "cpc975": ["cpc:975"], "cc1848": ["cc:1848"], "cc1860": ["cc:1860"], "cc1861": ["cc:1861"], "cc1864": ["cc:1864"], "cc1865": ["cc:1865"], "cc1868": ["cc:1868"], "cc1875": ["cc:1875"], "cc1876": ["cc:1876"], "cc1877": ["cc:1877"], "cc1878": ["cc:1878"], "cc1879": ["cc:1879"], "cc1962": ["cc:1962"], "cc1963": ["cc:1963"], "cc1968": ["cc:1968"], "cc1973": ["cc:1973"], "cc1974": ["cc:1974"], "cc1975": ["cc:1975"], "cc2": ["cc:2"], "cc80": ["cc:80"], "cc166": ["cc:166"], "cc1784": ["cc:1784"], "cc1785": ["cc:1785"], "cc1787": ["cc:1787"], "cc1793": ["cc:1793"], "cc1794": ["cc:1794"], "cc1798": ["cc:1798"], "cc1799": ["cc:1799"], "cc1805": ["cc:1805"], "cc1808": ["cc:1808"], "cc1809": ["cc:1809"], "cc1812": ["cc:1812"], "cc1817": ["cc:1817"], "cc1818": ["cc:1818"], "cpc792": ["cpc:792"], "cc2016": ["cc:2016"], "cc2017": ["cc:2017"], "cc2019": ["cc:2019"], "cc2021": ["cc:2021"], "cc2022": ["cc:2022"], "cpc612": ["cpc:612"], "cpc617": ["cpc:617"], "cpc642": ["cpc:642"], "cpc654": ["cpc:654"], "cpc659": ["cpc:659"], "cpc662": ["cpc:662"], "cpc664": ["cpc:664"], "cpc665": ["cpc:665"], "cpc669": ["cpc:669"], "cc3": ["cc:3"], "cc4": ["cc:4"], "cc151": ["cc:151"], "cpc949": ["cpc:949"], "cf220-6": ["cf:220-6"], "cp10": ["cp:10"], "cp180-3": ["cp:180"], "cpp282": ["cpp:282"], "cpp310": ["cpp:310"], "cpp312": ["cpp:312"], "cpp319": ["cpp:319"], "l8112-238": ["l8112:238"], "lei9605-art34": ["l9605:34"], "cnj-res35-12a": ["res35:12-A"], "cnj-res35-12b": ["res35:12-B"], "cnj-res35-15": ["res35:15"], "cf5-xxx": ["cf:5-xxx"], "cf226-3": ["cf:226-3"], "cc1641": ["cc:1641"], "cc1790": ["cc:1790"], "cc1822": ["cc:1822"], "cpc610": ["cpc:610"], "l9278-7": ["l9278:7"], "cc1845": ["cc:1845"], "cc1846": ["cc:1846"], "stf-t809": ["tese:809"], "stf-t498": ["tese:809"], "stf-t1236": ["tese:1236"], "cc1659": ["cc:1659"], "cc1660": ["cc:1660"], "cc1829": ["cc:1829"], "cc1830": ["cc:1830"], "cc1831": ["cc:1831"], "cc1832": ["cc:1832"], "cc1833": ["cc:1833"], "cc1835": ["cc:1835"], "cc1836": ["cc:1836"], "cc1837": ["cc:1837"], "cc1838": ["cc:1838"], "cc1839": ["cc:1839"], "cc1840": ["cc:1840"], "cc1841": ["cc:1841"], "cc1842": ["cc:1842"], "cc1843": ["cc:1843"], "cc1844": ["cc:1844"], "cc1851": ["cc:1851"], "cc1852": ["cc:1852"], "cc1853": ["cc:1853"], "cc1855": ["cc:1855"]};
   L.leiSeca = {
+ "pc.recursos": {
+  "titulo": "Lei seca do contraste de recursos",
+  "criterio": "Impugnação imediata e diferida na fase de conhecimento.",
+  "blocos": [
+   {
+    "t": "CPC · Apelação e agravo de instrumento",
+    "itens": [
+     "cpc:1009",
+     "cpc:1015"
+    ]
+   }
+  ]
+ },
+ "pc.tutelas": {
+  "titulo": "Lei seca do contraste de tutelas",
+  "criterio": "Tutela antecipada antecedente, aditamento e estabilização.",
+  "blocos": [
+   {
+    "t": "CPC · Tutela antecipada antecedente",
+    "itens": [
+     "cpc:303",
+     "cpc:304"
+    ]
+   }
+  ]
+ },
  "civil.prescricao": {
   "titulo": "Lei seca do contraste de prescrição civil",
   "criterio": "Prazo residual e hipóteses do prazo de três anos. Confira se há prazo específico para a pretensão.",

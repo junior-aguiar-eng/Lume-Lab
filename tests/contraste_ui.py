@@ -211,7 +211,7 @@ class ContrasteUI(TestCase):
         self.cenario(page, INV, INCAPAZ)
         painel = page.locator('.kpi[data-res="via"] details.contraste')
         painel.locator('summary').click()
-        expect(painel.locator('.ct-apl')).to_contain_text('Não há entendimento consolidado')
+        expect(painel.locator('.ct-apl')).to_contain_text('Há interpretações divergentes')
         expect(painel.locator('.ct-apl .chip')).to_contain_text('Resolução CNJ 35')
         expect(painel.locator('.ct-lei .chip').filter(has_text='2.016')).to_have_count(1)
         expect(painel.locator('.ct-why')).to_contain_text('norma administrativa')
@@ -240,6 +240,49 @@ class ContrasteUI(TestCase):
         expect(painel.locator('.ct-why')).to_contain_text('interpretação conforme')
 
         expect(painel.locator('.ct-why')).to_contain_text('efeitos prospectivos')
+
+    def test_pc_contrastes_e_recordacao(self):
+        for largura in (375, 1280):
+            mod = 'pc.recursos'
+            page = self.abrir(largura, mod)
+            self.cenario(page, mod, {'decisao': 'int_fora_rol', 'inutilidade': True, 'dataIntimacao': '2026-06-15'})
+            painel = page.locator('details[data-ct="recursoTxt"]')
+            expect(painel.locator('.ct-lei')).to_contain_text('contrarrazões')
+            expect(painel.locator('.ct-apl')).to_contain_text('Agravo de instrumento')
+            expect(page.locator('details[data-ct="fim"] .ct-apl')).to_contain_text('06/07/2026')
+            self.recordacao(page)
+            par = page.locator('.rq-par')
+            par.get_by_label('Preliminar de apelação ou contrarrazões').first.check()
+            par.get_by_label('Agravo de instrumento').last.check()
+            expect(par.locator('.rq.right')).to_have_count(2)
+            self.confirmar_exclusao(page, 'Excluir histórico desta questão', cancelar=True)
+            expect(par.locator('.rq.right')).to_have_count(2)
+            self.confirmar_exclusao(page, 'Excluir histórico desta questão')
+            expect(par.locator('.rq.right')).to_have_count(1)
+            self.cenario(page, mod, {'decisao': 'int_fora_rol', 'inutilidade': True,
+                                      'marco988': 'historico', 'dataProlacao': '2018-12-19'})
+            expect(par).to_have_count(0)
+            mod = 'pc.tutelas'
+            page = self.abrir(largura, mod)
+            self.cenario(page, mod, {'reacao': 'contestacao', 'corrente': 'a'})
+            painel = page.locator('details[data-ct="estab"]')
+            expect(painel.locator('.ct-lei')).to_contain_text('Estabiliza')
+            expect(painel.locator('.ct-apl')).to_contain_text('Não estabiliza')
+            self.recordacao(page)
+            par = page.locator('.rq-par')
+            par.get_by_label('Sim', exact=True).first.check()
+            par.get_by_label('Não', exact=True).last.check()
+            expect(par.locator('.rq.right')).to_have_count(2)
+            self.cenario(page, mod, {'reacao': 'contestacao', 'corrente': 'b'})
+            expect(par).to_have_count(0)
+            expect(painel).to_have_count(0)
+
+    def test_pc_lei_seca(self):
+        for mod, artigos in [('pc.recursos', (1009, 1015)), ('pc.tutelas', (303, 304))]:
+            page = self.abrir(375, mod)
+            page.get_by_role('button', name='Lei seca do instituto').click()
+            for art in artigos:
+                expect(page.locator(f'.drawer article.lit[data-k="cpc:{art}"]')).to_have_count(1)
 
     def test_pciv_contratual_prazo_linha_do_tempo_e_recordacao(self):
         mod = 'civil.prescricao'
@@ -531,7 +574,7 @@ class ContrasteUI(TestCase):
             with self.subTest(largura=largura):
                 page = self.abrir(largura)
                 stat = self.inicio(page)
-                expect(stat.locator('strong')).to_have_text('12')
+                expect(stat.locator('strong')).to_have_text('14')
                 expect(stat.locator('span')).to_have_text('pontos em que lei e aplicação divergem')
                 for bastidor in ('conferid', 'testados automaticamente', 'regras declarativas', 'a validar', 'sublaboratório', 'modelo fez', 'paráfrase'):
                     expect(page.locator('.home')).not_to_contain_text(bastidor)

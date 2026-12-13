@@ -65,9 +65,16 @@
       { id: 'reacao', label: 'Reação do réu à decisão concedida', type: 'select', def: 'nenhuma', options: O([['nenhuma', 'Nenhuma'], ['agravo', 'Agravo de instrumento'], ['contestacao', 'Contestação tempestiva com oposição inequívoca (sem agravo)']]), showWhen: anteAnt },
       { id: 'corrente', label: 'Orientação do STJ adotada', type: 'select', def: 'a', options: O([['a', 'A contestação também impede (REsp 1.760.966/SP)'], ['b', 'Só o agravo impede (REsp 1.797.365/RS)']]), showWhen: ['and', anteAnt, ['eq', '$reacao', 'contestacao']] }
     ],
+    divergencias: [
+      { id: 'tut-contestacao', situacao: 'controvertida', st: 'pendente',
+        lei: ['cpc304'], aplicacao: ['stj-resp1760966', 'stj-resp2025626', 'stj-resp1938645', 'stj-resp1797365'], textos: ['cpc:304', 'cpc:303'],
+        porque: 'O art. 304 menciona recurso. Na linha A (3ª e 4ª Turmas), a contestação tempestiva com oposição inequívoca também impede a estabilização. Na linha B (1ª Turma), só o agravo impede. O desfecho da Corte Especial aguarda confirmação. Sem estabilização, o prosseguimento depende de aditamento após intimação específica.' }
+    ],
     rules: [
       {
-        id: 'base', set: {
+        id: 'base', div: 'tut-contestacao',
+        lei: { estabiliza: ['and', '$estavelPossivel', ['ne', '$reacao', 'agravo']] },
+        set: {
           requisitos: ['and', '$probabilidade', '$perigo'],
           concedida: ['if', ['eq', '$natureza', 'evidencia'], true, ['and', '$probabilidade', '$perigo', ['not', ['and', ['eq', '$natureza', 'urgencia_antecipada'], '$irreversivel']]]],
           liminarEv: ['and', ['eq', '$natureza', 'evidencia'], ['in', '$hipotese', 'repetitivo', 'deposito']],
@@ -126,11 +133,17 @@
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [colecaoDoMuseu(true), acessoAoSistema(true), colecaoDoMuseu(false), acessoAoSistema(false)] }
     ],
     recall: [
+      { id: 'q-estab-lei', leitura: 'lei', div: 'tut-contestacao', par: 'q-estab', q: 'Pela leitura estrita do art. 304, a tutela se estabiliza diante de contestação sem agravo?',
+        opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$estabiliza', 'sim', 'nao'], expl: 'A contestação não é o recurso mencionado pelo art. 304.', b: ['cpc304'] },
+      { id: 'q-estab', div: 'tut-contestacao', q: 'Na linha da 3ª e da 4ª Turmas, a tutela se estabiliza diante de oposição inequívoca em contestação tempestiva?',
+        opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$estabiliza', 'sim', 'nao'], expl: 'Nessa corrente, a resistência expressa basta mesmo sem agravo.', b: ['stj-resp1760966', 'stj-resp2025626', 'stj-resp1938645'] },
       { id: 'q-res', q: 'A tutela é concedida neste cenário?', opts: O([['Tutela concedida', 'Sim'], ['Tutela não concedida', 'Não']]), correct: '$resultado', expl: '{motivo}.', b: ['cpc300', 'cpc311'] },
       { id: 'q-lim', q: 'Na evidência, a decisão liminar é possível em qualquer hipótese do art. 311?', when: ['eq', '$natureza', 'evidencia'], opts: O([['nao', 'Não, só nos incisos II e III'], ['sim', 'Sim, em todas']]), correct: 'nao', expl: 'A liminar é prevista nos incisos II e III.', b: ['cpc311'] }
     ],
     cases: [{ id: 'c1', titulo: 'Silêncio e estabilidade', partes: ['Concedida tutela antecipada antecedente, o réu reagiu com: ', { v: 'reacao' }, '. ', { t: 'Resultado: {estabTxt}.' }], pergunta: 'Troque a reação e depois a orientação do STJ.' }],
     tests: [
+      { n: 'Oposição tempestiva sem agravo · A', s: { reacao: 'contestacao', corrente: 'a' }, e: { estabiliza: false, indet: true }, lei: { estabiliza: true, indet: true } },
+      { n: 'Oposição tempestiva sem agravo · B', s: { reacao: 'contestacao', corrente: 'b' }, e: { estabiliza: true, indet: true }, lei: { estabiliza: true, indet: true } },
       { n: 'v0.2.1 · Sem reação do réu, a estabilização não é indeterminada', s: {}, e: { estabiliza: true, indet: false }, nomsgs: ['m-cont'] },
       { n: 'Sem probabilidade do direito, não há tutela de urgência', s: { probabilidade: false }, e: { requisitos: false, concedida: false } },
       { n: 'Museu: depósito comprovado admite liminar; decisão não é tutela antecipada antecedente estabilizável', s: { natureza: 'evidencia', hipotese: 'deposito' }, e: { liminarEv: true, estavelPossivel: false, estabiliza: false }, msgs: ['m-ev-lim'], nomsgs: ['m-estab'] },

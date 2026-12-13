@@ -46,6 +46,8 @@ DISPOSITIVOS = [('cf:5-xxx', 'cf', 'art5_cpt_inc30', 'Art. 5º, XXX'), ('cf:226-
 CC_INVALIDADE = [158, 165, 167, 168, 169, 170, 171, 172, 177, 178, 182, 1245, 1246]
 DISPOSITIVOS += [('cc:%d' % a, 'cc', 'art%d' % a, 'Art. ' + format(a, ',').replace(',', '.')) for a in CC_INVALIDADE]
 DISPOSITIVOS.append(('cc:206-3', 'cc', 'art206_par3', 'Art. 206, § 3º'))
+CPC_CONTRASTE = [303, 304, 1009, 1015]
+DISPOSITIVOS.extend(('cpc:%d' % a, 'cpc', 'art%d' % a, 'Art. ' + format(a, ',').replace(',', '.')) for a in CPC_CONTRASTE)
 DISPOSITIVOS.append(('cpc:790', 'cpc', 'art790', 'Art. 790'))
 
 # Diplomas sem texto estruturado no normas.leg.br: usa-se a compilação vigente que o próprio normas.leg.br serve
@@ -78,7 +80,7 @@ TEXTO_MANUAL = {
 NOTAS = {'cc:1790': 'Nota do laboratório: dispositivo declarado inconstitucional pelo STF (Temas 809 e 498). Aplica-se ao companheiro o regime do art. 1.829. O texto permanece publicado e é exibido para estudo.'}
 
 # norma da base -> dispositivos com texto literal
-NORMA_TEXTO = {**{k: ['cc:206-3'] for k in ['cc206-3-i', 'cc206-3-iv', 'cc206-3-v']}, **{'cc%d' % a: ['cc:%d' % a] for a in CC_INVALIDADE}, 'cpc790': ['cpc:790'],
+NORMA_TEXTO = {**{'cpc%d' % a: ['cpc:%d' % a] for a in CPC_CONTRASTE}, **{k: ['cc:206-3'] for k in ['cc206-3-i', 'cc206-3-iv', 'cc206-3-v']}, **{'cc%d' % a: ['cc:%d' % a] for a in CC_INVALIDADE}, 'cpc790': ['cpc:790'],
                'cc1815a': ['cc:1815-A'], 'cc1800': ['cc:1800'],
                **{'cc%d' % a: ['cc:%d' % a] for a in [8, 132, 198, 205, 208, 544, 549, 1792, 1795, 1796, 1804, 1806, 1807, 1810, 1811, 1813, 1814, 1815, 1816, 1820, 1824, 1847, 1849, 1850,
                                                        1854, 1857, 1859, 1909, 1961, 1964, 1965, 1966, 1967, 1992, 1994, 1996, *range(2002, 2008), 2010, 2011, 2012, 2027, 2028]},
@@ -95,7 +97,16 @@ NORMA_TEXTO = {**{k: ['cc:206-3'] for k in ['cc206-3-i', 'cc206-3-iv', 'cc206-3-
 for a in [1659, 1660, 1829, 1830, 1831, 1832, 1833, 1835, 1836, 1837, 1838, 1839, 1840, 1841, 1842, 1843, 1844, 1851, 1852, 1853, 1855]:  # só as que existem na base
     NORMA_TEXTO['cc%d' % a] = ['cc:%d' % a]
 
-LEI_SECA = {'civil.prescricao': {
+LEI_SECA = {
+    'pc.recursos': {
+        'titulo': 'Lei seca do contraste de recursos',
+        'criterio': 'Impugnação imediata e diferida na fase de conhecimento.',
+        'blocos': [{'t': 'CPC · Apelação e agravo de instrumento', 'itens': ['cpc:1009', 'cpc:1015']}]},
+    'pc.tutelas': {
+        'titulo': 'Lei seca do contraste de tutelas',
+        'criterio': 'Tutela antecipada antecedente, aditamento e estabilização.',
+        'blocos': [{'t': 'CPC · Tutela antecipada antecedente', 'itens': ['cpc:303', 'cpc:304']}]},
+    'civil.prescricao': {
     'titulo': 'Lei seca do contraste de prescrição civil',
     'criterio': 'Prazo residual e hipóteses do prazo de três anos. Confira se há prazo específico para a pretensão.',
     'blocos': [

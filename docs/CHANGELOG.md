@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## 0.2.57 — Contraste em Recursos e Tutelas
+
+- REC-1 e TUT-1 elevam o índice a 14 divergências. Incluem a leitura dos arts. 303, 304, 1.009 e 1.015 do CPC e recordação pareada. A escolha da corrente permanece com o estudante.
+
 ## 0.2.56 — Impugnação diferida e aditamento da tutela antecedente
 
 - Recursos inclui as contrarrazões na recordação. Tutelas distingue as duas correntes, a intimação específica para aditar e a extinção sem estabilização por inércia. O desfecho da Corte Especial segue pendente.

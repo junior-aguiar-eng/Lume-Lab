@@ -17,6 +17,7 @@
     };
   };
   L.calcMeta.prazoRecursal = { provides: L.calcMeta.diasUteis.provides.concat('resumoPrazo') };
+  var vias = O([['apelacao', 'Apelação'], ['agravo', 'Agravo de instrumento'], ['embargos', 'Embargos de declaração'], ['especial', 'Recurso especial ou extraordinário'], ['preliminar', 'Preliminar de apelação ou contrarrazões']]);
   function provaNaFabrica(perecivel) {
     return {
       id: perecivel ? 'prensa-desmonte' : 'prensa-conservada', title: 'A perícia na fábrica',
@@ -81,13 +82,22 @@
         showWhen: ['and', ['eq', '$decisao', 'int_fora_rol'], '$inutilidade', ['or', ['le', '$dataIntimacao', '2018-12-19'], ['eq', '$marco988', 'historico']]] },
       { id: 'prerrogativa', label: 'Prerrogativa de prazo', type: 'select', def: 'nenhuma', options: O([['nenhuma', 'Nenhuma'], ['dobro_publico', 'Prazo em dobro: MP, Fazenda ou Defensoria'], ['dobro_litis', 'Prazo em dobro: litisconsortes com advogados de escritórios diferentes (autos físicos)']]) }
     ],
+    divergencias: [
+      { id: 'rec-agravo-urgente', situacao: 'ampliacao', st: 'pendente',
+        lei: ['cpc1015', 'cpc1009'], aplicacao: ['stj-t988'], textos: ['cpc:1015', 'cpc:1009'],
+        porque: 'Na fase de conhecimento, a leitura estrita do rol remete a questão à preliminar de apelação ou às contrarrazões. O Tema 988 admite agravo se o julgamento posterior for inútil. A tese vale para interlocutórias proferidas após 19/12/2018. A ausência de agravo não implica preclusão automática fora do rol.' }
+    ],
     rules: [
       { id: 'modulacao', set: {
         historico: ['and', ['eq', '$decisao', 'int_fora_rol'], '$inutilidade', ['ne', '$dataProlacao', ''], ['le', '$dataProlacao', '2018-12-19']]
       } },
       {
+        id: 'urgencia', div: 'rec-agravo-urgente', lei: { agravoExcepcional: false },
+        set: { agravoExcepcional: ['and', ['eq', '$decisao', 'int_fora_rol'], '$inutilidade', ['not', '$historico']] }
+      },
+      {
         id: 'base', set: {
-          recurso: ['if', ['eq', '$decisao', 'sentenca'], 'apelacao', ['if', ['eq', '$decisao', 'int_tutela'], 'agravo', ['if', ['eq', '$decisao', 'int_fora_rol'], ['if', '$historico', 'historico', ['if', '$inutilidade', 'agravo', 'preliminar']], ['if', ['eq', '$viaAcordao', 'embargos'], 'embargos', 'especial']]]],
+          recurso: ['if', ['eq', '$decisao', 'sentenca'], 'apelacao', ['if', ['eq', '$decisao', 'int_tutela'], 'agravo', ['if', ['eq', '$decisao', 'int_fora_rol'], ['if', '$historico', 'historico', ['if', '$agravoExcepcional', 'agravo', 'preliminar']], ['if', ['eq', '$viaAcordao', 'embargos'], 'embargos', 'especial']]]],
           diasBase: ['map', '$recurso', { apelacao: 15, agravo: 15, embargos: 5, especial: 15, historico: 0, preliminar: 0 }],
           mult: ['if', ['eq', '$prerrogativa', 'nenhuma'], 1, 2],
           dias: ['mul', '$diasBase', '$mult']
@@ -137,12 +147,14 @@
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [provaNaFabrica(true), apelacaoConjunta(false), provaNaFabrica(false), apelacaoConjunta(true)] }
     ],
     recall: [
-      { id: 'q-rec', when: ['not', '$historico'], q: 'Qual é a via de impugnação desta decisão?', opts: O([['apelacao', 'Apelação'], ['agravo', 'Agravo de instrumento'], ['embargos', 'Embargos de declaração'], ['especial', 'Recurso especial ou extraordinário'], ['preliminar', 'Preliminar de apelação ou contrarrazões']]), correct: '$recurso', expl: '{recursoTxt}.', b: ['cpc1009', 'cpc1015', 'stj-t988'] },
+      { id: 'q-rec-lei', leitura: 'lei', div: 'rec-agravo-urgente', par: 'q-rec', q: 'Pela leitura estrita do rol do art. 1.015, como impugnar esta interlocutória fora do rol?',
+        opts: vias, correct: '$recurso', expl: 'O art. 1.009, § 1º, prevê impugnação diferida das interlocutórias não agraváveis.', b: ['cpc1009', 'cpc1015'] },
+      { id: 'q-rec', when: ['not', '$historico'], q: 'Qual é a via de impugnação desta decisão?', opts: vias, correct: '$recurso', expl: '{recursoTxt}.', b: ['cpc1009', 'cpc1015', 'stj-t988'] },
       { id: 'q-rec2', q: 'O recesso de dezembro suspende o curso do prazo?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: 'sim', expl: 'Suspende de 20 de dezembro a 20 de janeiro.', b: ['cpc220'] }
     ],
     cases: [{ id: 'c1', titulo: 'Intimação em dezembro', partes: ['Intimado em ', { v: 'dataIntimacao' }, ' de ', { v: 'decisao' }, '. ', { t: '{resumoPrazo}' }], pergunta: 'Mude a data para novembro e para março e compare.' }],
     tests: [
-      { n: 'Prolação na publicação e intimação posterior', s: { decisao: 'int_fora_rol', inutilidade: true, marco988: 'historico', dataProlacao: '2018-12-19', dataIntimacao: '2019-01-21' }, e: { recurso: 'historico', fim: null, corridos: null }, msgs: ['m-historico'], nomsgs: ['m-988', 'm-pre'] },
+      { n: 'Prolação na publicação e intimação posterior', s: { decisao: 'int_fora_rol', inutilidade: true, marco988: 'historico', dataProlacao: '2018-12-19', dataIntimacao: '2019-01-21' }, e: { recurso: 'historico', fim: null, corridos: null }, lei: { recurso: 'historico', fim: null }, msgs: ['m-historico'], nomsgs: ['m-988', 'm-pre'] },
       { n: 'Prolação no dia seguinte, prazo pela intimação', s: { decisao: 'int_fora_rol', inutilidade: true, marco988: 'historico', dataProlacao: '2018-12-20', dataIntimacao: '2019-01-21' }, e: { recurso: 'agravo', fim: '2019-02-11' }, msgs: ['m-988'] },
       { n: 'Intimação antes da publicação', s: { decisao: 'int_fora_rol', inutilidade: true, dataProlacao: '2018-12-14', dataIntimacao: '2018-12-17' }, e: { recurso: 'historico', fim: null }, nomsgs: ['m-988'] },
       { n: 'v0.2.1 · Um único dia de recesso já gera o aviso (intimação em 19/01)', s: { dataIntimacao: '2027-01-19' }, e: { recDias: 1, fim: '2027-02-10' }, msgs: ['m-rec'] },
@@ -158,7 +170,7 @@
       { n: 'Tutela provisória: agravo', s: { decisao: 'int_tutela' }, e: { recurso: 'agravo' }, msgs: ['m-ai'] },
       { n: 'Fora do rol com urgência: agravo (Tema 988)', s: { decisao: 'int_fora_rol', inutilidade: true }, e: { recurso: 'agravo' }, msgs: ['m-988'] },
       { n: 'Impugnação diferida: prerrogativa de prazo não abre prazo da interlocutória', s: { decisao: 'int_fora_rol', inutilidade: false, prerrogativa: 'dobro_litis', dataIntimacao: '2026-12-21' }, e: { dias: 0, fim: null, recDias: 0 }, msgs: ['m-pre'], nomsgs: ['m-lit', 'm-dob', 'm-rec'] },
-      { n: 'Perecimento da prova em 2026: agravo imediato com termo final', s: { decisao: 'int_fora_rol', inutilidade: true, dataIntimacao: '2026-06-15' }, e: { recurso: 'agravo', dias: 15, fim: '2026-07-06' }, msgs: ['m-988', 'm-uteis'], nomsgs: ['m-pre'] },
+      { n: 'Perecimento da prova em 2026: agravo imediato com termo final', s: { decisao: 'int_fora_rol', inutilidade: true, dataIntimacao: '2026-06-15' }, e: { recurso: 'agravo', dias: 15, fim: '2026-07-06' }, lei: { recurso: 'preliminar', dias: 0, fim: null, corridos: null }, msgs: ['m-988', 'm-uteis'], nomsgs: ['m-pre'] },
       { n: 'v0.2.9 · Impugnação diferida: prazo em dobro da Fazenda não gera aviso sem prazo autônomo', s: { decisao: 'int_fora_rol', inutilidade: false, prerrogativa: 'dobro_publico', dataIntimacao: '2026-12-21' }, e: { dias: 0, fim: null }, msgs: ['m-pre'], nomsgs: ['m-dob', 'm-uteis', 'm-feriado'] },
       { n: 'Fora do rol sem urgência: preliminar', s: { decisao: 'int_fora_rol', inutilidade: false }, e: { recurso: 'preliminar', dias: 0, fim: null, corridos: null }, msgs: ['m-pre'], nomsgs: ['m-988', 'm-uteis', 'm-rec', 'm-feriado'] }
     ]

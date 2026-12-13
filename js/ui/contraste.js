@@ -64,7 +64,7 @@
     else if (tem(divs, 'inconstitucional')) leiTxt = [h('s', { text: lit }), h('span', { text: ' Não se aplica: o dispositivo foi declarado inconstitucional.' })];
     else leiTxt = [h('span', { text: dHip ? dHip.hipotese + ' · ' + lit : lit })];
     var aplTxt = apl === null ? 'Sem resultado pela aplicação neste cenário.' : apl;
-    if (tem(divs, 'controvertida')) aplTxt = 'Não há entendimento consolidado. Resultado adotado pelo laboratório: ' + aplTxt + '.';
+    if (tem(divs, 'controvertida')) aplTxt = 'Há interpretações divergentes. Resultado adotado pelo laboratório: ' + aplTxt + '.';
     var d = h('details', { class: 'contraste', 'data-ct': alvo.id, open: !!(abertos && abertos[alvo.id]) },
       h('summary', {}, h('span', { class: 'g', 'aria-hidden': 'true', text: '⚖' }), h('span', { text: SINAL }),
         h('span', { class: 'sr', text: ' em ' + alvo.label })),
