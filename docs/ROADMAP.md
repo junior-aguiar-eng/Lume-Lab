@@ -1,12 +1,12 @@
 # Roteiro de desenvolvimento
 
-Consulte o [estado atual](STATUS.md) para escolher o próximo trabalho. Este índice organiza as duas frentes aprovadas. Os planos vinculados concentram os critérios de aceite, as tarefas e as evidências de cada etapa.
+Consulte o [estado atual](STATUS.md) para escolher o próximo trabalho. Este índice organiza as três frentes aprovadas. Os planos vinculados concentram os critérios de aceite, as tarefas e as evidências de cada etapa.
 
 | Frente | Sequência | Referência |
 |---|---|---|
 | Acervo atual | 0 · fontes e orientação → S1 · vocação e quinhões → S2 · percurso de Sucessões → P1 · dosimetria e prescrição → A1 · demais laboratórios | [Plano de evolução](superpowers/plans/2026-12-11-evolucao.md) |
 | Lei e jurisprudência | C0 · levantamento → C1 · motor → C2 · resultado → C3 · lei seca → C4 · piloto → C5 · expansão | [Plano de contraste](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md) e [levantamentos jurídicos](contraste/README.md) |
-| Linhas do tempo (proposta, L0 em revisão) | L0 · levantamento → L1 · motor e Sucessão legítima → L2 · expansão por área → L3 · ligação com casos, contraste e recordação | [Plano das linhas do tempo](superpowers/plans/2026-12-13-linhas-do-tempo.md) e [levantamento L0](linhas/README.md) |
+| Linhas do tempo (frente própria, aprovada em 13/12/2026; L1 na v0.2.60) | L0 · levantamento → L1 · motor e Sucessão legítima → L2 · expansão por área → L3 · ligação com casos, contraste e recordação | [Plano das linhas do tempo](superpowers/plans/2026-12-13-linhas-do-tempo.md) e [levantamento L0](linhas/README.md) |
 
 ## Ponto de retomada
 

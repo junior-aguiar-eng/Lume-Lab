@@ -98,7 +98,7 @@ Estado: pronta. **A conferir:** cálculo das vigências contra a regra da LC 95/
 | Acórdão confirmatório interrompe? | `julgamento` | `controv` · interrompe sempre (HC 176.473, Plenário, 27/4/2020) | `cp117`, `stf-hc176473` |
 | Suspensão por embargos e recursos inadmissíveis (art. 116, III) | `fato` ou `ato` | sem regra · desde 23/1/2020 | `cp116` |
 
-Estado: pronta. **A conferir:** data do DOU da Lei 12.234 (o texto do Planalto traz só a data da lei, 5/5/2010). **Questão aberta Q-3:** a natureza material da causa suspensiva do art. 116, III, e portanto o marco (`fato` ou `ato`), precisa de precedente de referência antes de virar faixa.
+Estado: pronta. **A conferir:** data do DOU da Lei 12.234 (o texto do Planalto traz só a data da lei, 5/5/2010). **Q-3, decidida em 13/12/2026: pergunta retirada.** Motivo original: a natureza material da causa suspensiva do art. 116, III, e portanto o marco (`fato` ou `ato`), precisa de precedente de referência antes de virar faixa.
 
 ### Dosimetria e execução · ferramenta `penal-dosimetria` · prioridade 7
 
@@ -123,7 +123,17 @@ Pergunta: a contestação impede a estabilização (art. 304)? Marco `julgamento
 | Controle de constitucionalidade | Leis 9.868 e 9.882 de 1999 sem alteração que mude as respostas do laboratório. |
 | Processo disciplinar | Súmula 635 (12/6/2019) consolidou leitura sem superar outra registrada no laboratório. Reavaliar se o levantamento achar orientação anterior divergente. |
 
-## 3. Decisões solicitadas ao mantenedor
+## 3. Decisões do mantenedor
+
+**Aprovadas em 13/12/2026**, exatamente como recomendado na conversa da L1:
+
+- **Escopo:** Sucessão legítima em L1; L2 na ordem Inventário, Prescrição civil, Recursos com Tutelas, Prisão preventiva, Prescrição penal e Dosimetria (esta condicionada à conferência do Tema 788).
+- **Q-1:** confirmadas P-1 (separação obrigatória lida na celebração) e P-3 (Tema 1.236 como pergunta própria).
+- **Q-2:** a Lei 14.010/2020 aparece como intervalo sobreposto ao prazo, e não como faixa sucessiva.
+- **Q-3:** a pergunta do art. 116, III, do CP sai da Prescrição penal até haver precedente de referência sobre a natureza da causa suspensiva. A edição 184 da Jurisprudência em Teses do STJ (Pacote Anticrime) não trata do tema.
+- **Q-4:** as linhas do tempo são a terceira frente do [roteiro](../ROADMAP.md), separada da C5.
+
+Texto original das perguntas:
 
 1. **Escopo de L1 e L2.** Aprovar Sucessão legítima como linha de L1 e a ordem de L2: Inventário, Prescrição civil, Recursos com Tutelas, Prisão preventiva, Prescrição penal, Dosimetria (condicionada à conferência do Tema 788).
 2. **Q-1 · Correções do piloto.** Confirmar P-1 (separação obrigatória lida na celebração) e P-3 (Tema 1.236 como pergunta própria).

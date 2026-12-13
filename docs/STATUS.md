@@ -26,7 +26,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 1. Decidir sobre [CAUT-1 a CAUT-3 e os ajustes prévios](contraste/pp-cautelares.md#decisões-solicitadas-ao-revisor). A C5 depende de validação jurídica. Controle de Constitucionalidade e PAD formam o próximo par C0.
 2. Conferir fontes e enunciados das 17 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
-3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) seguindo as recomendações para Q-1 a Q-4 do [levantamento](linhas/README.md#3-decisões-solicitadas-ao-mantenedor). Confirmação do mantenedor pendente; curadoria humana das faixas pendente. Depois, L2 na ordem aprovada.
+3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). Curadoria humana das faixas pendente. Depois, L2 na ordem aprovada, começando por Inventário.
 
 ## O que já entrou
 
