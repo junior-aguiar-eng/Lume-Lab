@@ -1,6 +1,6 @@
 # Retomada do LUME Lab
 
-**Conferência de 13/12/2026** · [main em 424f72d](https://github.com/junior-aguiar-eng/Lume-Lab/commit/424f72d) · v0.2.58 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49163881380) · site desligado.
+**Conferência de 13/12/2026** · [main em 06d36c7](https://github.com/junior-aguiar-eng/Lume-Lab/commit/06d36c7) · v0.2.59 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49165137849) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
@@ -18,11 +18,13 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 **C5 de Processo Civil** · Os PRs #47 a #49 integraram a modulação, a revisão editorial e os contrastes REC-1 e TUT-1.
 
-[PR de `feat/c5-concurso`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afeat%2Fc5-concurso) para a main · O [PR #51](https://github.com/junior-aguiar-eng/Lume-Lab/pull/51) integrou a revisão editorial. A v0.2.59 implementa [CON-1, CON-2 e CON-3](contraste/penal-concurso.md) conforme aprovação de 13/12/2026. [Erro](contraste/penal-erro.md) permanece fora da C5. Conferidos 1.512 cenários, 38 casos e 74 referências de Concurso. Suíte completa no PR. Consulta direta às Súmulas 497 e 723 do STF pendente.
+**C5 penal** · Os PRs [#51](https://github.com/junior-aguiar-eng/Lume-Lab/pull/51) e [#52](https://github.com/junior-aguiar-eng/Lume-Lab/pull/52) integraram a revisão editorial e os três contrastes de [Concurso](contraste/penal-concurso.md). [Erro](contraste/penal-erro.md) continua fora da C5. A consulta direta às Súmulas 497 e 723 do STF segue pendente.
+
+[PR de `docs/c0-cautelares`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Fc0-cautelares) para a main · A C0 de [Medidas Cautelares](contraste/pp-cautelares.md) examina a revisão periódica, a Lei Maria da Penha e o alcance da provocação. Conferidos 18 casos, 58 referências e 27.648 estados da grade. Consulta direta à ADI 6.582 pendente. Sem mudança de código ou versão. Testes no PR.
 
 ## Próxima ação
 
-1. Levantar Medidas Cautelares no Processo Penal na C0 e submeter os recortes à decisão jurídica.
+1. Decidir sobre [CAUT-1 a CAUT-3 e os ajustes prévios](contraste/pp-cautelares.md#decisões-solicitadas-ao-revisor). A C5 depende de validação jurídica. Controle de Constitucionalidade e PAD formam o próximo par C0.
 2. Conferir fontes e enunciados das 17 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) seguindo as recomendações para Q-1 a Q-4 do [levantamento](linhas/README.md#3-decisões-solicitadas-ao-mantenedor). Confirmação do mantenedor pendente; curadoria humana das faixas pendente. Depois, L2 na ordem aprovada.
 
