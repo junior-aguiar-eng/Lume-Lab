@@ -1,0 +1,123 @@
+# Linhas do tempo normativas · levantamento L0
+
+Resultado da etapa L0 do [plano das linhas do tempo](../superpowers/plans/2026-12-13-linhas-do-tempo.md). Documento de trabalho: nenhuma linha está aprovada, conferida ou validada. Ids entre crases existem em `js/data/normas.js` e mantêm o estado registrado lá; fontes marcadas **a cadastrar** ainda não estão na base.
+
+Conferência desta rodada (13/12/2026): textos das Leis 11.441/2007, 12.234/2010, 12.344/2010, 12.403/2011, 13.105/2015 (art. 14) e 13.964/2019 no Planalto; Enunciados administrativos 1 a 3 do STJ no portal do STJ; títulos oficiais das Resoluções CNJ 571/2024 e 695/2026 no portal de atos do CNJ. Os portais do STF e as páginas de detalhe do CNJ não responderam ao acesso automatizado. As datas que dependem deles estão marcadas como **a conferir**.
+
+## 1. Análise do piloto
+
+O piloto avulso cobre seis perguntas de sucessão do cônjuge e do companheiro entre 2002 e 2026. Acerta o essencial: separa a lei aplicável, lida na abertura (CC, arts. 1.787 e 2.041), da orientação jurisprudencial, lida no julgamento, e registra de onde veio cada dado. O quadro de viabilidade é correto ao dizer que superação e modulação não se automatizam.
+
+Achados que impedem a integração sem correção:
+
+| # | Achado | Correção proposta |
+|---|---|---|
+| P-1 | A faixa "Separação obrigatória por idade (art. 1.641, II)" é lida **na abertura**. O regime de bens vigora desde a data do casamento (CC, art. 1.639, § 1º), e é nela que se afere a idade. Casamento celebrado em 2008 por nubente de 65 anos permanece em separação obrigatória numa sucessão aberta em 2020. | Marco `celebracao`. A pergunta passa a ser "Qual idade impõe a separação obrigatória a quem se casa nesta data?". |
+| P-2 | A Lei 12.344/2010 aparece com início em 9/12/2010. A lei é dessa data, mas foi publicada no DOU de 10/12/2010 e entra em vigor na publicação (art. 2º). | Faixa "> 70 anos" começa em 10/12/2010; a de "> 60 anos" termina em 9/12/2010. |
+| P-3 | O Tema 1.236 aparece como mudança da regra de idade a partir de 1º/2/2024. A tese não altera a idade: permite afastar a separação por escritura pública, com efeitos prospectivos. | Faixa própria: "Pode ser afastada por escritura pública?" com marco `celebracao` (pacto antenupcial) e nota sobre a alteração de regime de quem já era casado. Ligação ao contraste S-2. |
+| P-4 | A modulação do Tema 809 depende de outra data (trânsito da sentença de partilha ou lavratura da escritura) e aparece só em nota. | Segundo marco `partilha` na pergunta do companheiro. Ligação ao contraste S-1. |
+| P-5 | A pergunta do companheiro é lida no julgamento. Antes do Tema 809, o art. 1.790 era a lei aplicável pela data da abertura; depois, a inconstitucionalidade alcança as sucessões abertas antes, observada a modulação. | Marco `abertura` para a lei (CC/1916 e Leis 8.971/1994 e 9.278/1996 antes de 11/1/2003; art. 1.790 depois) e marco `partilha` para a modulação. |
+| P-6 | Eventos e fontes estão no próprio HTML, duplicando `stf-t809`, `stf-t498`, `stf-t1236`, `stj-resp992749`, `stj-resp1472945` e `stj-resp1368123`, já conferidos em `normas.js`. | Citar os ids. Cadastrar o que falta: AgRg nos EREsp 1.472.945, EREsp 1.623.858, Súmula 377 do STF, CC, arts. 1.639, 2.041 e 2.044. |
+| P-7 | Data de hoje fixa no código (`HOJE = '2026-12-13'`). | Faixa aberta com `ate: null`; a data atual vem do aplicativo. |
+
+O restante do piloto (animação inicial com respeito a movimento reduzido, legenda por forma e cor, leitura por teclado) serve de referência para o componente de L1.
+
+## 2. Inventário por laboratório
+
+Critério: entra a pergunta que o laboratório já faz e cuja resposta muda conforme uma data. Ordem segue A1.
+
+### Sucessão legítima · `civil/sucessoes` · prioridade 1
+
+| Pergunta | Marco | Faixas | Fontes |
+|---|---|---|---|
+| Lei que rege a vocação | `abertura` | CC/1916 até 10/1/2003 · CC/2002 desde 11/1/2003 | `cc1787`; CC, arts. 2.041 e 2.044 **a cadastrar** |
+| Idade da separação obrigatória | `celebracao` | > 60 anos de 11/1/2003 a 9/12/2010 · > 70 anos desde 10/12/2010 | `cc1641`; Lei 12.344/2010 (Planalto, DOU 10/12/2010) **a cadastrar** |
+| Separação obrigatória afastável por escritura | `celebracao` | não, até 31/1/2024 · sim, desde 1º/2/2024, prospectivo | `stf-t1236` · contraste S-2 |
+| Separação convencional: concorre com descendentes? | `julgamento` | texto do art. 1.829, I · `sup` 3ª T. "não concorre" (REsp 992.749) · 3ª T. "concorre" (REsp 1.472.945) · 2ª Seção (AgRg nos EREsp 1.472.945) | `cc1829`, `stj-resp992749`, `stj-resp1472945`; AgRg **a cadastrar** |
+| Comunhão parcial: base da concorrência | `julgamento` | `controv` até 21/4/2015 · bens particulares desde 22/4/2015 | `stj-resp1368123` · contraste S-3 |
+| Companheiro: regime sucessório | `abertura` + `partilha` | Leis 8.971 e 9.278 · art. 1.790 · art. 1.829 (Temas 809 e 498, 10/5/2017), modulado | `cc1790`, `stf-t809`, `stf-t498` · contraste S-1 |
+| Separação legal: comunicação dos aquestos | `julgamento` | Súmula 377, leituras divergentes · esforço comum provado (EREsp 1.623.858, 23/5/2018) | Súmula 377 e EREsp **a cadastrar** |
+
+Estado: pronta para L1 depois das correções P-1 a P-7.
+
+### Inventário · `civil/inventario` · prioridade 2
+
+| Pergunta | Marco | Faixas | Fontes |
+|---|---|---|---|
+| Cabe escritura de inventário? | `ato` (lavratura) | só judicial até 4/1/2007 · escritura entre capazes e concordes, sem testamento, desde 5/1/2007 (Lei 11.441, DOU 5/1/2007, vigência na publicação) · mesma regra no art. 610 do CPC/2015 desde 18/3/2016 | Lei 11.441 **a cadastrar**; `cpc610` |
+| Escritura com testamento | `ato` | vedada pela letra · admitida pelo STJ (REsp 1.808.767, j. 15/10/2019) · art. 12-B da Res. CNJ 35 (Res. 571, de 26/8/2024) | `stj-resp1808767`, `cnj-res35-12b` · contraste I-1 |
+| Escritura com incapaz | `ato` | vedada · art. 12-A (Res. 571/2024), `controv` quanto à compatibilidade com o CPC | `cnj-res35-12a` · contraste I-2 |
+| Prova do ITCMD na escritura | `ato` | exigida · dispensada a prova de recolhimento prévio (Res. 695, de 26/8/2026) | `cnj-res35-15` |
+
+Estado: pronta. **A conferir:** datas de publicação e vigência das Resoluções 571/2024 e 695/2026 (o portal do CNJ não respondeu; os títulos oficiais trazem só a data de assinatura).
+
+### Prescrição civil · `civil/prescricao` · prioridade 3
+
+| Pergunta | Marco | Faixas | Fontes |
+|---|---|---|---|
+| Prazo reduzido pelo CC/2002 | `fato` + transcurso em 11/1/2003 | regra do art. 2.028 (mais da metade decorrida mantém o prazo antigo) | `cc2028`; auditoria em [AUDITORIA-CC2028](../AUDITORIA-CC2028.md) |
+| Suspensão na pandemia | período do prazo | impedimento ou suspensão de 12/6/2020 a 30/10/2020 | `l14010-3` |
+| Reparação por inadimplemento contratual | `julgamento` | `controv` entre turmas · dez anos (EREsp 1.281.594, Corte Especial, 15/5/2019) | `stj-eresp1281594`, `cc205`, `cc206-3-v` · contraste PCIV-1 |
+
+Estado: pronta. A linha da Lei 14.010 é de período, não de faixa sucessiva; L1 precisa representar intervalo sobreposto ao prazo.
+
+### Recursos e prazos · `pc/recursos` · prioridade 4
+
+| Pergunta | Marco | Faixas | Fontes |
+|---|---|---|---|
+| Código que rege o recurso | `ato` (publicação da decisão) | CPC/1973 para decisões publicadas até 17/3/2016 · CPC/2015 desde 18/3/2016 | STJ, Enunciados administrativos 1, 2 e 3 **a cadastrar**; CPC/2015, art. 14 |
+| Interlocutória fora do rol do art. 1.015 | `ato` (prolação) | leitura estrita · taxatividade mitigada para interlocutórias proferidas após a publicação do acórdão do Tema 988 (DJe 19/12/2018) | `cpc1015`, `stj-t988` · contraste REC-1 |
+
+Estado: pronta. O marco da prolação já está implementado no laboratório ([PR #47](https://github.com/junior-aguiar-eng/Lume-Lab/pull/47)); a linha deve ler a mesma variável.
+
+### Prisão preventiva · `pp/cautelares` · prioridade 5
+
+| Pergunta | Marco | Faixas | Fontes |
+|---|---|---|---|
+| Decretação ou conversão de ofício | `ato` (decisão) | de ofício também no inquérito (redação original) · Lei 12.403/2011 (vigência 4/7/2011: DOU 5/5/2011 + 60 dias) permite de ofício no curso da ação · Lei 13.964/2019 (vigência 23/1/2020: DOU 24/12/2019 + 30 dias) retira "de ofício" · `controv` sobre a conversão do flagrante · Súmula 676 do STJ (j. 11/12/2024) | `cpp311`, `cpp310`, `stj-sum676`; Leis 12.403 e 13.964 **a cadastrar** |
+| Revisão nonagesimal | `ato` | sem regra · art. 316, parágrafo único, desde 23/1/2020 · sem revogação automática (ADI 6.581 e 6.582, 8/3/2022) | `cpp316`, `stf-adi6581` |
+| Contemporaneidade e fundamentação | `ato` | art. 312, § 2º, e art. 315, § 2º, desde 23/1/2020 | `cpp312`, `cpp315` |
+
+Estado: pronta. **A conferir:** cálculo das vigências contra a regra da LC 95/1998, art. 8º, § 1º (inclui a data da publicação e o último dia; vigora no dia seguinte). Entre 2020 e 2024 houve divergência entre as Turmas do STJ e precedentes do STF sobre a conversão de ofício; o levantamento da faixa `controv` precisa dos acórdãos de referência.
+
+### Prescrição penal · `penal/prescricao` · prioridade 6
+
+| Pergunta | Marco | Faixas | Fontes |
+|---|---|---|---|
+| Retroativa antes da denúncia | `fato` | admitida para fatos anteriores à vigência da Lei 12.234 · vedada para fatos a partir dela (vigência na publicação, art. 3º) | `lei12234`, `cp110`, `cf5-xl` |
+| Prazo mínimo (pena máxima inferior a um ano) | `fato` | dois anos · três anos | `cp109` |
+| Acórdão confirmatório interrompe? | `julgamento` | `controv` · interrompe sempre (HC 176.473, Plenário, 27/4/2020) | `cp117`, `stf-hc176473` |
+| Suspensão por embargos e recursos inadmissíveis (art. 116, III) | `fato` ou `ato` | sem regra · desde 23/1/2020 | `cp116` |
+
+Estado: pronta. **A conferir:** data do DOU da Lei 12.234 (o texto do Planalto traz só a data da lei, 5/5/2010). **Questão aberta Q-3:** a natureza material da causa suspensiva do art. 116, III, e portanto o marco (`fato` ou `ato`), precisa de precedente de referência antes de virar faixa.
+
+### Dosimetria e execução · ferramenta `penal-dosimetria` · prioridade 7
+
+| Pergunta | Marco | Faixas | Fontes |
+|---|---|---|---|
+| Termo inicial da prescrição executória | `ato` (trânsito para a acusação) + modulação | trânsito para a acusação · trânsito para ambas as partes (Tema 788), com modulação: o novo termo vale quando o trânsito para a acusação ocorreu a partir de 12/11/2020 | `stf-dose788` (`pendente`) |
+
+Estado: depende de conferência. A data de modulação (12/11/2020) foi vista apenas no título de verbete do Buscador Dizer o Direito; o portal do STF não respondeu. Entra só depois da conferência do acórdão do ARE 848.107.
+
+### Tutelas provisórias · `pc/tutelas` · reserva
+
+Pergunta: a contestação impede a estabilização (art. 304)? Marco `julgamento`; faixas: CPC/2015 desde 18/3/2016 · `controv` entre a 3ª Turma (REsp 1.760.966, 4/12/2018) e a 1ª Turma (REsp 1.797.365, 3/10/2019). Fontes `stj-resp1760966`, `stj-resp1797365` · contraste TUT-1. Proposta: entrar em L2 junto com Recursos, porque a única mudança relevante é a abertura da divergência.
+
+### Fora desta frente, com motivo
+
+| Laboratório | Motivo |
+|---|---|
+| Sucessão em geral | G-1 é um único precedente sem mudança de regra no tempo; o contraste já resolve. |
+| Sucessão testamentária | T-1 idem. |
+| Invalidade e pauliana | O marco de INV-2 é questão de contagem, já tratada na linha de prazos do caso. |
+| Concurso de crimes e Erro | Aguardam a decisão da C0 penal. Reavaliar depois. |
+| Controle de constitucionalidade | Leis 9.868 e 9.882 de 1999 sem alteração que mude as respostas do laboratório. |
+| Processo disciplinar | Súmula 635 (12/6/2019) consolidou leitura sem superar outra registrada no laboratório. Reavaliar se o levantamento achar orientação anterior divergente. |
+
+## 3. Decisões solicitadas ao mantenedor
+
+1. **Escopo de L1 e L2.** Aprovar Sucessão legítima como linha de L1 e a ordem de L2: Inventário, Prescrição civil, Recursos com Tutelas, Prisão preventiva, Prescrição penal, Dosimetria (condicionada à conferência do Tema 788).
+2. **Q-1 · Correções do piloto.** Confirmar P-1 (separação obrigatória lida na celebração) e P-3 (Tema 1.236 como pergunta própria).
+3. **Q-2 · Linha de período.** Aceitar que a Lei 14.010 apareça como intervalo sobreposto, e não como faixa sucessiva.
+4. **Q-3 · Art. 116, III, do CP.** Definir o marco ou retirar a pergunta até haver precedente de referência.
+5. **Q-4 · Frente própria.** Registrar as linhas do tempo como terceira frente do [roteiro](../ROADMAP.md), separada da C5.
