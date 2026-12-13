@@ -2,6 +2,10 @@
 
 Resultados da fase C0 do [plano de contraste](../superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md). Cada arquivo traz a tabela das regras examinadas, as divergências com caso fictício nas duas leituras e as perguntas ao revisor jurídico.
 
+## C0 de Processo Penal · revisão solicitada em 13/12/2026
+
+[Medidas cautelares · prisão preventiva](pp-cautelares.md) — CAUT-1 propõe `interpretacao-conforme` sobre o alcance da revisão periódica do art. 316, parágrafo único, do CPP. CAUT-2 trata da iniciativa de ofício no art. 20 da Lei Maria da Penha e CAUT-3 do pedido de cautelares mais brandas. As propostas dependem de novos dados do caso. A falta de revisão não implica revogação automática. Aguardam decisão o recorte, a modelagem e as ressalvas editoriais. O índice da C5 permanece em 17.
+
 ## C0 penal · escopo aprovado em 13/12/2026
 
 | Levantamento | Decisão do mantenedor |
