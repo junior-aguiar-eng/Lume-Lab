@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## 0.2.59 — Contraste no concurso de crimes
+
+- CON-1 e CON-2 comparam faixas legais com a escala por número de crimes. CON-3 explicita apenas o requisito objetivo da suspensão. O acervo chega a 17 divergências.
+
 ## 0.2.58 — Revisão jurídica penal
 
 - Concurso distingue a escala do concurso formal da Súmula 659, explicita a unidade de desígnios e limita a Súmula 723 à continuidade. Erro explicita a necessidade de verificar a culpa concreta. Cálculos preservados.

@@ -5123,10 +5123,172 @@
   "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 13/12/2026",
   "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:2015-03-16;13105",
   "conf": "2026-12-13"
+ },
+ "cp:69": {
+  "dip": "Código Penal",
+  "sigla": "CP",
+  "rot": "Art. 69",
+  "urn": "urn:lex:br:federal:decreto.lei:1940-12-07;2848!art69",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Quando o agente, mediante mais de uma ação ou omissão, pratica dois ou mais crimes, idênticos ou não, aplicam-se cumulativamente as penas privativas de liberdade em que haja incorrido. No caso de aplicação cumulativa de penas de reclusão e de detenção, executa-se primeiro aquela."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "Na hipótese deste artigo, quando ao agente tiver sido aplicada pena privativa de liberdade, não suspensa, por um dos crimes, para os demais será incabível a substituição de que trata o art. 44 deste Código."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Quando forem aplicadas penas restritivas de direitos, o condenado cumprirá simultaneamente as que forem compatíveis entre si e sucessivamente as demais."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 13/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1940-12-07;2848",
+  "conf": "2026-12-13",
+  "nota": "Redação vigente, segundo a compilação: Lei 7.209/1984 (§ 2º)."
+ },
+ "cp:70": {
+  "dip": "Código Penal",
+  "sigla": "CP",
+  "rot": "Art. 70",
+  "urn": "urn:lex:br:federal:decreto.lei:1940-12-07;2848!art70",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Quando o agente, mediante uma só ação ou omissão, pratica dois ou mais crimes, idênticos ou não, aplica-se-lhe a mais grave das penas cabíveis ou, se iguais, somente uma delas, mas aumentada, em qualquer caso, de um sexto até metade. As penas aplicam-se, entretanto, cumulativamente, se a ação ou omissão é dolosa e os crimes concorrentes resultam de desígnios autônomos, consoante o disposto no artigo anterior."
+   },
+   {
+    "id": "par1u",
+    "rot": "Parágrafo único.",
+    "txt": "Não poderá a pena exceder a que seria cabível pela regra do art. 69 deste Código."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 13/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1940-12-07;2848",
+  "conf": "2026-12-13",
+  "nota": "Redação vigente, segundo a compilação: Lei 7.209/1984 (Parágrafo único)."
+ },
+ "cp:71": {
+  "dip": "Código Penal",
+  "sigla": "CP",
+  "rot": "Art. 71",
+  "urn": "urn:lex:br:federal:decreto.lei:1940-12-07;2848!art71",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Quando o agente, mediante mais de uma ação ou omissão, pratica dois ou mais crimes da mesma espécie e, pelas condições de tempo, lugar, maneira de execução e outras semelhantes, devem os subseqüentes ser havidos como continuação do primeiro, aplica-se-lhe a pena de um só dos crimes, se idênticas, ou a mais grave, se diversas, aumentada, em qualquer caso, de um sexto a dois terços."
+   },
+   {
+    "id": "par1u",
+    "rot": "Parágrafo único.",
+    "txt": "Nos crimes dolosos, contra vítimas diferentes, cometidos com violência ou grave ameaça à pessoa, poderá o juiz, considerando a culpabilidade, os antecedentes, a conduta social e a personalidade do agente, bem como os motivos e as circunstâncias, aumentar a pena de um só dos crimes, se idênticas, ou a mais grave, se diversas, até o triplo, observadas as regras do parágrafo único do art. 70 e do art. 75 deste Código."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 13/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1940-12-07;2848",
+  "conf": "2026-12-13",
+  "nota": "Redação vigente, segundo a compilação: Lei 7.209/1984 (Parágrafo único)."
+ },
+ "l9099:89": {
+  "dip": "Lei 9.099/1995",
+  "sigla": "Lei 9.099/1995",
+  "rot": "Art. 89",
+  "urn": "urn:lex:br:federal:lei:1995-09-26;9099!art89",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Nos crimes em que a pena mínima cominada for igual ou inferior a um ano, abrangidas ou não por esta Lei, o Ministério Público, ao oferecer a denúncia, poderá propor a suspensão do processo, por dois a quatro anos, desde que o acusado não esteja sendo processado ou não tenha sido condenado por outro crime, presentes os demais requisitos que autorizariam a suspensão condicional da pena (art. 77 do Código Penal)."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "Aceita a proposta pelo acusado e seu defensor, na presença do Juiz, este, recebendo a denúncia, poderá suspender o processo, submetendo o acusado a período de prova, sob as seguintes condições:"
+   },
+   {
+    "id": "i",
+    "rot": "I –",
+    "txt": "reparação do dano, salvo impossibilidade de fazê-lo;"
+   },
+   {
+    "id": "ii",
+    "rot": "II –",
+    "txt": "proibição de freqüentar determinados lugares;"
+   },
+   {
+    "id": "iii",
+    "rot": "III –",
+    "txt": "proibição de ausentar-se da comarca onde reside, sem autorização do Juiz;"
+   },
+   {
+    "id": "iv",
+    "rot": "IV –",
+    "txt": "comparecimento pessoal e obrigatório a juízo, mensalmente, para informar e justificar suas atividades."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "O Juiz poderá especificar outras condições a que fica subordinada a suspensão, desde que adequadas ao fato e à situação pessoal do acusado."
+   },
+   {
+    "id": "par3",
+    "rot": "§ 3º",
+    "txt": "A suspensão será revogada se, no curso do prazo, o beneficiário vier a ser processado por outro crime ou não efetuar, sem motivo justificado, a reparação do dano."
+   },
+   {
+    "id": "par4",
+    "rot": "§ 4º",
+    "txt": "A suspensão poderá ser revogada se o acusado vier a ser processado, no curso do prazo, por contravenção, ou descumprir qualquer outra condição imposta."
+   },
+   {
+    "id": "par5",
+    "rot": "§ 5º",
+    "txt": "Expirado o prazo sem revogação, o Juiz declarará extinta a punibilidade."
+   },
+   {
+    "id": "par6",
+    "rot": "§ 6º",
+    "txt": "Não correrá a prescrição durante o prazo de suspensão do processo."
+   },
+   {
+    "id": "par7",
+    "rot": "§ 7º",
+    "txt": "Se o acusado não aceitar a proposta prevista neste artigo, o processo prosseguirá em seus ulteriores termos."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 13/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1995-09-26;9099",
+  "conf": "2026-12-13"
  }
 };
-  L.normaTexto = {"cpc303": ["cpc:303"], "cpc304": ["cpc:304"], "cpc1009": ["cpc:1009"], "cpc1015": ["cpc:1015"], "cc206-3-i": ["cc:206-3"], "cc206-3-iv": ["cc:206-3"], "cc206-3-v": ["cc:206-3"], "cc158": ["cc:158"], "cc165": ["cc:165"], "cc167": ["cc:167"], "cc168": ["cc:168"], "cc169": ["cc:169"], "cc170": ["cc:170"], "cc171": ["cc:171"], "cc172": ["cc:172"], "cc177": ["cc:177"], "cc178": ["cc:178"], "cc182": ["cc:182"], "cc1245": ["cc:1245"], "cc1246": ["cc:1246"], "cpc790": ["cpc:790"], "cc1815a": ["cc:1815-A"], "cc1800": ["cc:1800"], "cc8": ["cc:8"], "cc132": ["cc:132"], "cc198": ["cc:198"], "cc205": ["cc:205"], "cc208": ["cc:208"], "cc544": ["cc:544"], "cc549": ["cc:549"], "cc1792": ["cc:1792"], "cc1795": ["cc:1795"], "cc1796": ["cc:1796"], "cc1804": ["cc:1804"], "cc1806": ["cc:1806"], "cc1807": ["cc:1807"], "cc1810": ["cc:1810"], "cc1811": ["cc:1811"], "cc1813": ["cc:1813"], "cc1814": ["cc:1814"], "cc1815": ["cc:1815"], "cc1816": ["cc:1816"], "cc1820": ["cc:1820"], "cc1824": ["cc:1824"], "cc1847": ["cc:1847"], "cc1849": ["cc:1849"], "cc1850": ["cc:1850"], "cc1854": ["cc:1854"], "cc1857": ["cc:1857"], "cc1859": ["cc:1859"], "cc1909": ["cc:1909"], "cc1961": ["cc:1961"], "cc1964": ["cc:1964"], "cc1965": ["cc:1965"], "cc1966": ["cc:1966"], "cc1967": ["cc:1967"], "cc1992": ["cc:1992"], "cc1994": ["cc:1994"], "cc1996": ["cc:1996"], "cc2002": ["cc:2002"], "cc2003": ["cc:2003"], "cc2004": ["cc:2004"], "cc2005": ["cc:2005"], "cc2006": ["cc:2006"], "cc2007": ["cc:2007"], "cc2010": ["cc:2010"], "cc2011": ["cc:2011"], "cc2012": ["cc:2012"], "cc2027": ["cc:2027"], "cc2028": ["cc:2028"], "cpc506": ["cpc:506"], "cpc611": ["cpc:611"], "cpc615": ["cpc:615"], "cpc628": ["cpc:628"], "cpc639": ["cpc:639"], "cpc640": ["cpc:640"], "cpc657": ["cpc:657"], "cpc658": ["cpc:658"], "cpc668": ["cpc:668"], "cpc736": ["cpc:736"], "cpc975": ["cpc:975"], "cc1848": ["cc:1848"], "cc1860": ["cc:1860"], "cc1861": ["cc:1861"], "cc1864": ["cc:1864"], "cc1865": ["cc:1865"], "cc1868": ["cc:1868"], "cc1875": ["cc:1875"], "cc1876": ["cc:1876"], "cc1877": ["cc:1877"], "cc1878": ["cc:1878"], "cc1879": ["cc:1879"], "cc1962": ["cc:1962"], "cc1963": ["cc:1963"], "cc1968": ["cc:1968"], "cc1973": ["cc:1973"], "cc1974": ["cc:1974"], "cc1975": ["cc:1975"], "cc2": ["cc:2"], "cc80": ["cc:80"], "cc166": ["cc:166"], "cc1784": ["cc:1784"], "cc1785": ["cc:1785"], "cc1787": ["cc:1787"], "cc1793": ["cc:1793"], "cc1794": ["cc:1794"], "cc1798": ["cc:1798"], "cc1799": ["cc:1799"], "cc1805": ["cc:1805"], "cc1808": ["cc:1808"], "cc1809": ["cc:1809"], "cc1812": ["cc:1812"], "cc1817": ["cc:1817"], "cc1818": ["cc:1818"], "cpc792": ["cpc:792"], "cc2016": ["cc:2016"], "cc2017": ["cc:2017"], "cc2019": ["cc:2019"], "cc2021": ["cc:2021"], "cc2022": ["cc:2022"], "cpc612": ["cpc:612"], "cpc617": ["cpc:617"], "cpc642": ["cpc:642"], "cpc654": ["cpc:654"], "cpc659": ["cpc:659"], "cpc662": ["cpc:662"], "cpc664": ["cpc:664"], "cpc665": ["cpc:665"], "cpc669": ["cpc:669"], "cc3": ["cc:3"], "cc4": ["cc:4"], "cc151": ["cc:151"], "cpc949": ["cpc:949"], "cf220-6": ["cf:220-6"], "cp10": ["cp:10"], "cp180-3": ["cp:180"], "cpp282": ["cpp:282"], "cpp310": ["cpp:310"], "cpp312": ["cpp:312"], "cpp319": ["cpp:319"], "l8112-238": ["l8112:238"], "lei9605-art34": ["l9605:34"], "cnj-res35-12a": ["res35:12-A"], "cnj-res35-12b": ["res35:12-B"], "cnj-res35-15": ["res35:15"], "cf5-xxx": ["cf:5-xxx"], "cf226-3": ["cf:226-3"], "cc1641": ["cc:1641"], "cc1790": ["cc:1790"], "cc1822": ["cc:1822"], "cpc610": ["cpc:610"], "l9278-7": ["l9278:7"], "cc1845": ["cc:1845"], "cc1846": ["cc:1846"], "stf-t809": ["tese:809"], "stf-t498": ["tese:809"], "stf-t1236": ["tese:1236"], "cc1659": ["cc:1659"], "cc1660": ["cc:1660"], "cc1829": ["cc:1829"], "cc1830": ["cc:1830"], "cc1831": ["cc:1831"], "cc1832": ["cc:1832"], "cc1833": ["cc:1833"], "cc1835": ["cc:1835"], "cc1836": ["cc:1836"], "cc1837": ["cc:1837"], "cc1838": ["cc:1838"], "cc1839": ["cc:1839"], "cc1840": ["cc:1840"], "cc1841": ["cc:1841"], "cc1842": ["cc:1842"], "cc1843": ["cc:1843"], "cc1844": ["cc:1844"], "cc1851": ["cc:1851"], "cc1852": ["cc:1852"], "cc1853": ["cc:1853"], "cc1855": ["cc:1855"]};
+  L.normaTexto = {"cp69": ["cp:69"], "cp70": ["cp:70"], "cp71": ["cp:71"], "lei9099-89": ["l9099:89"], "cpc303": ["cpc:303"], "cpc304": ["cpc:304"], "cpc1009": ["cpc:1009"], "cpc1015": ["cpc:1015"], "cc206-3-i": ["cc:206-3"], "cc206-3-iv": ["cc:206-3"], "cc206-3-v": ["cc:206-3"], "cc158": ["cc:158"], "cc165": ["cc:165"], "cc167": ["cc:167"], "cc168": ["cc:168"], "cc169": ["cc:169"], "cc170": ["cc:170"], "cc171": ["cc:171"], "cc172": ["cc:172"], "cc177": ["cc:177"], "cc178": ["cc:178"], "cc182": ["cc:182"], "cc1245": ["cc:1245"], "cc1246": ["cc:1246"], "cpc790": ["cpc:790"], "cc1815a": ["cc:1815-A"], "cc1800": ["cc:1800"], "cc8": ["cc:8"], "cc132": ["cc:132"], "cc198": ["cc:198"], "cc205": ["cc:205"], "cc208": ["cc:208"], "cc544": ["cc:544"], "cc549": ["cc:549"], "cc1792": ["cc:1792"], "cc1795": ["cc:1795"], "cc1796": ["cc:1796"], "cc1804": ["cc:1804"], "cc1806": ["cc:1806"], "cc1807": ["cc:1807"], "cc1810": ["cc:1810"], "cc1811": ["cc:1811"], "cc1813": ["cc:1813"], "cc1814": ["cc:1814"], "cc1815": ["cc:1815"], "cc1816": ["cc:1816"], "cc1820": ["cc:1820"], "cc1824": ["cc:1824"], "cc1847": ["cc:1847"], "cc1849": ["cc:1849"], "cc1850": ["cc:1850"], "cc1854": ["cc:1854"], "cc1857": ["cc:1857"], "cc1859": ["cc:1859"], "cc1909": ["cc:1909"], "cc1961": ["cc:1961"], "cc1964": ["cc:1964"], "cc1965": ["cc:1965"], "cc1966": ["cc:1966"], "cc1967": ["cc:1967"], "cc1992": ["cc:1992"], "cc1994": ["cc:1994"], "cc1996": ["cc:1996"], "cc2002": ["cc:2002"], "cc2003": ["cc:2003"], "cc2004": ["cc:2004"], "cc2005": ["cc:2005"], "cc2006": ["cc:2006"], "cc2007": ["cc:2007"], "cc2010": ["cc:2010"], "cc2011": ["cc:2011"], "cc2012": ["cc:2012"], "cc2027": ["cc:2027"], "cc2028": ["cc:2028"], "cpc506": ["cpc:506"], "cpc611": ["cpc:611"], "cpc615": ["cpc:615"], "cpc628": ["cpc:628"], "cpc639": ["cpc:639"], "cpc640": ["cpc:640"], "cpc657": ["cpc:657"], "cpc658": ["cpc:658"], "cpc668": ["cpc:668"], "cpc736": ["cpc:736"], "cpc975": ["cpc:975"], "cc1848": ["cc:1848"], "cc1860": ["cc:1860"], "cc1861": ["cc:1861"], "cc1864": ["cc:1864"], "cc1865": ["cc:1865"], "cc1868": ["cc:1868"], "cc1875": ["cc:1875"], "cc1876": ["cc:1876"], "cc1877": ["cc:1877"], "cc1878": ["cc:1878"], "cc1879": ["cc:1879"], "cc1962": ["cc:1962"], "cc1963": ["cc:1963"], "cc1968": ["cc:1968"], "cc1973": ["cc:1973"], "cc1974": ["cc:1974"], "cc1975": ["cc:1975"], "cc2": ["cc:2"], "cc80": ["cc:80"], "cc166": ["cc:166"], "cc1784": ["cc:1784"], "cc1785": ["cc:1785"], "cc1787": ["cc:1787"], "cc1793": ["cc:1793"], "cc1794": ["cc:1794"], "cc1798": ["cc:1798"], "cc1799": ["cc:1799"], "cc1805": ["cc:1805"], "cc1808": ["cc:1808"], "cc1809": ["cc:1809"], "cc1812": ["cc:1812"], "cc1817": ["cc:1817"], "cc1818": ["cc:1818"], "cpc792": ["cpc:792"], "cc2016": ["cc:2016"], "cc2017": ["cc:2017"], "cc2019": ["cc:2019"], "cc2021": ["cc:2021"], "cc2022": ["cc:2022"], "cpc612": ["cpc:612"], "cpc617": ["cpc:617"], "cpc642": ["cpc:642"], "cpc654": ["cpc:654"], "cpc659": ["cpc:659"], "cpc662": ["cpc:662"], "cpc664": ["cpc:664"], "cpc665": ["cpc:665"], "cpc669": ["cpc:669"], "cc3": ["cc:3"], "cc4": ["cc:4"], "cc151": ["cc:151"], "cpc949": ["cpc:949"], "cf220-6": ["cf:220-6"], "cp10": ["cp:10"], "cp180-3": ["cp:180"], "cpp282": ["cpp:282"], "cpp310": ["cpp:310"], "cpp312": ["cpp:312"], "cpp319": ["cpp:319"], "l8112-238": ["l8112:238"], "lei9605-art34": ["l9605:34"], "cnj-res35-12a": ["res35:12-A"], "cnj-res35-12b": ["res35:12-B"], "cnj-res35-15": ["res35:15"], "cf5-xxx": ["cf:5-xxx"], "cf226-3": ["cf:226-3"], "cc1641": ["cc:1641"], "cc1790": ["cc:1790"], "cc1822": ["cc:1822"], "cpc610": ["cpc:610"], "l9278-7": ["l9278:7"], "cc1845": ["cc:1845"], "cc1846": ["cc:1846"], "stf-t809": ["tese:809"], "stf-t498": ["tese:809"], "stf-t1236": ["tese:1236"], "cc1659": ["cc:1659"], "cc1660": ["cc:1660"], "cc1829": ["cc:1829"], "cc1830": ["cc:1830"], "cc1831": ["cc:1831"], "cc1832": ["cc:1832"], "cc1833": ["cc:1833"], "cc1835": ["cc:1835"], "cc1836": ["cc:1836"], "cc1837": ["cc:1837"], "cc1838": ["cc:1838"], "cc1839": ["cc:1839"], "cc1840": ["cc:1840"], "cc1841": ["cc:1841"], "cc1842": ["cc:1842"], "cc1843": ["cc:1843"], "cc1844": ["cc:1844"], "cc1851": ["cc:1851"], "cc1852": ["cc:1852"], "cc1853": ["cc:1853"], "cc1855": ["cc:1855"]};
   L.leiSeca = {
+ "penal.concurso": {
+  "titulo": "Lei seca do concurso de crimes",
+  "criterio": "Compare os intervalos de aumento e o requisito objetivo da suspensão condicional do processo.",
+  "blocos": [
+   {
+    "t": "Código Penal · Concurso e continuidade",
+    "itens": [
+     "cp:69",
+     "cp:70",
+     "cp:71"
+    ]
+   },
+   {
+    "t": "Lei 9.099/1995 · Suspensão do processo",
+    "itens": [
+     "l9099:89"
+    ]
+   }
+  ]
+ },
  "pc.recursos": {
   "titulo": "Lei seca do contraste de recursos",
   "criterio": "Impugnação imediata e diferida na fase de conhecimento.",
