@@ -3,7 +3,7 @@
 (function (G) {
   'use strict';
   var L = G.LUME = G.LUME || {};
-  L.version = '0.2.58';
+  L.version = '0.2.59';
   L.calc = L.calc || {};
   L.calcMeta = L.calcMeta || {};
   L.normas = L.normas || {};
@@ -595,6 +595,11 @@
         if (!kinds[s.k]) errors.push('Regra ' + r.id + '/say' + j + ': tipo de proveniência inválido "' + s.k + '"');
         if (!s.b || !s.b.length) { if (s.k !== 'simpl') warns.push('Regra ' + r.id + '/say' + j + ': sem base normativa'); }
         else s.b.forEach(function (nid) { if (!L.normas[nid]) errors.push('Regra ' + r.id + '/say' + j + ': norma "' + nid + '" inexistente'); });
+      });
+    });
+    (mod.divergencias || []).forEach(function (d) {
+      Object.keys(U.tplRefs(d.hipotese, {})).forEach(function (id) {
+        if (!known[id] && !provides[id]) errors.push('Hipótese de ' + d.id + ' usa variável indefinida: ' + id);
       });
     });
     Object.keys(divIds).forEach(function (id) { if (!divUsed[id]) errors.push('Divergência ' + id + ': nenhuma regra a usa (div)'); });

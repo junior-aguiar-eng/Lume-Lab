@@ -2,6 +2,14 @@
 
 Levantamento em 13/12/2026 sobre [penal.concurso](../../js/modules/penal/concurso.js) na main `b05646b`, v0.2.57. **CON-1, CON-2 e CON-3 aprovadas como `integracao` pelo mantenedor em 13/12/2026.** A v0.2.58 ajusta fontes e explicações em separado. CON-3 se restringe ao requisito objetivo. A revisão abaixo documenta o recorte aprovado. As duas primeiras comparam uma faixa legal com a pena calculada por uma tabela. A terceira pergunta como aferir o limite da suspensão condicional do processo. Nenhum cálculo ou estado editorial foi alterado.
 
+## Implementação C5 · v0.2.59
+
+O motor conserva a pena aplicada. Nas duas primeiras integrações, a leitura literal fornece `penaMin` e `penaMax` e deixa `penaFinal` nula quando a lei só determina a faixa. Se a soma já limita a pena a um único valor, as leituras coincidem e o par da pena não aparece. Na continuidade específica, mantém-se a faixa didática original.
+
+Em CON-3, se cada mínimo já superar doze meses, a resposta é negativa mesmo sem agregação. Nos demais cenários, a leitura literal não determina o resultado agregado. A resposta aplicada se limita ao requisito objetivo e não decide a concessão. Com dois delitos de mínimo de seis meses em concurso material, o total de doze ainda atende ao limite. No concurso formal impróprio, os mínimos se somam.
+
+Os painéis e os pares de recordação de pena e suspensão são independentes. A lei seca inclui os arts. 69 a 71 do CP e o art. 89 da Lei 9.099/1995.
+
 ## Regras examinadas
 
 | Regra ou mensagem | A letra resolve o mesmo resultado? |

@@ -789,6 +789,7 @@
       m = divMod(); m.divergencias[0].textos = ['cpc:99999']; eq(temErro(m, /texto literal "cpc:99999" inexistente/), true);
       m = divMod(); m.divergencias[0].resultados = ['desconhecido']; eq(temErro(m, /IDs de resultados/), true);
       m = divMod(); m.divergencias[0].hipotese = 'Texto'; eq(temErro(m, /hipótese exige/), true);
+      m = divMod(); m.divergencias[0].situacao = 'integracao'; m.divergencias[0].hipotese = '{ausente|meses}'; eq(temErro(m, /variável indefinida: ausente/), true);
       m = divMod(); m.divergencias[0].porque = ''; eq(temErro(m, /falta a razão/), true);
       m = divMod(); m.divergencias.push(JSON.parse(JSON.stringify(m.divergencias[0]))); eq(temErro(m, /Divergência duplicada/), true);
     });
@@ -865,6 +866,21 @@
       });
       eq(Object.keys(porDiv).sort(), Object.keys(L.divergencias).sort(), 'todas as divergências têm pergunta de contraste');
     });
+    t('Contraste', 'Concurso · teto, continuidade específica e limite individual', function () {
+      var m = L.registry.get('penal.concurso');
+      function conferir(s, ids) {
+        var apl = L.engine.run(m, s), lei = L.engine.run(m, s, { leitura: 'lei' });
+        eq(lei.divs, ids);
+        eq(L.contraste(m, apl, lei).res.map(function (x) { return x.id; }),
+          ids.map(function (id) { return id === 'con-suspensao' ? 'sursis' : 'penaFinal'; }));
+      }
+      conferir({ especie: 'formal_proprio', nCrimes: 2, penaGrave: 60, penaDemais: 6 }, ['con-suspensao']);
+      conferir({ especie: 'formal_proprio', nCrimes: 2, penaGrave: 60, penaDemais: 10, penaMinima: 13 }, []);
+      conferir({ especie: 'continuado', especifico: true }, ['con-suspensao']);
+      conferir({ especie: 'continuado', nCrimes: 7, penaMinima: 10 }, ['con-continuidade', 'con-suspensao']);
+      conferir({ especie: 'formal_improprio', penaMinima: 13 }, []);
+      conferir({ especie: 'formal_proprio', penaMinima: 13 }, ['con-formal']);
+    });
     t('Contraste', 'recordação: respostas das duas leituras nos casos de referência', function () {
       function resp(modId, qid, st) {
         var m = L.registry.get(modId), q = m.recall.filter(function (x) { return x.id === qid; })[0];
@@ -872,6 +888,9 @@
         return String(L.dsl.ev(q.correct, r.env));
       }
       var casos = [
+        ['penal.concurso', {}, 'q-formal-lei', 'faixa', 'q-formal', 'valor'],
+        ['penal.concurso', { especie: 'continuado' }, 'q-cont-lei', 'faixa', 'q-cont', 'valor'],
+        ['penal.concurso', { especie: 'material', nCrimes: 2, penaMinima: 8 }, 'q-limite-lei', 'aberto', 'q-limite', 'nao'],
         ['pc.recursos', { decisao: 'int_fora_rol', inutilidade: true }, 'q-rec-lei', 'preliminar', 'q-rec', 'agravo'],
         ['pc.tutelas', { reacao: 'contestacao' }, 'q-estab-lei', 'sim', 'q-estab', 'nao'],
         ['civil.prescricao', { pretensao: 'contratual' }, 'q-pciv-lei', '3', 'q-pciv', '10'],
@@ -911,7 +930,7 @@
     });
     t('Contraste', 'índice global de divergências', function () {
       eq(Object.keys(L.divergencias).sort().map(function (k) { return k + '@' + L.divergencias[k].modulo; }),
-        ['ger-ato-infracional@civil.sucessaogeral', 'inv-incapaz-escritura@civil.inventario', 'inv-ordem-fundada@civil.inventario', 'inv-preterido-julgada@civil.inventario', 'inv-testamento-escritura@civil.inventario', 'pauliana-efeitos@civil.invalidade', 'pauliana-registro@civil.invalidade', 'pciv-reparacao-contratual@civil.prescricao', 'rec-agravo-urgente@pc.recursos', 'suc-companheiro-1790@civil.sucessoes', 'suc-maior70-1641@civil.sucessoes', 'suc-parcial-base@civil.sucessoes', 'test-testemunhas-minimo@civil.testamentaria', 'tut-contestacao@pc.tutelas'], 'divergências do piloto (C4) e da expansão (C5)');
+        ['con-continuidade@penal.concurso', 'con-formal@penal.concurso', 'con-suspensao@penal.concurso', 'ger-ato-infracional@civil.sucessaogeral', 'inv-incapaz-escritura@civil.inventario', 'inv-ordem-fundada@civil.inventario', 'inv-preterido-julgada@civil.inventario', 'inv-testamento-escritura@civil.inventario', 'pauliana-efeitos@civil.invalidade', 'pauliana-registro@civil.invalidade', 'pciv-reparacao-contratual@civil.prescricao', 'rec-agravo-urgente@pc.recursos', 'suc-companheiro-1790@civil.sucessoes', 'suc-maior70-1641@civil.sucessoes', 'suc-parcial-base@civil.sucessoes', 'test-testemunhas-minimo@civil.testamentaria', 'tut-contestacao@pc.tutelas'], 'divergências do piloto (C4) e da expansão (C5)');
       var idx = L.indexarDivergencias(divMod(), {});
       eq([idx['fx-escritura'].modulo, idx['fx-escritura'].situacao], ['teste.contraste', 'ampliacao']);
       throws(function () { L.indexarDivergencias(divMod(), idx); }, undefined, /Divergência duplicada/);
