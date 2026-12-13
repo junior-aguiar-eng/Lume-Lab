@@ -4,6 +4,15 @@ Resultado da etapa L0 do [plano das linhas do tempo](../superpowers/plans/2026-1
 
 Conferência desta rodada (13/12/2026): textos das Leis 11.441/2007, 12.234/2010, 12.344/2010, 12.403/2011, 13.105/2015 (art. 14) e 13.964/2019 no Planalto; Enunciados administrativos 1 a 3 do STJ no portal do STJ; títulos oficiais das Resoluções CNJ 571/2024 e 695/2026 no portal de atos do CNJ. Os portais do STF e as páginas de detalhe do CNJ não responderam ao acesso automatizado. As datas que dependem deles estão marcadas como **a conferir**.
 
+## Implementação L1 · v0.2.60
+
+Motor em `js/domain/linhas.js`, dados em `js/data/linhas.js` e aba **Evolução normativa** em Sucessão legítima (`js/ui/linha-normativa.js`). As sete perguntas abaixo entraram com as correções P-1 a P-7 e `curadoria: 'pendente'`. Diferenças em relação à tabela:
+
+- Idade da separação obrigatória e lei da vocação começam no CC/1916 (1º/1/1917), com o art. 258, parágrafo único, II, conferido no Planalto. A vigência do CC/1916 ficou pendente (`cc1916-1806`).
+- Companheiro: a faixa do CC/2002 é a dos Temas 809 e 498; a modulação lê a partilha definitiva até 9/5/2017 e devolve o art. 1.790. A data de referência da modulação (julgamento, 10/5/2017) é ponto de curadoria.
+- Fontes novas pendentes, com motivo registrado: redação original do art. 1.641, II; AgRg nos EREsp 1.472.945; EREsp 1.623.858 (conferido só no Dizer o Direito); Súmula 377 do STF; art. 1.806 do CC/1916.
+- A linha da Lei 14.010 (Q-2) e a pergunta do art. 116, III, do CP (Q-3) não entram em L1.
+
 ## 1. Análise do piloto
 
 O piloto avulso cobre seis perguntas de sucessão do cônjuge e do companheiro entre 2002 e 2026. Acerta o essencial: separa a lei aplicável, lida na abertura (CC, arts. 1.787 e 2.041), da orientação jurisprudencial, lida no julgamento, e registra de onde veio cada dado. O quadro de viabilidade é correto ao dizer que superação e modulação não se automatizam.

@@ -24,7 +24,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 1. Levantar Medidas Cautelares no Processo Penal na C0 e submeter os recortes à decisão jurídica.
 2. Conferir fontes e enunciados das 17 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
-3. Decidir o escopo do [levantamento L0 das linhas do tempo](linhas/README.md#3-decisões-solicitadas-ao-mantenedor). Só então implementar L1 (Sucessão legítima).
+3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) seguindo as recomendações para Q-1 a Q-4 do [levantamento](linhas/README.md#3-decisões-solicitadas-ao-mantenedor). Confirmação do mantenedor pendente; curadoria humana das faixas pendente. Depois, L2 na ordem aprovada.
 
 ## O que já entrou
 

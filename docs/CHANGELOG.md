@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.60 — Linha do tempo normativa em Sucessão legítima (L1)
+
+- Nova aba **Evolução normativa**: o estudante informa celebração, abertura, julgamento e partilha, e cada uma das sete perguntas lê a data que importa para ela. A modulação dos Temas 809 e 498 lê a partilha. O piloto avulso entra com as correções P-1 a P-7 do [levantamento](linhas/README.md).
+- Motor em `js/domain/linhas.js` (contrato validado: marcos de lista fechada, faixas contíguas, fontes existentes, contraste existente), dados em `js/data/linhas.js`. Onze fontes novas em `normas.js`, seis conferidas no Planalto e cinco pendentes com motivo. Curadoria das linhas pendente.
+
 ## 0.2.59 — Contraste no concurso de crimes
 
 - CON-1 e CON-2 comparam faixas legais com a escala por número de crimes. CON-3 explicita apenas o requisito objetivo da suspensão. O acervo chega a 17 divergências.
