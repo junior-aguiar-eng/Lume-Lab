@@ -73,7 +73,11 @@ Estado: **implementada na v0.2.63 (L2)**, em curadoria. Vigências adotadas, tod
 | Suspensão na pandemia | período do prazo | impedimento ou suspensão de 12/6/2020 a 30/10/2020 | `l14010-3` |
 | Reparação por inadimplemento contratual | `julgamento` | `controv` entre turmas · dez anos (EREsp 1.281.594, Corte Especial, 15/5/2019) | `stj-eresp1281594`, `cc205`, `cc206-3-v` · contraste PCIV-1 |
 
-Estado: pronta. A linha da Lei 14.010 é de período, não de faixa sucessiva; L1 precisa representar intervalo sobreposto ao prazo.
+Estado: **implementada na v0.2.64 (L2)**, em curadoria. Diferenças em relação à tabela:
+
+- Art. 2.028: a pergunta usa a reparação civil extracontratual (vinte anos no CC/1916, art. 177, na redação da Lei 2.437/1955; três anos no art. 206, § 3º, V). As faixas reproduzem o corte de `L.cc2028`: termo inicial até 10/1/1993 mantém o prazo antigo; de 11/1/1993 a 10/1/2003, três anos contados de 11/1/2003. O recorte começa em 11/1/1983, porque as pretensões anteriores já estavam prescritas antes do CC/2002, salvo causa impeditiva, suspensiva ou interruptiva.
+- Lei 14.010 (Q-2): nova linha de tipo `intervalo`, que lê o nascimento da pretensão e o ajuizamento e desenha o período sobreposto ao curso do prazo. Os dias seguem `L.rjet`, o mesmo cálculo do laboratório (141 dias com o prazo já correndo; saldo menor quando o prazo nasce dentro do período ou a ação é ajuizada nele).
+- Reparação contratual: `controv` até 14/5/2019 e dez anos a partir do EREsp 1.281.594 (15/5/2019), ligada ao contraste PCIV-1.
 
 ### Recursos e prazos · `pc/recursos` · prioridade 4
 

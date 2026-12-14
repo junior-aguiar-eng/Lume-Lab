@@ -993,7 +993,7 @@
     t('Linhas', 'conferência herdada das normas, sem estado próprio', function () {
       eq(LN.conferencia(['stf-t809', 'stf-t498'], L.normas), 'conferida');
       eq(LN.conferencia(['stf-t809', 'stf-sum377'], L.normas), 'pendente');
-      eq(LN.dados.some(function (l) { return 'st' in l || l.faixas.some(function (f) { return 'st' in f; }); }), false, 'linha não declara conferência');
+      eq(LN.dados.some(function (l) { return 'st' in l || (l.faixas || []).some(function (f) { return 'st' in f; }); }), false, 'linha não declara conferência');
     });
     t('Linhas', 'Sucessão legítima: marcos e correções do piloto (P-1 a P-5)', function () {
       function r(id, datas) { return LN.resolver(LN.dados.filter(function (l) { return l.id === id; })[0], datas, '2026-12-13'); }
@@ -1023,6 +1023,29 @@
       eq([r('inv-incapaz', '2024-08-29').k, r('inv-incapaz', '2024-08-30').k], ['lei', 'controv'], 'Res. 571 vigora desde 30/8/2024');
       eq([r('inv-itcmd', '2026-08-27').normas, r('inv-itcmd', '2026-08-28').normas], [['cnj-res35-15-orig'], ['cnj-res35-15', 'cnj-res695']], 'Res. 695 vigora desde 28/8/2026');
       eq(LN.ESTADOS.adm, 'Norma administrativa');
+    });
+    t('Linhas', 'Prescrição civil: corte do art. 2.028 igual ao do laboratório e Lei 14.010 como intervalo', function () {
+      function l(id) { return LN.dados.filter(function (x) { return x.id === id; })[0]; }
+      var c = l('pciv-cc2028'), iv = l('pciv-rjet');
+      /* As faixas reproduzem o corte de L.cc2028 para 20 anos (CC/1916) e 3 anos (CC/2002). */
+      ['1983-01-11', '1993-01-10', '1993-01-11', '2003-01-10', '2003-01-11'].forEach(function (d) {
+        var regra = L.cc2028.aplicar(d, { y: 3 }, 20).regra, f = LN.resolver(c, { fato: d }).faixa;
+        eq(f === c.faixas[0] ? 'antigo' : f === c.faixas[1] ? 'novo' : '', regra, d);
+      });
+      eq(LN.resolver(c, { fato: '1983-01-10' }).k, 'fora');
+      function r(fato, ato) { return LN.resolver(iv, { fato: fato, ato: ato }); }
+      eq([r('2019-03-10', '2024-01-01').dias, /suspenso de 12\/06\/2020 a 30\/10\/2020/.test(r('2019-03-10', '2024-01-01').rot)], [141, true], 'curso inteiro');
+      eq(r('2020-10-29', '2024-01-01').dias, 1, 'nasce dentro do período: mesmo saldo do laboratório');
+      eq(/impedido/.test(r('2020-10-29', '2024-01-01').rot), true);
+      eq(r('2019-03-10', '2020-07-01').dias, 20, 'ajuizamento dentro do período');
+      eq([r('2020-11-01', '2024-01-01').dias, /começou depois/.test(r('2020-11-01', '2024-01-01').rot)], [0, true]);
+      eq([r('2018-01-01', '2020-06-11').dias, /terminou antes/.test(r('2018-01-01', '2020-06-11').rot)], [0, true]);
+      eq(r('2021-01-01', '2020-01-01').k, 'sem-data', 'fim antes do início');
+      eq(/ainda corria/.test(r('2019-03-10', '2024-01-01').avisos.join()), true);
+      eq(LN.marcosDe(LN.porModulo('civil.prescricao')), ['fato', 'ato', 'julgamento']);
+      var ruim = JSON.parse(JSON.stringify(iv)); ruim.fim = 'fato'; ruim.intervalo.normas = [];
+      eq(LN.validar(ruim, ctx()).join(' | ').match(/repete o inicial|intervalo sem fonte/g).length, 2);
+      eq(LN.resolver(l('pciv-contratual'), { julgamento: '2019-05-15' }).normas[0], 'stj-eresp1281594');
     });
   })();
   L.unitSuite = function () {

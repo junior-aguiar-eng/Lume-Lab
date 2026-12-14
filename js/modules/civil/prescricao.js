@@ -170,6 +170,8 @@
           { f: 'j1', t: 'z1', k: 'interpreta' }, { f: 'j1', t: 'z2', k: 'interpreta' }, { f: 'p2', t: 'g1', k: 'procedimento' }, { f: 'p2', t: 'd3', k: 'procedimento' }
         ]
       },
+      /* L2 das linhas do tempo: dados em js/data/linhas.js; não lê o cenário do laboratório (ligação prevista para L3). */
+      { id: 'linha', type: 'linha-normativa', title: 'Evolução normativa', marcos: { fato: 'Nascimento da pretensão', ato: 'Ajuizamento da ação' } },
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [
         colisao('2026-02-10'), oficina('2026-04-15'),
         colisao('2025-02-10'), oficina('2025-04-15')
