@@ -120,6 +120,16 @@ class HtmlAvulso(TestCase):
             filtros = page.locator('[aria-haspopup=dialog]').filter(has_text='Filtros')
             filtros.press('Enter')
             area = page.get_by_label('Área do Direito')
+            # Reabrir na mesma tarefa, antes que o navegador dispare o evento close.
+            self.assertEqual(filtros.evaluate('''abrir => {
+                const painel = document.querySelector('.cat-painel');
+                const area = painel.querySelector('select');
+                area.value = 'pc';
+                area.dispatchEvent(new Event('change'));
+                painel.querySelector('button:last-child').click();
+                abrir.click();
+                return area.value;
+            }'''), '')
             area.select_option('pc')
             page.keyboard.press('Escape')
             expect(filtros).to_be_focused()

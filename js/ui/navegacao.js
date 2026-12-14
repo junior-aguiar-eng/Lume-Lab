@@ -110,10 +110,10 @@
     var area = seletor('Área do Direito', 'Todas as áreas', areas, estado.area);
     var assunto = seletor('Assunto', 'Todos os assuntos', assuntos, estado.assunto);
     var limpar = botao('Limpar filtros', function () { area.value = assunto.value = ''; alterar(); });
-    var aplicar = botao('Ver resultados', function () { painel.close(); alterar(); }, true);
+    var aplicar = botao('Ver resultados', function () { fechar(true); }, true);
     aplicar.setAttribute('aria-live', 'polite');
     var filtros = h('div', { class: 'cat-filtros' }, area, assunto,
-      h('div', { class: 'acoes-estudo' }, limpar, aplicar, botao('Cancelar', function () { painel.close(); })));
+      h('div', { class: 'acoes-estudo' }, limpar, aplicar, botao('Cancelar', function () { fechar(false); })));
     var faixa = h('div', { class: 'cat-faixa' }, filtros);
     var painel = h('dialog', { class: 'cat-painel', 'aria-labelledby': 'cat-titulo' }, h('h2', { id: 'cat-titulo', text: 'Filtros' }));
     var abrirFiltros = botao('Filtros', function () {
@@ -129,19 +129,24 @@
     var proxima = botao('Próxima', function () { paginar(lote); });
     var paginas = h('div', { class: 'acoes-estudo' }, anterior, proxima);
     var estreita = G.matchMedia('(max-width: 700px)');
-    function ajustar() {
-      if (painel.open) painel.close();
-      faixa.hidden = estreita.matches;
-      abrirFiltros.hidden = ativos.hidden = !estreita.matches;
-    }
-    painel.addEventListener('close', function () {
-      if (!painel.isConnected || painel.open) return;
-      area.value = estado.area;
-      assunto.value = estado.assunto;
+    // O evento close pode chegar depois da próxima abertura. Finalizar o rascunho na mesma tarefa.
+    function fechar(confirmar) {
+      painel.close();
+      if (confirmar) alterar();
+      else {
+        area.value = estado.area;
+        assunto.value = estado.assunto;
+      }
       faixa.appendChild(filtros);
       if (estreita.matches) abrirFiltros.focus();
       else area.focus();
-    });
+    }
+    painel.addEventListener('cancel', function (e) { e.preventDefault(); fechar(false); });
+    function ajustar() {
+      faixa.hidden = estreita.matches;
+      abrirFiltros.hidden = ativos.hidden = !estreita.matches;
+      if (painel.open) fechar(false);
+    }
     estreita.addEventListener('change', ajustar);
     UI.onDisposePage(function () { estreita.removeEventListener('change', ajustar); });
     // No celular a seleção é provisória até a confirmação. Esc e Cancelar descartam o rascunho.

@@ -118,7 +118,7 @@ A chave de estudo é `lume.lab.<id>` com estado e placar. A preferência do menu
 
 ## Ensaio da ARQ-3 · navegação
 
-Na branch `feat/arq3-navegacao`, executar `npm run offline` e `python tests/escala.py`. Referência de 14/12/2026 em Linux x86-64, Chromium 156.0.8078.79 sem interface gráfica, Python 3.12.14 e Node 24.22.3. Janela com 812 px de altura. O arquivo avulso tem 1.716.256 bytes.
+Na branch `feat/arq3-navegacao`, executar `npm run offline` e `python tests/escala.py`. Referência de 14/12/2026 em Linux x86-64, Chromium 156.0.8078.79 sem interface gráfica, Python 3.12.14 e Node 24.22.3. Janela com 812 px de altura. O arquivo avulso tem 1.716.439 bytes.
 
 | Entradas | Links no menu | Cartões no catálogo por vez | Altura do início a 375 px | Altura do início a 1.280 px |
 |---:|---:|---:|---:|---:|
@@ -126,6 +126,6 @@ Na branch `feat/arq3-navegacao`, executar `npm run offline` e `python tests/esca
 | 100 no total | 5 | 24 | 5.621 px | 3.092 px |
 | 500 no total | 5 | 24 | 5.621 px | 3.092 px |
 
-O início teve 273 elementos em todas as medições. Com 500 entradas, o p95 foi de **35,6 ms a 375 px** e **36,0 ms a 1.280 px**. Após dez buscas de aquecimento, mediram-se 30 consultas por largura, do evento de entrada até o segundo quadro de animação, como aproximação da atualização visível. A saída em JSON conserva as amostras de cada execução. A meta de 200 ms continua indicativa, sem limite obrigatório na CI.
+O início teve 273 elementos em todas as medições. Com 500 entradas, o p95 foi de **33,9 ms a 375 px** e **35,1 ms a 1.280 px**. Após dez buscas de aquecimento, mediram-se 30 consultas por largura, do evento de entrada até o segundo quadro de animação, como aproximação da atualização visível. A saída em JSON conserva as amostras de cada execução. A meta de 200 ms continua indicativa, sem limite obrigatório na CI.
 
 O ensaio abre por teclado uma rota do segundo lote e verifica a restauração da busca, do foco e da posição. As cópias usam o conteúdo dos módulos existentes. O custo de carregar centenas de conjuntos distintos de regras e textos continua em aberto.

@@ -4,7 +4,7 @@
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
-**ARQ-3 em revisão** · [PR de `feat/arq3-navegacao`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afeat%2Farq3-navegacao) para a main. Menu de cinco destinos, busca local e filtros, lotes de 24 e acesso à Maré. Ver testes no PR e medições no [plano](superpowers/plans/2026-12-14-arquitetura.md). A carga de 500 conteúdos distintos segue para avaliação na ARQ-6.
+**ARQ-3 em revisão** · [PR #69](https://github.com/junior-aguiar-eng/Lume-Lab/pull/69) de `feat/arq3-navegacao` para a main. Menu de cinco destinos, busca local e filtros, lotes de 24 e acesso à Maré. Ver testes no PR e medições no [plano](superpowers/plans/2026-12-14-arquitetura.md). A carga de 500 conteúdos distintos segue para avaliação na ARQ-6.
 
 **C0 civil · escopo aprovado pelo mantenedor em 12/12/2026.** O [PR #33](https://github.com/junior-aguiar-eng/Lume-Lab/pull/33) integrou os levantamentos iniciais. O [PR #34](https://github.com/junior-aguiar-eng/Lume-Lab/pull/34) integrou a ineficácia relativa e a confirmação expressa da ausência de efeitos prospectivos no precedente contratual.
 
