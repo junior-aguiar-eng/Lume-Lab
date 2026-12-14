@@ -1,6 +1,6 @@
 # LUME Lab · Plano de arquitetura para expansão do acervo
 
-**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · ARQ-5 autorizada para proposta**
+**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · ARQ-5 com condições para implementação**
 
 Base de análise · [v0.2.67, main em 6ed3891](https://github.com/junior-aguiar-eng/Lume-Lab/tree/6ed3891) · 14 laboratórios, 5 áreas, 66 exercícios e 1 caso integrado. O [PR #65](https://github.com/junior-aguiar-eng/Lume-Lab/pull/65) do Claude estava em rascunho e ficou fora dessa base.
 
@@ -8,7 +8,7 @@ Base de análise · [v0.2.67, main em 6ed3891](https://github.com/junior-aguiar-
 
 Cada laboratório deve funcionar sozinho. O estudante encontra o instituto por área, assunto ou busca. Ao abrir uma história, percorre uma sequência de decisões que pode atravessar áreas e voltar a um laboratório já visitado. A qualidade de um caso depende do que se aprende ao relacionar as etapas. Não haverá meta de incluir todos os laboratórios em narrativas.
 
-**Limite da execução.** O mantenedor aprovou os contratos da [ARQ-4A](https://github.com/junior-aguiar-eng/Lume-Lab/pull/70) e autorizou a migração da Maré. Após a ARQ-4B, o mantenedor autorizou a proposta da ARQ-5. A implementação aguarda validação jurídica e autorização próprias.
+**Limite da execução.** O mantenedor aprovou os contratos da [ARQ-4A](https://github.com/junior-aguiar-eng/Lume-Lab/pull/70) e autorizou a migração da Maré. O mantenedor aprovou V1 a V3 e condicionou V4 às fontes e ao bloqueio do percurso tardio. A programação do caso aguarda esses pré-requisitos e autorização.
 
 | Bloco | Entregas | Decisão ao final |
 |---|---|---|
@@ -70,7 +70,7 @@ Atualizar a base, conferir os PRs pendentes e registrar a situação encontrada 
 
 ### 5 · Validar um caso entre Direito Civil e Processo Civil
 
-**Em revisão** · [O guindaste de Elisa](../../casos/guindaste.md), pontos V1 a V4.
+**Parecer de 14/12/2026** · [O guindaste de Elisa](../../casos/guindaste.md), pontos V1 a V4 registrados no [#73](https://github.com/junior-aguiar-eng/Lume-Lab/pull/73).
 
 **Depende de 3 e 4.** A primeira entrega é exclusivamente jurídica e pedagógica. Proponho ampliar, em narrativa separada, o exercício [A cessão do guindaste](https://github.com/junior-aguiar-eng/Lume-Lab/blob/6ed3891/js/modules/civil/invalidade.js#L24-L43). Preservar as duas versões já existentes.
 
@@ -81,7 +81,7 @@ Atualizar a base, conferir os PRs pendentes e registrar a situação encontrada 
 | 3 | Tutelas provisórias | Na variante tempestiva, que prova do risco de alienação justificaria pedir proteção cautelar? |
 | 4 | Recursos e prazos | Dada uma decisão interlocutória expressa sobre a tutela e a intimação, qual via impugnativa e qual prazo examinar? |
 
-A cessação da ameaça e a data de ajuizamento alimentam o cálculo. O risco de alienação, a prova disponível, a decisão e a intimação são fatos novos a validar. A tempestividade isolada não demonstra urgência. A variante tardia pode terminar na etapa 2 com explicação do recorte didático. Nenhuma etapa deverá inferir automaticamente o conteúdo da decisão judicial.
+A cessação da ameaça e a data de ajuizamento alimentam o cálculo. O risco de alienação, a prova disponível, a decisão e a intimação são fatos novos a validar. A tempestividade isolada não demonstra urgência. A variante tardia termina na etapa 2 com explicação do recorte didático. Nenhuma etapa deverá inferir automaticamente o conteúdo da decisão judicial.
 
 **Antes de programar.** Submeter narrativa, cronologia, documentos fictícios, alternativas, fontes oficiais, gabaritos, hipóteses excluídas e tratamento de fatos insuficientes. Exigir decisão humana identificável sobre esses itens. Se faltar capacidade em um módulo, delimitar a hipótese ou propor a ampliação separadamente.
 

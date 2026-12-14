@@ -4,7 +4,7 @@
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
-**ARQ-5 · Proposta em revisão.** O [#71](https://github.com/junior-aguiar-eng/Lume-Lab/pull/71) atualizou fontes das linhas do tempo e o [#72](https://github.com/junior-aguiar-eng/Lume-Lab/pull/72) integrou a migração da Maré sobre os [contratos do #70](https://github.com/junior-aguiar-eng/Lume-Lab/pull/70). A [proposta do guindaste](casos/guindaste.md) está no [PR de `docs/arq5-guindaste`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Farq5-guindaste) para a main. Os quatro laboratórios foram consultados isoladamente. O PR registra os ensaios. Nenhum caso novo está disponível no aplicativo.
+**ARQ-5 · Revisão jurídica.** O [#71](https://github.com/junior-aguiar-eng/Lume-Lab/pull/71) atualizou as fontes das linhas do tempo e o [#72](https://github.com/junior-aguiar-eng/Lume-Lab/pull/72) integrou a migração da Maré. No [#73](https://github.com/junior-aguiar-eng/Lume-Lab/pull/73) (`docs/arq5-guindaste` para a main), registro do parecer do mantenedor sobre [O guindaste de Elisa](casos/guindaste.md). V1 a V3 aprovados em 14/12/2026, V4 aprovado com condições. Os ensaios constam do PR. A narrativa continua fora do aplicativo.
 
 **C0 civil · escopo aprovado pelo mantenedor em 12/12/2026.** O [PR #33](https://github.com/junior-aguiar-eng/Lume-Lab/pull/33) integrou os levantamentos iniciais. O [PR #34](https://github.com/junior-aguiar-eng/Lume-Lab/pull/34) integrou a ineficácia relativa e a confirmação expressa da ausência de efeitos prospectivos no precedente contratual.
 
@@ -34,7 +34,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 ## Próxima ação
 
-1. Aguardar a decisão jurídica identificada sobre V1 a V4 no PR da ARQ-5. Rever em especial a retroação à data do protocolo, a prova do risco, a intimação em audiência e o encerramento da variante tardia. A implementação depende de autorização posterior.
+1. Conferir na main os pré-requisitos de V4 antes de programar o guindaste. Verificar as seis fontes do CPC, o bloqueio das etapas 3 e 4 no percurso tardio e a autorização para implementar. Preservar a revelação progressiva e o fechamento sem gravação de texto livre.
 2. Conferir fontes e enunciados das 25 divergências propostas nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)) e a v0.2.64 inclui Prescrição civil, com a Lei 14.010 como intervalo. A v0.2.65 inclui Recursos e Tutelas provisórias e a v0.2.68, Prisão preventiva. Curadoria humana das faixas pendente. Seguem Prescrição penal e Dosimetria.
 

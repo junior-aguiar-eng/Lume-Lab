@@ -1,6 +1,6 @@
 # O guindaste de Elisa
 
-**ARQ-5 · Proposta para validação jurídica e pedagógica** · Revisão 1 de 14/12/2026 · v0.2.69 · [Base f8b242f](https://github.com/junior-aguiar-eng/Lume-Lab/tree/f8b242f). Caso fictício. Sem implementação ou aprovação jurídica.
+**ARQ-5 · Proposta com parecer jurídico e pedagógico** · Revisão 1 de 14/12/2026 · v0.2.69 · [Base f8b242f](https://github.com/junior-aguiar-eng/Lume-Lab/tree/f8b242f). Caso fictício. V1 a V3 aprovados. V4 aprovado com condições. Sem implementação.
 
 > Elisa ainda pode anular a cessão? O protocolo da ação basta para impedir que o sócio venda o guindaste? E, se o juiz impedir a venda, até quando o sócio poderá recorrer?
 
@@ -122,7 +122,7 @@ A ata registra a intimação dos advogados na própria audiência. Não há praz
 
 ---
 
-# O que depende de validação?
+# Condições para implementar
 
 ## Fontes e lacunas do acervo
 
@@ -141,11 +141,13 @@ Consulta em 14/12/2026 aos textos atualizados da Câmara dos Deputados. Aplicam-
 
 Os ensaios isolados não avaliam provas nem validam a tese jurídica. O laboratório recursal não conhece feriados locais. Sem intimação definida, não fornecer data final. Na variante tardia, propor duas etapas e impedir visitas às etapas 3 e 4. A sessão atual pressupõe etapas comuns. Rever esse limite antes de programar.
 
-## Decisões solicitadas ao revisor
+## Parecer do mantenedor · 14/12/2026
 
-- **V1 · Civil.** Aprovar D1 a D3, as premissas de citação e confirmação, as alternativas e os gabaritos B e C, com encerramento da versão tardia.
-- **V2 · Cautelar.** Aprovar D4, a medida restrita ao sócio, o contraste sem prova do risco e os gabaritos A e B.
-- **V3 · Recurso.** Aprovar D5, a troca de papel, a contagem, o gabarito C e a distinção entre cabimento e efeito suspensivo.
-- **V4 · Ensino e fontes.** Aprovar a sequência, as exclusões e a complementação das fontes. Para aferir a aprendizagem, pedir que o aluno explique por que trocar D3 muda a tempestividade e retirar D4 muda a urgência. Exigir a identificação dos dois fatos e de suas consequências, sem armazenar texto livre.
+A revisão jurídica comunicada pelo mantenedor do projeto sobre a [revisão 1](https://github.com/junior-aguiar-eng/Lume-Lab/blob/5890e9f/docs/casos/guindaste.md) foi registrada no [#73](https://github.com/junior-aguiar-eng/Lume-Lab/pull/73). A aprovação se limita às premissas do caso.
 
-**Registro.** Indicar no PR o revisor, a data, a revisão do documento e a decisão sobre V1 a V4, com ressalvas e correções. Aguardar autorização específica antes de implementar. Nenhum laboratório novo ou publicação faz parte da proposta.
+- **V1 · Civil · Aprovado.** D1 a D3, as premissas de citação e confirmação, as alternativas e os gabaritos B e C, com encerramento da versão tardia.
+- **V2 · Cautelar · Aprovado.** D4, a medida restrita ao sócio, o contraste sem prova do risco e os gabaritos A e B.
+- **V3 · Recurso · Aprovado.** D5, a troca de papel, a contagem, o gabarito C e a distinção entre cabimento e efeito suspensivo.
+- **V4 · Ensino e fontes · Aprovado com condições.** A sequência, as exclusões e a complementação das fontes. Para aferir a aprendizagem, pedir que o aluno explique por que trocar D3 muda a tempestividade e retirar D4 muda a urgência. Exigir a identificação dos dois fatos e de suas consequências, sem armazenar texto livre.
+
+**Condição de V4.** Antes de programar a narrativa, complementar as fichas dos arts. 240 e 1.003, conferir e vincular os arts. 297, 301, 312 e 995 do CPC e garantir que a versão tardia impeça o acesso às etapas 3 e 4, inclusive pelo histórico. Aguardar autorização para implementar o caso.
