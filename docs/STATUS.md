@@ -1,6 +1,6 @@
 # Retomada do LUME Lab
 
-**Conferência de 14/12/2026 (UTC)** · [main em 3f5db39](https://github.com/junior-aguiar-eng/Lume-Lab/commit/3f5db39) · v0.2.65 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49194843114) · site desligado.
+**Conferência de 14/12/2026 (UTC)** · [main em ab31e89](https://github.com/junior-aguiar-eng/Lume-Lab/commit/ab31e89) · v0.2.66 · [CI da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49195483166) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
@@ -24,9 +24,9 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 **C0 de Constitucional e Administrativo** · A [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355) aprovou o escopo de CTL-1 a CTL-3, PAD-1 e PAD-2. PAD-3 adiada. O #60 entrou na main em `9711a84`. Sem alteração das regras. Verificações no PR. A consulta direta aos acórdãos do STF permanece pendente. A Súmula 635 foi lida no Informativo 649 do STJ.
 
-**Ajustes prévios em revisão** · O [#63](https://github.com/junior-aguiar-eng/Lume-Lab/pull/63) propõe a v0.2.66 para a main após a integração do [#62](https://github.com/junior-aguiar-eng/Lume-Lab/pull/62). Ajusta as premissas e a lei seca de Controle e PAD. Os resultados dos testes ficam no PR.
+**Ajustes prévios** · Após a integração do [#62](https://github.com/junior-aguiar-eng/Lume-Lab/pull/62), o [#63](https://github.com/junior-aguiar-eng/Lume-Lab/pull/63) integrou as premissas e a lei seca de Controle e PAD na v0.2.66. A [CI do PR](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49195178072) passou.
 
-**C5 em revisão** · [`feat/c5-controle-pad`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afeat%2Fc5-controle-pad) para a main, após o [#63](https://github.com/junior-aguiar-eng/Lume-Lab/pull/63). A v0.2.67 propõe cinco contrastes e cinco pares de perguntas. Resultados técnicos no PR. PAD-3 segue adiada.
+**C5 em revisão** · O [#64](https://github.com/junior-aguiar-eng/Lume-Lab/pull/64) segue de `feat/c5-controle-pad` para a main, atualizado após o squash do #63. A v0.2.67 propõe cinco contrastes e cinco pares de perguntas. Resultados técnicos no PR. PAD-3 segue adiada.
 
 ## Próxima ação
 
@@ -50,7 +50,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 - **Sucessões** · [S1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/9) liga a vocação à partilha. [S2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/10) conecta o Caso Maré aos quatro laboratórios e inclui o desafio. O [PR #13](https://github.com/junior-aguiar-eng/Lume-Lab/pull/13) registra o padrão horizontal.
 - **P1 e exclusão de testes** · O [PR #16](https://github.com/junior-aguiar-eng/Lume-Lab/pull/16) entrou na branch do [PR #15](https://github.com/junior-aguiar-eng/Lume-Lab/pull/15). A integração do #15 levou à main a comparação de fases e prazos por crime e a exclusão de cenários e tentativas. O título do #15 menciona 0.2.37. Os arquivos integrados já indicam 0.2.38.
 - **Contraste** · C0 levantou as divergências. [C1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/11) implementou a leitura literal, [C2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/14) levou o contraste à interface e [C3](https://github.com/junior-aguiar-eng/Lume-Lab/pull/18), à lei seca e à ficha da norma. O [piloto C4](https://github.com/junior-aguiar-eng/Lume-Lab/pull/20) entrou na main. O [PR #24](https://github.com/junior-aguiar-eng/Lume-Lab/pull/24) expandiu o contraste para Sucessão Geral e Testamentária.
-- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49194843114) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
+- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49195483166) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
 
 ## Pendências e limites
 
