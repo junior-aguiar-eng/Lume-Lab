@@ -821,5 +821,20 @@
     N['stj-rhc131263'].url = 'https://www.conjur.com.br/2021-fev-24/stj-proibe-conversao-oficio-prisao-flagrante-preventiva/';
     N['stj-rhc131263'].pend = 'Órgão, data, maioria, tese e divergência anterior entre as Turmas conferidos em notícia do Conjur de 24/2/2021. O inteiro teor no SCON (DJe 15/4/2021) não aceita acesso automatizado.';
   })();
+  /* ---- Linhas do tempo: rodada de pendências (14/12/2026) ---- */
+  (function () {
+    var D = '2026-12-14', INF628 = 'https://scon.stj.jus.br/docs_internet/informativos/PDF/Inf0628.pdf';
+    function ok(id, fonte, url) { var x = N[id]; x.st = 'conferida'; x.conf = D; x.fonte = fonte; if (url) x.url = url; delete x.pend; }
+    N['stj-rhc131263'].ref = 'STJ, RHC 131.263/GO (3ª Seção, Rel. Min. Sebastião Reis Júnior, j. 24/2/2021)';
+    ok('stj-rhc131263', 'Dizer o Direito, comentário ao Informativo 686 do STJ (relator, órgão, data e tese), e Conjur de 24/2/2021 (maioria e divergência anterior entre as Turmas). O inteiro teor no SCON não aceita acesso automatizado', 'https://www.dizerodireito.com.br/2021/04/o-que-acontece-se-o-juiz-decretar.html');
+    N['stj-eresp1623858'].ref = 'STJ, EREsp 1.623.858/MG (2ª Seção, Rel. Des. conv. Lázaro Guimarães, j. 23/5/2018, DJe 30/5/2018)';
+    ok('stj-eresp1623858', 'STJ, Informativo 628 (publicação oficial): órgão, relator, unanimidade, datas e tese destacada', INF628);
+    ok('stf-sum377', 'Enunciado transcrito no inteiro teor do EREsp 1.623.858/MG, conforme o Informativo 628 do STJ (publicação oficial). O portal do STF não responde ao acesso automatizado', INF628);
+    ok('cc1790', 'Planalto, texto compilado do Código Civil (consulta de 13/12/2026), com as notas "Vide RE 646.721" e "Vide RE 878.694"', 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm');
+    N['stj-ce304'].ref = 'STJ, Corte Especial, EREsp 1.797.365/RS (Rel. Min. Mauro Campbell Marques; julgamento iniciado em 5/8/2026)';
+    N['stj-ce304'].url = 'https://www.migalhas.com.br/quentes/461757/contestacao-substitui-agravo-contra-manutencao-de-liminar-stj-julga';
+    N['stj-ce304'].pend = 'Conferido em 14/12/2026 (Migalhas): o relator votou pelo não conhecimento dos embargos, por falta de similitude entre os acórdãos, e o Min. João Otávio de Noronha pediu vista. Nenhum desfecho localizado. Se prevalecer o não conhecimento, a Corte Especial não resolverá o mérito da divergência.';
+    N['stj-agrg-eresp1472945'].pend = 'Acórdão do agravo não localizado em fonte aberta. Achado de 14/12/2026: a Segunda Seção já afirmara a concorrência na separação convencional, na fundamentação (não na tese destacada) do REsp 1.368.123/SP, j. 22/4/2015, DJe 8/6/2015 (Informativo 563). A resposta da faixa não muda; a curadoria decide se o marco da Seção recua para 22/4/2015.';
+  })();
   Object.keys(N).forEach(function (id) { var x = N[id]; if (x.st === 'pendente' && !x.pend) x.pend = 'Sem conferência registrada.'; });
 })(typeof window !== 'undefined' ? window : globalThis);
