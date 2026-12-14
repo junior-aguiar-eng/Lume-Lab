@@ -2,6 +2,15 @@
 
 Resultados da fase C0 do [plano de contraste](../superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md). Cada arquivo traz a tabela das regras examinadas, as divergências com caso fictício nas duas leituras e as perguntas ao revisor jurídico.
 
+## C0 de Constitucional e Administrativo · em revisão jurídica
+
+| Levantamento | Propostas pendentes de decisão |
+|---|---|
+| [Controle de constitucionalidade](ca-controle.md) | CTL-1 · pertinência temática. CTL-2 · ADI e direito anterior à Constituição. CTL-3 · perda do objeto da ADI por revogação, com exclusões. |
+| [Processo administrativo disciplinar](ca-pad.md) | PAD-1 · ciência da autoridade competente. PAD-2 · limite de 140 dias no PAD ordinário federal. Proposta de reservar PAD-3, sindicância investigativa. |
+
+Os casos e suas classificações aguardam decisão individual no PR. Os ajustes de fontes e premissas ficam separados da C5. O índice continua com 20 divergências.
+
 ## C0 de Processo Penal · escopo aprovado em 14/12/2026
 
 [Medidas cautelares · prisão preventiva](pp-cautelares.md) — CAUT-1 aplica `interpretacao-conforme` sobre o alcance da revisão periódica do art. 316, parágrafo único, do CPP. CAUT-2 trata da iniciativa de ofício no art. 20 da Lei Maria da Penha e CAUT-3 do pedido de cautelares mais brandas. Os campos de fase e título, incidência da lei especial e corrente delimitam o contraste. A falta de revisão não implica revogação automática. O mantenedor aprovou o escopo e os ajustes prévios em 14/12/2026. A v0.2.62 inclui os três contrastes na C5. As sínteses aguardam conferência editorial.

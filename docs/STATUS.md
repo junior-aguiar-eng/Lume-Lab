@@ -1,6 +1,6 @@
 # Retomada do LUME Lab
 
-**Conferência de 14/12/2026** · [main em 45f344b](https://github.com/junior-aguiar-eng/Lume-Lab/commit/45f344b) · v0.2.61 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49186465049) · site desligado.
+**Conferência de 14/12/2026 (UTC)** · [main em da92236](https://github.com/junior-aguiar-eng/Lume-Lab/commit/da92236) · v0.2.63 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49189451343) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
@@ -20,11 +20,13 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 **C5 penal** · Os PRs [#51](https://github.com/junior-aguiar-eng/Lume-Lab/pull/51) e [#52](https://github.com/junior-aguiar-eng/Lume-Lab/pull/52) integraram a revisão editorial e os três contrastes de [Concurso](contraste/penal-concurso.md). [Erro](contraste/penal-erro.md) continua fora da C5. A consulta direta às Súmulas 497 e 723 do STF segue pendente.
 
-**Processo Penal** · O #54 integrou a [C0 de Cautelares](contraste/pp-cautelares.md). Em 14/12/2026 o mantenedor aprovou CAUT-1 a CAUT-3 e os ajustes prévios. [PR #56](https://github.com/junior-aguiar-eng/Lume-Lab/pull/56) integrado na main (v0.2.61), com separação de decretação e manutenção e revisão editorial. [PR #57](https://github.com/junior-aguiar-eng/Lume-Lab/pull/57) integrado apenas em `fix/cautelares-revisao` (`1f95312`). O [PR de recuperação](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fintegrar-c5-cautelares) de `fix/integrar-c5-cautelares` para a main leva os três contrastes, a lei seca e as perguntas pareadas à v0.2.62. Testes no PR. ADI 6.582 sem consulta direta. Saneamento posterior e imputação culposa com condenação anterior ficam para estudos separados.
+**Processo Penal** · O [#57](https://github.com/junior-aguiar-eng/Lume-Lab/pull/57) entrou em `fix/cautelares-revisao`. O [#59](https://github.com/junior-aguiar-eng/Lume-Lab/pull/59) recuperou a entrega na main em `3d0f5a0` (v0.2.62, [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49188253832)). [CAUT-1 a CAUT-3](contraste/pp-cautelares.md), lei seca e perguntas pareadas integradas. O índice tem 20 divergências. ADI 6.582 sem consulta direta. Saneamento posterior e imputação culposa com condenação anterior ficam para estudos separados.
+
+**C0 de Constitucional e Administrativo** · [Proposta documental](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Fc0-controle-pad) de `docs/c0-controle-pad` para `main`, sobre a v0.2.63, em revisão. Sem alteração das regras. Verificações no PR. A consulta direta aos acórdãos do STF permanece pendente. A Súmula 635 foi lida no Informativo 649 do STJ.
 
 ## Próxima ação
 
-1. Confirmar na main a v0.2.62 com 20 divergências e a CI aprovada. Próxima etapa em nova conversa — levantamento C0 de Controle de Constitucionalidade e PAD.
+1. Registrar no PR a decisão jurídica sobre [CTL-1 a CTL-3](contraste/ca-controle.md), [PAD-1, PAD-2 e a reserva de PAD-3](contraste/ca-pad.md). Decidir separadamente os ajustes de premissas, fontes e enunciados. Aguardar a validação antes de implementar.
 2. Conferir fontes e enunciados das 20 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)). Curadoria humana das faixas pendente. Seguem Prescrição civil, Recursos com Tutelas, Prisão preventiva, Prescrição penal e Dosimetria.
 
@@ -44,7 +46,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 - **Sucessões** · [S1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/9) liga a vocação à partilha. [S2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/10) conecta o Caso Maré aos quatro laboratórios e inclui o desafio. O [PR #13](https://github.com/junior-aguiar-eng/Lume-Lab/pull/13) registra o padrão horizontal.
 - **P1 e exclusão de testes** · O [PR #16](https://github.com/junior-aguiar-eng/Lume-Lab/pull/16) entrou na branch do [PR #15](https://github.com/junior-aguiar-eng/Lume-Lab/pull/15). A integração do #15 levou à main a comparação de fases e prazos por crime e a exclusão de cenários e tentativas. O título do #15 menciona 0.2.37. Os arquivos integrados já indicam 0.2.38.
 - **Contraste** · C0 levantou as divergências. [C1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/11) implementou a leitura literal, [C2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/14) levou o contraste à interface e [C3](https://github.com/junior-aguiar-eng/Lume-Lab/pull/18), à lei seca e à ficha da norma. O [piloto C4](https://github.com/junior-aguiar-eng/Lume-Lab/pull/20) entrou na main. O [PR #24](https://github.com/junior-aguiar-eng/Lume-Lab/pull/24) expandiu o contraste para Sucessão Geral e Testamentária.
-- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49037815960) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
+- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49189451343) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
 
 ## Pendências e limites
 
