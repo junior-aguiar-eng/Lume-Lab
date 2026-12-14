@@ -36,7 +36,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 1. Avaliar com o mantenedor os [dois percursos sintéticos](../tests/casos_integrados.js), os vínculos e a rejeição de entradas inválidas. Revalidar a base com o #65 antes de integrar. Aguardar decisão antes da ARQ-4B. O piloto entre ramos exige validação jurídica própria.
 2. Conferir fontes e enunciados das 25 divergências propostas nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
-3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)) e a v0.2.64 inclui Prescrição civil, com a Lei 14.010 como intervalo. A v0.2.65 inclui Recursos e Tutelas provisórias. Curadoria humana das faixas pendente. Seguem Prisão preventiva, Prescrição penal e Dosimetria.
+3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)) e a v0.2.64 inclui Prescrição civil, com a Lei 14.010 como intervalo. A v0.2.65 inclui Recursos e Tutelas provisórias e a v0.2.68, Prisão preventiva. Curadoria humana das faixas pendente. Seguem Prescrição penal e Dosimetria.
 
 ## O que já entrou
 

@@ -102,6 +102,14 @@ Estado: **implementada na v0.2.65 (L2)**, em curadoria. Diferenças em relação
 
 Estado: pronta. **A conferir:** cálculo das vigências contra a regra da LC 95/1998, art. 8º, § 1º (inclui a data da publicação e o último dia; vigora no dia seguinte). Entre 2020 e 2024 houve divergência entre as Turmas do STJ e precedentes do STF sobre a conversão de ofício; o levantamento da faixa `controv` precisa dos acórdãos de referência.
 
+Estado: **implementada na v0.2.68 (L2)**, em curadoria. Diferenças em relação à tabela:
+
+- Vigências conferidas: DOU de 5/5/2011 + 60 dias dá 4/7/2011 (Lei 12.403, art. 3º); DOU de 24/12/2019, edição extra, + 30 dias dá 23/1/2020 (Lei 13.964, art. 20). Ambas pela LC 95/1998, art. 8º, § 1º.
+- Decretação de ofício: o recorte começa na CF/1988, porque a vigência da Lei 5.349/1967 (DOU 7/11/1967), que deu a redação anterior do art. 311, não consta do Planalto.
+- A conversão de ofício virou pergunta própria, ligada a CAUT-3. As faixas: texto do art. 310, II, desde 4/7/2011; `controv` de 23/1/2020 a 23/2/2021 (a 6ª Turma admitia a conversão e ficou vencida); RHC 131.263 (3ª Seção, 24/2/2021); Súmula 676 desde 11/12/2024. A ficha do RHC foi conferida no Dizer o Direito (Informativo 686) e no Conjur, porque o SCON não aceita acesso automatizado.
+- Revisão nonagesimal lida na data do exame da prisão, ligada a CAUT-1: texto de 23/1/2020 a 7/3/2022; ADI 6.581 desde 8/3/2022, sem modulação expressa.
+- Contemporaneidade e fundamentação ficaram fora: os §§ do art. 312 e do art. 315 entram em 23/1/2020 sem resposta que mude por data, e a regra já vale no laboratório. A iniciativa na Lei Maria da Penha (CAUT-2) também ficou fora, porque o intervalo entre 2020 e o RHC 145.225 (2022) precisa de acórdãos de referência.
+
 ### Prescrição penal · `penal/prescricao` · prioridade 6
 
 | Pergunta | Marco | Faixas | Fontes |
@@ -119,7 +127,7 @@ Estado: pronta. **A conferir:** data do DOU da Lei 12.234 (o texto do Planalto t
 |---|---|---|---|
 | Termo inicial da prescrição executória | `ato` (trânsito para a acusação) + modulação | trânsito para a acusação · trânsito para ambas as partes (Tema 788), com modulação: o novo termo vale quando o trânsito para a acusação ocorreu a partir de 12/11/2020 | `stf-dose788` (`pendente`) |
 
-Estado: depende de conferência. A data de modulação (12/11/2020) foi vista apenas no título de verbete do Buscador Dizer o Direito; o portal do STF não respondeu. Entra só depois da conferência do acórdão do ARE 848.107.
+Estado: depende de conferência. A data de modulação (12/11/2020) foi vista apenas no título de verbete do Buscador Dizer o Direito; o portal do STF não respondeu. Entra só depois da conferência do acórdão do ARE 848.107. **Atualização de 14/12/2026:** tese e modulação conferidas na nota técnica do TRF5 de 13/9/2023 (mérito em 3/7/2023, acórdão publicado em 4/8/2023; trânsito para a acusação após 12/11/2020, sem pena já declarada extinta). A ficha `stf-dose788` passou a conferida; a linha pode entrar.
 
 ### Tutelas provisórias · `pc/tutelas` · reserva
 
