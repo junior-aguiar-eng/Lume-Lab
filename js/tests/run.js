@@ -42,6 +42,8 @@ else { console.log('FALHA referência de regressão ausente: ' + refFile + '\n(g
 var L = globalThis.LUME, mut = args.indexOf('--mutacao') >= 0;
 var fail = 0, total = 0, t0 = Date.now();
 if (!only) {
+  require(path.join(root, 'domain/casos.js'));
+  require('../../tests/casos_integrados.js')(L);
   var u = L.unitSuite(), ub = u.filter(function (x) { return !x.ok; });
   console.log((ub.length ? 'FALHA ' : 'ok    ') + 'unitários  ' + (u.length - ub.length) + '/' + u.length);
   ub.forEach(function (x) { console.log('   ' + x.g + ' › ' + x.n + ': ' + x.err); });
