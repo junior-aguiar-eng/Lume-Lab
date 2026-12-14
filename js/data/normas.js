@@ -300,7 +300,6 @@
   pend('stf-perda-objeto', 'Orientação descrita sem precedente identificado; requer indicação de acórdão representativo pelo editor.');
   pend('stf-pertinencia', 'Orientação descrita sem precedente identificado; requer indicação de acórdão representativo pelo editor.');
   pend('stf-adpf-municipal', 'Orientação descrita sem precedente identificado; requer indicação de acórdão representativo pelo editor.');
-  pend('stf-recepcao', 'Orientação descrita sem precedente identificado; requer indicação de acórdão representativo pelo editor.');
   pend('stj-ce304', 'Julgamento iniciado em 5/8/2026 na Corte Especial; nenhum desfecho localizado em busca de 10/12/2026.');
   ['dout-hibrido', 'dout-pf', 'dout-repr', 'dout-comp-nec', 'dout-inexist', 'dout-efeitos-anul', 'est-pmal'].forEach(function (id) { pend(id, 'Posição doutrinária ou nota do modelo: não há fonte oficial a conferir; depende de revisão editorial e indicação de autores.'); });
 

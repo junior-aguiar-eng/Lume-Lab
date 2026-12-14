@@ -4,6 +4,10 @@
 
 **Escopo aprovado em 13/12/2026 (Fortaleza)** pela [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355). Os três contrastes preservam os limites abaixo. A revisão editorial das sínteses e a consulta aos inteiros teores continuam pendentes. Os casos são fictícios. Nenhuma das leituras isoladas serve como orientação para propor a ação.
 
+## Implementação em revisão
+
+Em `#ca-controle`, a v0.2.66 distingue ausência de vínculo e falta de prova, exige seleção da revogação integral sem ressalvas e reserva o parâmetro exclusivamente estadual ao exame local. Na v0.2.67, CTL-1 e CTL-3 mudam a situação. CTL-2 muda apenas a resposta sobre a ADI, mantendo a advertência de subsidiariedade da ADPF. A coluna do motor nos casos abaixo retrata a base do levantamento.
+
 ## Triagem das regras
 
 | Regra e fonte atual | A letra produz o mesmo desfecho? | Encaminhamento |

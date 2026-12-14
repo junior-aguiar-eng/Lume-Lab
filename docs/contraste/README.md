@@ -9,7 +9,7 @@ Resultados da fase C0 do [plano de contraste](../superpowers/plans/2026-12-12-co
 | [Controle de constitucionalidade](ca-controle.md) | CTL-1 · pertinência temática. CTL-2 · ADI e direito anterior à Constituição. CTL-3 · perda do objeto da ADI por revogação, com exclusões. |
 | [Processo administrativo disciplinar](ca-pad.md) | PAD-1 · ciência da autoridade competente. PAD-2 · limite de 140 dias no PAD ordinário federal. Adiada PAD-3, sindicância investigativa. |
 
-A [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355) aprovou CTL-1, CTL-2 e PAD-2 como `restricao`, CTL-3 e PAD-1 como `integracao`. Os ajustes de fontes e premissas ficam separados da C5. O índice continua com 20 divergências.
+A [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355) aprovou CTL-1, CTL-2 e PAD-2 como `restricao`, CTL-3 e PAD-1 como `integracao`. A v0.2.66 separa os ajustes de fontes e premissas. A v0.2.67 acrescenta os cinco contrastes e mantém pendente a revisão editorial das sínteses.
 
 ## C0 de Processo Penal · escopo aprovado em 14/12/2026
 
@@ -95,6 +95,11 @@ Cada divergência no contraste ganhou, na recordação ativa do seu sublaborató
 | G-1 | `q-indig-lei` · ato infracional análogo ao homicídio, pela letra do art. 1.814, I | `q-indig` |
 | T-1 | `q-val-lei` · testemunhas abaixo do mínimo da forma | `q-val` |
 | INV-1 | `q-efeito-lei` · alcance da anulação na pauliana | `q-efeito` |
+| CTL-1 | `q-pert-lei` · legitimidade apenas pelo rol | `q-pert` |
+| CTL-2 | `q-ant-lei` · origem da norma sem corte temporal | `q-ant` |
+| CTL-3 | `q-prej-lei` · efeito da revogação na ADI | `q-prej` |
+| PAD-1 | `q-ciencia-lei` · destinatário da notícia | `q-ciencia` |
+| PAD-2 | `q-interrupcao-lei` · duração da interrupção | `q-interrupcao` |
 | CAUT-1 | `q-fase-lei` · incidência da revisão | `q-fase` |
 | CAUT-2 | `q-lmp-lei` · iniciativa no art. 20 isolado | `q-lmp` |
 | CAUT-3 | `q-pedido-lei` · leitura estrita do pedido | `q-pedido` |
@@ -110,4 +115,4 @@ O rótulo “Como se aplica na prática?” abrange a norma administrativa do CN
 
 ## Contagem na página inicial (C5)
 
-A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "20 pontos em que lei e aplicação divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: a aprovação do escopo e a conferência editorial são etapas distintas.
+A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "25 pontos em que lei e aplicação divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: a aprovação do escopo e a conferência editorial são etapas distintas.

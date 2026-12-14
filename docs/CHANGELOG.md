@@ -1,5 +1,11 @@
 # Registro de alterações
 
+## 0.2.67 — Contraste em Controle de Constitucionalidade e PAD
+
+- CTL-1 a CTL-3 comparam a legitimidade da confederação sindical, a disponibilidade da ADI contra direito anterior à CF/88 e a perda de objeto por revogação integral sem ressalvas.
+- PAD-1 distingue a ciência da chefia e a da autoridade competente. PAD-2 compara a interrupção até a decisão final com a retomada no 141º dia do PAD ordinário.
+- O índice chega a 25 divergências com cinco novos pares de perguntas. As sínteses permanecem em revisão. PAD-3 continua adiada.
+
 ## 0.2.66 — Premissas e fontes de Controle e PAD
 
 - Controle separa recepção estadual, pertinência temática da confederação sindical e revogação integral sem ressalvas. Explicita as condições de remessa ao plenário e a controvérsia judicial exigida na ADC. Estudos sem prova do vínculo ou sem detalhes da revogação ficam condicionais.

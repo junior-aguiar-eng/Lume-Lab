@@ -20,16 +20,18 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 **C5 penal** · Os PRs [#51](https://github.com/junior-aguiar-eng/Lume-Lab/pull/51) e [#52](https://github.com/junior-aguiar-eng/Lume-Lab/pull/52) integraram a revisão editorial e os três contrastes de [Concurso](contraste/penal-concurso.md). [Erro](contraste/penal-erro.md) continua fora da C5. A consulta direta às Súmulas 497 e 723 do STF segue pendente.
 
-**Processo Penal** · O [#57](https://github.com/junior-aguiar-eng/Lume-Lab/pull/57) entrou em `fix/cautelares-revisao`. O [#59](https://github.com/junior-aguiar-eng/Lume-Lab/pull/59) recuperou a entrega na main em `3d0f5a0` (v0.2.62, [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49188253832)). [CAUT-1 a CAUT-3](contraste/pp-cautelares.md), lei seca e perguntas pareadas integradas. O índice tem 20 divergências. ADI 6.582 sem consulta direta. Saneamento posterior e imputação culposa com condenação anterior ficam para estudos separados.
+**Processo Penal** · O [#57](https://github.com/junior-aguiar-eng/Lume-Lab/pull/57) entrou em `fix/cautelares-revisao`. O [#59](https://github.com/junior-aguiar-eng/Lume-Lab/pull/59) recuperou a entrega na main em `3d0f5a0` (v0.2.62, [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49188253832)). [CAUT-1 a CAUT-3](contraste/pp-cautelares.md), lei seca e perguntas pareadas integradas. O índice chegou a 20 divergências na v0.2.62. ADI 6.582 sem consulta direta. Saneamento posterior e imputação culposa com condenação anterior ficam para estudos separados.
 
 **C0 de Constitucional e Administrativo** · A [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355) aprovou o escopo de CTL-1 a CTL-3, PAD-1 e PAD-2. PAD-3 adiada. Branch `docs/c0-controle-pad` para `main`. Sem alteração das regras. Verificações no PR. A consulta direta aos acórdãos do STF permanece pendente. A Súmula 635 foi lida no Informativo 649 do STJ.
 
 **Ajustes prévios em revisão** · [`fix/controle-pad-revisao`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fcontrole-pad-revisao) para a main, após #60 e [#61](https://github.com/junior-aguiar-eng/Lume-Lab/pull/61). A v0.2.65 está prevista no [#62](https://github.com/junior-aguiar-eng/Lume-Lab/pull/62). A proposta v0.2.66 ajusta as premissas e a lei seca de Controle e PAD. Os resultados dos testes ficam no PR.
 
+**C5 em revisão** · [`feat/c5-controle-pad`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afeat%2Fc5-controle-pad) para a main, após o [#63](https://github.com/junior-aguiar-eng/Lume-Lab/pull/63). A v0.2.67 propõe cinco contrastes e cinco pares de perguntas. Resultados técnicos no PR. PAD-3 segue adiada.
+
 ## Próxima ação
 
-1. Revisar os ajustes de [Controle](contraste/ca-controle.md) e [PAD](contraste/ca-pad.md). Depois aplicar as cinco divergências aprovadas com testes das duas leituras e das exclusões.
-2. Conferir fontes e enunciados das 20 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
+1. Conferir a base, a versão e a CI após cada integração na main. Verificar os recortes de [Controle](contraste/ca-controle.md) e [PAD](contraste/ca-pad.md), as exclusões e a preservação dos estudos antigos.
+2. Conferir fontes e enunciados das 25 divergências propostas nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)) e a v0.2.64 inclui Prescrição civil, com a Lei 14.010 como intervalo. Curadoria humana das faixas pendente. Seguem Recursos com Tutelas, Prisão preventiva, Prescrição penal e Dosimetria.
 
 ## O que já entrou
