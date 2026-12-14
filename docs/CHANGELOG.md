@@ -4,6 +4,7 @@
 
 - CC, art. 1.641, II, redação original (sessenta anos): conferido pelo conteúdo no parecer da PGR no ARE 1.309.642 (Tema 1.236). A letra do DOU de 11/1/2002 segue sem leitura direta.
 - CC/1916, art. 1.806: continua pendente, com as tentativas registradas na ficha.
+- Separação convencional: o marco da 2ª Seção continua em 24/6/2015 (julgamento próprio sobre o regime). A explicação da pergunta passa a registrar a menção de 22/4/2015 na fundamentação do REsp 1.368.123, que tratava da comunhão parcial.
 
 ## 0.2.68 — Linha do tempo normativa em Prisão preventiva (L2)
 

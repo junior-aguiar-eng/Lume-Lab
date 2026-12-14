@@ -49,7 +49,7 @@
   linha('suc-sep-convencional', {
     modulo: SUC, marco: 'julgamento',
     pergunta: 'Na separação convencional, o cônjuge concorre com os descendentes?',
-    porque: 'Orientação jurisprudencial: a pergunta é o que o tribunal decidia na data do julgamento. A lei aplicável continua sendo a da abertura.',
+    porque: 'Orientação jurisprudencial: a pergunta é o que o tribunal decidia na data do julgamento. A lei aplicável continua sendo a da abertura. Em 22/4/2015, a 2ª Seção já mencionara a concorrência na separação convencional, mas só na fundamentação do REsp 1.368.123, que julgava a comunhão parcial; a linha marca a Seção no julgamento próprio sobre a separação convencional.',
     faixas: [
       { de: '2003-01-11', ate: '2009-11-30', k: 'lei', rot: 'Letra do art. 1.829, I: só a separação obrigatória exclui', normas: ['cc1829'] },
       { de: '2009-12-01', ate: '2014-10-22', k: 'sup', rot: 'Não concorre (3ª Turma, REsp 992.749)', normas: ['stj-resp992749', 'cc1829'] },
