@@ -49,6 +49,7 @@ DISPOSITIVOS.append(('cc:206-3', 'cc', 'art206_par3', 'Art. 206, § 3º'))
 CPC_CONTRASTE = [303, 304, 1009, 1015]
 DISPOSITIVOS.extend(('cpc:%d' % a, 'cpc', 'art%d' % a, 'Art. ' + format(a, ',').replace(',', '.')) for a in CPC_CONTRASTE)
 DISPOSITIVOS.append(('cpc:790', 'cpc', 'art790', 'Art. 790'))
+DISPOSITIVOS.extend(('cf:%d' % a, 'cf', 'art%d' % a, 'Art. %d' % a) for a in [97, 102, 103])
 
 # Diplomas sem texto estruturado no normas.leg.br: usa-se a compilação vigente que o próprio normas.leg.br serve
 # (versão 'Current', mantida pela Câmara dos Deputados) e recorta-se o artigo.
@@ -57,11 +58,14 @@ COMPILACOES = {
     'cp': {'urn': 'urn:lex:br:federal:decreto.lei:1940-12-07;2848', 'nome': 'Código Penal', 'sigla': 'CP'},
     'cpp': {'urn': 'urn:lex:br:federal:decreto.lei:1941-10-03;3689', 'nome': 'Código de Processo Penal', 'sigla': 'CPP'},
     'l8112': {'urn': 'urn:lex:br:federal:lei:1990-12-11;8112', 'nome': 'Lei 8.112/1990', 'sigla': 'Lei 8.112/1990'},
+    'lei9868': {'urn': 'urn:lex:br:federal:lei:1999-11-10;9868', 'nome': 'Lei 9.868/1999', 'sigla': 'Lei 9.868/1999'},
     'l9605': {'urn': 'urn:lex:br:federal:lei:1998-02-12;9605', 'nome': 'Lei 9.605/1998', 'sigla': 'Lei 9.605/1998'},
 }
 DISP_COMPILADOS = [('cp:69', 'cp', '69', 'Art. 69'), ('cp:70', 'cp', '70', 'Art. 70'), ('cp:71', 'cp', '71', 'Art. 71'),
                    ('l9099:89', 'l9099', '89', 'Art. 89'), ('cp:10', 'cp', '10', 'Art. 10'), ('cp:180', 'cp', '180', 'Art. 180'), ('cpp:282', 'cpp', '282', 'Art. 282'), ('cpp:310', 'cpp', '310', 'Art. 310'),
                    ('cpp:312', 'cpp', '312', 'Art. 312'), ('cpp:319', 'cpp', '319', 'Art. 319'), ('l8112:238', 'l8112', '238', 'Art. 238'), ('l9605:34', 'l9605', '34', 'Art. 34')]
+DISP_COMPILADOS += [('lei9868:2', 'lei9868', '2', 'Art. 2º'), ('lei9868:14', 'lei9868', '14', 'Art. 14'),
+                    ('l8112:142', 'l8112', '142', 'Art. 142'), ('l8112:152', 'l8112', '152', 'Art. 152'), ('l8112:167', 'l8112', '167', 'Art. 167')]
 
 TEXTO_MANUAL = {
     'cpp:311': {'dip': 'Código de Processo Penal', 'sigla': 'CPP', 'rot': 'Art. 311', 'urn': 'urn:lex:br:federal:decreto.lei:1941-10-03;3689!art311',
@@ -103,6 +107,9 @@ NORMA_TEXTO = {'cp69': ['cp:69'], 'cp70': ['cp:70'], 'cp71': ['cp:71'], 'lei9099
                **{'cc%d' % a: ['cc:%d' % a] for a in [2, 80, 166, 1784, 1785, 1787, 1793, 1794, 1798, 1799, 1805, 1808, 1809, 1812, 1817, 1818]}, 'cpc792': ['cpc:792'],
                **{'cc%d' % a: ['cc:%d' % a] for a in [2016, 2017, 2019, 2021, 2022]}, **{'cpc%d' % a: ['cpc:%d' % a] for a in [612, 617, 642, 654, 659, 662, 664, 665, 669]},
                'cc3': ['cc:3'], 'cc4': ['cc:4'], 'cc151': ['cc:151'], 'cpc949': ['cpc:949'], 'cf220-6': ['cf:220-6'],
+               'cf97': ['cf:97'], 'cf102-i-a': ['cf:102'], 'cf102-2': ['cf:102'], 'cf103': ['cf:103'], 'cf103-2': ['cf:103'],
+               'lei9868-2': ['lei9868:2'], 'lei9868-14': ['lei9868:14'],
+               **{k: ['l8112:142'] for k in ['l8112-142', 'l8112-142-2', 'l8112-142-3']}, 'l8112-152': ['l8112:152', 'l8112:167'],
                'cpp311': ['cpp:311'], 'cpp316': ['cpp:316'], 'lmp20': ['lmp:20'],
                'cp10': ['cp:10'], 'cp180-3': ['cp:180'], 'cpp282': ['cpp:282'], 'cpp310': ['cpp:310'], 'cpp312': ['cpp:312'], 'cpp319': ['cpp:319'],
                'l8112-238': ['l8112:238'], 'lei9605-art34': ['l9605:34'],
@@ -113,6 +120,19 @@ for a in [1659, 1660, 1829, 1830, 1831, 1832, 1833, 1835, 1836, 1837, 1838, 1839
     NORMA_TEXTO['cc%d' % a] = ['cc:%d' % a]
 
 LEI_SECA = {
+    'ca.controle': {
+        'titulo': 'Lei seca do controle de constitucionalidade',
+        'criterio': 'Confira a competência do STF, os legitimados e os requisitos da ADI e da ADC. No controle incidental, compare a reserva de plenário com as hipóteses de dispensa de remessa.',
+        'blocos': [
+            {'t': 'Controle concentrado no STF', 'itens': ['cf:102', 'cf:103', 'lei9868:2', 'lei9868:14']},
+            {'t': 'Reserva de plenário', 'itens': ['cf:97', 'cpc:949']},
+            {'t': 'Caso do jornal · Liberdade de imprensa', 'itens': ['cf:220-6']}]},
+    'ca.pad': {
+        'titulo': 'Lei seca da prescrição disciplinar federal',
+        'criterio': 'Distinga o prazo de prescrição dos prazos para concluir e julgar o PAD ordinário.',
+        'blocos': [
+            {'t': 'Lei 8.112/1990 · Prescrição e contagem dos prazos', 'itens': ['l8112:142', 'l8112:238']},
+            {'t': 'Lei 8.112/1990 · Conclusão e julgamento', 'itens': ['l8112:152', 'l8112:167']}]},
     'pp.cautelares': {
         'titulo': 'Lei seca da prisão preventiva',
         'criterio': 'Distinga o pedido de prisão, a escolha das cautelares e a revisão periódica.',
@@ -295,6 +315,8 @@ def recorta(t, n):
         if not linha: continue
         anot = [a.strip(' ()') for a in ANOT.findall(linha)]
         limpo = ANOT.sub('', linha).strip()
+        if anot and linha.endswith(').') and limpo.endswith('..'):
+            limpo = limpo[:-1]  # ponto da nota editorial após o ponto do dispositivo
         if not partes:
             partes.append({'id': 'cpt', 'rot': '', 'txt': limpo}); rotulo = 'caput'
         else:
@@ -350,6 +372,7 @@ def baixar():
         d = get('https://normas.leg.br/api/public/normas?urn=%s&tipo_documento=maior-detalhe' % urllib.parse.quote(cfg['urn'], safe=':;'), 'normas_%s.json' % dip)
         idx[dip] = indice(d); alt[dip] = alteradoras(dip)
     ROT = {'Original_Version': 'redação original', 'Text_Change_Version': 'nova redação', 'Repeal_Version': 'revogação', 'Renumbering_Version': 'renumeração',
+           'Insertion_Version': 'acréscimo', 'Renumbering_Version, Text_Change_Version': 'renumeração e nova redação',
            'Applicability_Suppression_Version': 'suspensão de aplicabilidade', 'Court_Decision_Version': 'decisão judicial'}
     for chave, dip, pref, rot in DISPOSITIVOS:
         I = idx[dip]

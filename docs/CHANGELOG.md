@@ -1,5 +1,11 @@
 # Registro de alterações
 
+## 0.2.66 — Premissas e fontes de Controle e PAD
+
+- Controle separa recepção estadual, pertinência temática da confederação sindical e revogação integral sem ressalvas. Explicita as condições de remessa ao plenário e a controvérsia judicial exigida na ADC. Estudos sem prova do vínculo ou sem detalhes da revogação ficam condicionais.
+- O PAD distingue a ciência da chefia da ciência de quem pode instaurar. A pergunta dos 140 dias exige instauração efetiva e tempestiva. Mantidos o cálculo e o significado de `dataCiencia`.
+- Oito dispositivos acrescentados à lei seca. Revisadas as sínteses da Súmula 635 e do art. 142. Os inteiros teores dos acórdãos do STF aguardam conferência.
+
 ## 0.2.65 — Linha do tempo normativa em Recursos e Tutelas (L2)
 
 - Recursos e prazos ganha a aba **Evolução normativa**, lida na data de publicação ou prolação da decisão: código que rege a admissibilidade (Enunciados administrativos 2 e 3 do STJ, corte em 17/18 de março de 2016) e agravo fora do rol com urgência, com a modulação do Tema 988 no mesmo corte do laboratório (interlocutórias proferidas após 19/12/2018).

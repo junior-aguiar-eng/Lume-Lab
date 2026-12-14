@@ -5323,10 +5323,682 @@
   "fonte": "Câmara dos Deputados, legislação atualizada",
   "url": "https://www2.camara.leg.br/legin/fed/lei/2006/lei-11340-7-agosto-2006-545133-normaatualizada-pl.html",
   "conf": "2026-12-14"
+ },
+ "cf:97": {
+  "dip": "Constituição Federal",
+  "sigla": "CF",
+  "rot": "Art. 97",
+  "urn": "urn:lex:br:federal:constituicao:1988-10-05;1988!art97",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Somente pelo voto da maioria absoluta de seus membros ou dos membros do respectivo órgão especial poderão os tribunais declarar a inconstitucionalidade de lei ou ato normativo do poder público."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 14/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:constituicao:1988-10-05;1988",
+  "conf": "2026-12-14"
+ },
+ "cf:102": {
+  "dip": "Constituição Federal",
+  "sigla": "CF",
+  "rot": "Art. 102",
+  "urn": "urn:lex:br:federal:constituicao:1988-10-05;1988!art102",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Compete ao Supremo Tribunal Federal, precipuamente, a guarda da Constituição , cabendo-lhe:"
+   },
+   {
+    "id": "cpt_inc1",
+    "rot": "I –",
+    "txt": "processar e julgar, originariamente:"
+   },
+   {
+    "id": "cpt_inc1_ali1",
+    "rot": "a)",
+    "txt": "a ação direta de inconstitucionalidade de lei ou ato normativo federal ou estadual e a ação declaratória de constitucionalidade de lei ou ato normativo federal;",
+    "hist": [
+     {
+      "data": "1988-10-05",
+      "tipo": "redação original",
+      "txt": "a ação direta de inconstitucionalidade de lei ou ato normativo federal ou estadual;",
+      "por": null
+     },
+     {
+      "data": "1993-03-17",
+      "tipo": "nova redação",
+      "txt": "a ação direta de inconstitucionalidade de lei ou ato normativo federal ou estadual e a ação declaratória de constitucionalidade de lei ou ato normativo federal;",
+      "por": null
+     }
+    ],
+    "desde": "1993-03-17"
+   },
+   {
+    "id": "cpt_inc1_ali2",
+    "rot": "b)",
+    "txt": "nas infrações penais comuns, o Presidente da República, o Vice-Presidente, os membros do Congresso Nacional, seus próprios Ministros e o Procurador-Geral da República;"
+   },
+   {
+    "id": "cpt_inc1_ali3",
+    "rot": "c)",
+    "txt": "nas infrações penais comuns e nos crimes de responsabilidade, os Ministros de Estado e os Comandantes da Marinha, do Exército e da Aeronáutica, ressalvado o disposto no art. 52, I, os membros dos Tribunais Superiores, os do Tribunal de Contas da União e os Chefes de missão diplomática de caráter permanente;",
+    "hist": [
+     {
+      "data": "1988-10-05",
+      "tipo": "redação original",
+      "txt": "nas infrações penais comuns e nos crimes de responsabilidade, os Ministros de Estado, ressalvado o disposto no art. 52, I, os membros dos Tribunais Superiores, os do Tribunal de Contas da União e os chefes de missão diplomática de caráter permanente;",
+      "por": null
+     },
+     {
+      "data": "1999-09-02",
+      "tipo": "nova redação",
+      "txt": "nas infrações penais comuns e nos crimes de responsabilidade, os Ministros de Estado e os Comandantes da Marinha, do Exército e da Aeronáutica, ressalvado o disposto no art. 52, I, os membros dos Tribunais Superiores, os do Tribunal de Contas da União e os Chefes de missão diplomática de caráter permanente;",
+      "por": null
+     }
+    ],
+    "desde": "1999-09-02"
+   },
+   {
+    "id": "cpt_inc1_ali4",
+    "rot": "d)",
+    "txt": "o habeas corpus, sendo paciente qualquer das pessoas referidas nas alíneas anteriores; o mandado de segurança e o habeas data contra atos do Presidente da República, das Mesas da Câmara dos Deputados e do Senado Federal, do Tribunal de Contas da União, do Procurador-Geral da República e do próprio Supremo Tribunal Federal;"
+   },
+   {
+    "id": "cpt_inc1_ali5",
+    "rot": "e)",
+    "txt": "o litígio entre Estado estrangeiro ou organismo internacional e a União, o Estado, o Distrito Federal ou o Território;"
+   },
+   {
+    "id": "cpt_inc1_ali6",
+    "rot": "f)",
+    "txt": "as causas e os conflitos entre a União e os Estados, a União e o Distrito Federal, ou entre uns e outros, inclusive as respectivas entidades da administração indireta;"
+   },
+   {
+    "id": "cpt_inc1_ali7",
+    "rot": "g)",
+    "txt": "a extradição solicitada por Estado estrangeiro;"
+   },
+   {
+    "id": "cpt_inc1_ali8",
+    "rot": "h)",
+    "txt": "(Revogado)",
+    "hist": [
+     {
+      "data": "1988-10-05",
+      "tipo": "redação original",
+      "txt": "a homologação das sentenças estrangeiras e a concessão do exequatur às cartas rogatórias, que podem ser conferidas pelo regimento interno a seu Presidente;",
+      "por": null
+     },
+     {
+      "data": "2004-12-08",
+      "tipo": "revogação",
+      "txt": "(Revogado)",
+      "por": null
+     }
+    ],
+    "desde": "2004-12-08"
+   },
+   {
+    "id": "cpt_inc1_ali9",
+    "rot": "i)",
+    "txt": "o habeas corpus, quando o coator for Tribunal Superior ou quando o coator ou o paciente for autoridade ou funcionário cujos atos estejam sujeitos diretamente à jurisdição do Supremo Tribunal Federal, ou se trate de crime sujeito à mesma jurisdição em uma única instância;",
+    "hist": [
+     {
+      "data": "1988-10-05",
+      "tipo": "redação original",
+      "txt": "o habeas corpus, quando o coator ou o paciente for tribunal, autoridade ou funcionário cujos atos estejam sujeitos diretamente à jurisdição do Supremo Tribunal Federal, ou se trate de crime sujeito à mesma jurisdição em uma única instância;",
+      "por": null
+     },
+     {
+      "data": "1999-03-18",
+      "tipo": "nova redação",
+      "txt": "o habeas corpus, quando o coator for Tribunal Superior ou quando o coator ou o paciente for autoridade ou funcionário cujos atos estejam sujeitos diretamente à jurisdição do Supremo Tribunal Federal, ou se trate de crime sujeito à mesma jurisdição em uma única instância;",
+      "por": null
+     }
+    ],
+    "desde": "1999-03-18"
+   },
+   {
+    "id": "cpt_inc1_ali10",
+    "rot": "j)",
+    "txt": "a revisão criminal e a ação rescisória de seus julgados;"
+   },
+   {
+    "id": "cpt_inc1_ali12",
+    "rot": "l)",
+    "txt": "a reclamação para a preservação de sua competência e garantia da autoridade de suas decisões;"
+   },
+   {
+    "id": "cpt_inc1_ali13",
+    "rot": "m)",
+    "txt": "a execução de sentença nas causas de sua competência originária, facultada a delegação de atribuições para a prática de atos processuais;"
+   },
+   {
+    "id": "cpt_inc1_ali14",
+    "rot": "n)",
+    "txt": "a ação em que todos os membros da magistratura sejam direta ou indiretamente interessados, e aquela em que mais da metade dos membros do tribunal de origem estejam impedidos ou sejam direta ou indiretamente interessados;"
+   },
+   {
+    "id": "cpt_inc1_ali15",
+    "rot": "o)",
+    "txt": "os conflitos de competência entre o Superior Tribunal de Justiça e quaisquer tribunais, entre Tribunais Superiores, ou entre estes e qualquer outro tribunal;"
+   },
+   {
+    "id": "cpt_inc1_ali16",
+    "rot": "p)",
+    "txt": "o pedido de medida cautelar das ações diretas de inconstitucionalidade;"
+   },
+   {
+    "id": "cpt_inc1_ali17",
+    "rot": "q)",
+    "txt": "o mandado de injunção, quando a elaboração da norma regulamentadora for atribuição do Presidente da República, do Congresso Nacional, da Câmara dos Deputados, do Senado Federal, da Mesa de uma dessas Casas Legislativas, do Tribunal de Contas da União, de um dos Tribunais Superiores, ou do próprio Supremo Tribunal Federal;"
+   },
+   {
+    "id": "cpt_inc1_ali18,emc-45-2004-12-08",
+    "rot": "r)",
+    "txt": "as ações contra o Conselho Nacional de Justiça e contra o Conselho Nacional do Ministério Público;"
+   },
+   {
+    "id": "cpt_inc2",
+    "rot": "II –",
+    "txt": "julgar, em recurso ordinário:"
+   },
+   {
+    "id": "cpt_inc2_ali1",
+    "rot": "a)",
+    "txt": "o habeas corpus, o mandado de segurança, o habeas data e o mandado de injunção decididos em única instância pelos Tribunais Superiores, se denegatória a decisão;"
+   },
+   {
+    "id": "cpt_inc2_ali2",
+    "rot": "b)",
+    "txt": "o crime político;"
+   },
+   {
+    "id": "cpt_inc3",
+    "rot": "III –",
+    "txt": "julgar, mediante recurso extraordinário, as causas decididas em única ou última instância, quando a decisão recorrida:"
+   },
+   {
+    "id": "cpt_inc3_ali1",
+    "rot": "a)",
+    "txt": "contrariar dispositivo desta Constituição ;"
+   },
+   {
+    "id": "cpt_inc3_ali2",
+    "rot": "b)",
+    "txt": "declarar a inconstitucionalidade de tratado ou lei federal;"
+   },
+   {
+    "id": "cpt_inc3_ali3",
+    "rot": "c)",
+    "txt": "julgar válida lei ou ato de governo local contestado em face desta Constituição ."
+   },
+   {
+    "id": "cpt_inc3_ali4,emc-45-2004-12-08",
+    "rot": "d)",
+    "txt": "julgar válida lei local contestada em face de lei federal."
+   },
+   {
+    "id": "par1u",
+    "rot": "§ 1º",
+    "txt": "A argüição de descumprimento de preceito fundamental, decorrente desta Constituição, será apreciada pelo Supremo Tribunal Federal, na forma da lei.",
+    "hist": [
+     {
+      "data": "1988-10-05",
+      "tipo": "redação original",
+      "txt": "A argüição de descumprimento de preceito fundamental decorrente desta Constituição será apreciada pelo Supremo Tribunal Federal, na forma da lei.",
+      "por": null
+     },
+     {
+      "data": "1993-03-17",
+      "tipo": "renumeração e nova redação",
+      "txt": "A argüição de descumprimento de preceito fundamental, decorrente desta Constituição, será apreciada pelo Supremo Tribunal Federal, na forma da lei.",
+      "por": null
+     }
+    ],
+    "desde": "1993-03-17"
+   },
+   {
+    "id": "par2,emc-3-1993-03-17",
+    "rot": "§ 2º",
+    "txt": "As decisões definitivas de mérito, proferidas pelo Supremo Tribunal Federal, nas ações diretas de inconstitucionalidade e nas ações declaratórias de constitucionalidade produzirão eficácia contra todos e efeito vinculante, relativamente aos demais órgãos do Poder Judiciário e à administração pública direta e indireta, nas esferas federal, estadual e municipal.",
+    "hist": [
+     {
+      "data": "1993-03-17",
+      "tipo": "acréscimo",
+      "txt": "As decisões definitivas de mérito, proferidas pelo Supremo Tribunal Federal, nas ações declaratórias de constitucionalidade de lei ou ato normativo federal, produzirão eficácia contra todos e efeito vinculante, relativamente aos demais órgãos do Poder Judiciário e ao Poder Executivo.",
+      "por": null
+     },
+     {
+      "data": "2004-12-08",
+      "tipo": "nova redação",
+      "txt": "As decisões definitivas de mérito, proferidas pelo Supremo Tribunal Federal, nas ações diretas de inconstitucionalidade e nas ações declaratórias de constitucionalidade produzirão eficácia contra todos e efeito vinculante, relativamente aos demais órgãos do Poder Judiciário e à administração pública direta e indireta, nas esferas federal, estadual e municipal.",
+      "por": null
+     }
+    ],
+    "desde": "2004-12-08"
+   },
+   {
+    "id": "par3,emc-45-2004-12-08",
+    "rot": "§ 3º",
+    "txt": "No recurso extraordinário o recorrente deverá demonstrar a repercussão geral das questões constitucionais discutidas no caso, nos termos da lei, a fim de que o Tribunal examine a admissão do recurso, somente podendo recusá-lo pela manifestação de dois terços de seus membros."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 14/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:constituicao:1988-10-05;1988",
+  "conf": "2026-12-14"
+ },
+ "cf:103": {
+  "dip": "Constituição Federal",
+  "sigla": "CF",
+  "rot": "Art. 103",
+  "urn": "urn:lex:br:federal:constituicao:1988-10-05;1988!art103",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Podem propor a ação direta de inconstitucionalidade e a ação declaratória de constitucionalidade:",
+    "hist": [
+     {
+      "data": "1988-10-05",
+      "tipo": "redação original",
+      "txt": "Podem propor a ação de inconstitucionalidade:",
+      "por": null
+     },
+     {
+      "data": "2004-12-08",
+      "tipo": "nova redação",
+      "txt": "Podem propor a ação direta de inconstitucionalidade e a ação declaratória de constitucionalidade:",
+      "por": null
+     }
+    ],
+    "desde": "2004-12-08"
+   },
+   {
+    "id": "cpt_inc1",
+    "rot": "I –",
+    "txt": "o Presidente da República;"
+   },
+   {
+    "id": "cpt_inc2",
+    "rot": "II –",
+    "txt": "a Mesa do Senado Federal;"
+   },
+   {
+    "id": "cpt_inc3",
+    "rot": "III –",
+    "txt": "a Mesa da Câmara dos Deputados;"
+   },
+   {
+    "id": "cpt_inc4",
+    "rot": "IV –",
+    "txt": "a Mesa de Assembléia Legislativa ou da Câmara Legislativa do Distrito Federal;",
+    "hist": [
+     {
+      "data": "1988-10-05",
+      "tipo": "redação original",
+      "txt": "a Mesa de Assembléia Legislativa;",
+      "por": null
+     },
+     {
+      "data": "2004-12-08",
+      "tipo": "nova redação",
+      "txt": "a Mesa de Assembléia Legislativa ou da Câmara Legislativa do Distrito Federal;",
+      "por": null
+     }
+    ],
+    "desde": "2004-12-08"
+   },
+   {
+    "id": "cpt_inc5",
+    "rot": "V –",
+    "txt": "o Governador de Estado ou do Distrito Federal;",
+    "hist": [
+     {
+      "data": "1988-10-05",
+      "tipo": "redação original",
+      "txt": "o Governador de Estado;",
+      "por": null
+     },
+     {
+      "data": "2004-12-08",
+      "tipo": "nova redação",
+      "txt": "o Governador de Estado ou do Distrito Federal;",
+      "por": null
+     }
+    ],
+    "desde": "2004-12-08"
+   },
+   {
+    "id": "cpt_inc6",
+    "rot": "VI –",
+    "txt": "o Procurador-Geral da República;"
+   },
+   {
+    "id": "cpt_inc7",
+    "rot": "VII –",
+    "txt": "o Conselho Federal da Ordem dos Advogados do Brasil;"
+   },
+   {
+    "id": "cpt_inc8",
+    "rot": "VIII –",
+    "txt": "partido político com representação no Congresso Nacional;"
+   },
+   {
+    "id": "cpt_inc9",
+    "rot": "IX –",
+    "txt": "confederação sindical ou entidade de classe de âmbito nacional."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "O Procurador-Geral da República deverá ser previamente ouvido nas ações de inconstitucionalidade e em todos os processos de competência do Supremo Tribunal Federal."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Declarada a inconstitucionalidade por omissão de medida para tornar efetiva norma constitucional, será dada ciência ao Poder competente para a adoção das providências necessárias e, em se tratando de órgão administrativo, para fazê-lo em trinta dias."
+   },
+   {
+    "id": "par3",
+    "rot": "§ 3º",
+    "txt": "Quando o Supremo Tribunal Federal apreciar a inconstitucionalidade, em tese, de norma legal ou ato normativo, citará, previamente, o Advogado-Geral da União, que defenderá o ato ou texto impugnado."
+   },
+   {
+    "id": "par4,emc-3-1993-03-17",
+    "rot": "§ 4º",
+    "txt": "(Revogado)",
+    "hist": [
+     {
+      "data": "1993-03-17",
+      "tipo": "acréscimo",
+      "txt": "A ação declaratória de constitucionalidade poderá ser proposta pelo Presidente da República, pela Mesa do Senado Federal, pela Mesa da Câmara dos Deputados ou pelo Procurador-Geral da República.",
+      "por": null
+     },
+     {
+      "data": "2004-12-08",
+      "tipo": "revogação",
+      "txt": "(Revogado)",
+      "por": null
+     }
+    ],
+    "desde": "2004-12-08"
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), texto por dispositivo em JSON-LD, licença CC BY 4.0; versão vigente em 14/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:constituicao:1988-10-05;1988",
+  "conf": "2026-12-14"
+ },
+ "lei9868:2": {
+  "dip": "Lei 9.868/1999",
+  "sigla": "Lei 9.868/1999",
+  "rot": "Art. 2º",
+  "urn": "urn:lex:br:federal:lei:1999-11-10;9868!art2",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Podem propor a ação direta de inconstitucionalidade:"
+   },
+   {
+    "id": "i",
+    "rot": "I –",
+    "txt": "o Presidente da República;"
+   },
+   {
+    "id": "ii",
+    "rot": "II –",
+    "txt": "a Mesa do Senado Federal;"
+   },
+   {
+    "id": "iii",
+    "rot": "III –",
+    "txt": "a Mesa da Câmara dos Deputados;"
+   },
+   {
+    "id": "iv",
+    "rot": "IV –",
+    "txt": "a Mesa de Assembléia Legislativa ou a Mesa da Câmara Legislativa do Distrito Federal;"
+   },
+   {
+    "id": "v",
+    "rot": "V –",
+    "txt": "o Governador de Estado ou o Governador do Distrito Federal;"
+   },
+   {
+    "id": "vi",
+    "rot": "VI –",
+    "txt": "o Procurador-Geral da República;"
+   },
+   {
+    "id": "vii",
+    "rot": "VII –",
+    "txt": "o Conselho Federal da Ordem dos Advogados do Brasil;"
+   },
+   {
+    "id": "viii",
+    "rot": "VIII –",
+    "txt": "partido político com representação no Congresso Nacional;"
+   },
+   {
+    "id": "ix",
+    "rot": "IX –",
+    "txt": "confederação sindical ou entidade de classe de âmbito nacional."
+   },
+   {
+    "id": "par1u",
+    "rot": "Parágrafo único.",
+    "txt": "(VETADO)"
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 14/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1999-11-10;9868",
+  "conf": "2026-12-14"
+ },
+ "lei9868:14": {
+  "dip": "Lei 9.868/1999",
+  "sigla": "Lei 9.868/1999",
+  "rot": "Art. 14",
+  "urn": "urn:lex:br:federal:lei:1999-11-10;9868!art14",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "A petição inicial indicará:"
+   },
+   {
+    "id": "i",
+    "rot": "I –",
+    "txt": "o dispositivo da lei ou do ato normativo questionado e os fundamentos jurídicos do pedido;"
+   },
+   {
+    "id": "ii",
+    "rot": "II –",
+    "txt": "o pedido, com suas especificações;"
+   },
+   {
+    "id": "iii",
+    "rot": "III –",
+    "txt": "a existência de controvérsia judicial relevante sobre a aplicação da disposição objeto da ação declaratória."
+   },
+   {
+    "id": "par1u",
+    "rot": "Parágrafo único.",
+    "txt": "A petição inicial, acompanhada de instrumento de procuração, quando subscrita por advogado, será apresentada em duas vias, devendo conter cópias do ato normativo questionado e dos documentos necessários para comprovar a procedência do pedido de declaração de constitucionalidade."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 14/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1999-11-10;9868",
+  "conf": "2026-12-14"
+ },
+ "l8112:142": {
+  "dip": "Lei 8.112/1990",
+  "sigla": "Lei 8.112/1990",
+  "rot": "Art. 142",
+  "urn": "urn:lex:br:federal:lei:1990-12-11;8112!art142",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "A ação disciplinar prescreverá:"
+   },
+   {
+    "id": "i",
+    "rot": "I –",
+    "txt": "em 5 (cinco) anos, quanto às infrações puníveis com demissão, cassação de aposentadoria ou disponibilidade e destituição de cargo em comissão;"
+   },
+   {
+    "id": "ii",
+    "rot": "II –",
+    "txt": "em 2 (dois) anos, quanto à suspensão;"
+   },
+   {
+    "id": "iii",
+    "rot": "III –",
+    "txt": "em 180 (cento e oitenta) dias, quanto á advertência."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "O prazo de prescrição começa a correr da data em que o fato se tornou conhecido."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Os prazos de prescrição previstos na lei penal aplicam-se às infrações disciplinares capituladas também como crime."
+   },
+   {
+    "id": "par3",
+    "rot": "§ 3º",
+    "txt": "A abertura de sindicância ou a instauração de processo disciplinar interrompe a prescrição, até a decisão final proferida por autoridade competente."
+   },
+   {
+    "id": "par4",
+    "rot": "§ 4º",
+    "txt": "Interrompido o curso da prescrição, o prazo começará a correr a partir do dia em que cessar a interrupção."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 14/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1990-12-11;8112",
+  "conf": "2026-12-14"
+ },
+ "l8112:152": {
+  "dip": "Lei 8.112/1990",
+  "sigla": "Lei 8.112/1990",
+  "rot": "Art. 152",
+  "urn": "urn:lex:br:federal:lei:1990-12-11;8112!art152",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "O prazo para a conclusão do processo disciplinar não excederá 60 (sessenta) dias, contados da data de publicação do ato que constituir a comissão, admitida a sua prorrogação por igual prazo, quando as circunstâncias o exigirem."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "Sempre que necessário, a comissão dedicará tempo integral aos seus trabalhos, ficando seus membros dispensados do ponto, até a entrega do relatório final."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "As reuniões da comissão serão registradas em atas que deverão detalhar as deliberações adotadas."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 14/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1990-12-11;8112",
+  "conf": "2026-12-14"
+ },
+ "l8112:167": {
+  "dip": "Lei 8.112/1990",
+  "sigla": "Lei 8.112/1990",
+  "rot": "Art. 167",
+  "urn": "urn:lex:br:federal:lei:1990-12-11;8112!art167",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "No prazo de 20 (vinte) dias, contados do recebimento do processo, a autoridade julgadora proferirá a sua decisão."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "Se a penalidade a ser aplicada exceder a alçada da autoridade instauradora do processo, este será encaminhado à autoridade competente, que decidirá em igual prazo."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Havendo mais de um indiciado e diversidade de sanções, o julgamento caberá à autoridade competente para a imposição da pena mais grave."
+   },
+   {
+    "id": "par3",
+    "rot": "§ 3º",
+    "txt": "Se a penalidade prevista for a demissão ou cassação de aposentadoria ou disponibilidade, o julgamento caberá às autoridades de que trata o inciso I do art. 141."
+   },
+   {
+    "id": "par4",
+    "rot": "§ 4º",
+    "txt": "Reconhecida pela comissão a inocência do servidor, a autoridade instauradora do processo determinará o seu arquivamento, salvo se flagrantemente contrária à prova dos autos."
+   }
+  ],
+  "fonte": "normas.leg.br (Congresso Nacional), compilação vigente mantida pela Câmara dos Deputados, consultada em 14/12/2026",
+  "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1990-12-11;8112",
+  "conf": "2026-12-14",
+  "nota": "Redação vigente, segundo a compilação: Lei 9.527/1997 (§ 4º)."
  }
 };
-  L.normaTexto = {"cp69": ["cp:69"], "cp70": ["cp:70"], "cp71": ["cp:71"], "lei9099-89": ["l9099:89"], "cpc303": ["cpc:303"], "cpc304": ["cpc:304"], "cpc1009": ["cpc:1009"], "cpc1015": ["cpc:1015"], "cc206-3-i": ["cc:206-3"], "cc206-3-iv": ["cc:206-3"], "cc206-3-v": ["cc:206-3"], "cc158": ["cc:158"], "cc165": ["cc:165"], "cc167": ["cc:167"], "cc168": ["cc:168"], "cc169": ["cc:169"], "cc170": ["cc:170"], "cc171": ["cc:171"], "cc172": ["cc:172"], "cc177": ["cc:177"], "cc178": ["cc:178"], "cc182": ["cc:182"], "cc1245": ["cc:1245"], "cc1246": ["cc:1246"], "cpc790": ["cpc:790"], "cc1815a": ["cc:1815-A"], "cc1800": ["cc:1800"], "cc8": ["cc:8"], "cc132": ["cc:132"], "cc198": ["cc:198"], "cc205": ["cc:205"], "cc208": ["cc:208"], "cc544": ["cc:544"], "cc549": ["cc:549"], "cc1792": ["cc:1792"], "cc1795": ["cc:1795"], "cc1796": ["cc:1796"], "cc1804": ["cc:1804"], "cc1806": ["cc:1806"], "cc1807": ["cc:1807"], "cc1810": ["cc:1810"], "cc1811": ["cc:1811"], "cc1813": ["cc:1813"], "cc1814": ["cc:1814"], "cc1815": ["cc:1815"], "cc1816": ["cc:1816"], "cc1820": ["cc:1820"], "cc1824": ["cc:1824"], "cc1847": ["cc:1847"], "cc1849": ["cc:1849"], "cc1850": ["cc:1850"], "cc1854": ["cc:1854"], "cc1857": ["cc:1857"], "cc1859": ["cc:1859"], "cc1909": ["cc:1909"], "cc1961": ["cc:1961"], "cc1964": ["cc:1964"], "cc1965": ["cc:1965"], "cc1966": ["cc:1966"], "cc1967": ["cc:1967"], "cc1992": ["cc:1992"], "cc1994": ["cc:1994"], "cc1996": ["cc:1996"], "cc2002": ["cc:2002"], "cc2003": ["cc:2003"], "cc2004": ["cc:2004"], "cc2005": ["cc:2005"], "cc2006": ["cc:2006"], "cc2007": ["cc:2007"], "cc2010": ["cc:2010"], "cc2011": ["cc:2011"], "cc2012": ["cc:2012"], "cc2027": ["cc:2027"], "cc2028": ["cc:2028"], "cpc506": ["cpc:506"], "cpc611": ["cpc:611"], "cpc615": ["cpc:615"], "cpc628": ["cpc:628"], "cpc639": ["cpc:639"], "cpc640": ["cpc:640"], "cpc657": ["cpc:657"], "cpc658": ["cpc:658"], "cpc668": ["cpc:668"], "cpc736": ["cpc:736"], "cpc975": ["cpc:975"], "cc1848": ["cc:1848"], "cc1860": ["cc:1860"], "cc1861": ["cc:1861"], "cc1864": ["cc:1864"], "cc1865": ["cc:1865"], "cc1868": ["cc:1868"], "cc1875": ["cc:1875"], "cc1876": ["cc:1876"], "cc1877": ["cc:1877"], "cc1878": ["cc:1878"], "cc1879": ["cc:1879"], "cc1962": ["cc:1962"], "cc1963": ["cc:1963"], "cc1968": ["cc:1968"], "cc1973": ["cc:1973"], "cc1974": ["cc:1974"], "cc1975": ["cc:1975"], "cc2": ["cc:2"], "cc80": ["cc:80"], "cc166": ["cc:166"], "cc1784": ["cc:1784"], "cc1785": ["cc:1785"], "cc1787": ["cc:1787"], "cc1793": ["cc:1793"], "cc1794": ["cc:1794"], "cc1798": ["cc:1798"], "cc1799": ["cc:1799"], "cc1805": ["cc:1805"], "cc1808": ["cc:1808"], "cc1809": ["cc:1809"], "cc1812": ["cc:1812"], "cc1817": ["cc:1817"], "cc1818": ["cc:1818"], "cpc792": ["cpc:792"], "cc2016": ["cc:2016"], "cc2017": ["cc:2017"], "cc2019": ["cc:2019"], "cc2021": ["cc:2021"], "cc2022": ["cc:2022"], "cpc612": ["cpc:612"], "cpc617": ["cpc:617"], "cpc642": ["cpc:642"], "cpc654": ["cpc:654"], "cpc659": ["cpc:659"], "cpc662": ["cpc:662"], "cpc664": ["cpc:664"], "cpc665": ["cpc:665"], "cpc669": ["cpc:669"], "cc3": ["cc:3"], "cc4": ["cc:4"], "cc151": ["cc:151"], "cpc949": ["cpc:949"], "cf220-6": ["cf:220-6"], "cpp311": ["cpp:311"], "cpp316": ["cpp:316"], "lmp20": ["lmp:20"], "cp10": ["cp:10"], "cp180-3": ["cp:180"], "cpp282": ["cpp:282"], "cpp310": ["cpp:310"], "cpp312": ["cpp:312"], "cpp319": ["cpp:319"], "l8112-238": ["l8112:238"], "lei9605-art34": ["l9605:34"], "cnj-res35-12a": ["res35:12-A"], "cnj-res35-12b": ["res35:12-B"], "cnj-res35-15": ["res35:15"], "cf5-xxx": ["cf:5-xxx"], "cf226-3": ["cf:226-3"], "cc1641": ["cc:1641"], "cc1790": ["cc:1790"], "cc1822": ["cc:1822"], "cpc610": ["cpc:610"], "l9278-7": ["l9278:7"], "cc1845": ["cc:1845"], "cc1846": ["cc:1846"], "stf-t809": ["tese:809"], "stf-t498": ["tese:809"], "stf-t1236": ["tese:1236"], "cc1659": ["cc:1659"], "cc1660": ["cc:1660"], "cc1829": ["cc:1829"], "cc1830": ["cc:1830"], "cc1831": ["cc:1831"], "cc1832": ["cc:1832"], "cc1833": ["cc:1833"], "cc1835": ["cc:1835"], "cc1836": ["cc:1836"], "cc1837": ["cc:1837"], "cc1838": ["cc:1838"], "cc1839": ["cc:1839"], "cc1840": ["cc:1840"], "cc1841": ["cc:1841"], "cc1842": ["cc:1842"], "cc1843": ["cc:1843"], "cc1844": ["cc:1844"], "cc1851": ["cc:1851"], "cc1852": ["cc:1852"], "cc1853": ["cc:1853"], "cc1855": ["cc:1855"]};
+  L.normaTexto = {"cp69": ["cp:69"], "cp70": ["cp:70"], "cp71": ["cp:71"], "lei9099-89": ["l9099:89"], "cpc303": ["cpc:303"], "cpc304": ["cpc:304"], "cpc1009": ["cpc:1009"], "cpc1015": ["cpc:1015"], "cc206-3-i": ["cc:206-3"], "cc206-3-iv": ["cc:206-3"], "cc206-3-v": ["cc:206-3"], "cc158": ["cc:158"], "cc165": ["cc:165"], "cc167": ["cc:167"], "cc168": ["cc:168"], "cc169": ["cc:169"], "cc170": ["cc:170"], "cc171": ["cc:171"], "cc172": ["cc:172"], "cc177": ["cc:177"], "cc178": ["cc:178"], "cc182": ["cc:182"], "cc1245": ["cc:1245"], "cc1246": ["cc:1246"], "cpc790": ["cpc:790"], "cc1815a": ["cc:1815-A"], "cc1800": ["cc:1800"], "cc8": ["cc:8"], "cc132": ["cc:132"], "cc198": ["cc:198"], "cc205": ["cc:205"], "cc208": ["cc:208"], "cc544": ["cc:544"], "cc549": ["cc:549"], "cc1792": ["cc:1792"], "cc1795": ["cc:1795"], "cc1796": ["cc:1796"], "cc1804": ["cc:1804"], "cc1806": ["cc:1806"], "cc1807": ["cc:1807"], "cc1810": ["cc:1810"], "cc1811": ["cc:1811"], "cc1813": ["cc:1813"], "cc1814": ["cc:1814"], "cc1815": ["cc:1815"], "cc1816": ["cc:1816"], "cc1820": ["cc:1820"], "cc1824": ["cc:1824"], "cc1847": ["cc:1847"], "cc1849": ["cc:1849"], "cc1850": ["cc:1850"], "cc1854": ["cc:1854"], "cc1857": ["cc:1857"], "cc1859": ["cc:1859"], "cc1909": ["cc:1909"], "cc1961": ["cc:1961"], "cc1964": ["cc:1964"], "cc1965": ["cc:1965"], "cc1966": ["cc:1966"], "cc1967": ["cc:1967"], "cc1992": ["cc:1992"], "cc1994": ["cc:1994"], "cc1996": ["cc:1996"], "cc2002": ["cc:2002"], "cc2003": ["cc:2003"], "cc2004": ["cc:2004"], "cc2005": ["cc:2005"], "cc2006": ["cc:2006"], "cc2007": ["cc:2007"], "cc2010": ["cc:2010"], "cc2011": ["cc:2011"], "cc2012": ["cc:2012"], "cc2027": ["cc:2027"], "cc2028": ["cc:2028"], "cpc506": ["cpc:506"], "cpc611": ["cpc:611"], "cpc615": ["cpc:615"], "cpc628": ["cpc:628"], "cpc639": ["cpc:639"], "cpc640": ["cpc:640"], "cpc657": ["cpc:657"], "cpc658": ["cpc:658"], "cpc668": ["cpc:668"], "cpc736": ["cpc:736"], "cpc975": ["cpc:975"], "cc1848": ["cc:1848"], "cc1860": ["cc:1860"], "cc1861": ["cc:1861"], "cc1864": ["cc:1864"], "cc1865": ["cc:1865"], "cc1868": ["cc:1868"], "cc1875": ["cc:1875"], "cc1876": ["cc:1876"], "cc1877": ["cc:1877"], "cc1878": ["cc:1878"], "cc1879": ["cc:1879"], "cc1962": ["cc:1962"], "cc1963": ["cc:1963"], "cc1968": ["cc:1968"], "cc1973": ["cc:1973"], "cc1974": ["cc:1974"], "cc1975": ["cc:1975"], "cc2": ["cc:2"], "cc80": ["cc:80"], "cc166": ["cc:166"], "cc1784": ["cc:1784"], "cc1785": ["cc:1785"], "cc1787": ["cc:1787"], "cc1793": ["cc:1793"], "cc1794": ["cc:1794"], "cc1798": ["cc:1798"], "cc1799": ["cc:1799"], "cc1805": ["cc:1805"], "cc1808": ["cc:1808"], "cc1809": ["cc:1809"], "cc1812": ["cc:1812"], "cc1817": ["cc:1817"], "cc1818": ["cc:1818"], "cpc792": ["cpc:792"], "cc2016": ["cc:2016"], "cc2017": ["cc:2017"], "cc2019": ["cc:2019"], "cc2021": ["cc:2021"], "cc2022": ["cc:2022"], "cpc612": ["cpc:612"], "cpc617": ["cpc:617"], "cpc642": ["cpc:642"], "cpc654": ["cpc:654"], "cpc659": ["cpc:659"], "cpc662": ["cpc:662"], "cpc664": ["cpc:664"], "cpc665": ["cpc:665"], "cpc669": ["cpc:669"], "cc3": ["cc:3"], "cc4": ["cc:4"], "cc151": ["cc:151"], "cpc949": ["cpc:949"], "cf220-6": ["cf:220-6"], "cf97": ["cf:97"], "cf102-i-a": ["cf:102"], "cf102-2": ["cf:102"], "cf103": ["cf:103"], "cf103-2": ["cf:103"], "lei9868-2": ["lei9868:2"], "lei9868-14": ["lei9868:14"], "l8112-142": ["l8112:142"], "l8112-142-2": ["l8112:142"], "l8112-142-3": ["l8112:142"], "l8112-152": ["l8112:152", "l8112:167"], "cpp311": ["cpp:311"], "cpp316": ["cpp:316"], "lmp20": ["lmp:20"], "cp10": ["cp:10"], "cp180-3": ["cp:180"], "cpp282": ["cpp:282"], "cpp310": ["cpp:310"], "cpp312": ["cpp:312"], "cpp319": ["cpp:319"], "l8112-238": ["l8112:238"], "lei9605-art34": ["l9605:34"], "cnj-res35-12a": ["res35:12-A"], "cnj-res35-12b": ["res35:12-B"], "cnj-res35-15": ["res35:15"], "cf5-xxx": ["cf:5-xxx"], "cf226-3": ["cf:226-3"], "cc1641": ["cc:1641"], "cc1790": ["cc:1790"], "cc1822": ["cc:1822"], "cpc610": ["cpc:610"], "l9278-7": ["l9278:7"], "cc1845": ["cc:1845"], "cc1846": ["cc:1846"], "stf-t809": ["tese:809"], "stf-t498": ["tese:809"], "stf-t1236": ["tese:1236"], "cc1659": ["cc:1659"], "cc1660": ["cc:1660"], "cc1829": ["cc:1829"], "cc1830": ["cc:1830"], "cc1831": ["cc:1831"], "cc1832": ["cc:1832"], "cc1833": ["cc:1833"], "cc1835": ["cc:1835"], "cc1836": ["cc:1836"], "cc1837": ["cc:1837"], "cc1838": ["cc:1838"], "cc1839": ["cc:1839"], "cc1840": ["cc:1840"], "cc1841": ["cc:1841"], "cc1842": ["cc:1842"], "cc1843": ["cc:1843"], "cc1844": ["cc:1844"], "cc1851": ["cc:1851"], "cc1852": ["cc:1852"], "cc1853": ["cc:1853"], "cc1855": ["cc:1855"]};
   L.leiSeca = {
+ "ca.controle": {
+  "titulo": "Lei seca do controle de constitucionalidade",
+  "criterio": "Confira a competência do STF, os legitimados e os requisitos da ADI e da ADC. No controle incidental, compare a reserva de plenário com as hipóteses de dispensa de remessa.",
+  "blocos": [
+   {
+    "t": "Controle concentrado no STF",
+    "itens": [
+     "cf:102",
+     "cf:103",
+     "lei9868:2",
+     "lei9868:14"
+    ]
+   },
+   {
+    "t": "Reserva de plenário",
+    "itens": [
+     "cf:97",
+     "cpc:949"
+    ]
+   },
+   {
+    "t": "Caso do jornal · Liberdade de imprensa",
+    "itens": [
+     "cf:220-6"
+    ]
+   }
+  ]
+ },
+ "ca.pad": {
+  "titulo": "Lei seca da prescrição disciplinar federal",
+  "criterio": "Distinga o prazo de prescrição dos prazos para concluir e julgar o PAD ordinário.",
+  "blocos": [
+   {
+    "t": "Lei 8.112/1990 · Prescrição e contagem dos prazos",
+    "itens": [
+     "l8112:142",
+     "l8112:238"
+    ]
+   },
+   {
+    "t": "Lei 8.112/1990 · Conclusão e julgamento",
+    "itens": [
+     "l8112:152",
+     "l8112:167"
+    ]
+   }
+  ]
+ },
  "pp.cautelares": {
   "titulo": "Lei seca da prisão preventiva",
   "criterio": "Distinga o pedido de prisão, a escolha das cautelares e a revisão periódica.",

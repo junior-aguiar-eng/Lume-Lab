@@ -62,12 +62,16 @@
       { id: 'penalidade', label: 'Penalidade em tese aplicável', type: 'select', def: 'demissao', options: O([['advertencia', 'Advertência'], ['suspensao', 'Suspensão'], ['demissao', 'Demissão, cassação e destituição']]) },
       { id: 'crime', label: 'O fato também é crime', type: 'bool', def: false },
       { id: 'penaAbs', label: 'Pena máxima do crime (anos)', type: 'num', def: 4, min: 0.5, max: 30, step: 0.5, probe: [1, 2, 6, 10, 14], showWhen: '$crime' },
-      { id: 'dataCiencia', label: 'Ciência do fato pela autoridade', type: 'date', def: '2019-02-10', help: 'O prazo começa quando a autoridade competente para instaurar toma conhecimento, e não na data do fato.' },
+      { id: 'dataCiencia', label: 'Ciência do fato pela autoridade competente para instaurar', type: 'date', def: '2019-02-10', help: 'O prazo começa quando a autoridade competente para instaurar toma conhecimento, e não na data do fato.' },
       { id: 'instaurado', label: 'Houve instauração de PAD ordinário', type: 'bool', def: true },
       { id: 'dataInstauracao', label: 'Primeira instauração válida do PAD ordinário', type: 'date', def: '2019-06-01', notBefore: 'dataCiencia', showWhen: '$instaurado', probe: ['2019-06-01', '2019-09-01', '2019-02-10'] },
       { id: 'decidido', label: 'Houve decisão final', type: 'bool', def: false, showWhen: '$instaurado' },
       { id: 'dataDecisao', label: 'Data da decisão final', type: 'date', def: '2024-03-01', notBefore: 'dataInstauracao', showWhen: ['and', '$instaurado', '$decidido'], probe: ['2024-03-01', '2019-09-01'] },
-      { id: 'referencia', label: 'Data de referência (hoje)', type: 'date', def: '2026-12-10', notBefore: 'dataCiencia' }
+      { id: 'referencia', label: 'Data de referência (hoje)', type: 'date', def: '2026-12-10', notBefore: 'dataCiencia' },
+      { id: 'cienciaChefia', label: 'A chefia sem competência para instaurar também conheceu o fato', type: 'bool', def: false,
+        showWhen: ['and', ['not', '$crime'], ['or', ['not', '$instaurado'], ['gt', '$dataInstauracao', '$referencia']]] },
+      { id: 'dataChefia', label: 'Ciência da chefia sem competência para instaurar', type: 'date', def: '', notAfter: 'dataCiencia',
+        showWhen: '$cienciaChefia', probe: ['2018-08-10', '2019-02-10'], help: 'Informe a data da notícia recebida pela chefia antes ou no mesmo dia da ciência da autoridade competente.' }
     ],
     rules: [
       {
@@ -77,18 +81,24 @@
         }
       },
       { id: 'relogio', call: 'padClock', with: { term: ['map', '$chave', { advertencia: { d: 180 }, suspensao: { y: 2 }, demissao: { y: 5 }, crime3: { y: 3 }, crime4: { y: 4 }, crime8: { y: 8 }, crime12: { y: 12 }, crime16: { y: 16 }, crime20: { y: 20 } }] } },
+      { id: 'ciencia', set: {
+        duasCiencias: ['and', '$cienciaChefia', ['lt', '$dataChefia', '$dataCiencia']],
+        inicio: '$dataCiencia'
+      } },
       { id: 'm-prazo', when: ['not', '$crime'], say: [{ k: 'lei', t: 'Prazo da infração', x: 'Cinco anos para demissão, cassação de aposentadoria ou disponibilidade e destituição; dois anos para suspensão; cento e oitenta dias para advertência. Prazo aplicável: {termoTxt}.', b: ['l8112-142'] }] },
-      { id: 'm-crime', when: '$crime', say: [{ k: 'lei', t: 'Prazo da lei penal', x: 'Quando a infração disciplinar também é crime, aplicam-se os prazos da lei penal. Prazo aplicável: {termoTxt}.', b: ['l8112-142-2'] }, { k: 'juris', tone: 'warn', t: 'Pena em abstrato', x: 'O laboratório usa a tabela do art. 109 do CP sobre a pena máxima informada, sem examinar causas especiais de redução.', b: ['cp109'] }] },
+      { id: 'm-crime', when: '$crime', say: [{ k: 'lei', t: 'Prazo da lei penal', x: 'Quando a infração disciplinar também é crime, aplicam-se os prazos da lei penal. Prazo aplicável: {termoTxt}.', b: ['l8112-142-2'] }, { k: 'lei', tone: 'warn', t: 'Pena máxima em abstrato', x: 'O laboratório aplica o art. 109 do CP à pena máxima em abstrato. Não considera condenação, pena concreta ou causas especiais de redução.', b: ['cp109'] }] },
       { id: 'm-ini', say: [{ k: 'juris', t: 'Termo inicial', x: 'A ciência do fato pela autoridade competente é o marco inicial. O motor conta dias corridos, exclui o dia do começo e inclui o do vencimento. A data exibida é nominal: o art. 238 da Lei 8.112 prevê prorrogação para o primeiro dia útil seguinte quando não há expediente no vencimento; o calendário da repartição não integra o modelo.', b: ['stj-sum635', 'l8112-142', 'l8112-238'] }] },
-      { id: 'm-semins', when: ['not', '$insOcorrida'], say: [{ k: 'lei', t: 'Sem instauração até a referência', x: 'Enquanto não houver sindicância punitiva ou processo disciplinar, nada interrompe a prescrição.', b: ['l8112-142-3'] }] },
-      { id: 'm-int', when: ['ne', '$seg140', ''], say: [{ k: 'juris', t: 'Interrupção e retomada', x: 'A primeira instauração válida interrompe o prazo. Se o processo não terminar em 140 dias, o prazo volta a correr por inteiro. Fim dos 140 dias: {seg140|date}.', b: ['stj-sum635', 'l8112-142-3'] }, { k: 'juris', tone: 'warn', t: 'Origem do prazo de 140 dias', x: 'A Súmula 635 soma o prazo para conclusão do processo, a prorrogação e o julgamento. Nesta simulação, o procedimento punitivo é um PAD federal de rito ordinário.', b: ['stj-sum635', 'l8112-152'] }] },
-      { id: 'm-dec', when: '$decOcorrida', say: [{ k: 'lei', t: 'Decisão final', x: 'A decisão final dentro da interrupção encerra a corrida do prazo. Se vier depois dos 140 dias, o prazo já recomeçou e deve ser verificado até a decisão.', b: ['l8112-142-3', 'stj-sum635'] }] },
+      { id: 'm-chefia', when: '$duasCiencias', say: [{ k: 'juris', t: 'Duas datas de ciência', x: 'A chefia recebeu a notícia em {dataChefia|date}, mas não podia instaurar o procedimento. O prazo começa com a ciência da autoridade competente em {dataCiencia|date}.', b: ['l8112-142', 'stj-sum635'] }] },
+      { id: 'm-semins', when: ['not', '$insOcorrida'], say: [{ k: 'juris', t: 'Sem instauração até a referência', x: 'Na ausência de sindicância punitiva ou PAD validamente instaurado até a consulta, o prazo continua a correr desde a ciência da autoridade competente.', b: ['l8112-142-3', 'stj-sum635'] }] },
+      { id: 'm-int', when: ['ne', '$seg140', ''], say: [{ k: 'juris', t: 'Interrupção e retomada', x: 'A primeira instauração válida interrompe o prazo. Se o processo não terminar em 140 dias, o prazo volta a correr por inteiro. Fim dos 140 dias: {seg140|date}.', b: ['stj-sum635', 'l8112-142-3'] }, { k: 'juris', tone: 'warn', t: 'Origem do prazo de 140 dias', x: 'No PAD federal ordinário, o limite reúne 60 dias para conclusão, até 60 de prorrogação justificada e 20 para julgamento a partir do recebimento dos autos. O limite não presume que houve prorrogação.', b: ['stj-sum635', 'l8112-152'] }] },
+      { id: 'm-dec', when: ['and', '$decOcorrida', ['ne', '$seg140', '']], say: [{ k: 'juris', t: 'Decisão final', x: 'A decisão final dentro da interrupção encerra a corrida do prazo. Se vier depois dos 140 dias, o prazo já recomeçou e deve ser verificado até a decisão.', b: ['l8112-142-3', 'stj-sum635'] }] },
       { id: 'm-prescrita', when: '$prescrita', say: [{ k: 'lei', tone: 'alert', t: 'Prescrição consumada', x: 'Pela contagem nominal, o prazo se esgotou antes da conclusão. Vencimento: {limite|date}.', b: ['l8112-142'] }] },
       { id: 'm-pmal', say: [{ k: 'doutrina', tone: 'warn', t: 'Servidor estadual e militar', x: 'Para servidores estaduais e militares, prazos e interrupção dependem da lei estadual. O laboratório usa a Lei 8.112 como referência federal e não incorpora o estatuto estadual.', b: ['est-pmal'] }] },
       { id: 'sintese', set: { situacao: ['if', '$prescrita', 'Prescrita', ['if', '$decOcorrida', 'Decidida a tempo', ['if', ['and', ['ne', '$seg140', ''], ['le', '$referencia', '$seg140']], 'Prazo interrompido', 'Em curso']]] } }
     ],
     results: [
       { id: 'pen', label: 'Penalidade', expr: pen, type: 'row' },
+      { id: 'inicio', label: 'Termo inicial da prescrição', expr: '$inicio', fmt: 'date', type: 'row', hideWhen: ['not', '$duasCiencias'] },
       { id: 'situ', label: 'Situação', expr: '$situacao', type: 'kpi' },
       { id: 'prazo', label: 'Prazo', expr: '$termoTxt', type: 'kpi' },
       { id: 'limite', label: 'Vencimento nominal', expr: '$limite', fmt: 'date', type: 'kpi', hideWhen: ['eq', '$limite', null] },
@@ -116,10 +126,16 @@
     ],
     recall: [
       { id: 'q-sit', q: 'Neste cenário, a pretensão punitiva disciplinar prescreveu?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$prescrita', 'sim', 'nao'], expl: 'Vencimento nominal: {limite|date}. Prazo: {termoTxt}.', b: ['l8112-142', 'stj-sum635'] },
-      { id: 'q-140', q: 'Depois de quantos dias da instauração o prazo recomeça por inteiro, se o processo não terminou?', when: '$instaurado', opts: O([['100', '100 dias'], ['140', '140 dias'], ['180', '180 dias']]), correct: '140', expl: 'Súmula 635 do STJ.', b: ['stj-sum635'] }
+      { id: 'q-140', q: 'Depois de quantos dias da primeira instauração válida e tempestiva do PAD ordinário o prazo recomeça por inteiro, se o processo não terminou?', when: ['ne', '$seg140', ''], opts: O([['100', '100 dias'], ['140', '140 dias'], ['180', '180 dias']]), correct: '140', expl: 'Após os 140 dias de interrupção, o 141º dia já conta para o novo prazo integral (Súmula 635 do STJ).', b: ['stj-sum635'] }
     ],
     cases: [{ id: 'c1', titulo: 'Ciência, instauração e decisão', partes: ['O fato chegou ao conhecimento da autoridade em ', { v: 'dataCiencia' }, ' e a penalidade em tese é ', { v: 'penalidade' }, '. ', { t: 'Situação: {situacao}.' }], pergunta: 'Mova a decisão para dentro dos 140 dias e depois para fora.' }],
     tests: [
+      { n: 'A notícia anterior à chefia sem competência não inicia o prazo', s: { penalidade: 'advertencia', instaurado: false, cienciaChefia: true, dataChefia: '2025-06-10', dataCiencia: '2025-12-10', referencia: '2026-04-10' }, e: { duasCiencias: true, inicio: '2025-12-10', limite: '2026-06-08', situacao: 'Em curso' }, msgs: ['m-chefia'] },
+      { n: 'Duas autoridades conhecem no mesmo dia', s: { instaurado: false, cienciaChefia: true, dataChefia: '2019-02-10' }, e: { duasCiencias: false, inicio: '2019-02-10' }, nomsgs: ['m-chefia'] },
+      { n: 'A ciência adicional precisa de data expressa', s: { instaurado: false, cienciaChefia: true }, invalid: 'dataChefia' },
+      { n: 'A notícia anterior não pode suceder a ciência competente', s: { instaurado: false, cienciaChefia: true, dataChefia: '2019-02-11' }, invalid: 'dataChefia' },
+      { n: 'Portaria futura não inicia a interrupção', s: { referencia: '2019-05-31' }, e: { insOcorrida: false, seg140: '', situacao: 'Em curso' }, nomsgs: ['m-int'] },
+      { n: 'Portaria depois do vencimento não recupera o prazo', s: { penalidade: 'advertencia', dataCiencia: '2025-01-10', dataInstauracao: '2025-07-10', decidido: true, dataDecisao: '2025-07-11' }, e: { seg140: '', limite: '2025-07-09', situacao: 'Prescrita' }, nomsgs: ['m-int', 'm-dec'] },
       { n: 'Referência anterior à ciência impede a contagem', s: { referencia: '2019-02-09' }, invalid: 'referencia' },
       { n: 'Decisão no último dia nominal do biênio', s: { penalidade: 'suspensao', dataCiencia: '2023-01-10', dataInstauracao: '2024-12-03', decidido: true, dataDecisao: '2027-04-22', referencia: '2027-04-26' }, e: { limite: '2027-04-22', situacao: 'Decidida a tempo' }, nomsgs: ['m-prescrita'] },
       { n: 'Decisão no dia seguinte ao vencimento nominal', s: { penalidade: 'suspensao', dataCiencia: '2023-01-10', dataInstauracao: '2024-12-03', decidido: true, dataDecisao: '2027-04-23', referencia: '2027-04-26' }, e: { limite: '2027-04-22', situacao: 'Prescrita' }, msgs: ['m-prescrita'] },
