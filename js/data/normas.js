@@ -759,6 +759,10 @@
     n('stf-sum377', 'STF, Súmula 377', 'sumula', 'No regime de separação legal de bens, comunicam-se os adquiridos na constância do casamento.', 'pendente');
     N['stf-sum377'].pend = 'Enunciado não comparado com o portal do STF nesta rodada (o portal não responde ao acesso automatizado).';
   })();
+  /* ---- L2 · linhas do tempo: fonte da Prescrição civil (14/12/2026) ---- */
+  n('cc1916-177', 'CC/1916, art. 177 (redação da Lei 2.437/1955)', 'lei', 'As ações pessoais prescrevem ordinariamente em vinte anos, contados da data em que poderiam ter sido propostas.', 'conferida');
+  N['cc1916-177'].conf = '2026-12-14'; N['cc1916-177'].url = 'https://www.planalto.gov.br/ccivil_03/leis/l3071.htm';
+  N['cc1916-177'].fonte = 'Planalto, texto da Lei 3.071/1916 (revogada): a redação de vinte anos para as ações pessoais traz a nota "Redação dada pela Lei nº 2.437, de 1955"; a original previa trinta anos';
   /* ---- L2 · linhas do tempo: fontes do Inventário (14/12/2026) ---- */
   (function () {
     var D = '2026-12-14';

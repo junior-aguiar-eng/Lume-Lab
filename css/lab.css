@@ -697,6 +697,9 @@ input:not([type]),input[inputmode]{font:inherit;color:var(--ink);background:var(
 .ln-lei{fill:var(--info);background:var(--info)}
 .ln-juris{fill:var(--ok);background:var(--ok)}
 .ln-adm{fill:var(--excecao);background:var(--excecao)}
+.ln-iv{fill:var(--alert);fill-opacity:.32;stroke:var(--alert);stroke-width:1.5;background:var(--alert-soft);border:1.5px solid var(--alert)}
+.ln-curso{fill:var(--ink2);background:var(--ink2)}
+.ln-sw.ln-curso{height:4px;vertical-align:2px}
 .ln-sup{fill:var(--mute);background:var(--mute)}
 .ln-controv{fill:var(--warn);background:var(--warn)}
 .ln-fora{fill:var(--line);background:var(--line2)}

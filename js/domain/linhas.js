@@ -46,6 +46,7 @@
     if (ctx.modulos && ctx.modulos.indexOf(lin.modulo) < 0) e.push(p + 'módulo inexistente ' + lin.modulo);
     if (!MARCOS[lin.marco]) e.push(p + 'marco fora da lista fechada: ' + lin.marco);
     (lin.contraste || []).forEach(function (id) { if (!ctx.divergencias || ctx.divergencias.indexOf(id) < 0) e.push(p + 'divergência de contraste inexistente ' + id); });
+    if (lin.tipo === 'intervalo') return e.concat(validarIntervalo(lin, p, normas));
     var fx = lin.faixas || [];
     if (!fx.length) e.push(p + 'sem faixas');
     fx.forEach(function (f, i) {
@@ -72,6 +73,41 @@
     return e;
   };
 
+  /* Linha de intervalo (Q-2 do levantamento): um período que suspende ou impede a contagem, sobreposto ao curso do prazo.
+     marco: início do prazo; fim: marco que encerra a contagem observada (ajuizamento, por exemplo). */
+  function validarIntervalo(lin, p, normas) {
+    var e = [], iv = lin.intervalo || {};
+    if (!MARCOS[lin.fim]) e.push(p + 'marco final fora da lista fechada: ' + lin.fim);
+    if (lin.fim === lin.marco) e.push(p + 'marco final repete o inicial');
+    if (!iso(iv.de) || !iso(iv.ate)) e.push(p + 'intervalo com datas inválidas');
+    else if (iv.ate < iv.de) e.push(p + 'intervalo termina antes de começar');
+    if (!iv.rot) e.push(p + 'intervalo sem rótulo');
+    if (lin.faixas) e.push(p + 'linha de intervalo não tem faixas sucessivas');
+    if (!L.rjet || !L.rjet.aplicar) e.push(p + 'cálculo do intervalo indisponível (js/domain/calc.js)');
+    normas(iv.normas, 'intervalo');
+    return e;
+  }
+  /* Dias do intervalo dentro do curso [inicio, fim]. Reaproveita o cálculo do RJET usado pelo laboratório (js/domain/calc.js),
+     que conta o dia inicial quando o prazo já corria e o exclui quando o prazo nasce dentro do período. */
+  function diasNoIntervalo(lin, inicio, fim) {
+    var iv = lin.intervalo;
+    if (L.rjet && iv.de === L.rjet.inicio && iv.ate === L.rjet.fim) return L.rjet.aplicar(inicio, '2190-01-01', fim).dias;
+    throw new Error('Linha ' + lin.id + ': intervalo sem cálculo de dias cadastrado');
+  }
+  function resolverIntervalo(lin, datas, out) {
+    var iv = lin.intervalo, ini = datas[lin.marco], fim = datas[lin.fim];
+    out.data = ini || null; out.fimData = fim || null; out.normas = iv.normas;
+    function br(s) { return s.split('-').reverse().join('/'); }
+    if (!ini || !iso(ini) || !fim || !iso(fim)) { out.k = 'sem-data'; out.avisos.push('Informe as duas datas: ' + MARCOS[lin.marco].toLowerCase() + ' e ' + MARCOS[lin.fim].toLowerCase() + '.'); return out; }
+    if (fim < ini) { out.k = 'sem-data'; out.avisos.push('A data final não pode ser anterior à inicial.'); return out; }
+    if (ini > iv.ate) { out.k = 'lei'; out.rot = 'Não: o prazo começou depois de ' + br(iv.ate); out.dias = 0; return out; }
+    if (fim < iv.de) { out.k = 'lei'; out.rot = 'Não: a contagem terminou antes de ' + br(iv.de); out.dias = 0; return out; }
+    out.k = 'lei'; out.dias = diasNoIntervalo(lin, ini, fim);
+    out.rot = (ini >= iv.de ? 'Sim: prazo impedido até ' + br(fim < iv.ate ? fim : iv.ate) : 'Sim: prazo suspenso de ' + br(iv.de) + ' a ' + br(fim < iv.ate ? fim : iv.ate)) + ' (' + out.dias + (out.dias === 1 ? ' dia' : ' dias') + ' acrescidos ao termo final)';
+    if (ini < iv.de) out.avisos.push('Vale se o prazo ainda corria em ' + br(iv.de) + ', isto é, se não se consumou antes.');
+    return out;
+  }
+
   /* Estado de conferência herdado: o mais fraco entre as normas citadas. A linha não declara conferência própria. */
   LN.conferencia = function (ids, N) {
     var pior = 'validada';
@@ -89,6 +125,7 @@
   /* Resolve a pergunta para as datas do caso. datas: { marco: 'AAAA-MM-DD' }. */
   LN.resolver = function (lin, datas, hoje) {
     var data = datas && datas[lin.marco], out = { linha: lin, marco: lin.marco, data: data || null, faixa: null, k: 'fora', modulada: false, avisos: [] };
+    if (lin.tipo === 'intervalo') return resolverIntervalo(lin, datas || {}, out);
     if (!data) { out.k = 'sem-data'; out.avisos.push('Informe a data: ' + MARCOS[lin.marco].toLowerCase() + '.'); return out; }
     if (!iso(data)) { out.k = 'sem-data'; out.avisos.push('Data inválida.'); return out; }
     var f = LN.faixa(lin, data);
@@ -109,7 +146,7 @@
   /* Marcos usados pelas linhas de um módulo, na ordem da lista fechada e depois os de modulação. */
   LN.marcosDe = function (lins) {
     var usados = {};
-    lins.forEach(function (l) { usados[l.marco] = 1; l.faixas.forEach(function (f) { if (f.mod) usados[f.mod.marco] = 1; }); });
+    lins.forEach(function (l) { usados[l.marco] = 1; if (l.fim) usados[l.fim] = 1; (l.faixas || []).forEach(function (f) { if (f.mod) usados[f.mod.marco] = 1; }); });
     return Object.keys(MARCOS).concat(Object.keys(MARCOS_MOD)).filter(function (k) { return usados[k]; });
   };
 })(typeof window !== 'undefined' ? window : globalThis);
