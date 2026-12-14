@@ -67,7 +67,7 @@ class SucessaoGeral(unittest.TestCase):
     def test_hub_ordem_e_menu(self):
         hrefs = self.page.locator(".page.fam section[aria-labelledby=fam-sub] .labcard").evaluate_all("els => els.map(e => e.getAttribute('href'))")
         self.assertEqual(hrefs, ["#civil-sucessaogeral", "#civil-sucessoes", "#civil-testamentaria", "#civil-inventario"])
-        self.assertEqual(self.page.locator(".nav-sub a[href='#civil-sucessaogeral']").count(), 1)
+        self.assertEqual(self.page.locator("#side-nav a.on[href='#laboratorios']").count(), 1)
         self.abrir()
         self.assertEqual(self.page.locator(".mod-head .crumb a[href='#sucessoes']").count(), 1)
 

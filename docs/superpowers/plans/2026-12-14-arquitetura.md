@@ -1,6 +1,6 @@
 # LUME Lab · Plano de arquitetura para expansão do acervo
 
-**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · execução autorizada até ARQ-2**
+**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · execução autorizada até ARQ-3**
 
 Base de análise · [v0.2.67, main em 6ed3891](https://github.com/junior-aguiar-eng/Lume-Lab/tree/6ed3891) · 14 laboratórios, 5 áreas, 66 exercícios e 1 caso integrado. O [PR #65](https://github.com/junior-aguiar-eng/Lume-Lab/pull/65) do Claude estava em rascunho e ficou fora dessa base.
 
@@ -8,7 +8,7 @@ Base de análise · [v0.2.67, main em 6ed3891](https://github.com/junior-aguiar-
 
 Cada laboratório deve funcionar sozinho. O estudante encontra o instituto por área, assunto ou busca. Ao abrir uma história, percorre uma sequência de decisões que pode atravessar áreas e voltar a um laboratório já visitado. A qualidade de um caso depende do que se aprende ao relacionar as etapas. Não haverá meta de incluir todos os laboratórios em narrativas.
 
-**Limite da execução.** O mantenedor aprovou o plano e autorizou as etapas 0 a 2. Ao fim desse primeiro bloco, conferir a rastreabilidade e a compatibilidade antes de mudar a navegação. A narrativa do piloto requer decisão jurídica própria.
+**Limite da execução.** O mantenedor avaliou e aprovou o primeiro bloco e autorizou a navegação da etapa 3. A migração da Maré aguarda nova decisão. A narrativa do piloto requer decisão jurídica própria.
 
 | Bloco | Entregas | Decisão ao final |
 |---|---|---|
@@ -56,7 +56,7 @@ Atualizar a base, conferir os PRs pendentes e registrar a situação encontrada 
 
 **Depende de 2.** Manter o acesso direto aos laboratórios. Oferecer pesquisa local por título e sinônimo, com ou sem acento, filtros por área e assunto e uma entrada para casos. Mostrar resultados em lotes. Preservar a busca, a posição e o foco ao voltar. Evitar montar centenas de links ocultos no menu.
 
-**Metas propostas para validação.** Exibir até 24 resultados por lote inicial. Com 500 entradas, localizar um instituto por nome, abrir uma rota direta e voltar à lista filtrada por teclado. Conferir também zero resultados, nomes semelhantes e limpeza dos filtros. Medir a resposta da busca em 30 consultas aquecidas no mesmo ambiente, com meta inicial de 200 ms no percentil 95. Registrar ambiente e valores antes de transformar a meta em requisito de CI.
+**Metas aprovadas.** Exibir até 24 resultados por lote inicial. Com 500 entradas, localizar um instituto por nome, abrir uma rota direta e voltar à lista filtrada por teclado. Conferir também zero resultados, nomes semelhantes e limpeza dos filtros. Medir a resposta da busca em 30 consultas aquecidas no mesmo ambiente, com meta inicial de 200 ms no percentil 95. Registrar ambiente e valores antes de transformar a meta em requisito de CI.
 
 ### 4 · Desvincular casos de famílias e preservar a Maré
 
@@ -104,7 +104,7 @@ Medir tamanho bruto e comprimido do site, tamanho do arquivo avulso, tempo até 
 
 - [x] Inventariar a base em `6ed3891` e medir o catálogo. Reproduzir com `npm run offline` e `python tests/escala.py` no ambiente de testes. A saída JSON lista IDs, rotas, chaves, campos, exercícios e suas fontes por módulo. As cópias em memória ficam restritas ao ensaio.
 - [x] Conferir as rotas históricas, a recuperação de um estudo com placar e os testes de exclusão e da Maré em `tests/html_avulso.py`. Ver resultados no PR de `chore/arq0-compatibilidade`.
-- [ ] Avaliar as evidências das três entregas antes de autorizar a ARQ-3. A escolha do guindaste como candidato mantém pendentes a narrativa e os gabaritos.
+- [x] Avaliação do primeiro bloco e aprovação da ARQ-3 pelo mantenedor em 14/12/2026. A escolha do guindaste como candidato mantém pendentes a narrativa e os gabaritos.
 
 | Entradas | Links no menu avulso | Cartões iniciais | Altura a 375 px | Altura a 1.280 px |
 |---:|---:|---:|---:|---:|
@@ -115,3 +115,17 @@ Medir tamanho bruto e comprimido do site, tamanho do arquivo avulso, tempo até 
 Chromium 156, janela de 812 px de altura. O arquivo avulso ocupa 1.699.743 bytes. A base tem 180 campos e 105 pares únicos de fonte e laboratório nos exercícios. Desses, 14 só aparecem nos exercícios quando comparados com as mensagens de regras. Essa diferença entre origens permanece válida mesmo após a correção da ficha na ARQ-1.
 
 A chave de estudo é `lume.lab.<id>` com estado e placar. A preferência do menu usa `lume.lab.menuLateral`. As três variantes da Maré, o desafio e as comparações A/B duram só na aba. Nenhuma migração prevista.
+
+## Ensaio da ARQ-3 · navegação
+
+Na branch `feat/arq3-navegacao`, executar `npm run offline` e `python tests/escala.py`. Referência de 14/12/2026 em Linux x86-64, Chromium 156.0.8078.79 sem interface gráfica, Python 3.12.14 e Node 24.22.3. Janela com 812 px de altura. O arquivo avulso tem 1.716.439 bytes.
+
+| Entradas | Links no menu | Cartões no catálogo por vez | Altura do início a 375 px | Altura do início a 1.280 px |
+|---:|---:|---:|---:|---:|
+| 14 reais | 5 | 14 | 5.621 px | 3.092 px |
+| 100 no total | 5 | 24 | 5.621 px | 3.092 px |
+| 500 no total | 5 | 24 | 5.621 px | 3.092 px |
+
+O início teve 273 elementos em todas as medições. Com 500 entradas, o p95 foi de **33,9 ms a 375 px** e **35,1 ms a 1.280 px**. Após dez buscas de aquecimento, mediram-se 30 consultas por largura, do evento de entrada até o segundo quadro de animação, como aproximação da atualização visível. A saída em JSON conserva as amostras de cada execução. A meta de 200 ms continua indicativa, sem limite obrigatório na CI.
+
+O ensaio abre por teclado uma rota do segundo lote e verifica a restauração da busca, do foco e da posição. As cópias usam o conteúdo dos módulos existentes. O custo de carregar centenas de conjuntos distintos de regras e textos continua em aberto.
