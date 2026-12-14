@@ -263,6 +263,20 @@
     N[id].fonte = fonte[0]; N[id].url = fonte[1];
     pend(id, 'Texto literal disponível na lei seca. Síntese da ação pauliana aguarda conferência editorial.');
   });
+  n('lmp20', 'Lei 11.340/2006, art. 20', 'lei', 'O texto prevê prisão preventiva do agressor de ofício, a requerimento do MP ou mediante representação policial. O STJ afasta a iniciativa autônoma.');
+  N.lmp20.url = 'https://www2.camara.leg.br/legin/fed/lei/2006/lei-11340-7-agosto-2006-545133-normaatualizada-pl.html';
+  N.lmp20.fonte = 'Câmara dos Deputados, Lei Maria da Penha atualizada';
+  pend('lmp20', 'Texto disponível na lei seca. A síntese sobre a iniciativa judicial aguarda conferência editorial.');
+  function cautelar(id, ref, sintese, registro, publicacao) {
+    n(id, 'STJ, ' + ref, 'juris', sintese);
+    N[id].url = 'https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=' + registro + '&dt_publicacao=' + publicacao;
+    N[id].fonte = 'STJ, inteiro teor publicado em ' + publicacao;
+    pend(id, 'Precedente examinado na C0. A síntese e os limites da provocação aguardam conferência editorial.');
+  }
+  cautelar('stj-rhc145225', 'RHC 145.225/RO (6ª T., item 2)', 'A vedação à preventiva de ofício alcança a Lei Maria da Penha. No caso houve pedido de outras cautelares e a prisão foi mantida.', '202100978596', '22/03/2022');
+  cautelar('stj-hc1093285', 'AgRg no HC 1.093.285/SP (5ª T., itens 6 a 10)', 'A conversão excede o pedido do MP limitado a cautelares diversas.', '202601676205', '09/10/2026');
+  cautelar('stj-hc1095343', 'AgRg no HC 1.095.343/MG (5ª T., itens 4 e 5)', 'Pedir apenas cautelares diversas não supre o pedido de preventiva.', '202601805246', '09/09/2026');
+  cautelar('stj-hc1116419', 'AgRg no HC 1.116.419/DF (6ª T., itens 5 e 6)', 'Provocada a jurisdição cautelar, admite-se a escolha fundamentada da preventiva mesmo diante de pedido de cautelares diversas.', '202603090001', '21/09/2026');
   function pauliana(id, ref, sintese, registro, publicacao) {
     n(id, 'STJ, ' + ref, 'juris', sintese);
     N[id].url = 'https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=' + registro + '&dt_publicacao=' + publicacao;

@@ -79,6 +79,36 @@ class ContrasteUI(TestCase):
         page.get_by_role('radio', name='Decretação inicial').press('Space')
         expect(prazo).not_to_be_visible()
 
+    def test_contrastes_cautelares(self):
+        for largura in (375, 1280):
+            with self.subTest(largura=largura):
+                page = self.abrir(largura, 'pp.cautelares')
+                iniciativa = page.get_by_label('Quem provocou a decretação')
+                iniciativa.select_option('deOficio')
+                page.get_by_role('switch', name='Violência doméstica e familiar').press('Space')
+                expect(page.locator('details.contraste')).to_have_count(0)
+                page.get_by_role('switch', name='Aplica-se a Lei Maria da Penha').press('Space')
+                painel = page.locator('details[data-ct="decisao"]')
+                painel.locator('summary').press('Enter')
+                expect(painel.locator('.ct-lei')).to_contain_text('leitura isolada, afastada pelo STJ')
+                iniciativa.select_option('alternativas')
+                expect(page.locator('details.contraste')).to_have_count(0)
+                page.get_by_role('radio', name='6ª Turma · admite provocação cautelar').press('Space')
+                expect(painel.locator('.ct-why')).to_have_count(1)
+                expect(painel).to_contain_text('questão controvertida')
+                expect(painel).not_to_contain_text('Lei Maria da Penha')
+                expect(page.locator('[data-res=decisao] .kv')).to_have_text('Cabível')
+                page.get_by_role('radio', name='Manutenção de preventiva já decretada').press('Space')
+                expect(page.locator('details.contraste')).to_have_count(0)
+                page.get_by_role('radio', name='Preventiva decorrente de condenação').press('Space')
+                self.cenario(page, 'pp.cautelares', {'diasSemRevisao': 100})
+                prazo = page.locator('details[data-ct="rev"]')
+                prazo.locator('summary').press('Enter')
+                expect(prazo.locator('.ct-lei')).to_contain_text('Em atraso')
+                expect(prazo.locator('.ct-apl')).to_contain_text('Inaplicável')
+                expect(page.locator('details.contraste')).to_have_count(1)
+                self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), largura)
+
     def test_cenario_padrao_nao_mostra_sinal(self):
         page = self.abrir(1280)
         expect(page.locator('.kpi[data-res="via"] .kv')).to_contain_text('Escritura')
@@ -619,7 +649,7 @@ class ContrasteUI(TestCase):
             with self.subTest(largura=largura):
                 page = self.abrir(largura)
                 stat = self.inicio(page)
-                expect(stat.locator('strong')).to_have_text('17')
+                expect(stat.locator('strong')).to_have_text('20')
                 expect(stat.locator('span')).to_have_text('pontos em que lei e aplicação divergem')
                 for bastidor in ('conferid', 'testados automaticamente', 'regras declarativas', 'a validar', 'sublaboratório', 'modelo fez', 'paráfrase'):
                     expect(page.locator('.home')).not_to_contain_text(bastidor)

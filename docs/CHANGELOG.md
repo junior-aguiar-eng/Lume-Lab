@@ -5,6 +5,11 @@
 - Inventário ganha a aba **Evolução normativa**, com quatro perguntas lidas na data da lavratura: escritura de inventário, escritura com testamento, escritura com incapaz e prova prévia do ITCMD. Lei 11.441/2007, CPC/2015, REsp 1.808.767 e Resoluções CNJ 571/2024 e 695/2026.
 - Faixas ganham a categoria `adm` (norma administrativa). A visão aceita `marcos` para nomear o campo de data de cada laboratório. Quatro fontes novas: Lei 11.441 e a redação original do art. 15 da Res. 35 conferidas; Res. 571 e 695 pendentes com motivo.
 
+## 0.2.62 — Contrastes da prisão preventiva
+
+- CAUT-1 compara a incidência do dever de revisão. CAUT-2 trata da iniciativa de ofício no âmbito expresso da Lei Maria da Penha. CAUT-3 permite escolher a corrente sobre o pedido do MP limitado ao art. 319 na audiência de custódia.
+- Três pares de perguntas e textos dos arts. 311 e 316 do CPP e 20 da Lei Maria da Penha disponíveis offline. O índice chega a 20 divergências.
+
 ## 0.2.61 — Decretação e manutenção da preventiva
 
 - A revisão de ofício considera a fase e o título da prisão, mesmo quando falta requisito atual. O 90º dia indica vencimento. Estudos sem o campo de exame abrem em decretação inicial e preservam o valor salvo de dias para uso na manutenção.

@@ -62,7 +62,12 @@
       { id: 'faseTitulo', label: 'Fase e título da prisão', type: 'select', def: 'pendente', showWhen: ['eq', '$exame', 'manutencao'],
         options: O([['pendente', 'Preventiva antes do fim da cognição plena em segundo grau'], ['foro', 'Preventiva em ação originária por prerrogativa de foro em curso'], ['apelacao', 'Preventiva decorrente de condenação em apelação, sem trânsito em julgado']]),
         help: 'A última opção exige cognição plena encerrada e título cautelar próprio. Não simule fase ou título incertos nem execução de pena.' },
-      { id: 'provocacao', showWhen: ['eq', '$exame', 'inicial'], label: 'Quem provocou a decretação', type: 'select', def: 'requerimento', options: O([['requerimento', 'Pedido de preventiva pelo MP, querelante ou assistente'], ['representacao', 'Representação policial pela preventiva'], ['deOficio', 'Iniciativa do próprio juiz']]) },
+      { id: 'provocacao', showWhen: ['eq', '$exame', 'inicial'], label: 'Quem provocou a decretação', type: 'select', def: 'requerimento', options: O([['requerimento', 'Pedido de preventiva pelo MP, querelante ou assistente'], ['representacao', 'Representação policial pela preventiva'], ['deOficio', 'Iniciativa do próprio juiz, sem provocação'], ['alternativas', 'Custódia · MP pede apenas cautelares do art. 319']]) },
+      { id: 'mariaPenha', label: 'Aplica-se a Lei Maria da Penha', type: 'bool', def: false, showWhen: ['eq', '$provocacao', 'deOficio'],
+        help: 'Examine a iniciativa para decretar a preventiva. A concessão de medida protetiva de urgência é outra questão.' },
+      { id: 'corrente', label: 'Pedido do MP na audiência de custódia', type: 'select', def: 'estrita', showWhen: ['eq', '$provocacao', 'alternativas'],
+        options: O([['estrita', '5ª Turma · exige pedido específico de prisão'], ['ampla', '6ª Turma · admite provocação cautelar']]),
+        help: 'O MP pede liberdade com cautelares do art. 319. Não há representação policial, outro pedido ou manifestação posterior. A suficiência das alternativas é examinada separadamente.' },
       { id: 'indicios', label: 'Prova da existência do crime e indício suficiente de autoria', type: 'bool', def: true },
       { id: 'periculum', label: 'Perigo gerado pela liberdade', type: 'select', def: 'ordem', options: O([['nenhum', 'Não há'], ['ordem', 'Garantia da ordem pública ou econômica'], ['instrucao', 'Conveniência da instrução criminal'], ['aplicacao', 'Asseguração da aplicação da lei penal']]) },
       { id: 'contemporaneo', label: 'O perigo é contemporâneo', type: 'bool', def: true, showWhen: ['ne', '$periculum', 'nenhum'] },
@@ -75,11 +80,36 @@
       { id: 'medidasSuficientes', label: 'Medidas cautelares diversas da prisão são suficientes', type: 'bool', def: false },
       { id: 'diasSemRevisao', label: 'Dias desde a decretação ou a última revisão', type: 'int', def: 30, min: 0, max: 3650, step: 1, probe: [89, 90, 91], showWhen: ['eq', '$exame', 'manutencao'] }
     ],
+    divergencias: [
+      { id: 'caut-revisao', situacao: 'interpretacao-conforme', st: 'pendente', resultados: ['rev'],
+        textos: ['cpp:316'], lei: ['cpp316'], aplicacao: ['stf-adi6581'],
+        porque: 'O texto não indica limite de fase. O STF excluiu a preventiva decorrente de condenação de segundo grau sem trânsito, após o encerramento da cognição plena. Seguem sujeitos a controle os fundamentos da prisão. Não há soltura automática.' },
+      { id: 'caut-iniciativa', situacao: 'restricao', st: 'pendente', resultados: ['decisao', 'motivo'],
+        textos: ['lmp:20'], lei: ['lmp20'], aplicacao: ['cpp311', 'cpp282', 'stj-rhc145225', 'stj-sum676'],
+        hipotese: 'leitura isolada, afastada pelo STJ',
+        porque: 'O art. 20 ainda menciona a iniciativa de ofício. Desde a Lei 13.964/2019, o sistema acusatório exige provocação também na Lei Maria da Penha. Discute-se a prisão preventiva, sem decidir sobre medidas protetivas de urgência.' },
+      { id: 'caut-pedido', situacao: 'controvertida', st: 'pendente', resultados: ['decisao', 'motivo'],
+        textos: ['cpp:311'], lei: ['cpp311', 'stj-hc1093285', 'stj-hc1095343'], aplicacao: ['stj-hc1116419', 'stj-sum676'],
+        porque: 'A leitura estrita do art. 311 exige pedido de preventiva (5ª Turma). Na corrente selecionada da 6ª Turma, o pedido de cautelares do art. 319 na audiência de custódia já provoca a jurisdição cautelar. A Súmula 676 veda a iniciativa de ofício. Não se localizou uniformização sobre este pedido específico.' }
+    ],
     rules: [
+      { id: 'contexto', set: {
+        manutencao: ['eq', '$exame', 'manutencao'],
+        oficio: ['eq', '$provocacao', 'deOficio'],
+        alternativas: ['eq', '$provocacao', 'alternativas']
+      } },
+      { id: 'periodicidade', div: 'caut-revisao',
+        set: { revisaoIncide: ['and', '$manutencao', ['ne', '$faseTitulo', 'apelacao']] },
+        lei: { revisaoIncide: '$manutencao' } },
+      { id: 'iniciativa', div: 'caut-iniciativa',
+        set: { iniciativaOk: ['not', '$oficio'] },
+        lei: { iniciativaOk: ['or', ['not', '$oficio'], '$mariaPenha'] } },
+      { id: 'pedido', div: 'caut-pedido',
+        set: { pedidoOk: ['or', ['not', '$alternativas'], ['eq', '$corrente', 'ampla']] },
+        lei: { pedidoOk: ['not', '$alternativas'] } },
       {
         id: 'base', set: {
-          manutencao: ['eq', '$exame', 'manutencao'],
-          provOk: ['or', '$manutencao', ['ne', '$provocacao', 'deOficio']],
+          provOk: ['or', '$manutencao', ['and', '$iniciativaOk', '$pedidoOk']],
           fumus: '$indicios',
           temPeric: ['ne', '$periculum', 'nenhum'],
           contempOk: ['or', ['not', '$temPeric'], '$contemporaneo'],
@@ -87,14 +117,17 @@
           admissivel: ['or', ['and', '$doloso', ['gt', '$penaMaxAnos', 4]], '$condenadoDoloso', '$violDomestica', '$duvidaIdentidade'],
           bloqueio: ['if', ['not', '$provOk'], 'provocacao', ['if', ['not', '$fumus'], 'fumus', ['if', ['not', '$temPeric'], 'periculum', ['if', ['not', '$contempOk'], 'contemporaneidade', ['if', ['not', '$fundOk'], 'fundamentacao', ['if', ['not', '$admissivel'], 'admissibilidade', ['if', '$medidasSuficientes', 'subsidiariedade', 'nenhum']]]]]]],
           cabe: ['eq', '$bloqueio', 'nenhum'],
-          revisaoIncide: ['and', '$manutencao', ['ne', '$faseTitulo', 'apelacao']],
           revisaoVencida: ['and', '$revisaoIncide', ['gt', '$diasSemRevisao', 90]],
           revisaoHoje: ['and', '$revisaoIncide', ['eq', '$diasSemRevisao', 90]],
           prazoTxt: ['if', ['not', '$revisaoIncide'], 'Inaplicável', ['if', '$revisaoVencida', 'Em atraso', ['if', '$revisaoHoje', 'Vence hoje', 'No prazo']]],
           soDuvida: ['and', '$duvidaIdentidade', ['not', ['and', '$doloso', ['gt', '$penaMaxAnos', 4]]], ['not', '$condenadoDoloso'], ['not', '$violDomestica']]
         }
       },
-      { id: 'm-prov', when: ['not', '$provOk'], say: [{ k: 'juris', tone: 'alert', t: 'Preventiva não se decreta de ofício', x: 'Desde a Lei 13.964/2019, a decretação, inclusive na conversão do flagrante, exige provocação. Aqui o requerimento ou a representação pede expressamente a prisão preventiva.', b: ['cpp311', 'stj-sum676'] }] },
+      { id: 'm-prov', when: ['not', '$iniciativaOk'], say: [{ k: 'juris', tone: 'alert', t: 'Preventiva não se decreta de ofício', x: 'Desde a Lei 13.964/2019, a decretação, inclusive na conversão do flagrante, exige provocação. Aqui o requerimento ou a representação pede expressamente a prisão preventiva.', b: ['cpp311', 'stj-sum676'] }] },
+      { id: 'm-pedido', when: '$alternativas', say: [
+        { k: 'controversia', when: ['not', '$pedidoOk'], t: 'Falta pedido específico de preventiva na leitura estrita', x: 'Para a 5ª Turma, o pedido limitado ao art. 319 não basta. A 6ª Turma admite examinar a prisão nesse caso. A Súmula 676 não resolve expressamente essa diferença.', b: ['cpp311', 'stj-hc1093285', 'stj-hc1095343', 'stj-hc1116419', 'stj-sum676'] },
+        { k: 'controversia', when: '$pedidoOk', t: 'Jurisdição cautelar provocada na corrente da 6ª Turma', x: 'O juiz ainda precisa fundamentar a insuficiência das alternativas e os demais requisitos. A 5ª Turma exige pedido específico de prisão.', b: ['stj-hc1116419', 'stj-hc1093285', 'cpp319'] }
+      ] },
       { id: 'm-fumus', when: ['and', '$provOk', ['not', '$fumus']], say: [{ k: 'lei', tone: 'alert', t: 'Falta fumus comissi delicti', x: 'Sem prova da existência do crime e indício suficiente de autoria, a preventiva não cabe, ainda que haja perigo.', b: ['cpp312'] }] },
       { id: 'm-per', when: ['and', '$provOk', '$fumus', ['not', '$temPeric']], say: [{ k: 'lei', tone: 'alert', t: 'Falta periculum libertatis', x: 'A preventiva exige perigo gerado pelo estado de liberdade: ordem pública ou econômica, instrução ou aplicação da lei penal.', b: ['cpp312'] }] },
       { id: 'm-cont', when: ['and', '$provOk', '$fumus', '$temPeric', ['not', '$contempOk']], say: [{ k: 'lei', tone: 'alert', t: 'Perigo precisa ser contemporâneo', x: 'A decisão exige fatos novos ou contemporâneos que indiquem perigo atual.', b: ['cpp312'] }, { k: 'juris', t: 'Data do fato e persistência do risco', x: 'O tempo desde o fato, isoladamente, não resolve a questão. Verifique se os motivos concretos do perigo persistem hoje.', b: ['stj-hc1099011'] }] },
@@ -132,7 +165,7 @@
           { id: 'n6', label: 'Hipótese do art. 313?', kind: 'q', ask: 'doloso', text: 'Confira a pena máxima do crime doloso, a condenação anterior por outro crime doloso com a ressalva do art. 64, I, do CP, a proteção em violência doméstica e familiar ou a dúvida de identidade (§ 1º). Os incisos V e VI exigem análise separada.', b: ['cpp313'] },
           { id: 'n7', label: 'Medidas do art. 319 bastam?', kind: 'q', ask: 'medidasSuficientes', text: 'A preventiva é subsidiária.', b: ['cpp282', 'cpp319'] },
           { id: 'ok', label: 'Preventiva cabível', kind: 'end', text: 'Confira a fase e o título para saber se incide a revisão periódica. O cabimento em tese não impõe a manutenção.', b: ['cpp316', 'stf-adi6581'] },
-          { id: 'x1', label: 'Não cabe: provocação', kind: 'end', text: 'Preventiva de ofício vedada.', b: ['stj-sum676'] },
+          { id: 'x1', label: 'Não cabe: provocação', kind: 'end', text: 'Confira se houve iniciativa legítima e se o pedido basta na leitura examinada.', b: ['cpp311', 'stj-sum676', 'stj-hc1093285', 'stj-hc1116419'] },
           { id: 'x2', label: 'Não cabe: sem fumus', kind: 'end', text: 'Falta prova do crime ou indício de autoria.', b: ['cpp312'] },
           { id: 'x3', label: 'Não cabe: sem perigo', kind: 'end', text: 'Falta periculum libertatis.', b: ['cpp312'] },
           { id: 'x4', label: 'Não cabe: perigo remoto', kind: 'end', text: 'Falta contemporaneidade.', b: ['cpp312'] },
@@ -162,12 +195,26 @@
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [audiencia(false), arquivo(true), audiencia(true), arquivo(false)] }
     ],
     recall: [
+      { id: 'q-fase-lei', leitura: 'lei', div: 'caut-revisao', par: 'q-fase', q: 'Sem limite de fase no texto do art. 316, incidiria a revisão de 90 dias?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$revisaoIncide', 'sim', 'nao'], expl: 'O parágrafo único não explicita uma fase final.', b: ['cpp316'] },
+      { id: 'q-fase', div: 'caut-revisao', q: 'Segundo o STF, a revisão periódica incide sobre esta preventiva decorrente da condenação em apelação?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$revisaoIncide', 'sim', 'nao'], expl: 'Encerrada a cognição plena, esse título fica fora do dever periódico. Persiste o controle de legalidade.', b: ['stf-adi6581'] },
+      { id: 'q-lmp-lei', leitura: 'lei', div: 'caut-iniciativa', par: 'q-lmp', q: 'O art. 20 isolado admite preventiva de ofício?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$iniciativaOk', 'sim', 'nao'], expl: 'A expressão permanece no texto. É leitura isolada, afastada pelo STJ.', b: ['lmp20'] },
+      { id: 'q-lmp', div: 'caut-iniciativa', q: 'Segundo o STJ, o juiz pode decretar essa preventiva por iniciativa própria?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$iniciativaOk', 'sim', 'nao'], expl: 'A Lei Maria da Penha não dispensa provocação para a prisão.', b: ['stj-rhc145225', 'stj-sum676'] },
+      { id: 'q-pedido-lei', leitura: 'lei', div: 'caut-pedido', par: 'q-pedido', q: 'Na leitura estrita do art. 311, pedir só cautelares do art. 319 basta para provocar o exame da preventiva?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$pedidoOk', 'sim', 'nao'], expl: 'A 5ª Turma exige pedido específico de prisão neste caso.', b: ['cpp311', 'stj-hc1093285'] },
+      { id: 'q-pedido', div: 'caut-pedido', q: 'Na corrente da 6ª Turma selecionada, esse pedido basta para provocar o exame da preventiva?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$pedidoOk', 'sim', 'nao'], expl: 'A provocação permite examinar a prisão. Os demais requisitos continuam exigíveis.', b: ['stj-hc1116419'] },
       { id: 'q-dec', q: 'Neste caso, a preventiva é cabível?', opts: O([['Cabível', 'Sim'], ['Não cabível', 'Não']]), correct: '$decisaoTxt', expl: 'Primeiro portão que trava: {motivoTxt}.', b: ['cpp312', 'cpp313'] },
       { id: 'q-ofi', q: 'O juiz pode converter o flagrante em preventiva por iniciativa própria?', opts: O([['nao', 'Não'], ['sim', 'Sim']]), correct: 'nao', expl: 'Súmula 676 do STJ.', b: ['stj-sum676'] },
       { id: 'q-rev', q: 'A inobservância da revisão de 90 dias revoga automaticamente a preventiva?', when: ['or', '$revisaoHoje', '$revisaoVencida'], opts: O([['nao', 'Não'], ['sim', 'Sim']]), correct: 'nao', expl: 'O prazo vence no 90º dia. O atraso exige reavaliação judicial e não implica soltura automática nem presume legalidade.', b: ['stf-adi6581'] }
     ],
     cases: [{ id: 'c1', titulo: 'Flagrante e conversão', partes: ['Exame de preventiva. Pena máxima do crime: ', { v: 'penaMaxAnos' }, ' anos. Exame selecionado: ', { v: 'exame' }, '. ', { t: 'Preventiva: {motivoTxt}.' }], pergunta: 'Reduza a pena máxima a quatro anos e depois marque uma das demais hipóteses simuladas do art. 313.' }],
     tests: [
+      { n: 'CAUT-1 incide só pela letra após condenação em apelação', s: { exame: 'manutencao', faseTitulo: 'apelacao', diasSemRevisao: 100, indicios: false }, e: { prazoTxt: 'Inaplicável', cabe: false }, lei: { prazoTxt: 'Em atraso', cabe: false } },
+      { n: 'CAUT-1 foro originário', s: { exame: 'manutencao', faseTitulo: 'foro', diasSemRevisao: 91 }, e: { revisaoVencida: true }, lei: { revisaoVencida: true } },
+      { n: 'CAUT-2 iniciativa autônoma na lei especial', s: { provocacao: 'deOficio', mariaPenha: true }, e: { cabe: false }, lei: { cabe: true }, msgs: ['m-prov'] },
+      { n: 'CAUT-2 art. 313 III não presume lei especial', s: { provocacao: 'deOficio', violDomestica: true }, e: { cabe: false }, lei: { cabe: false } },
+      { n: 'CAUT-3 referência estrita', s: { provocacao: 'alternativas' }, e: { cabe: false }, lei: { cabe: false }, msgs: ['m-pedido'], nomsgs: ['m-prov'] },
+      { n: 'CAUT-3 corrente ampla sem cumular iniciativa', s: { provocacao: 'alternativas', corrente: 'ampla', mariaPenha: true }, e: { cabe: true }, lei: { cabe: false }, msgs: ['m-pedido'] },
+      { n: 'CAUT-3 preserva subsidiariedade', s: { provocacao: 'alternativas', corrente: 'ampla', medidasSuficientes: true }, e: { bloqueio: 'subsidiariedade', cabe: false }, lei: { bloqueio: 'provocacao', cabe: false } },
+      { n: 'Manutenção ignora pedido inicial', s: { exame: 'manutencao', provocacao: 'alternativas', corrente: 'ampla' }, e: { alternativas: false, cabe: true }, lei: { cabe: true }, nomsgs: ['m-pedido'] },
       { n: 'Decretação não inicia relógio por inferência', s: { diasSemRevisao: 100 }, e: { revisaoIncide: false, revisaoVencida: false }, nomsgs: ['m-rev', 'm-manter'] },
       { n: 'Atraso independe do perigo atual e de novo pedido', s: { exame: 'manutencao', provocacao: 'deOficio', periculum: 'nenhum', diasSemRevisao: 91 }, e: { cabe: false, bloqueio: 'periculum', prazoTxt: 'Em atraso' }, msgs: ['m-rev', 'm-per'], nomsgs: ['m-prov'] },
       { n: 'Foro originário ainda em curso', s: { exame: 'manutencao', faseTitulo: 'foro', diasSemRevisao: 89 }, e: { prazoTxt: 'No prazo' } },
