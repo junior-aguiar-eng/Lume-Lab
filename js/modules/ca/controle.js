@@ -3,8 +3,10 @@
   'use strict';
   var L = G.LUME, O = L.h.O;
   var viaC = ['eq', '$via', 'concentrada'], viaD = ['eq', '$via', 'difusa'];
-  var concentradaSTF = ['and', viaC, ['or', ['eq', '$ato', 'lei_federal'], ['eq', '$parametro', 'cf'], ['eq', '$momento', 'anterior_cf88']]];
-  var ACAO = { ADI: 'Ação direta de inconstitucionalidade (ADI)', ADC: 'Ação declaratória de constitucionalidade (ADC)', ADPF: 'Arguição de descumprimento de preceito fundamental (ADPF)', REP: 'Representação de inconstitucionalidade (CE)', INC: 'Controle incidental, no curso de um processo' };
+  var concentradaSTF = ['and', viaC, ['or', ['eq', '$ato', 'lei_federal'], ['eq', '$parametro', 'cf']]];
+  var objetoADI = ['and', concentradaSTF, ['ne', '$ato', 'lei_municipal'], ['or', ['ne', '$ato', 'lei_federal'], ['eq', '$pretensao', 'declarar']]];
+  var simNao = O([['nao', 'Não'], ['sim', 'Sim']]);
+  var ACAO = { ADI: 'Ação direta de inconstitucionalidade (ADI)', ADC: 'Ação declaratória de constitucionalidade (ADC)', ADPF: 'Arguição de descumprimento de preceito fundamental (ADPF)', LOCAL: 'Consultar a disciplina estadual da recepção', REP: 'Representação de inconstitucionalidade (CE)', INC: 'Controle incidental, no curso de um processo' };
   function imprensa(ano) {
     var anterior = ano < 1988;
     return {
@@ -59,9 +61,17 @@
       { id: 'via', label: 'Via', type: 'select', def: 'concentrada', options: O([['concentrada', 'Concentrada (abstrata)'], ['difusa', 'Difusa (incidental)']]) },
       { id: 'ato', label: 'Ato impugnado', type: 'select', def: 'lei_federal', options: O([['lei_federal', 'Lei ou ato normativo federal'], ['lei_estadual', 'Lei ou ato normativo estadual'], ['lei_municipal', 'Lei ou ato normativo municipal']]) },
       { id: 'parametro', label: 'Parâmetro de controle', type: 'select', def: 'cf', options: O([['cf', 'Constituição Federal'], ['ce', 'Constituição Estadual']]), showWhen: ['ne', '$ato', 'lei_federal'] },
-      { id: 'momento', label: 'Situação do ato', type: 'select', def: 'vigente', options: O([['vigente', 'Em vigor'], ['revogada', 'Revogado depois da propositura'], ['anterior_cf88', 'Anterior à Constituição de 1988']]), showWhen: viaC },
+      { id: 'momento', label: 'Situação do ato', type: 'select', def: 'vigente', options: O([['vigente', 'Em vigor'], ['revogada', 'Revogado depois da propositura'], ['anterior_cf88', 'Anterior à Constituição de 1988, na redação original']]), showWhen: viaC,
+        help: 'Compare a edição original com a Constituição de 1988. Reedição, alteração material ou confronto com emenda posterior exigem exame próprio.' },
       { id: 'pretensao', label: 'O que se pede', type: 'select', def: 'declarar', options: O([['declarar', 'Declarar a inconstitucionalidade'], ['confirmar', 'Declarar a constitucionalidade']]), showWhen: ['and', viaC, ['eq', '$ato', 'lei_federal']] },
-      { id: 'legitimado', label: 'Quem propõe', type: 'select', def: 'universal', options: O([['universal', 'Legitimado de rol amplo (Presidente, Mesas do Congresso, PGR, Conselho Federal da OAB, partido)'], ['especial', 'Legitimado que prova pertinência temática (Governador, Mesa de assembleia, entidade de classe nacional)'], ['nenhum', 'Sem legitimidade ativa (cidadão, pessoa jurídica comum)']]), showWhen: concentradaSTF },
+      { id: 'legitimado', label: 'Quem propõe', type: 'select', def: 'universal', options: O([['universal', 'Legitimado de rol amplo (Presidente, Mesas do Congresso, PGR, Conselho Federal da OAB, partido)'], ['especial', 'Legitimado que prova pertinência temática (Governador, Mesa de assembleia, entidade de classe nacional)'], ['confederacao', 'Confederação sindical nacional regularmente constituída e representativa'], ['nenhum', 'Sem legitimidade ativa (cidadão, pessoa jurídica comum)']]), showWhen: concentradaSTF },
+      { id: 'pertinencia', label: 'Vínculo entre a norma e os fins institucionais da confederação', type: 'select', def: 'incerta',
+        options: O([['incerta', 'Prova insuficiente ou não informada'], ['presente', 'Vínculo direto comprovado'], ['ausente', 'Ausência comprovada de vínculo']]),
+        showWhen: ['and', objetoADI, ['eq', '$momento', 'vigente'], ['eq', '$legitimado', 'confederacao']] },
+      { id: 'revogacao', label: 'Como ocorreu a revogação na ADI?', type: 'select', def: 'ressalva',
+        options: O([['ressalva', 'Dados insuficientes ou ressalva'], ['integral', 'Revogação integral de lei permanente, comunicada antes do início do julgamento, sem reprodução ou indícios de fraude']]),
+        help: 'Reserve para exame próprio a revogação parcial, a reprodução do conteúdo, os indícios de fraude, a comunicação tardia ou o exaurimento de lei temporária.',
+        showWhen: ['and', objetoADI, ['eq', '$momento', 'revogada']] },
       { id: 'modulacao', label: 'Modulação de efeitos por dois terços', type: 'bool', def: false, showWhen: concentradaSTF },
       { id: 'orgao', label: 'Quem decide o caso concreto', type: 'select', def: 'fracionario', options: O([['juiz', 'Juiz de primeiro grau'], ['fracionario', 'Órgão fracionário de tribunal (turma ou câmara)'], ['plenario', 'Plenário ou órgão especial do tribunal'], ['stf', 'STF, em recurso extraordinário']]), showWhen: viaD }
     ],
@@ -71,36 +81,62 @@
           isFed: ['eq', '$ato', 'lei_federal'],
           paramCE: ['and', ['not', ['eq', '$ato', 'lei_federal']], ['eq', '$parametro', 'ce']],
           pretEf: ['if', ['eq', '$ato', 'lei_federal'], '$pretensao', 'declarar'],
-          prejudicada: ['and', viaC, ['eq', '$momento', 'revogada']],
-          acaoId: ['if', viaD, 'INC', ['if', ['eq', '$momento', 'anterior_cf88'], 'ADPF', ['if', '$paramCE', 'REP', ['if', '$isFed', ['if', ['eq', '$pretEf', 'declarar'], 'ADI', 'ADC'], ['if', ['eq', '$ato', 'lei_estadual'], 'ADI', 'ADPF']]]]],
+          anterior: ['and', viaC, ['eq', '$momento', 'anterior_cf88']],
+          local: ['and', '$anterior', '$paramCE'],
+          acaoId: ['if', viaD, 'INC', ['if', '$local', 'LOCAL', ['if', '$paramCE', 'REP', ['if', ['or', '$anterior', ['eq', '$ato', 'lei_municipal']], 'ADPF', ['if', ['eq', '$pretEf', 'confirmar'], 'ADC', 'ADI']]]]],
           adiAdc: ['in', '$acaoId', 'ADI', 'ADC'],
-          leg: ['if', ['eq', '$acaoId', 'REP'], 'na', '$legitimado'],
-          pert: ['and', viaC, ['eq', '$leg', 'especial'], ['ne', '$acaoId', 'REP']],
-          ilegit: ['and', viaC, ['eq', '$leg', 'nenhum']],
-          admissivel: ['and', ['not', '$prejudicada'], ['not', '$ilegit']],
-          indet: '$pert',
+          leg: ['if', '$paramCE', 'na', '$legitimado'],
+          pert: ['and', viaC, ['in', '$leg', 'especial', 'confederacao']],
+          semLeg: ['and', viaC, ['eq', '$leg', 'nenhum']],
+          revogada: ['and', viaC, ['eq', '$momento', 'revogada']],
+          revogacaoSimples: ['and', '$revogada', ['eq', '$acaoId', 'ADI'], ['eq', '$revogacao', 'integral']],
+          ressalva: ['and', '$revogada', ['not', '$revogacaoSimples']],
           fracDeclara: ['and', viaD, ['eq', '$orgao', 'fracionario']]
+        }
+      },
+      { id: 'pertinencia-adi', set: { semVinculo: ['eq', '$pertinencia', 'ausente'] } },
+      { id: 'recepcao', set: { adiDisponivel: ['eq', '$acaoId', 'ADI'] } },
+      { id: 'revogacao-adi', set: { prejudicada: '$revogacaoSimples' } },
+      {
+        id: 'admissao', set: {
+          ilegit: ['or', '$semLeg', '$semVinculo'],
+          admissivel: ['not', ['or', '$revogada', '$local', '$ilegit']],
+          indet: ['or', '$local', '$ressalva', ['and', '$pert', ['eq', '$pertinencia', 'incerta'], ['not', '$revogada']]],
+          situSTF: ['if', '$semLeg', 'Inadmissível: falta de legitimidade',
+            ['if', '$semVinculo', 'Inadmissível: falta de pertinência temática',
+              ['if', ['eq', '$acaoId', 'ADPF'], ['if', '$pert', 'Depende de pertinência temática, lesão ou ameaça a preceito fundamental e subsidiariedade', 'Depende de lesão ou ameaça a preceito fundamental e subsidiariedade'],
+                ['if', '$indet', 'Admissível, se provada a pertinência temática', 'Admissível']]]]
         }
       },
       {
         id: 'saida', set: {
-          competencia: ['if', viaD, ['map', '$orgao', { juiz: 'Qualquer juiz, no caso concreto', fracionario: 'Plenário ou órgão especial do tribunal, por submissão do órgão fracionário', plenario: 'O próprio plenário ou órgão especial, por maioria absoluta', stf: 'O STF, em última instância, pelo recurso extraordinário' }], ['if', ['eq', '$acaoId', 'REP'], 'Tribunal de Justiça do Estado', 'Supremo Tribunal Federal']],
+          competencia: ['if', viaD, ['map', '$orgao', { juiz: 'Qualquer juiz, no caso concreto', fracionario: 'Plenário ou órgão especial do tribunal, por submissão do órgão fracionário', plenario: 'O próprio plenário ou órgão especial, por maioria absoluta', stf: 'O STF, em última instância, pelo recurso extraordinário' }], ['if', '$local', 'Depende do regime estadual', ['if', '$paramCE', 'Tribunal de Justiça do Estado', 'Supremo Tribunal Federal']]],
           efeitos: ['if', ['eq', '$acaoId', 'REP'], 'Consultar a disciplina estadual e a decisão do Tribunal de Justiça', ['if', viaD, 'Em regra entre as partes, com efeito retroativo; a lei continua no ordenamento', ['if', '$modulacao', 'Contra todos e vinculante, com efeitos limitados no tempo pela modulação', 'Contra todos e vinculante, em regra com efeito retroativo']]],
-          situ: ['if', viaD, 'Controle incidental possível', ['if', '$prejudicada', 'Ação prejudicada', ['if', '$ilegit', 'Inadmissível: falta de legitimidade', ['if', ['eq', '$acaoId', 'ADPF'], ['if', '$pert', 'Depende de pertinência temática, lesão ou ameaça a preceito fundamental e subsidiariedade', 'Depende de lesão ou ameaça a preceito fundamental e subsidiariedade'], ['if', '$pert', 'Admissível, se provada a pertinência temática', 'Admissível']]]]]
+          situ: ['if', viaD, 'Controle incidental possível',
+            ['if', '$local', 'Parâmetro exclusivamente estadual',
+              ['if', '$ressalva', 'Revogação exige análise individual',
+                ['if', '$revogacaoSimples', ['if', '$prejudicada', 'Ação prejudicada', null], '$situSTF']]]]
         }
       },
       { id: 'm-dif', when: viaD, say: [{ k: 'lei', t: 'Qualquer juiz declara, em caso concreto', x: 'O controle difuso é feito por qualquer órgão judicial, como questão prejudicial, e a decisão alcança as partes do processo.', b: ['cf97'] }] },
-      { id: 'm-frac', when: '$fracDeclara', say: [{ k: 'lei', tone: 'alert', t: 'Reserva de plenário', x: 'Tribunal só declara a inconstitucionalidade por maioria absoluta de seus membros ou do órgão especial. O órgão fracionário não afasta a lei por conta própria: deve submeter a questão.', b: ['cf97'] }, { k: 'juris', t: 'Afastar sem declarar também viola', x: 'A decisão fracionária que deixa de aplicar a lei sem declarar a inconstitucionalidade, no fundo, a afasta, e por isso viola a cláusula.', b: ['sv10'] }] },
+      { id: 'm-frac', when: '$fracDeclara', say: [
+        { k: 'lei', tone: 'alert', t: 'Reserva de plenário', x: 'Nesta hipótese a câmara acolhe a arguição de inconstitucionalidade. Sem pronunciamento anterior do plenário ou órgão especial do próprio tribunal ou do Plenário do STF sobre a questão, deve remetê-la ao plenário ou órgão especial. A declaração exige maioria absoluta.', b: ['cf97', 'cpc949'] },
+        { k: 'juris', t: 'Afastamento por incompatibilidade constitucional', x: 'A reserva também alcança o afastamento da lei por fundamento constitucional sem declaração expressa. A mera interpretação da lei ou sua inaplicabilidade aos fatos não basta.', b: ['sv10'] }
+      ] },
       { id: 'm-stf', when: ['and', viaD, ['eq', '$orgao', 'stf']], say: [{ k: 'lei', t: 'Suspensão pelo Senado', x: 'Depois de decisão definitiva do STF em controle difuso, compete ao Senado suspender a execução da lei no todo ou em parte, o que estende a eficácia a todos.', b: ['cf52-x'] }, { k: 'controversia', tone: 'warn', t: 'Papel do Senado', x: 'Há debate sobre se a suspensão ainda é necessária para que a decisão do STF tenha efeito geral. O laboratório mostra o texto constitucional e não assume posição.', b: ['cf52-x'] }] },
-      { id: 'm-ant', when: ['and', viaC, ['eq', '$momento', 'anterior_cf88']], say: [{ k: 'juris', t: 'Direito pré-constitucional', x: 'O conflito entre lei anterior à Constituição e o novo texto é problema de recepção, não de inconstitucionalidade superveniente. A ADI não serve; a via concentrada é a ADPF.', b: ['stf-recepcao', 'lei9882-1'] }] },
+      { id: 'm-local', when: '$local', say: [{ k: 'simpl', fm: true, tone: 'warn', t: 'Limite da simulação estadual', x: 'A Constituição Estadual é o único parâmetro indicado. Examine a data e o conteúdo da carta estadual e as vias locais. Essa escolha não fundamenta ADPF no STF.', b: ['cf125-2', 'lei9882-1'] }] },
+      { id: 'm-ant', when: ['and', '$anterior', ['not', '$paramCE']], say: [{ k: 'juris', t: 'Direito pré-constitucional', x: 'A incompatibilidade material com a Constituição de 1988 é questão de recepção. A ADI não cabe. A ADPF exige preceito fundamental, controvérsia relevante sobre a norma e ausência de outro meio eficaz.', b: ['stf-recepcao', 'lei9882-1', 'lei9882-4'] }] },
       { id: 'm-adi', when: '$adiAdc', say: [{ k: 'lei', t: 'Competência originária do STF', x: 'Cabe ao STF processar e julgar a ADI de lei ou ato normativo federal ou estadual e a ADC de lei ou ato normativo federal.', b: ['cf102-i-a'] }, { k: 'lei', t: 'Legitimados', x: 'Rol do art. 103: Presidente da República, Mesas do Senado e da Câmara, Mesa de assembleia legislativa, governador, PGR, Conselho Federal da OAB, partido com representação no Congresso e confederação sindical ou entidade de classe nacional.', b: ['cf103'] }] },
-      { id: 'm-adc', when: ['and', viaC, ['not', '$isFed']], say: [{ k: 'simpl', tone: 'warn', t: 'Pretensão de constitucionalidade', x: 'A ADC está prevista para lei ou ato normativo federal. Para atos estaduais e municipais, o laboratório considera apenas o pedido de inconstitucionalidade.', b: ['cf102-i-a'] }] },
-      { id: 'm-pert', when: '$pert', say: [{ k: 'juris', tone: 'warn', t: 'Pertinência temática', x: 'Para certos legitimados o STF exige relação entre a norma impugnada e as finalidades institucionais do autor. O laboratório não decide se há pertinência: marca o resultado como dependente.', b: ['stf-pertinencia', 'cf103'] }] },
-      { id: 'm-ilegit', when: '$ilegit', say: [{ k: 'lei', tone: 'alert', t: 'Falta legitimidade ativa', x: 'Quem não consta do rol do art. 103 não propõe ação direta. A defesa da Constituição, para esse autor, só se dá pela via difusa.', b: ['cf103'] }] },
+      { id: 'm-controv-adc', when: ['eq', '$acaoId', 'ADC'], say: [{ k: 'lei', t: 'Pressuposto da ADC', x: 'Neste cenário, a inicial demonstra controvérsia judicial relevante sobre a aplicação da disposição federal. A mera dúvida abstrata não satisfaz o requisito.', b: ['lei9868-14'] }] },
+      { id: 'm-adc', when: ['and', viaC, ['not', '$isFed'], ['not', '$local']], say: [{ k: 'simpl', tone: 'warn', t: 'Pretensão de constitucionalidade', x: 'A ADC está prevista para lei ou ato normativo federal. Para atos estaduais e municipais, o laboratório considera apenas o pedido de inconstitucionalidade.', b: ['cf102-i-a'] }] },
+      { id: 'm-pert', when: '$pert', say: [{ k: 'juris', tone: 'warn', t: 'Pertinência temática', x: 'Para legitimados especiais o STF exige vínculo direto entre a norma impugnada e as finalidades institucionais de quem propõe a ação. Prova insuficiente não demonstra ausência de vínculo.', b: ['stf-pertinencia', 'cf103'] }] },
+      { id: 'm-sem-vinculo', when: '$semVinculo', say: [{ k: 'juris', tone: 'alert', t: 'Confederação sem pertinência temática', x: 'Embora integre o rol de legitimados, a confederação não pode propor esta ADI porque ficou provada a ausência de vínculo.', b: ['cf103', 'lei9868-2', 'stf-pertinencia'] }] },
+      { id: 'm-ilegit', when: '$semLeg', say: [{ k: 'lei', tone: 'alert', t: 'Falta legitimidade ativa', x: 'Quem não consta do rol do art. 103 não propõe essa ação no STF. Em processo próprio, pode suscitar a questão pela via difusa.', b: ['cf103'] }] },
       { id: 'm-adpf', when: ['and', viaC, ['eq', '$acaoId', 'ADPF']], say: [{ k: 'lei', t: 'ADPF', x: 'Cabe contra ato do Poder Público e contra lei federal, estadual ou municipal, inclusive anterior à Constituição. Os legitimados são os da ADI.', b: ['lei9882-1', 'lei9882-2'] }, { k: 'lei', tone: 'warn', t: 'Subsidiariedade', x: 'A ADPF não é admitida quando houver outro meio eficaz para sanar a lesividade.', b: ['lei9882-4'] }] },
       { id: 'm-adpf-mun', when: ['and', viaC, ['eq', '$acaoId', 'ADPF'], ['eq', '$ato', 'lei_municipal'], ['ne', '$momento', 'anterior_cf88']], say: [{ k: 'juris', t: 'Lei municipal contra a Constituição Federal', x: 'Não cabe ADI no STF contra lei municipal. O STF tem admitido a ADPF, atendida a subsidiariedade.', b: ['stf-adpf-municipal'] }, { k: 'controversia', tone: 'warn', t: 'Alcance da subsidiariedade', x: 'Saber se o controle difuso é meio eficaz capaz de afastar a ADPF é ponto debatido. O laboratório não avalia a eficácia de outros meios.', b: ['lei9882-4'] }] },
       { id: 'm-rep', when: ['eq', '$acaoId', 'REP'], say: [{ k: 'lei', t: 'Representação no Tribunal de Justiça', x: 'Os Estados instituem a representação de inconstitucionalidade de leis estaduais ou municipais contra a Constituição Estadual, perante o TJ. A legitimidade ativa fica a cargo da Constituição Estadual, e não pode ser atribuída a um único órgão.', b: ['cf125-2'] }] },
-      { id: 'm-prej', when: '$prejudicada', say: [{ k: 'juris', tone: 'alert', t: 'Perda superveniente do objeto', x: 'A revogação do ato impugnado, em regra, prejudica a ação direta. Há exceções debatidas, que o laboratório não modela.', b: ['stf-perda-objeto'] }] },
+      { id: 'm-prej', when: ['eq', '$prejudicada', true], say: [{ k: 'juris', tone: 'alert', t: 'Perda superveniente do objeto', x: 'A revogação integral da lei permanente, comunicada antes do início do julgamento, sem reprodução do conteúdo nem indícios de fraude, prejudica a ADI sem julgamento da validade da norma.', b: ['stf-perda-objeto'] }] },
+      { id: 'm-ressalva', when: '$ressalva', say: [{ k: 'simpl', fm: true, tone: 'warn', t: 'Efeito da revogação em aberto', x: 'A regra geral aqui estudada se limita à ADI sem ressalvas. Confira a via, o momento da comunicação, a permanência do conteúdo, a natureza da lei e eventuais indícios de fraude.', b: ['stf-perda-objeto'] }] },
       { id: 'm-efeitos', when: ['and', '$adiAdc', '$admissivel'], say: [{ k: 'lei', t: 'Eficácia da decisão', x: 'A decisão definitiva de mérito em ADI e ADC produz eficácia contra todos e efeito vinculante.', b: ['cf102-2'] }] },
       { id: 'm-mod', when: ['and', '$adiAdc', '$admissivel', '$modulacao'], say: [{ k: 'lei', t: 'Modulação', x: 'Por razões de segurança jurídica ou excepcional interesse social, o STF, por dois terços de seus membros, pode restringir os efeitos da decisão ou fixar o momento em que ela passa a valer.', b: ['lei9868-27'] }] },
       { id: 'm-efeitos-adpf', when: ['and', ['eq', '$acaoId', 'ADPF'], '$admissivel'], say: [{ k: 'lei', t: 'Eficácia da decisão em ADPF', x: 'A decisão tem eficácia contra todos e vincula os demais órgãos do Poder Público.', b: ['lei9882-10'] }] },
@@ -111,7 +147,8 @@
       { id: 'acao', label: 'Ação ou via', expr: '$acaoTxt', type: 'kpi' },
       { id: 'competencia', label: 'Quem julga', expr: '$competencia', type: 'kpi' },
       { id: 'situ', label: 'Situação', expr: '$situ', type: 'kpi' },
-      { id: 'efeitos', label: 'Efeitos da decisão', expr: '$efeitos', type: 'row', hideWhen: ['or', '$prejudicada', '$ilegit'] }
+      { id: 'adi', label: 'Cabe ADI contra a redação original?', expr: ['if', '$adiDisponivel', 'Sim', 'Não'], type: 'row', hideWhen: ['not', ['and', '$anterior', objetoADI]] },
+      { id: 'efeitos', label: 'Efeitos da decisão', expr: '$efeitos', type: 'row', hideWhen: ['not', '$admissivel'] }
     ],
     key: ['acao', 'competencia', 'situ'],
     predict: { result: 'acao', pergunta: 'Que ação ou via cabe neste cenário?' },
@@ -126,13 +163,15 @@
           { id: 'v', label: 'Qual a via?', kind: 'q', ask: 'via', text: 'Concentrada, perante tribunal específico; ou difusa, em qualquer processo.', b: ['cf102-i-a', 'cf97'] },
           { id: 'd', label: 'Quem decide o caso?', kind: 'q', ask: 'orgao', text: 'A reserva de plenário atinge tribunais, não o juiz singular.', b: ['cf97', 'sv10'] },
           { id: 'inc', label: 'Controle incidental', kind: 'end', text: 'Efeito entre as partes; Senado pode suspender a lei após decisão definitiva do STF.', b: ['cf52-x'] },
-          { id: 'm', label: 'Situação do ato', kind: 'q', ask: 'momento', text: 'Revogação prejudica; ato anterior à CF/88 segue outra via.', b: ['stf-recepcao', 'stf-perda-objeto'] },
-          { id: 'p', label: 'Ação prejudicada', kind: 'end', text: 'Perda superveniente do objeto.', b: ['stf-perda-objeto'] },
-          { id: 'a1', label: 'ADPF', kind: 'end', text: 'Via concentrada para direito pré-constitucional.', b: ['lei9882-1'] },
+          { id: 'm', label: 'Situação do ato', kind: 'q', ask: 'momento', text: 'A via e o parâmetro influem na análise da revogação e do direito anterior à CF/88.', b: ['stf-recepcao', 'stf-perda-objeto'] },
+          { id: 'p', label: 'Ação prejudicada', kind: 'end', text: 'Perda do objeto da ADI por revogação integral sem ressalvas.', b: ['stf-perda-objeto'] },
+          { id: 'ressalva', label: 'Análise individual', kind: 'end', text: 'A revogação foge à hipótese simples de ADI.', b: ['stf-perda-objeto'] },
+          { id: 'local', label: 'Consultar a disciplina estadual', kind: 'end', text: 'Não se presume a via estadual para examinar a recepção.', b: ['cf125-2'] },
+          { id: 'a1', label: 'ADPF', kind: 'end', text: 'Direito anterior à CF/88, se presentes lesão ou ameaça a preceito fundamental e subsidiariedade.', b: ['lei9882-1', 'lei9882-4'] },
           { id: 'f', label: 'Ato federal?', kind: 'q', ask: 'ato', text: 'Federal, estadual ou municipal.', b: ['cf102-i-a'] },
           { id: 'pr', label: 'O que se pede?', kind: 'q', ask: 'pretensao', text: 'Inconstitucionalidade (ADI) ou constitucionalidade (ADC).', b: ['cf102-i-a'] },
           { id: 'adi', label: 'ADI no STF', kind: 'end', text: 'Art. 102, I, a.', b: ['cf102-i-a'] },
-          { id: 'adc', label: 'ADC no STF', kind: 'end', text: 'Só para ato federal.', b: ['cf102-i-a'] },
+          { id: 'adc', label: 'ADC no STF', kind: 'end', text: 'Ato federal e controvérsia judicial relevante sobre sua aplicação.', b: ['cf102-i-a', 'lei9868-14'] },
           { id: 'pa', label: 'Parâmetro: CF ou Constituição Estadual?', kind: 'q', ask: 'parametro', text: 'Estadual: representação no TJ. Federal: depende do ato.', b: ['cf125-2'] },
           { id: 'rep', label: 'Representação no TJ', kind: 'end', text: 'Art. 125, §2º.', b: ['cf125-2'] },
           { id: 'es', label: 'Ato estadual ou municipal?', kind: 'q', ask: 'ato', text: 'Estadual cabe em ADI; municipal, em ADPF.', b: ['cf102-i-a', 'lei9882-1'] },
@@ -142,7 +181,8 @@
         edges: [
           { f: 'v', t: 'd', l: 'Difusa', w: viaD }, { f: 'd', t: 'inc', w: viaD },
           { f: 'v', t: 'm', l: 'Concentrada', w: viaC },
-          { f: 'm', t: 'p', l: 'Revogado', w: ['eq', '$momento', 'revogada'] }, { f: 'm', t: 'a1', l: 'Anterior à CF/88', w: ['eq', '$momento', 'anterior_cf88'] }, { f: 'm', t: 'f', l: 'Em vigor', w: ['eq', '$momento', 'vigente'] },
+          { f: 'm', t: 'p', l: 'ADI sem ressalvas', w: ['eq', '$prejudicada', true] }, { f: 'm', t: 'ressalva', l: 'Demais revogações', w: '$ressalva' },
+          { f: 'm', t: 'local', l: 'Anterior, só CE', w: '$local' }, { f: 'm', t: 'a1', l: 'Anterior, CF', w: ['and', '$anterior', ['not', '$paramCE']] }, { f: 'm', t: 'f', l: 'Em vigor', w: ['eq', '$momento', 'vigente'] },
           { f: 'f', t: 'pr', l: 'Federal', w: '$isFed' }, { f: 'pr', t: 'adi', l: 'Inconstitucionalidade', w: ['and', '$isFed', ['eq', '$pretEf', 'declarar']] }, { f: 'pr', t: 'adc', l: 'Constitucionalidade', w: ['and', '$isFed', ['eq', '$pretEf', 'confirmar']] },
           { f: 'f', t: 'pa', l: 'Estadual ou municipal', w: ['not', '$isFed'] }, { f: 'pa', t: 'rep', l: 'CE', w: '$paramCE' }, { f: 'pa', t: 'es', l: 'CF', w: ['and', ['not', '$isFed'], ['not', '$paramCE']] },
           { f: 'es', t: 'adi2', l: 'Estadual', w: ['eq', '$ato', 'lei_estadual'] }, { f: 'es', t: 'a2', l: 'Municipal', w: ['eq', '$ato', 'lei_municipal'] }
@@ -153,18 +193,18 @@
         cols: [{ id: 'cf', label: 'Constituição' }, { id: 'mat', label: 'Parâmetro e ato' }, { id: 'proc', label: 'Processual' }, { id: 'esp', label: 'Legislação especial' }, { id: 'jur', label: 'Jurisprudência e súmulas' }],
         items: [
           { id: 'c1', col: 'cf', label: 'Competência do STF (art. 102, I, a)', b: 'cf102-i-a', a: '$adiAdc' },
-          { id: 'c2', col: 'cf', label: 'Legitimados (art. 103)', b: 'cf103', a: ['and', viaC, ['ne', '$acaoId', 'REP']] },
+          { id: 'c2', col: 'cf', label: 'Legitimados (art. 103)', b: 'cf103', a: concentradaSTF },
           { id: 'c3', col: 'cf', label: 'Reserva de plenário (art. 97)', b: 'cf97', a: viaD },
-          { id: 'c4', col: 'cf', label: 'Representação estadual (art. 125, §2º)', b: 'cf125-2', a: ['eq', '$acaoId', 'REP'] },
+          { id: 'c4', col: 'cf', label: 'Controle estadual (art. 125, §2º)', b: 'cf125-2', a: ['and', viaC, '$paramCE'] },
           { id: 'c5', col: 'cf', label: 'Suspensão pelo Senado (art. 52, X)', b: 'cf52-x', a: ['and', viaD, ['eq', '$orgao', 'stf']] },
           { id: 'e1', col: 'esp', label: 'Lei 9.882/1999: ADPF', b: 'lei9882-1', a: ['eq', '$acaoId', 'ADPF'] },
           { id: 'e2', col: 'esp', label: 'Lei 9.868/1999, art. 27: modulação', b: 'lei9868-27', a: ['and', '$adiAdc', '$admissivel', '$modulacao'] },
           { id: 'e3', col: 'esp', label: 'Lei 9.882/1999, art. 11: modulação', b: 'lei9882-11', a: ['and', ['eq', '$acaoId', 'ADPF'], '$admissivel', '$modulacao'] },
           { id: 'j1', col: 'jur', label: 'Súmula Vinculante 10', b: 'sv10', a: '$fracDeclara' },
-          { id: 'j2', col: 'jur', label: 'Perda de objeto', b: 'stf-perda-objeto', a: '$prejudicada' },
+          { id: 'j2', col: 'jur', label: 'Perda de objeto', b: 'stf-perda-objeto', a: ['eq', '$prejudicada', true] },
           { id: 'j3', col: 'jur', label: 'Pertinência temática', b: 'stf-pertinencia', a: '$pert' },
           { id: 'j4', col: 'jur', label: 'ADPF contra lei municipal', b: 'stf-adpf-municipal', a: ['and', ['eq', '$acaoId', 'ADPF'], ['eq', '$ato', 'lei_municipal']] },
-          { id: 'j5', col: 'jur', label: 'Direito pré-constitucional', b: 'stf-recepcao', a: ['eq', '$momento', 'anterior_cf88'] }
+          { id: 'j5', col: 'jur', label: 'Direito pré-constitucional', b: 'stf-recepcao', a: ['and', '$anterior', ['not', '$paramCE']] }
         ],
         edges: [
           { f: 'c2', t: 'c1', k: 'remete' }, { f: 'c3', t: 'j1', k: 'interpreta' }, { f: 'e1', t: 'j4', k: 'interpreta' }, { f: 'e1', t: 'j5', k: 'interpreta' },
@@ -184,22 +224,29 @@
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [imprensa(1985), licenca('fracionario'), imprensa(2005), licenca('juiz')] }
     ],
     recall: [
-      { id: 'q-acao', q: 'Que ação ou via cabe neste cenário?', opts: O([['ADI', 'ADI'], ['ADC', 'ADC'], ['ADPF', 'ADPF'], ['REP', 'Representação no TJ'], ['INC', 'Controle incidental']]), correct: '$acaoId', expl: '{acaoTxt}. Julga: {competencia}.', b: ['cf102-i-a', 'lei9882-1', 'cf125-2'] },
-      { id: 'q-ant', q: 'Cabe ADI contra lei anterior à Constituição de 1988?', when: ['eq', '$momento', 'anterior_cf88'], opts: O([['nao', 'Não, a via concentrada é a ADPF'], ['sim', 'Sim']]), correct: 'nao', expl: 'O problema é de recepção, não de inconstitucionalidade.', b: ['stf-recepcao'] },
-      { id: 'q-frac', q: 'Pode o órgão fracionário afastar a lei por sua conta?', when: '$fracDeclara', opts: O([['nao', 'Não'], ['sim', 'Sim']]), correct: 'nao', expl: 'Reserva de plenário e Súmula Vinculante 10.', b: ['cf97', 'sv10'] }
+      { id: 'q-acao', q: 'Que ação ou via cabe neste cenário?', opts: O([['ADI', 'ADI'], ['ADC', 'ADC'], ['ADPF', 'ADPF'], ['REP', 'Representação no TJ'], ['INC', 'Controle incidental'], ['LOCAL', 'Consultar a disciplina estadual da recepção']]), correct: '$acaoId', expl: '{acaoTxt}. Competência: {competencia}.', b: ['cf102-i-a', 'lei9882-1', 'cf125-2'] },
+      { id: 'q-ant', q: 'Segundo o STF, cabe ADI contra esta norma anterior à Constituição de 1988?', when: ['and', '$anterior', objetoADI], opts: simNao, correct: ['if', '$adiDisponivel', 'sim', 'nao'], expl: 'Examina-se a recepção. A ADPF tem requisitos próprios.', b: ['stf-recepcao', 'lei9882-1', 'lei9882-4'] },
+      { id: 'q-frac', q: 'A câmara acolhe a arguição de inconstitucionalidade. Sem pronunciamento prévio do plenário ou órgão especial do tribunal ou do Plenário do STF, pode afastar a lei diretamente por incompatibilidade constitucional?', when: '$fracDeclara', opts: simNao, correct: 'nao', expl: 'A questão deve ser remetida ao plenário ou órgão especial. A reserva alcança o afastamento por fundamento constitucional mesmo sem declaração expressa.', b: ['cf97', 'cpc949', 'sv10'] }
     ],
-    cases: [{ id: 'c1', titulo: 'Qual ação contra a lei local?', partes: ['Questiona-se um(a) ', { v: 'ato' }, ' à luz da ', { v: 'parametro' }, '. ', { t: 'Ação: {acaoTxt}. Julga: {competencia}.' }], pergunta: 'Troque o parâmetro e depois o ato, e acompanhe a competência.' }],
+    cases: [{ id: 'c1', titulo: 'Qual ação contra a lei local?', partes: ['Questiona-se um(a) ', { v: 'ato' }, ' à luz da ', { v: 'parametro' }, '. ', { t: 'Via: {acaoTxt}. Competência: {competencia}.' }], pergunta: 'Troque o parâmetro e depois o ato, e acompanhe a competência.' }],
     tests: [
       { n: 'Modulação em ADPF tem fundamento próprio', s: { ato: 'lei_municipal', modulacao: true }, msgs: ['m-mod-adpf'], nomsgs: ['m-mod', 'm-efeitos'] },
       { n: 'Lei federal em vigor: ADI no STF', s: {}, e: { acaoId: 'ADI', competencia: 'Supremo Tribunal Federal', admissivel: true, situ: 'Admissível' }, msgs: ['m-adi', 'm-efeitos'] },
-      { n: 'Pedido de constitucionalidade: ADC', s: { pretensao: 'confirmar' }, e: { acaoId: 'ADC' } },
+      { n: 'Pedido de constitucionalidade: ADC', s: { pretensao: 'confirmar' }, e: { acaoId: 'ADC' }, msgs: ['m-controv-adc'] },
       { n: 'Lei estadual contra a CF: ADI', s: { ato: 'lei_estadual', parametro: 'cf' }, e: { acaoId: 'ADI' }, msgs: ['m-adc'] },
       { n: 'Pedido de constitucionalidade só vale para ato federal', s: { ato: 'lei_estadual', pretensao: 'confirmar' }, e: { acaoId: 'ADI', pretEf: 'declarar' } },
       { n: 'Lei estadual contra a CE: representação no TJ', s: { ato: 'lei_estadual', parametro: 'ce' }, e: { acaoId: 'REP', competencia: 'Tribunal de Justiça do Estado' }, msgs: ['m-rep'] },
       { n: 'Lei municipal contra a CF: ADPF', s: { ato: 'lei_municipal', parametro: 'cf' }, e: { acaoId: 'ADPF', situ: 'Depende de lesão ou ameaça a preceito fundamental e subsidiariedade' }, msgs: ['m-adpf', 'm-adpf-mun', 'm-efeitos-adpf'], nomsgs: ['m-efeitos'] },
       { n: 'Lei municipal contra a CE: representação no TJ', s: { ato: 'lei_municipal', parametro: 'ce', modulacao: true }, e: { acaoId: 'REP', competencia: 'Tribunal de Justiça do Estado' }, msgs: ['m-rep'], nomsgs: ['m-efeitos', 'm-mod', 'm-mod-adpf'] },
       { n: 'Lei anterior a 1988: ADPF', s: { momento: 'anterior_cf88' }, e: { acaoId: 'ADPF' }, msgs: ['m-ant'] },
-      { n: 'Ato revogado: ação prejudicada', s: { momento: 'revogada' }, e: { prejudicada: true, admissivel: false, situ: 'Ação prejudicada' }, msgs: ['m-prej'] },
+      { n: 'Revogação sem detalhes não indica perda do objeto', s: { momento: 'revogada' }, e: { prejudicada: false, indet: true }, msgs: ['m-ressalva'], nomsgs: ['m-prej'] },
+      { n: 'Ato revogado: ação prejudicada', s: { momento: 'revogada', revogacao: 'integral' }, e: { prejudicada: true, admissivel: false, situ: 'Ação prejudicada' }, msgs: ['m-prej'] },
+      { n: 'Direito anterior e parâmetro só estadual não levam à ADPF', s: { ato: 'lei_estadual', parametro: 'ce', momento: 'anterior_cf88' }, e: { acaoId: 'LOCAL', indet: true, admissivel: false }, msgs: ['m-local'], nomsgs: ['m-adpf', 'm-ant', 'm-rep'] },
+      { n: 'Confederação sem vínculo direto', s: { legitimado: 'confederacao', pertinencia: 'ausente' }, e: { ilegit: true, admissivel: false, situ: 'Inadmissível: falta de pertinência temática' }, msgs: ['m-sem-vinculo'], nomsgs: ['m-ilegit', 'm-efeitos'] },
+      { n: 'Confederação com vínculo direto', s: { legitimado: 'confederacao', pertinencia: 'presente' }, e: { ilegit: false, indet: false, situ: 'Admissível' } },
+      { n: 'Confederação sem prova conclusiva', s: { legitimado: 'confederacao' }, e: { ilegit: false, indet: true } },
+      { n: 'Revogação exige ressalva', s: { momento: 'revogada', revogacao: 'ressalva' }, e: { prejudicada: false, indet: true }, msgs: ['m-ressalva'], nomsgs: ['m-prej', 'm-efeitos'] },
+      { n: 'Não projetar a perda do objeto da ADI na ADC', s: { momento: 'revogada', pretensao: 'confirmar' }, e: { acaoId: 'ADC', prejudicada: false, indet: true } },
       { n: 'Sem legitimidade: inadmissível', s: { legitimado: 'nenhum' }, e: { ilegit: true, admissivel: false }, msgs: ['m-ilegit'] },
       { n: 'Pertinência temática: resultado dependente', s: { legitimado: 'especial' }, e: { pert: true, indet: true, admissivel: true }, msgs: ['m-pert'] },
       { n: 'Representação dispensa o rol do art. 103', s: { ato: 'lei_estadual', parametro: 'ce', legitimado: 'nenhum' }, e: { ilegit: false, admissivel: true } },

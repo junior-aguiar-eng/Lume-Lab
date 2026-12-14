@@ -1,6 +1,6 @@
 # Retomada do LUME Lab
 
-**Conferência de 14/12/2026 (UTC)** · [main em da92236](https://github.com/junior-aguiar-eng/Lume-Lab/commit/da92236) · v0.2.63 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49189451343) · site desligado.
+**Conferência de 14/12/2026 (UTC)** · [main em c93aa31](https://github.com/junior-aguiar-eng/Lume-Lab/commit/c93aa31) · v0.2.64 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49191094812) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
@@ -24,9 +24,11 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 **C0 de Constitucional e Administrativo** · A [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355) aprovou o escopo de CTL-1 a CTL-3, PAD-1 e PAD-2. PAD-3 adiada. Branch `docs/c0-controle-pad` para `main`. Sem alteração das regras. Verificações no PR. A consulta direta aos acórdãos do STF permanece pendente. A Súmula 635 foi lida no Informativo 649 do STJ.
 
+**Ajustes prévios em revisão** · [`fix/controle-pad-revisao`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fcontrole-pad-revisao) para a main, após #60 e [#61](https://github.com/junior-aguiar-eng/Lume-Lab/pull/61). A proposta v0.2.65 ajusta as premissas e a lei seca de Controle e PAD. Os resultados dos testes ficam no PR.
+
 ## Próxima ação
 
-1. Preparar em separado os ajustes autorizados de [Controle](contraste/ca-controle.md) e [PAD](contraste/ca-pad.md). Depois aplicar as cinco divergências aprovadas com testes das duas leituras e das exclusões.
+1. Revisar os ajustes de [Controle](contraste/ca-controle.md) e [PAD](contraste/ca-pad.md). Depois aplicar as cinco divergências aprovadas com testes das duas leituras e das exclusões.
 2. Conferir fontes e enunciados das 20 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)) e a v0.2.64 inclui Prescrição civil, com a Lei 14.010 como intervalo. Curadoria humana das faixas pendente. Seguem Recursos com Tutelas, Prisão preventiva, Prescrição penal e Dosimetria.
 
@@ -46,7 +48,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 - **Sucessões** · [S1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/9) liga a vocação à partilha. [S2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/10) conecta o Caso Maré aos quatro laboratórios e inclui o desafio. O [PR #13](https://github.com/junior-aguiar-eng/Lume-Lab/pull/13) registra o padrão horizontal.
 - **P1 e exclusão de testes** · O [PR #16](https://github.com/junior-aguiar-eng/Lume-Lab/pull/16) entrou na branch do [PR #15](https://github.com/junior-aguiar-eng/Lume-Lab/pull/15). A integração do #15 levou à main a comparação de fases e prazos por crime e a exclusão de cenários e tentativas. O título do #15 menciona 0.2.37. Os arquivos integrados já indicam 0.2.38.
 - **Contraste** · C0 levantou as divergências. [C1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/11) implementou a leitura literal, [C2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/14) levou o contraste à interface e [C3](https://github.com/junior-aguiar-eng/Lume-Lab/pull/18), à lei seca e à ficha da norma. O [piloto C4](https://github.com/junior-aguiar-eng/Lume-Lab/pull/20) entrou na main. O [PR #24](https://github.com/junior-aguiar-eng/Lume-Lab/pull/24) expandiu o contraste para Sucessão Geral e Testamentária.
-- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49189451343) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
+- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49191094812) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
 
 ## Pendências e limites
 

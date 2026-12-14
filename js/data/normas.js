@@ -17,17 +17,19 @@
   n('cf102-2', 'CF, art. 102, §2º', 'lei', 'Decisões definitivas de mérito em ADI e ADC têm eficácia contra todos e efeito vinculante.');
   n('cf103', 'CF, art. 103', 'lei', 'Rol de legitimados para ADI, ADC e ADO.');
   n('cf103-2', 'CF, art. 103, §2º', 'lei', 'Ação direta de inconstitucionalidade por omissão: ciência ao poder competente; prazo de 30 dias para órgão administrativo.');
-  n('stf-perda-objeto', 'Orientação do STF sobre perda de objeto', 'juris', 'A revogação ou o exaurimento do ato impugnado, em regra, leva à perda superveniente do objeto da ação direta; exceções são debatidas.', 'pendente', 'Conferir precedente de referência antes de citar.');
+  n('stf-perda-objeto', 'STF, ADI 1.302 e ADI 7.257 ED', 'juris', 'Em regra a revogação integral da norma impugnada prejudica a ADI. Fraude, reprodução do conteúdo, exaurimento de norma temporária ou comunicação após o julgamento exigem exame próprio.');
   n('cf97', 'CF, art. 97', 'lei', 'Cláusula de reserva de plenário: declaração de inconstitucionalidade por maioria absoluta do tribunal ou do órgão especial.');
   n('cf52-x', 'CF, art. 52, X', 'lei', 'Compete ao Senado suspender a execução de lei declarada inconstitucional por decisão definitiva do STF.');
   n('cf125-2', 'CF, art. 125, §2º', 'lei', 'Estados instituem representação de inconstitucionalidade de leis estaduais ou municipais contra a Constituição Estadual, no Tribunal de Justiça.');
+  n('lei9868-2', 'Lei 9.868/1999, art. 2º, IX', 'lei', 'O rol dos legitimados para propor ADI inclui a confederação sindical e a entidade de classe de âmbito nacional.');
+  n('lei9868-14', 'Lei 9.868/1999, art. 14, III', 'lei', 'A inicial da ADC deve indicar a existência de controvérsia judicial relevante sobre a aplicação da disposição questionada.');
   n('lei9868-27', 'Lei 9.868/1999, art. 27', 'lei', 'Modulação de efeitos: por 2/3 dos ministros, por segurança jurídica ou excepcional interesse social.');
   n('lei9882-10', 'Lei 9.882/1999, art. 10, § 3º', 'lei', 'A decisão em ADPF tem eficácia contra todos e vincula os demais órgãos do Poder Público.');
   n('lei9882-11', 'Lei 9.882/1999, art. 11', 'lei', 'Ao declarar a inconstitucionalidade em ADPF, o STF pode, por dois terços de seus membros, restringir os efeitos ou fixar outro momento de eficácia por segurança jurídica ou excepcional interesse social.');
   n('lei9882-1', 'Lei 9.882/1999, art. 1º', 'lei', 'ADPF contra ato do Poder Público e contra lei federal, estadual ou municipal, inclusive anterior à Constituição.');
   n('lei9882-4', 'Lei 9.882/1999, art. 4º, §1º', 'lei', 'Subsidiariedade: a ADPF não é admitida havendo outro meio eficaz de sanar a lesividade.');
   n('lei9882-2', 'Lei 9.882/1999, art. 2º, I', 'lei', 'Podem propor ADPF os legitimados para a ação direta de inconstitucionalidade.');
-  n('stf-pertinencia', 'Orientação do STF sobre pertinência temática', 'juris', 'Alguns legitimados do art. 103 (mesas de assembleia, governadores, confederações sindicais e entidades de classe nacionais) devem demonstrar relação entre a norma impugnada e suas finalidades institucionais.', 'pendente', 'Conferir precedente de referência antes de citar.');
+  n('stf-pertinencia', 'STF, pertinência temática na ADI', 'juris', 'Para legitimados especiais, como a confederação sindical, o STF exige relação direta entre as finalidades institucionais do autor e o objeto da impugnação.');
   n('stf-adpf-municipal', 'Orientação do STF sobre ADPF contra lei municipal', 'juris', 'A ADPF é admitida contra lei municipal quando o parâmetro é a Constituição Federal, em razão da ausência de ADI contra lei municipal e da exigência de subsidiariedade.', 'pendente', 'Conferir precedente de referência antes de citar.');
   n('stf-recepcao', 'Orientação do STF sobre direito pré-constitucional', 'juris', 'Conflito entre lei anterior à Constituição e o novo texto é questão de recepção ou revogação, não de inconstitucionalidade; não cabe ADI, e a ADPF é a via concentrada.', 'pendente', 'Conferir precedente de referência antes de citar.');
   n('lei12063', 'Lei 9.868/1999, arts. 12-A a 12-H (Lei 12.063/2009)', 'lei', 'Procedimento da ação direta de inconstitucionalidade por omissão.');
@@ -183,11 +185,11 @@
   n('stj-hc1099011', 'STJ, AgRg no HC 1.099.011/RJ', 'juris', 'A contemporaneidade depende da persistência dos motivos da prisão, além da data do fato.', 'conferida');
 
   /* ---- Administrativo ---- */
-  n('l8112-142', 'Lei 8.112/1990, art. 142', 'lei', 'Ação disciplinar prescreve em cinco anos (demissão e afins), dois anos (suspensão) e 180 dias (advertência), contados da ciência do fato pela autoridade.');
+  n('l8112-142', 'Lei 8.112/1990, art. 142', 'lei', 'A ação disciplinar prescreve em cinco anos para demissão e afins, dois para suspensão e 180 dias para advertência. O § 1º conta da data em que o fato se tornou conhecido, sem identificar quem deve conhecê-lo.');
   n('l8112-142-3', 'Lei 8.112/1990, art. 142, §§3º e 4º', 'lei', 'A abertura de sindicância ou a instauração de processo disciplinar interrompe a prescrição até a decisão final; cessada a interrupção, o prazo volta a correr.');
   n('l8112-142-2', 'Lei 8.112/1990, art. 142, §2º', 'lei', 'Os prazos de prescrição previstos na lei penal aplicam-se às infrações disciplinares capituladas também como crime.');
   n('l8112-152', 'Lei 8.112/1990, arts. 152 e 167', 'lei', 'Processo disciplinar concluído em 60 dias da publicação do ato que constitui a comissão, prorrogáveis por igual prazo quando as circunstâncias o exigirem (art. 152); a autoridade julga em 20 dias do recebimento do processo (art. 167).');
-  n('stj-sum635', 'STJ, Súmula 635', 'sumula', 'Os prazos de prescrição do art. 142 começam na ciência da autoridade, interrompem-se com a primeira instauração válida e voltam a correr por inteiro após 140 dias.', 'conferida', 'Primeira Seção, 12/6/2019.');
+  n('stj-sum635', 'STJ, Súmula 635', 'sumula', 'O prazo começa quando a autoridade competente para instaurar o procedimento conhece o fato. O primeiro ato válido de instauração de sindicância punitiva ou de processo disciplinar interrompe a prescrição. Após 140 dias de interrupção, o prazo volta a correr por inteiro.', 'conferida', 'Primeira Seção, j. 12/06/2019, DJe 17/06/2019.');
   n('est-pmal', 'Estatuto estadual aplicável ao servidor', 'doutrina', 'Para servidores estaduais e militares, o prazo e o regime de interrupção dependem da lei estadual própria; a Lei 8.112 vale como referência federal.', 'pendente', 'O laboratório não incorpora o estatuto estadual.');
   n('l8112-238', 'Lei 8.112/1990, art. 238', 'lei', 'Os prazos da lei contam-se em dias corridos, excluído o dia inicial e incluído o do vencimento, com prorrogação ao primeiro dia útil seguinte se o vencimento cair em dia sem expediente.');
   n('cf220-6', 'CF, art. 220, § 6º', 'lei', 'A publicação de veículo impresso de comunicação independe de licença de autoridade.');
@@ -313,7 +315,7 @@
   conf('cjf270', ['cjf-enun270']);
   conf('stfPortal', ['stf-recepcao']);
   N['stf-recepcao'].ref = 'STF, ADI 2/DF (Pleno, Rel. Min. Paulo Brossard, j. 6/2/1992)';
-  N['stf-recepcao'].obs = 'Representativo localizado no portal do STF (publicação temática), que reproduz a tese do relator; o acórdão não foi aberto na íntegra.';
+  N['stf-recepcao'].obs = 'Tese localizada em publicação temática do STF. Conferir os inteiros teores da ADI 2/DF e da ADI 5.565 AgR (Pleno, j. 05/09/2022). A ADPF tem fundamento próprio na Lei 9.882/1999.';
   /* súmulas: URL individual de cada enunciado */
   [['stj-sum195', 195], ['stj-sum220', 220], ['stj-sum243', 243], ['stj-sum415', 415], ['stj-sum438', 438], ['stj-sum659', 659]].forEach(function (x) { N[x[0]].url = 'https://scon.stj.jus.br/SCON/sumstj/toc.jsp?sumula=' + x[1] + '.num.'; });
   N['stf-sum497'].url = 'https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30&sumula=2108';
@@ -414,8 +416,8 @@
   });
 
   /* permanecem pendentes, com motivo atualizado */
-  pend('stf-perda-objeto', 'Representativos identificados só em fontes secundárias: ADI 709 (leading case citado em estudo da BDJur/STJ), ADI 3.306 (exceção por fraude processual) e ADI 951 (Inf. 845, revogação não comunicada). Acórdãos não abertos no portal do STF.');
-  pend('stf-pertinencia', 'Representativos identificados só em fontes secundárias: ADI 1.157-MC e ADI 1.307-MC (citadas em coluna do Migalhas sobre a ADC 62), ADI 3.906-AgR. Acórdãos não abertos no portal do STF.');
+  pend('stf-perda-objeto', 'ADI 1.302, Pleno, j. 31/08/2020, e ADI 7.257 ED, Pleno, j. 10/06/2025, itens 4 a 6. Ementas localizadas em pesquisa auxiliar. Falta conferir os acórdãos no STF.');
+  pend('stf-pertinencia', 'ADI 7.907 AgR, Pleno, j. 30/03/2026, publ. 15/04/2026. Ementa localizada em pesquisa auxiliar. Falta conferir o inteiro teor no STF.');
   pend('stf-adpf-municipal', 'Representativos identificados em votos de ministros reproduzidos por terceiros: ADPF 33 (Pleno, DJ 27/10/2006) e ADPF 388 (Pleno, j. 9/3/2016). Acórdãos não abertos no portal do STF.');
   pend('stj-ce304', 'Embargos de divergência na Corte Especial com julgamento iniciado em 5/8/2026. Os espelhos consultados em 13/12/2026 (janeiro a novembro) não confirmaram desfecho. Enquanto isso, o laboratório mantém as duas linhas (REsp 1.760.966/SP e REsp 1.797.365/RS) como controvérsia.');
   pend('dout-hibrido', 'Doutrina. Autor identificado: Francisco José Cahali (atribuição feita por Flávio Tartuce, GenJurídico, 28/2/2020). A corrente majoritária, contrária à reserva, é atribuída a Tartuce, Caio Mário e Maria Helena Diniz. Obras originais não consultadas.');
@@ -763,6 +765,20 @@
   n('cc1916-177', 'CC/1916, art. 177 (redação da Lei 2.437/1955)', 'lei', 'As ações pessoais prescrevem ordinariamente em vinte anos, contados da data em que poderiam ter sido propostas.', 'conferida');
   N['cc1916-177'].conf = '2026-12-14'; N['cc1916-177'].url = 'https://www.planalto.gov.br/ccivil_03/leis/l3071.htm';
   N['cc1916-177'].fonte = 'Planalto, texto da Lei 3.071/1916 (revogada): a redação de vinte anos para as ações pessoais traz a nota "Redação dada pela Lei nº 2.437, de 1955"; a original previa trinta anos';
+  /* Revisão de Controle e PAD. O registro de conferência não substitui a curadoria humana. */
+  ['lei9868-2', 'lei9868-14'].forEach(function (id) {
+    N[id].st = 'conferida';
+    N[id].conf = '2026-12-14';
+    N[id].fonte = 'Câmara dos Deputados, Lei 9.868/1999, texto atualizado via normas.leg.br';
+    N[id].url = 'https://normas.leg.br/api/public/binario/148444f1-e003-4d83-8a4d-d9e6d1ff8b7f/texto';
+  });
+  N['l8112-142'].conf = '2026-12-14';
+  N['l8112-142'].fonte = 'Câmara dos Deputados, Lei 8.112/1990, art. 142 e § 1º, texto atualizado';
+  N['l8112-142'].url = 'https://www2.camara.leg.br/legin/fed/lei/1990/lei-8112-11-dezembro-1990-322161-normaatualizada-pl.html';
+  N['stj-sum635'].conf = '2026-12-14';
+  N['stj-sum635'].fonte = 'STJ, Informativo 649, de 21/06/2019, p. 1, enunciado da Súmula 635';
+  N['stj-sum635'].url = 'https://processo.stj.jus.br/docs_internet/informativos/PDF/Inf0649.pdf#page=1';
+
   /* ---- L2 · linhas do tempo: fontes do Inventário (14/12/2026) ---- */
   (function () {
     var D = '2026-12-14';

@@ -1,5 +1,11 @@
 # Registro de alterações
 
+## 0.2.65 — Premissas e fontes de Controle e PAD
+
+- Controle separa recepção estadual, pertinência temática da confederação sindical e revogação integral sem ressalvas. Explicita as condições de remessa ao plenário e a controvérsia judicial exigida na ADC. Estudos sem prova do vínculo ou sem detalhes da revogação ficam condicionais.
+- O PAD distingue a ciência da chefia da ciência de quem pode instaurar. A pergunta dos 140 dias exige instauração efetiva e tempestiva. Mantidos o cálculo e o significado de `dataCiencia`.
+- Oito dispositivos acrescentados à lei seca. Revisadas as sínteses da Súmula 635 e do art. 142. Os inteiros teores dos acórdãos do STF aguardam conferência.
+
 ## 0.2.64 — Linha do tempo normativa em Prescrição civil (L2)
 
 - Prescrição civil ganha a aba **Evolução normativa**: transição do art. 2.028 na reparação civil, com o mesmo corte do laboratório; suspensão da Lei 14.010/2020 como intervalo sobreposto ao curso do prazo (decisão Q-2), com os dias calculados pelo RJET do laboratório; e prazo da reparação contratual antes e depois do EREsp 1.281.594.

@@ -560,6 +560,38 @@
     });
     eq(n, 4, 'mapas em sucessão, controle de constitucionalidade, prescrição penal e prescrição civil');
   });
+  t('Controle e PAD', 'preservam estudos anteriores e exigem os novos fatos expressos', function () {
+    function anterior(id, state) {
+      var storage = { getItem: function () { return JSON.stringify({ state: state, progress: { anterior: { ok: 1, n: 2 } } }); } };
+      var store = L.createStore(L.registry.get(id), { storage: storage });
+      eq(store.progress.anterior.n, 2);
+      return store.result.env;
+    }
+    eq(anterior('ca.controle', { legitimado: 'especial' }).indet, true);
+    eq(anterior('ca.controle', { momento: 'revogada' }).ressalva, true);
+    var pad = anterior('ca.pad', { dataCiencia: '2025-12-10', referencia: '2026-04-10', instaurado: false, penalidade: 'advertencia' });
+    eq([pad.inicio, pad.duasCiencias, pad.limite], ['2025-12-10', false, '2026-06-08']);
+  });
+  t('PAD', 'a pergunta de retomada exige instauração tempestiva até a data consultada', function () {
+    var m = L.registry.get('ca.pad'), q = m.recall.find(function (item) { return item.id === 'q-140'; });
+    function visivel(s) { return L.dsl.ev(q.when, L.engine.run(m, s, { strict: true }).env); }
+    eq(visivel({ referencia: '2019-05-31' }), false);
+    eq(visivel({ penalidade: 'advertencia', dataInstauracao: '2019-09-01' }), false);
+    eq(visivel({ referencia: '2019-06-01' }), true);
+  });
+  t('Lei seca', 'artigos centrais de Controle e PAD e redação dos pontos de contraste', function () {
+    function trecho(id, chave, texto) {
+      var blocos = L.leiSeca[id].blocos;
+      eq(blocos.some(function (b) { return b.itens.indexOf(chave) >= 0; }), true, chave);
+      eq(L.textos[chave].partes.some(function (p) { return p.txt.includes(texto); }), true, texto);
+    }
+    trecho('ca.controle', 'cf:102', 'lei ou ato normativo federal ou estadual');
+    trecho('ca.controle', 'cf:103', 'confederação sindical');
+    trecho('ca.controle', 'lei9868:2', 'confederação sindical');
+    trecho('ca.controle', 'lei9868:14', 'controvérsia judicial relevante');
+    trecho('ca.pad', 'l8112:142', 'data em que o fato se tornou conhecido');
+    trecho('ca.pad', 'l8112:142', 'até a decisão final');
+  });
   t('Lei seca', 'Caso Maré e colaterais abrem os artigos correspondentes', function () {
     [1659, 1660, 1842, 1843, 1853].forEach(function (art) {
       eq((L.normaTexto['cc' + art] || []).join(), 'cc:' + art);
