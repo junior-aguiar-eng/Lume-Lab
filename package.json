@@ -1,6 +1,6 @@
 {
   "name": "lume-lab",
-  "version": "0.2.60",
+  "version": "0.2.61",
   "private": true,
   "description": "Laboratórios jurídicos interativos do LUME",
   "engines": { "node": ">=24" },

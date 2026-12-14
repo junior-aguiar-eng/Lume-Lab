@@ -125,7 +125,9 @@ class Site(unittest.TestCase):
         expect(identidade).not_to_be_checked()
         expect(decisao).to_have_text('Cabível')
         expect(mensagens).not_to_contain_text('Após a identificação')
-        expect(page.locator('[data-res=rev]')).to_have_text('Em dia')
+        expect(page.locator('[data-res=rev]')).to_have_count(0)
+        page.get_by_role('radio', name='Manutenção de preventiva já decretada').press('Space')
+        expect(page.locator('[data-res=rev]')).to_have_text('No prazo')
 
     def conferir_penal(self, page, base):
         page.goto(base + '#penal-concurso')

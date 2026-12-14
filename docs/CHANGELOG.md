@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.61 — Decretação e manutenção da preventiva
+
+- A revisão de ofício considera a fase e o título da prisão, mesmo quando falta requisito atual. O 90º dia indica vencimento. Estudos sem o campo de exame abrem em decretação inicial e preservam o valor salvo de dias para uso na manutenção.
+- Atualizadas as fontes sobre o alcance da revisão e a persistência do perigo. Os incisos V e VI do art. 313 permanecem fora do cálculo.
+
 ## 0.2.60 — Linha do tempo normativa em Sucessão legítima (L1)
 
 - Nova aba **Evolução normativa**: o estudante informa celebração, abertura, julgamento e partilha, e cada uma das sete perguntas lê a data que importa para ela. A modulação dos Temas 809 e 498 lê a partilha. O piloto avulso entra com as correções P-1 a P-7 do [levantamento](linhas/README.md).

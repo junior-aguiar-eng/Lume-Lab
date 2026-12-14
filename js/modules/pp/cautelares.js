@@ -56,9 +56,13 @@
   L.registry.register({
     id: 'pp.cautelares', area: 'pp', titulo: 'Prisão preventiva',
     sub: 'Requisitos, admissibilidade e subsidiariedade, na ordem em que o juiz os examina',
-    oque: 'Marque o que está presente no caso e veja em qual portão a preventiva trava. Troque a provocação, a pena máxima e as medidas alternativas e observe o portão mudar.',
+    oque: 'Escolha entre decretação e manutenção. Na manutenção, confira os requisitos atuais e, separadamente, o prazo de revisão. O resultado não determina a continuidade da prisão.',
     vars: [
-      { id: 'provocacao', label: 'Quem provocou a decretação', type: 'select', def: 'requerimento', options: O([['requerimento', 'Requerimento do MP, querelante ou assistente'], ['representacao', 'Representação da autoridade policial'], ['deOficio', 'Iniciativa do próprio juiz']]) },
+      { id: 'exame', label: 'Exame da preventiva', type: 'select', def: 'inicial', options: O([['inicial', 'Decretação inicial'], ['manutencao', 'Manutenção de preventiva já decretada']]) },
+      { id: 'faseTitulo', label: 'Fase e título da prisão', type: 'select', def: 'pendente', showWhen: ['eq', '$exame', 'manutencao'],
+        options: O([['pendente', 'Preventiva antes do fim da cognição plena em segundo grau'], ['foro', 'Preventiva em ação originária por prerrogativa de foro em curso'], ['apelacao', 'Preventiva decorrente de condenação em apelação, sem trânsito em julgado']]),
+        help: 'A última opção exige cognição plena encerrada e título cautelar próprio. Não simule fase ou título incertos nem execução de pena.' },
+      { id: 'provocacao', showWhen: ['eq', '$exame', 'inicial'], label: 'Quem provocou a decretação', type: 'select', def: 'requerimento', options: O([['requerimento', 'Pedido de preventiva pelo MP, querelante ou assistente'], ['representacao', 'Representação policial pela preventiva'], ['deOficio', 'Iniciativa do próprio juiz']]) },
       { id: 'indicios', label: 'Prova da existência do crime e indício suficiente de autoria', type: 'bool', def: true },
       { id: 'periculum', label: 'Perigo gerado pela liberdade', type: 'select', def: 'ordem', options: O([['nenhum', 'Não há'], ['ordem', 'Garantia da ordem pública ou econômica'], ['instrucao', 'Conveniência da instrução criminal'], ['aplicacao', 'Asseguração da aplicação da lei penal']]) },
       { id: 'contemporaneo', label: 'O perigo é contemporâneo', type: 'bool', def: true, showWhen: ['ne', '$periculum', 'nenhum'] },
@@ -69,12 +73,13 @@
       { id: 'violDomestica', label: 'Violência doméstica e familiar nas condições do art. 313, III, para garantir medidas protetivas de urgência', type: 'bool', def: false },
       { id: 'duvidaIdentidade', label: 'Dúvida sobre a identidade civil do investigado', type: 'bool', def: false },
       { id: 'medidasSuficientes', label: 'Medidas cautelares diversas da prisão são suficientes', type: 'bool', def: false },
-      { id: 'diasSemRevisao', label: 'Dias desde a decretação ou da última revisão', type: 'num', def: 30, min: 0, max: 365, step: 10, probe: [0, 60, 100] }
+      { id: 'diasSemRevisao', label: 'Dias desde a decretação ou a última revisão', type: 'int', def: 30, min: 0, max: 3650, step: 1, probe: [89, 90, 91], showWhen: ['eq', '$exame', 'manutencao'] }
     ],
     rules: [
       {
         id: 'base', set: {
-          provOk: ['ne', '$provocacao', 'deOficio'],
+          manutencao: ['eq', '$exame', 'manutencao'],
+          provOk: ['or', '$manutencao', ['ne', '$provocacao', 'deOficio']],
           fumus: '$indicios',
           temPeric: ['ne', '$periculum', 'nenhum'],
           contempOk: ['or', ['not', '$temPeric'], '$contemporaneo'],
@@ -82,27 +87,32 @@
           admissivel: ['or', ['and', '$doloso', ['gt', '$penaMaxAnos', 4]], '$condenadoDoloso', '$violDomestica', '$duvidaIdentidade'],
           bloqueio: ['if', ['not', '$provOk'], 'provocacao', ['if', ['not', '$fumus'], 'fumus', ['if', ['not', '$temPeric'], 'periculum', ['if', ['not', '$contempOk'], 'contemporaneidade', ['if', ['not', '$fundOk'], 'fundamentacao', ['if', ['not', '$admissivel'], 'admissibilidade', ['if', '$medidasSuficientes', 'subsidiariedade', 'nenhum']]]]]]],
           cabe: ['eq', '$bloqueio', 'nenhum'],
-          revisaoVencida: ['and', '$cabe', ['gt', '$diasSemRevisao', 90]],
+          revisaoIncide: ['and', '$manutencao', ['ne', '$faseTitulo', 'apelacao']],
+          revisaoVencida: ['and', '$revisaoIncide', ['gt', '$diasSemRevisao', 90]],
+          revisaoHoje: ['and', '$revisaoIncide', ['eq', '$diasSemRevisao', 90]],
+          prazoTxt: ['if', ['not', '$revisaoIncide'], 'Inaplicável', ['if', '$revisaoVencida', 'Em atraso', ['if', '$revisaoHoje', 'Vence hoje', 'No prazo']]],
           soDuvida: ['and', '$duvidaIdentidade', ['not', ['and', '$doloso', ['gt', '$penaMaxAnos', 4]]], ['not', '$condenadoDoloso'], ['not', '$violDomestica']]
         }
       },
-      { id: 'm-prov', when: ['not', '$provOk'], say: [{ k: 'juris', tone: 'alert', t: 'Preventiva não se decreta de ofício', x: 'Depois da Lei 13.964/2019, o juiz não decreta preventiva por iniciativa própria, nem converte o flagrante em preventiva sem provocação.', b: ['cpp311', 'stj-sum676'] }] },
+      { id: 'm-prov', when: ['not', '$provOk'], say: [{ k: 'juris', tone: 'alert', t: 'Preventiva não se decreta de ofício', x: 'Desde a Lei 13.964/2019, a decretação, inclusive na conversão do flagrante, exige provocação. Aqui o requerimento ou a representação pede expressamente a prisão preventiva.', b: ['cpp311', 'stj-sum676'] }] },
       { id: 'm-fumus', when: ['and', '$provOk', ['not', '$fumus']], say: [{ k: 'lei', tone: 'alert', t: 'Falta fumus comissi delicti', x: 'Sem prova da existência do crime e indício suficiente de autoria, a preventiva não cabe, ainda que haja perigo.', b: ['cpp312'] }] },
       { id: 'm-per', when: ['and', '$provOk', '$fumus', ['not', '$temPeric']], say: [{ k: 'lei', tone: 'alert', t: 'Falta periculum libertatis', x: 'A preventiva exige perigo gerado pelo estado de liberdade: ordem pública ou econômica, instrução ou aplicação da lei penal.', b: ['cpp312'] }] },
-      { id: 'm-cont', when: ['and', '$provOk', '$fumus', '$temPeric', ['not', '$contempOk']], say: [{ k: 'lei', tone: 'alert', t: 'Perigo precisa ser contemporâneo', x: 'O perigo deve ser atual, e não remoto em relação aos fatos que o justificariam.', b: ['cpp312'] }, { k: 'controversia', t: 'Parâmetro de contemporaneidade', x: 'A lei não fixa prazo. Saber quanto tempo basta para que o perigo deixe de ser atual depende das circunstâncias e é objeto de debate na jurisprudência.', b: ['cpp312'] }] },
+      { id: 'm-cont', when: ['and', '$provOk', '$fumus', '$temPeric', ['not', '$contempOk']], say: [{ k: 'lei', tone: 'alert', t: 'Perigo precisa ser contemporâneo', x: 'A decisão exige fatos novos ou contemporâneos que indiquem perigo atual.', b: ['cpp312'] }, { k: 'juris', t: 'Data do fato e persistência do risco', x: 'O tempo desde o fato, isoladamente, não resolve a questão. Verifique se os motivos concretos do perigo persistem hoje.', b: ['stj-hc1099011'] }] },
       { id: 'm-fund', when: ['and', '$provOk', '$fumus', '$temPeric', '$contempOk', ['not', '$fundOk']], say: [{ k: 'lei', tone: 'alert', t: 'Fundamentação concreta', x: 'A decisão deve apontar fatos novos ou contemporâneos que a justifiquem. Gravidade abstrata e fórmulas genéricas não bastam.', b: ['cpp315', 'cpp312'] }] },
       { id: 'm-adm', when: ['and', '$provOk', '$fumus', '$temPeric', '$contempOk', '$fundOk', ['not', '$admissivel']], say: [{ k: 'lei', tone: 'alert', t: 'Admissibilidade não demonstrada no modelo', x: 'O inciso I exige crime doloso com pena privativa de liberdade máxima superior a quatro anos. Nenhuma outra hipótese simulada foi marcada. Os incisos V e VI do art. 313 ficam fora do modelo e exigem análise separada.', b: ['cpp313'] }] },
       { id: 'm-sub', when: ['eq', '$bloqueio', 'subsidiariedade'], say: [{ k: 'lei', tone: 'alert', t: 'Subsidiariedade', x: 'A preventiva só vale quando não cabível outra medida cautelar. Se as do art. 319 bastam, prefere-se a menos gravosa.', b: ['cpp282', 'cpp319'] }] },
       { id: 'm-ok', when: '$cabe', say: [{ k: 'lei', t: 'Preventiva cabível, em tese', x: 'Todos os portões foram superados. A decisão ainda precisa ser motivada e fundamentada, caso a caso.', b: ['cpp312', 'cpp313', 'cpp315'] }, { k: 'simpl', tone: 'warn', t: 'Limite do modelo', x: 'O laboratório confia no que você marcou sobre contemporaneidade e fundamentação concretas. Ele não avalia a prova nem o texto da decisão.', b: [] }] },
       { id: 'm-duvida', when: ['and', '$soDuvida', '$cabe'], say: [{ k: 'lei', tone: 'warn', t: 'Dúvida sobre a identidade', x: 'A dúvida sobre a identidade civil satisfaz o art. 313, § 1º, se presentes os demais requisitos da preventiva. Após a identificação, o preso deve ser imediatamente posto em liberdade, salvo se outra hipótese justificar a manutenção da prisão.', b: ['cpp313'] }] },
-      { id: 'm-rev', when: '$revisaoVencida', say: [{ k: 'lei', tone: 'alert', t: 'Revisão em atraso', x: 'A necessidade da prisão deve ser revista a cada 90 dias, em decisão fundamentada.', b: ['cpp316'] }, { k: 'juris', t: 'Atraso não revoga', x: 'O STF decidiu que o descumprimento do prazo não gera revogação automática. O juízo deve reavaliar a necessidade da prisão.', b: ['stf-adi6581'] }] },
+      { id: 'm-manter', when: '$manutencao', say: [{ k: 'juris', t: 'Controle da necessidade da prisão', x: 'A revisão periódica de ofício alcança a cognição plena em segundo grau e também processos originários por prerrogativa de foro. Fica excluída a preventiva decorrente da condenação em apelação após essa cognição, ainda sem trânsito. O controle da legalidade e dos fundamentos atuais permanece.', b: ['cpp316', 'stf-adi6581'] }] },
+      { id: 'm-hoje', when: '$revisaoHoje', say: [{ k: 'lei', t: 'A revisão vence hoje', x: 'No 90º dia, cabe ao juízo rever de ofício a necessidade da prisão em decisão fundamentada.', b: ['cpp316'] }] },
+      { id: 'm-rev', when: '$revisaoVencida', say: [{ k: 'lei', tone: 'alert', t: 'Revisão em atraso', x: 'A necessidade da prisão deve ser revista a cada 90 dias, em decisão fundamentada.', b: ['cpp316'] }, { k: 'juris', t: 'Atraso não revoga', x: 'O STF decidiu que o descumprimento do prazo não gera revogação automática. O juízo competente deve ser instado a reavaliar a legalidade e a atualidade dos fundamentos. O dever é de ofício. O atraso não permite presumir a legalidade da prisão.', b: ['stf-adi6581'] }] },
       { id: 'sintese', set: { decisaoTxt: ['if', '$cabe', 'Cabível', 'Não cabível'], motivoTxt: ['map', '$bloqueio', BLQ] } }
     ],
     results: [
       { id: 'decisao', label: 'Preventiva', expr: '$decisaoTxt', type: 'kpi', cond: 'prova do crime, indícios de autoria, perigo da liberdade, contemporaneidade e fundamentação concreta são premissas que você marcou; no caso real dependem de prova e de valoração do juiz.' },
       { id: 'motivo', label: 'Primeiro portão que trava', expr: '$motivoTxt', type: 'kpi' },
       { id: 'adm', label: 'Admissibilidade no modelo (art. 313)', expr: ['if', '$admissivel', 'Presente', 'Ausente'], type: 'row' },
-      { id: 'rev', label: 'Revisão nonagesimal', expr: ['if', '$revisaoVencida', 'Em atraso', 'Em dia'], type: 'row', hideWhen: ['not', '$cabe'] }
+      { id: 'rev', label: 'Revisão nonagesimal', expr: '$prazoTxt', type: 'row', hideWhen: ['not', '$manutencao'] }
     ],
     key: ['decisao', 'motivo'],
     predict: { result: 'decisao', pergunta: 'Neste caso, a preventiva é cabível?' },
@@ -114,14 +124,14 @@
       { id: 'lab', type: 'simulator', title: 'Laboratório' },
       {
         id: 'flow', type: 'tree', title: 'Portões da preventiva', nodes: [
-          { id: 'n1', label: 'Provocação legítima?', kind: 'q', ask: 'provocacao', text: 'Requerimento ou representação. Não há decretação de ofício.', b: ['cpp311', 'stj-sum676'] },
+          { id: 'n1', label: 'Manutenção ou decretação provocada?', kind: 'q', ask: 'exame', text: 'Na manutenção, examine os requisitos atuais sem exigir novo pedido. Na decretação, confira a iniciativa do legitimado.', b: ['cpp311', 'stj-sum676'] },
           { id: 'n2', label: 'Prova do crime e indício de autoria?', kind: 'q', ask: 'indicios', text: 'Fumus comissi delicti.', b: ['cpp312'] },
           { id: 'n3', label: 'Perigo da liberdade?', kind: 'q', ask: 'periculum', text: 'Ordem pública ou econômica, instrução ou aplicação da lei penal.', b: ['cpp312'] },
           { id: 'n4', label: 'Perigo contemporâneo?', kind: 'q', ask: 'contemporaneo', text: 'O perigo deve ser atual.', b: ['cpp312'] },
           { id: 'n5', label: 'Fundamentação concreta?', kind: 'q', ask: 'fundConcreta', text: 'Fatos individualizados, não fórmula genérica.', b: ['cpp315'] },
           { id: 'n6', label: 'Hipótese do art. 313?', kind: 'q', ask: 'doloso', text: 'Confira a pena máxima do crime doloso, a condenação anterior por outro crime doloso com a ressalva do art. 64, I, do CP, a proteção em violência doméstica e familiar ou a dúvida de identidade (§ 1º). Os incisos V e VI exigem análise separada.', b: ['cpp313'] },
           { id: 'n7', label: 'Medidas do art. 319 bastam?', kind: 'q', ask: 'medidasSuficientes', text: 'A preventiva é subsidiária.', b: ['cpp282', 'cpp319'] },
-          { id: 'ok', label: 'Preventiva cabível', kind: 'end', text: 'Revisão a cada 90 dias.', b: ['cpp316'] },
+          { id: 'ok', label: 'Preventiva cabível', kind: 'end', text: 'Confira a fase e o título para saber se incide a revisão periódica. O cabimento em tese não impõe a manutenção.', b: ['cpp316', 'stf-adi6581'] },
           { id: 'x1', label: 'Não cabe: provocação', kind: 'end', text: 'Preventiva de ofício vedada.', b: ['stj-sum676'] },
           { id: 'x2', label: 'Não cabe: sem fumus', kind: 'end', text: 'Falta prova do crime ou indício de autoria.', b: ['cpp312'] },
           { id: 'x3', label: 'Não cabe: sem perigo', kind: 'end', text: 'Falta periculum libertatis.', b: ['cpp312'] },
@@ -154,12 +164,16 @@
     recall: [
       { id: 'q-dec', q: 'Neste caso, a preventiva é cabível?', opts: O([['Cabível', 'Sim'], ['Não cabível', 'Não']]), correct: '$decisaoTxt', expl: 'Primeiro portão que trava: {motivoTxt}.', b: ['cpp312', 'cpp313'] },
       { id: 'q-ofi', q: 'O juiz pode converter o flagrante em preventiva por iniciativa própria?', opts: O([['nao', 'Não'], ['sim', 'Sim']]), correct: 'nao', expl: 'Súmula 676 do STJ.', b: ['stj-sum676'] },
-      { id: 'q-rev', q: 'A inobservância da revisão de 90 dias revoga automaticamente a preventiva?', when: '$revisaoVencida', opts: O([['nao', 'Não'], ['sim', 'Sim']]), correct: 'nao', expl: 'O juízo deve reavaliar, mas a prisão não se revoga por si só.', b: ['stf-adi6581'] }
+      { id: 'q-rev', q: 'A inobservância da revisão de 90 dias revoga automaticamente a preventiva?', when: ['or', '$revisaoHoje', '$revisaoVencida'], opts: O([['nao', 'Não'], ['sim', 'Sim']]), correct: 'nao', expl: 'O prazo vence no 90º dia. O atraso exige reavaliação judicial e não implica soltura automática nem presume legalidade.', b: ['stf-adi6581'] }
     ],
-    cases: [{ id: 'c1', titulo: 'Flagrante e conversão', partes: ['O juiz recebe o auto de prisão em flagrante. Pena máxima do crime: ', { v: 'penaMaxAnos' }, ' anos; provocação: ', { v: 'provocacao' }, '. ', { t: 'Preventiva: {motivoTxt}.' }], pergunta: 'Reduza a pena máxima a quatro anos e depois marque uma das demais hipóteses simuladas do art. 313.' }],
+    cases: [{ id: 'c1', titulo: 'Flagrante e conversão', partes: ['Exame de preventiva. Pena máxima do crime: ', { v: 'penaMaxAnos' }, ' anos. Exame selecionado: ', { v: 'exame' }, '. ', { t: 'Preventiva: {motivoTxt}.' }], pergunta: 'Reduza a pena máxima a quatro anos e depois marque uma das demais hipóteses simuladas do art. 313.' }],
     tests: [
+      { n: 'Decretação não inicia relógio por inferência', s: { diasSemRevisao: 100 }, e: { revisaoIncide: false, revisaoVencida: false }, nomsgs: ['m-rev', 'm-manter'] },
+      { n: 'Atraso independe do perigo atual e de novo pedido', s: { exame: 'manutencao', provocacao: 'deOficio', periculum: 'nenhum', diasSemRevisao: 91 }, e: { cabe: false, bloqueio: 'periculum', prazoTxt: 'Em atraso' }, msgs: ['m-rev', 'm-per'], nomsgs: ['m-prov'] },
+      { n: 'Foro originário ainda em curso', s: { exame: 'manutencao', faseTitulo: 'foro', diasSemRevisao: 89 }, e: { prazoTxt: 'No prazo' } },
+      { n: 'Condenação em apelação com preventiva própria', s: { exame: 'manutencao', faseTitulo: 'apelacao', diasSemRevisao: 100 }, e: { prazoTxt: 'Inaplicável', revisaoVencida: false }, nomsgs: ['m-rev'] },
       { n: 'Art. 313, I: pena máxima de 4,5 anos admite', s: { penaMaxAnos: 4.5 }, e: { admissivel: true, cabe: true } },
-      { n: 'Art. 316: 91 dias sem revisão', s: { diasSemRevisao: 91 }, e: { revisaoVencida: true }, msgs: ['m-rev'] },
+      { n: 'Art. 316: 91 dias sem revisão', s: { exame: 'manutencao', diasSemRevisao: 91 }, e: { revisaoVencida: true }, msgs: ['m-rev'] },
       { n: 'Pena de 5 anos com dúvida de identidade: admissível pelo inciso I, não só pelo §1º', s: { penaMaxAnos: 5, duvidaIdentidade: true }, e: { soDuvida: false }, nomsgs: ['m-duvida'] },
       { n: 'Pena de 4 anos com dúvida de identidade: só pelo §1º', s: { penaMaxAnos: 4, duvidaIdentidade: true }, e: { soDuvida: true, admissivel: true }, msgs: ['m-duvida'] },
       { n: 'Cenário padrão: cabível', s: {}, e: { cabe: true, decisaoTxt: 'Cabível', bloqueio: 'nenhum', motivoTxt: 'Nenhum: preventiva cabível', admissivel: true }, msgs: ['m-ok'], nomsgs: ['m-prov', 'm-fumus', 'm-per', 'm-cont', 'm-fund', 'm-adm', 'm-sub', 'm-duvida', 'm-rev'] },
@@ -174,8 +188,8 @@
       { n: 'Violência doméstica admite', s: { penaMaxAnos: 2, violDomestica: true }, e: { cabe: true } },
       { n: 'Dúvida de identidade admite, com cautela', s: { penaMaxAnos: 2, duvidaIdentidade: true }, e: { cabe: true, soDuvida: true }, msgs: ['m-duvida'] },
       { n: 'Medidas diversas bastam', s: { medidasSuficientes: true }, e: { bloqueio: 'subsidiariedade', motivoTxt: 'Medidas diversas da prisão bastam' }, msgs: ['m-sub'] },
-      { n: 'Revisão em atraso não revoga', s: { diasSemRevisao: 100 }, e: { cabe: true, revisaoVencida: true }, msgs: ['m-rev'] },
-      { n: 'Revisão no prazo', s: { diasSemRevisao: 90 }, e: { revisaoVencida: false } }
+      { n: 'Revisão em atraso não revoga', s: { exame: 'manutencao', diasSemRevisao: 100 }, e: { cabe: true, revisaoVencida: true }, msgs: ['m-rev'] },
+      { n: 'Revisão no prazo', s: { exame: 'manutencao', diasSemRevisao: 90 }, e: { revisaoVencida: false, prazoTxt: 'Vence hoje' }, msgs: ['m-hoje'], nomsgs: ['m-rev'] }
     ]
   });
 })(typeof window !== 'undefined' ? window : globalThis);

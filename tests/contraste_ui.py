@@ -67,6 +67,18 @@ class ContrasteUI(TestCase):
     def cenario(self, page, modulo, estado):
         page.evaluate(CENARIO, [modulo, estado])
 
+    def test_revisao_da_preventiva(self):
+        page = self.abrir(375, 'pp.cautelares')
+        prazo = page.locator('.results [data-res="rev"]')
+        expect(prazo).not_to_be_visible()
+        page.get_by_role('radio', name='Manutenção de preventiva já decretada').press('Space')
+        self.cenario(page, 'pp.cautelares', {'diasSemRevisao': 90})
+        expect(prazo).to_contain_text('Vence hoje')
+        self.cenario(page, 'pp.cautelares', {'diasSemRevisao': 91, 'indicios': False})
+        expect(prazo).to_contain_text('Em atraso')
+        page.get_by_role('radio', name='Decretação inicial').press('Space')
+        expect(prazo).not_to_be_visible()
+
     def test_cenario_padrao_nao_mostra_sinal(self):
         page = self.abrir(1280)
         expect(page.locator('.kpi[data-res="via"] .kv')).to_contain_text('Escritura')
