@@ -1,10 +1,10 @@
 # Retomada do LUME Lab
 
-**Conferência de 14/12/2026 (UTC)** · [main em d0550af](https://github.com/junior-aguiar-eng/Lume-Lab/commit/d0550af) · v0.2.67 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49202744648) · site desligado.
+**Conferência de 14/12/2026 (UTC)** · [main em a4a6520](https://github.com/junior-aguiar-eng/Lume-Lab/commit/a4a6520) · v0.2.67 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49274801845) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
-**ARQ-3 em revisão** · [PR #69](https://github.com/junior-aguiar-eng/Lume-Lab/pull/69) de `feat/arq3-navegacao` para a main. Menu de cinco destinos, busca local e filtros, lotes de 24 e acesso à Maré. Ver testes no PR e medições no [plano](superpowers/plans/2026-12-14-arquitetura.md). A carga de 500 conteúdos distintos segue para avaliação na ARQ-6.
+**ARQ-4A em revisão** · [PR de `feat/arq4a-contratos-casos`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afeat%2Farq4a-contratos-casos) para a main. O [contrato](DSL.md#62-casos-integrados) e os ensaios rodam no Node. Resultados de `npm run verify` e da simulação com o #65 no PR. A lista pública, a Maré e o desafio permanecem como na [ARQ-3 integrada pelo #69](https://github.com/junior-aguiar-eng/Lume-Lab/pull/69).
 
 **C0 civil · escopo aprovado pelo mantenedor em 12/12/2026.** O [PR #33](https://github.com/junior-aguiar-eng/Lume-Lab/pull/33) integrou os levantamentos iniciais. O [PR #34](https://github.com/junior-aguiar-eng/Lume-Lab/pull/34) integrou a ineficácia relativa e a confirmação expressa da ausência de efeitos prospectivos no precedente contratual.
 
@@ -34,7 +34,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 ## Próxima ação
 
-1. Conferir o retorno ao catálogo e à etapa da Maré no PR da ARQ-3. Revalidar a base com o #65 antes de integrar. A migração da Maré fica para a ARQ-4, após decisão do mantenedor.
+1. Avaliar com o mantenedor os [dois percursos sintéticos](../tests/casos_integrados.js), os vínculos e a rejeição de entradas inválidas. Revalidar a base com o #65 antes de integrar. Aguardar decisão antes da ARQ-4B. O piloto entre ramos exige validação jurídica própria.
 2. Conferir fontes e enunciados das 25 divergências propostas nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)) e a v0.2.64 inclui Prescrição civil, com a Lei 14.010 como intervalo. A v0.2.65 inclui Recursos e Tutelas provisórias. Curadoria humana das faixas pendente. Seguem Prisão preventiva, Prescrição penal e Dosimetria.
 
@@ -54,7 +54,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 - **Sucessões** · [S1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/9) liga a vocação à partilha. [S2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/10) conecta o Caso Maré aos quatro laboratórios e inclui o desafio. O [PR #13](https://github.com/junior-aguiar-eng/Lume-Lab/pull/13) registra o padrão horizontal.
 - **P1 e exclusão de testes** · O [PR #16](https://github.com/junior-aguiar-eng/Lume-Lab/pull/16) entrou na branch do [PR #15](https://github.com/junior-aguiar-eng/Lume-Lab/pull/15). A integração do #15 levou à main a comparação de fases e prazos por crime e a exclusão de cenários e tentativas. O título do #15 menciona 0.2.37. Os arquivos integrados já indicam 0.2.38.
 - **Contraste** · C0 levantou as divergências. [C1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/11) implementou a leitura literal, [C2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/14) levou o contraste à interface e [C3](https://github.com/junior-aguiar-eng/Lume-Lab/pull/18), à lei seca e à ficha da norma. O [piloto C4](https://github.com/junior-aguiar-eng/Lume-Lab/pull/20) entrou na main. O [PR #24](https://github.com/junior-aguiar-eng/Lume-Lab/pull/24) expandiu o contraste para Sucessão Geral e Testamentária.
-- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49202744648) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
+- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49274801845) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
 
 ## Pendências e limites
 

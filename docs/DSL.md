@@ -185,6 +185,25 @@ recall: [
 
 - Na lei seca, o artigo citado em `textos`, ou ligado a uma norma de `lei` por `L.normaTexto`, ganha o quadro recolhido "Como se aplica na prática?", com situação, `porque`, normas de `aplicacao`, estado e link para o laboratório. As ligações `interpreta` dos mapas entram no mesmo quadro, sem repetir normas. A ficha da norma lista as divergências em que ela é leitura literal ou aplicação.
 
+### 6.2 Casos integrados
+
+Na ARQ-4A o executor Node carrega [o contrato](../js/domain/casos.js) e [dois percursos sintéticos](../tests/casos_integrados.js). O site e o HTML avulso continuam usando a Maré atual. O contrato é independente das famílias e dos microcasos de cada laboratório.
+
+`LUME.criarCatalogoCasos(casos, paginas)` recebe uma lista de declarações e um objeto com as rotas de página já ocupadas. Também reserva o início, os módulos e as rotas atuais das famílias. Uma configuração inválida lança `LumeError` de tipo `config`. O catálogo não registra páginas nem altera os módulos.
+
+| Elemento | Declaração |
+|---|---|
+| Caso | `id`, `revisao` inteira positiva, `titulo`, `rota` sem cerquilha, `fatos`, `variantes` e `etapas` em ordem. Uma revisão ativa por ID. |
+| Fatos | Objeto com nomes no formato das variáveis da DSL. Valores de texto não vazio, números finitos ou booleanos. |
+| Variante | `id` único no caso e `fatos` com substituições de chaves existentes. Use `{}` para repetir a base. |
+| Etapa | `id` único no caso, `modulo` pelo ID, `premissas` em texto, `entradas`, `fontes` por ID de norma e `resultados` por ID do módulo. As listas e as entradas precisam de conteúdo. |
+
+IDs de caso, etapa e variante e rotas usam letras minúsculas ASCII, dígitos e hífens, começando por letra. A ordem das etapas define o percurso, sem participar da identidade. Em `entradas: { perigo: 'risco' }`, o campo `perigo` de Tutelas recebe o fato `risco` da variante. Para cada variante, `checkInput` verifica os valores e `engine.run` confere o conjunto, inclusive a ordem das datas. Um campo declarado pela etapa precisa estar visível para que o motor use seu valor. A existência de uma referência não valida o mérito jurídico.
+
+- `porId` e `porRota` indexam os casos. Trate as declarações como configuração de leitura. Para alterar o acervo, reconstrua o catálogo.
+- `casosDoModulo(id)` devolve cada história uma vez, mesmo que repita o laboratório. Um módulo sem caso devolve uma lista vazia.
+- `resolver({ caso, revisao, variante, etapa })` devolve a etapa, o módulo e uma cópia das entradas em `dados`. Referências desconhecidas ou de outra revisão devolvem `null`. Respostas do estudante não alimentam os fatos. A criação de tentativas, o histórico e o retorno visual ficam para a ARQ-4B.
+
 ## 7. Convenções de identificação
 
 - Módulo: `area.instituto` (`civil.sucessoes`); rota: o mesmo com hífen (`#civil-sucessoes`).
