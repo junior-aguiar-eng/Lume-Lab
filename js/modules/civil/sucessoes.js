@@ -460,6 +460,8 @@
         ]
       },
       { id: 'col4', type: 'colaterais', title: '4ª classe · Colaterais' },
+      /* L1 das linhas do tempo: dados em js/data/linhas.js; não lê o cenário do laboratório (ligação prevista para L3). */
+      { id: 'linha', type: 'linha-normativa', title: 'Evolução normativa' },
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [inventarioLoja(false), inventarioPais(true), inventarioLoja(true), inventarioPais(false)] },
       { id: 'cases', type: 'microcase', title: 'Microcasos', caseGroups: [
         [inventarioMaria(true), inventarioMaria(false)], [inventarioPedro(true), inventarioPedro(false)],

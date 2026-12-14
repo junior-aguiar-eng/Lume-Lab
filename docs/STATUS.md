@@ -1,6 +1,6 @@
 # Retomada do LUME Lab
 
-**Conferência de 14/12/2026** · [main em 61f8d57](https://github.com/junior-aguiar-eng/Lume-Lab/commit/61f8d57) · v0.2.59 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49181232059) · site desligado.
+**Conferência de 14/12/2026** · [main em 3f1d624](https://github.com/junior-aguiar-eng/Lume-Lab/commit/3f1d624) · v0.2.60 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49185538966) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
@@ -20,13 +20,13 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 **C5 penal** · Os PRs [#51](https://github.com/junior-aguiar-eng/Lume-Lab/pull/51) e [#52](https://github.com/junior-aguiar-eng/Lume-Lab/pull/52) integraram a revisão editorial e os três contrastes de [Concurso](contraste/penal-concurso.md). [Erro](contraste/penal-erro.md) continua fora da C5. A consulta direta às Súmulas 497 e 723 do STF segue pendente.
 
-**Processo Penal** · O #54 integrou a [C0 de Cautelares](contraste/pp-cautelares.md). Em 14/12/2026 o mantenedor aprovou CAUT-1 a CAUT-3 e os ajustes prévios. [PR de `fix/cautelares-revisao`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fcautelares-revisao) para main, v0.2.61 proposta. Separação de decretação e manutenção e revisão editorial. Testes no PR. ADI 6.582 sem consulta direta. Saneamento posterior e imputação culposa com condenação anterior ficam para estudos separados.
+**Processo Penal** · O #54 integrou a [C0 de Cautelares](contraste/pp-cautelares.md). Em 14/12/2026 o mantenedor aprovou CAUT-1 a CAUT-3 e os ajustes prévios. [PR #56](https://github.com/junior-aguiar-eng/Lume-Lab/pull/56) para main, v0.2.61 proposta. Separação de decretação e manutenção e revisão editorial. Testes no PR. ADI 6.582 sem consulta direta. Saneamento posterior e imputação culposa com condenação anterior ficam para estudos separados.
 
 ## Próxima ação
 
-1. Conciliar a versão com o #55 (L1 em revisão, v0.2.60), integrar os ajustes prévios e conferir a C5 de Cautelares. Controle de Constitucionalidade e PAD formam o próximo par C0.
+1. Integrar o #56 e conferir o diff e a CI do #57 contra a main após o squash. Controle de Constitucionalidade e PAD formam o próximo par C0.
 2. Conferir fontes e enunciados das 17 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
-3. Decidir o escopo do [levantamento L0 das linhas do tempo](linhas/README.md#3-decisões-solicitadas-ao-mantenedor). Conferir o PR #55 de Sucessão legítima.
+3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). Curadoria humana das faixas pendente. Depois, L2 na ordem aprovada, começando por Inventário.
 
 ## O que já entrou
 

@@ -7,7 +7,7 @@
    Sai com código 1 se houver qualquer falha. */
 var path = require('path'), fs = require('fs');
 var root = path.join(__dirname, '..');
-['kernel.js', 'data/normas.js', 'data/textos.js', 'domain/calc.js', 'domain/dosimetria.js', 'domain/dose-historico.js', 'domain/dose-segunda.js', 'domain/dose-terceira.js', 'domain/dose-efeitos.js', 'domain/dose-prazos.js',  'domain/sucessao.js', 'modules/_h.js'].forEach(function (f) { require(path.join(root, f)); });
+['kernel.js', 'data/normas.js', 'data/textos.js', 'domain/calc.js', 'domain/dosimetria.js', 'domain/dose-historico.js', 'domain/dose-segunda.js', 'domain/dose-terceira.js', 'domain/dose-efeitos.js', 'domain/dose-prazos.js',  'domain/sucessao.js', 'domain/linhas.js', 'data/linhas.js', 'modules/_h.js'].forEach(function (f) { require(path.join(root, f)); });
 // O site e os testes devem conhecer exatamente os mesmos módulos.
 var dir = path.join(root, 'modules');
 var arquivos = fs.globSync('*/*.js', { cwd: dir }).map(f => f.split(path.sep).join('/')).sort();
