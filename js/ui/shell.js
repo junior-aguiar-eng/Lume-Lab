@@ -9,7 +9,7 @@
 
   function dispose() { disposers.forEach(function (f) { try { f(); } catch (e) { /* ignora */ } }); disposers = []; }
   UI.onDisposePage = function (f) { disposers.push(f); };
-  var SELF_INVALID = { simulator: 1, microcase: 1, colaterais: 1 }; /* componentes que exibem o próprio estado de erro */
+  var SELF_INVALID = { simulator: 1, microcase: 1, colaterais: 1, 'linha-normativa': 1 }; /* componentes que exibem o próprio estado de erro */
   UI.makeCtx = function (host, mod, store, cfg, list) {
     var dead = false; list.push(function () { dead = true; });
     return { host: host, mod: mod, store: store, cfg: cfg, sub: function (f) { list.push(store.subscribe(function (s) { if (dead) return; if (s.result.invalid && !SELF_INVALID[cfg.type]) return; f(s); })); }, onDispose: function (f) { list.push(f); } };
@@ -25,9 +25,10 @@
     organogram: 'No organograma, os nós acionados pelo cenário atual aparecem realçados.',
     map: 'No mapa, passe o mouse ou foque um item para ver suas ligações. A cor do traço indica o tipo da relação.',
     recall: 'Na recordação ativa, responda antes de abrir o fundamento. Sorteie cenários para treinar.',
-    microcase: 'Nos microcasos, troque um fato dentro do próprio texto e leia o novo desfecho.'
+    microcase: 'Nos microcasos, troque um fato dentro do próprio texto e leia o novo desfecho.',
+    'linha-normativa': 'Na evolução normativa, informe as datas do caso. Cada pergunta lê a data que importa para ela e mostra a regra que valia naquele momento.'
   };
-  var VIEW_NAME = { simulator: 'Laboratório', timeline: 'Linha do tempo', tree: 'Árvore', combiner: 'Grade', comparison: 'Comparação', organogram: 'Organograma', map: 'Mapa', recall: 'Recordação', microcase: 'Microcasos' };
+  var VIEW_NAME = { simulator: 'Laboratório', timeline: 'Linha do tempo', tree: 'Árvore', combiner: 'Grade', comparison: 'Comparação', organogram: 'Organograma', map: 'Mapa', recall: 'Recordação', microcase: 'Microcasos', 'linha-normativa': 'Evolução normativa' };
 
   UI.renderLab = function (mod, host, opts) {
     opts = opts || {};
@@ -222,6 +223,7 @@
     simulator: 'Os fatos do caso, a solução com fundamentos, a comparação entre dois cenários e a previsão antes da resposta.',
     tree: 'O caminho de decisão passo a passo, com o ramo do caso destacado.',
     timeline: 'Prazos e marcos em escala, com o dia exato de vencimento.',
+    'linha-normativa': 'A regra que valia em cada data do caso: celebração, abertura, julgamento e modulação.',
     comparison: 'Institutos lado a lado, com a coluna do caso em destaque.',
     combiner: 'Todas as combinações de fatos em um quadro, para enxergar o padrão de uma vez.',
     organogram: 'A estrutura do instituto, do gênero às espécies.',

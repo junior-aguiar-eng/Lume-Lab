@@ -4,6 +4,15 @@ Resultado da etapa L0 do [plano das linhas do tempo](../superpowers/plans/2026-1
 
 Conferência desta rodada (13/12/2026): textos das Leis 11.441/2007, 12.234/2010, 12.344/2010, 12.403/2011, 13.105/2015 (art. 14) e 13.964/2019 no Planalto; Enunciados administrativos 1 a 3 do STJ no portal do STJ; títulos oficiais das Resoluções CNJ 571/2024 e 695/2026 no portal de atos do CNJ. Os portais do STF e as páginas de detalhe do CNJ não responderam ao acesso automatizado. As datas que dependem deles estão marcadas como **a conferir**.
 
+## Implementação L1 · v0.2.60
+
+Motor em `js/domain/linhas.js`, dados em `js/data/linhas.js` e aba **Evolução normativa** em Sucessão legítima (`js/ui/linha-normativa.js`). As sete perguntas abaixo entraram com as correções P-1 a P-7 e `curadoria: 'pendente'`. Diferenças em relação à tabela:
+
+- Idade da separação obrigatória e lei da vocação começam no CC/1916 (1º/1/1917), com o art. 258, parágrafo único, II, conferido no Planalto. A vigência do CC/1916 ficou pendente (`cc1916-1806`).
+- Companheiro: a faixa do CC/2002 é a dos Temas 809 e 498; a modulação lê a partilha definitiva até 9/5/2017 e devolve o art. 1.790. A data de referência da modulação (julgamento, 10/5/2017) é ponto de curadoria.
+- Fontes novas pendentes, com motivo registrado: redação original do art. 1.641, II; AgRg nos EREsp 1.472.945; EREsp 1.623.858 (conferido só no Dizer o Direito); Súmula 377 do STF; art. 1.806 do CC/1916.
+- A linha da Lei 14.010 (Q-2) e a pergunta do art. 116, III, do CP (Q-3) não entram em L1.
+
 ## 1. Análise do piloto
 
 O piloto avulso cobre seis perguntas de sucessão do cônjuge e do companheiro entre 2002 e 2026. Acerta o essencial: separa a lei aplicável, lida na abertura (CC, arts. 1.787 e 2.041), da orientação jurisprudencial, lida no julgamento, e registra de onde veio cada dado. O quadro de viabilidade é correto ao dizer que superação e modulação não se automatizam.
@@ -89,7 +98,7 @@ Estado: pronta. **A conferir:** cálculo das vigências contra a regra da LC 95/
 | Acórdão confirmatório interrompe? | `julgamento` | `controv` · interrompe sempre (HC 176.473, Plenário, 27/4/2020) | `cp117`, `stf-hc176473` |
 | Suspensão por embargos e recursos inadmissíveis (art. 116, III) | `fato` ou `ato` | sem regra · desde 23/1/2020 | `cp116` |
 
-Estado: pronta. **A conferir:** data do DOU da Lei 12.234 (o texto do Planalto traz só a data da lei, 5/5/2010). **Questão aberta Q-3:** a natureza material da causa suspensiva do art. 116, III, e portanto o marco (`fato` ou `ato`), precisa de precedente de referência antes de virar faixa.
+Estado: pronta. **A conferir:** data do DOU da Lei 12.234 (o texto do Planalto traz só a data da lei, 5/5/2010). **Q-3, decidida em 13/12/2026: pergunta retirada.** Motivo original: a natureza material da causa suspensiva do art. 116, III, e portanto o marco (`fato` ou `ato`), precisa de precedente de referência antes de virar faixa.
 
 ### Dosimetria e execução · ferramenta `penal-dosimetria` · prioridade 7
 
@@ -114,7 +123,17 @@ Pergunta: a contestação impede a estabilização (art. 304)? Marco `julgamento
 | Controle de constitucionalidade | Leis 9.868 e 9.882 de 1999 sem alteração que mude as respostas do laboratório. |
 | Processo disciplinar | Súmula 635 (12/6/2019) consolidou leitura sem superar outra registrada no laboratório. Reavaliar se o levantamento achar orientação anterior divergente. |
 
-## 3. Decisões solicitadas ao mantenedor
+## 3. Decisões do mantenedor
+
+**Aprovadas em 13/12/2026**, exatamente como recomendado na conversa da L1:
+
+- **Escopo:** Sucessão legítima em L1; L2 na ordem Inventário, Prescrição civil, Recursos com Tutelas, Prisão preventiva, Prescrição penal e Dosimetria (esta condicionada à conferência do Tema 788).
+- **Q-1:** confirmadas P-1 (separação obrigatória lida na celebração) e P-3 (Tema 1.236 como pergunta própria).
+- **Q-2:** a Lei 14.010/2020 aparece como intervalo sobreposto ao prazo, e não como faixa sucessiva.
+- **Q-3:** a pergunta do art. 116, III, do CP sai da Prescrição penal até haver precedente de referência sobre a natureza da causa suspensiva. A edição 184 da Jurisprudência em Teses do STJ (Pacote Anticrime) não trata do tema.
+- **Q-4:** as linhas do tempo são a terceira frente do [roteiro](../ROADMAP.md), separada da C5.
+
+Texto original das perguntas:
 
 1. **Escopo de L1 e L2.** Aprovar Sucessão legítima como linha de L1 e a ordem de L2: Inventário, Prescrição civil, Recursos com Tutelas, Prisão preventiva, Prescrição penal, Dosimetria (condicionada à conferência do Tema 788).
 2. **Q-1 · Correções do piloto.** Confirmar P-1 (separação obrigatória lida na celebração) e P-3 (Tema 1.236 como pergunta própria).

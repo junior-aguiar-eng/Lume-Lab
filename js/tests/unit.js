@@ -936,6 +936,84 @@
       throws(function () { L.indexarDivergencias(divMod(), idx); }, undefined, /Divergência duplicada/);
     });
   })();
+
+  /* ---------- linhas do tempo normativas (L1) ---------- */
+  (function () {
+    var LN = L.linhas;
+    function ctx() {
+      return { normas: L.normas, modulos: L.registry.order, divergencias: Object.keys(L.divergencias) };
+    }
+    function base() {
+      return { id: 'x', modulo: 'civil.sucessoes', marco: 'abertura', pergunta: 'p', faixas: [
+        { de: '2003-01-11', ate: '2017-05-09', k: 'lei', rot: 'a', normas: ['cc1790'] },
+        { de: '2017-05-10', ate: null, k: 'juris', rot: 'b', normas: ['stf-t809'],
+          mod: { marco: 'partilha', ate: '2018-01-01', k: 'lei', rot: 'c', normas: ['cc1790'] } }] };
+    }
+    function erros(alterar) { var l = base(); alterar(l); return LN.validar(l, ctx()).join(' | '); }
+    t('Linhas', 'todas as linhas cadastradas cumprem o contrato', function () {
+      eq(LN.dados.length > 0, true, 'há linhas');
+      LN.dados.forEach(function (l) { eq(LN.validar(l, ctx()), [], l.id); });
+      var ids = LN.dados.map(function (l) { return l.id; });
+      eq(ids.filter(function (id, i) { return ids.indexOf(id) !== i; }), [], 'ids únicos');
+      eq(LN.dados.every(function (l) { return l.curadoria === 'pendente'; }), true, 'curadoria pendente até a revisão humana');
+    });
+    t('Linhas', 'validador recusa lacuna, sobreposição, marco fora da lista e fonte inexistente', function () {
+      eq(LN.validar(base(), ctx()), [], 'base válida');
+      eq(/lacuna/.test(erros(function (l) { l.faixas[1].de = '2017-05-11'; })), true, 'lacuna');
+      eq(/lacuna/.test(erros(function (l) { l.faixas[1].de = '2017-05-09'; })), true, 'sobreposição');
+      eq(/lista fechada/.test(erros(function (l) { l.marco = 'morte'; })), true, 'marco');
+      eq(/inexistente nao-existe/.test(erros(function (l) { l.faixas[0].normas = ['nao-existe']; })), true, 'norma');
+      eq(/sem fonte/.test(erros(function (l) { l.faixas[0].normas = []; })), true, 'faixa sem fonte');
+      eq(erros(function (l) { l.faixas[0] = { de: '2003-01-11', ate: '2017-05-09', k: 'fora', rot: 'fora' }; }), '', 'fora dispensa fonte');
+      eq(/aberta/.test(erros(function (l) { l.faixas[1].ate = '2020-01-01'; })), true, 'última faixa aberta');
+      eq(/início inválido/.test(erros(function (l) { l.faixas[0].de = '2003-02-30'; })), true, 'data impossível');
+      eq(/contraste inexistente/.test(erros(function (l) { l.contraste = ['S-9']; })), true, 'contraste');
+      eq(/módulo inexistente/.test(erros(function (l) { l.modulo = 'civil.nada'; })), true, 'módulo');
+      eq(/repete o marco/.test(erros(function (l) { l.faixas[1].mod.marco = 'abertura'; })), true, 'modulação repete o marco');
+      eq(/modulação sem fonte/.test(erros(function (l) { l.faixas[1].mod.normas = []; })), true, 'modulação sem fonte');
+    });
+    t('Linhas', 'resolver: faixas, bordas, recorte e data futura', function () {
+      var l = base();
+      eq(LN.resolver(l, { abertura: '2017-05-09' }).rot, 'a', 'último dia da faixa');
+      eq(LN.resolver(l, { abertura: '2017-05-10' }).rot, 'b', 'primeiro dia da seguinte');
+      var fora = LN.resolver(l, { abertura: '1990-01-01' });
+      eq([fora.k, fora.faixa, /não significa ausência de regra/.test(fora.avisos[0])], ['fora', null, true]);
+      eq(LN.resolver(l, {}).k, 'sem-data');
+      eq(/Data futura/.test(LN.resolver(l, { abertura: '2030-01-01' }, '2026-12-13').avisos.join()), true);
+    });
+    t('Linhas', 'resolver: modulação pelo segundo marco', function () {
+      var l = base();
+      eq([LN.resolver(l, { abertura: '2017-06-01' }).modulada, LN.resolver(l, { abertura: '2017-06-01' }).rot], [false, 'b'], 'sem segunda data');
+      var m = LN.resolver(l, { abertura: '2017-06-01', partilha: '2018-01-01' });
+      eq([m.modulada, m.k, m.rot, m.normas], [true, 'lei', 'c', ['cc1790']], 'partilha no corte');
+      eq(LN.resolver(l, { abertura: '2017-06-01', partilha: '2018-01-02' }).modulada, false, 'partilha depois do corte');
+      var inv = LN.resolver(l, { abertura: '2017-06-01', partilha: '2017-01-01' });
+      eq([inv.modulada, /não pode ser anterior/.test(inv.avisos.join())], [false, true], 'partilha anterior à abertura');
+    });
+    t('Linhas', 'conferência herdada das normas, sem estado próprio', function () {
+      eq(LN.conferencia(['stf-t809', 'stf-t498'], L.normas), 'conferida');
+      eq(LN.conferencia(['stf-t809', 'stf-sum377'], L.normas), 'pendente');
+      eq(LN.dados.some(function (l) { return 'st' in l || l.faixas.some(function (f) { return 'st' in f; }); }), false, 'linha não declara conferência');
+    });
+    t('Linhas', 'Sucessão legítima: marcos e correções do piloto (P-1 a P-5)', function () {
+      function r(id, datas) { return LN.resolver(LN.dados.filter(function (l) { return l.id === id; })[0], datas, '2026-12-13'); }
+      eq(LN.porModulo('civil.sucessoes').length, 7);
+      eq(LN.marcosDe(LN.porModulo('civil.sucessoes')), ['celebracao', 'abertura', 'julgamento', 'partilha']);
+      /* P-1: casamento de 2008 lê a regra dos 60 anos, qualquer que seja a abertura. */
+      eq(r('suc-idade-separacao', { celebracao: '2008-06-14', abertura: '2020-03-02' }).rot, 'Pessoa maior de 60 anos');
+      /* P-2: a Lei 12.344/2010 vigora desde 10/12/2010. */
+      eq([r('suc-idade-separacao', { celebracao: '2010-12-09' }).rot, r('suc-idade-separacao', { celebracao: '2010-12-10' }).rot], ['Pessoa maior de 60 anos', 'Pessoa maior de 70 anos']);
+      /* P-3: o Tema 1.236 é pergunta própria, lida na celebração. */
+      eq([r('suc-separacao-afastavel', { celebracao: '2024-01-31' }).k, r('suc-separacao-afastavel', { celebracao: '2024-02-01' }).k], ['lei', 'juris']);
+      /* P-4 e P-5: companheiro lê a abertura e a modulação lê a partilha. */
+      eq(r('suc-companheiro', { abertura: '2002-05-01' }).normas, ['l8971-2', 'l9278-7']);
+      eq(r('suc-companheiro', { abertura: '2010-05-01', partilha: '2016-08-01' }).normas, ['cc1790', 'stf-t809']);
+      eq(r('suc-companheiro', { abertura: '2010-05-01', partilha: '2017-05-10' }).modulada, false);
+      eq(r('suc-companheiro', { abertura: '1990-05-01' }).k, 'fora');
+      eq(r('suc-lei-vocacao', { abertura: '2003-01-10' }).rot, 'CC/1916');
+      eq([r('suc-sep-convencional', { julgamento: '2012-01-01' }).k, r('suc-sep-convencional', { julgamento: '2015-06-24' }).normas[0]], ['sup', 'stj-agrg-eresp1472945']);
+    });
+  })();
   L.unitSuite = function () {
     var out = [];
     T.forEach(function (x) { try { x.fn(); out.push({ g: x.g, n: x.n, ok: true }); } catch (e) { out.push({ g: x.g, n: x.n, ok: false, err: e.message }); } });
