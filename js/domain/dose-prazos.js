@@ -6,7 +6,8 @@
   L.normas.cp112 = { id: 'cp112', tipo: 'lei', ref: 'CP, art. 112', st: 'conferida', conf: '2026-12-11',
     sint: 'O inciso I menciona o trânsito para a acusação. Observe a interpretação constitucional e a modulação do Tema 788.',
     fonte: L.normas.cp110.fonte, url: L.normas.cp110.url };
-  L.normas['stf-dose788'] = { id: 'stf-dose788', tipo: 'tema', ref: 'STF, Tema 788', st: 'pendente', pend: 'Conferir modulação na fonte antes de aplicar.',
+  L.normas['stf-dose788'] = { id: 'stf-dose788', tipo: 'tema', ref: 'STF, Tema 788 (ARE 848.107, Plenário, mérito em 3/7/2023, acórdão publicado em 4/8/2023)', st: 'conferida', conf: '2026-12-14',
+    fonte: 'TRF5, nota técnica de dessobrestamento do Tema 788 (13/9/2023), que transcreve a tese e a modulação: penas não declaradas extintas pela prescrição e trânsito em julgado para a acusação após 12/11/2020. O portal do STF não responde ao acesso automatizado',
     sint: 'A prescrição executória começa com o trânsito para ambas as partes. A modulação ressalva penas já declaradas extintas e exige trânsito para a acusação após 12/11/2020.',
     url: 'https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=788' };
   D.prazos = function (c, x) {

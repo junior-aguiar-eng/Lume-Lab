@@ -81,9 +81,9 @@ class LinhaNormativaUI(TestCase):
         page = self.abrir(1280)
         voc = self.pergunta(page, 'Que código rege')
         expect(voc.locator('.ln-fontes .tag.st')).to_contain_text('conferida')
-        s377 = self.pergunta(page, 'comunicam-se os bens adquiridos')
-        expect(s377.locator('.ln-fontes .tag.st')).to_contain_text('a validar')
-        s377.get_by_role('button', name='STF, Súmula 377').click()
+        idade = self.pergunta(page, 'Que idade impõe')
+        expect(idade.locator('.ln-fontes .tag.st')).to_contain_text('a validar')
+        idade.get_by_role('button', name='CC, art. 1.641, II (redação original)').click()
         expect(page.locator('.drawer')).to_be_visible()
         expect(page.locator('.drawer')).to_contain_text('Por que está pendente')
 
@@ -153,6 +153,19 @@ class LinhaNormativaUI(TestCase):
         expect(tut.locator('.ln-rot')).to_contain_text('Divergência entre Turmas')
         page.get_by_label('Julgamento da controvérsia').fill('2019-01-15')
         expect(tut.locator('.ln-rot')).to_contain_text('3ª Turma')
+
+    def test_prisao_preventiva(self):
+        page = self.abrir(1280, '#pp-cautelares', 3)
+        oficio = self.pergunta(page, 'decretar a preventiva de ofício')
+        campo = page.get_by_label('Decisão que decreta ou converte')
+        campo.fill('2015-05-10')
+        expect(oficio.locator('.ln-rot')).to_contain_text('Só no curso da ação penal')
+        conv = self.pergunta(page, 'converter o flagrante')
+        campo.fill('2020-06-01')
+        expect(conv.locator('.ln-rot')).to_contain_text('Divergência entre as Turmas')
+        rev = self.pergunta(page, 'sem revisão há mais de 90 dias')
+        page.get_by_label('Exame da prisão').fill('2021-05-01')
+        expect(rev.locator('.ln-rot')).to_contain_text('sob pena de tornar a prisão ilegal')
 
     def test_375px_sem_rolagem_horizontal(self):
         page = self.abrir(375)

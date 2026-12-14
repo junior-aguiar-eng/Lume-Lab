@@ -803,5 +803,38 @@
       N[id].obs = 'A data da sessão do Plenário que aprovou o enunciado não consta da página oficial e não foi usada como marco: a linha usa a data de publicação da decisão recorrida.';
     });
   })();
+  /* ---- L2 · linhas do tempo: fontes da Prisão preventiva (14/12/2026) ---- */
+  (function () {
+    var D = '2026-12-14';
+    function pl(id, url, fonte) { N[id].conf = D; N[id].url = url; N[id].fonte = fonte; }
+    n('cpp311-5349', 'CPP, art. 311 (redação da Lei 5.349/1967)', 'lei', 'Em qualquer fase do inquérito policial ou da instrução criminal, cabe a preventiva decretada pelo juiz de ofício, a requerimento do MP ou do querelante, ou mediante representação da autoridade policial.', 'conferida');
+    pl('cpp311-5349', 'https://www.planalto.gov.br/ccivil_03/leis/1950-1969/l5349.htm', 'Planalto, texto da Lei 5.349, de 3/11/1967 (DOU 7/11/1967)');
+    n('l12403', 'Lei 12.403/2011', 'lei', 'Reforma as cautelares pessoais do CPP. Vigência 60 dias após a publicação (art. 3º); DOU de 5/5/2011, em vigor desde 4/7/2011 (LC 95/1998, art. 8º, § 1º).', 'conferida');
+    pl('l12403', 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12403.htm', 'Planalto, texto da Lei 12.403, de 4/5/2011 (DOU 5/5/2011); data de vigência calculada pela regra da LC 95/1998, art. 8º, § 1º');
+    n('cpp311-12403', 'CPP, art. 311 (redação da Lei 12.403/2011)', 'lei', 'Em qualquer fase da investigação policial ou do processo penal, cabe a preventiva decretada pelo juiz de ofício, se no curso da ação penal, ou a requerimento do MP, do querelante ou do assistente, ou por representação da autoridade policial.', 'conferida');
+    pl('cpp311-12403', 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12403.htm', 'Planalto, texto da Lei 12.403/2011, art. 1º');
+    n('cpp310-12403', 'CPP, art. 310, II (redação da Lei 12.403/2011)', 'lei', 'Ao receber o auto de prisão em flagrante, o juiz converte a prisão em preventiva quando presentes os requisitos do art. 312 e inadequadas ou insuficientes as cautelares diversas. O texto não menciona requerimento.', 'conferida');
+    pl('cpp310-12403', 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12403.htm', 'Planalto, texto da Lei 12.403/2011, art. 1º');
+    n('l13964', 'Lei 13.964/2019', 'lei', 'Retira do art. 311 do CPP a decretação de ofício e cria a revisão nonagesimal (art. 316, parágrafo único). Vigência após 30 dias da publicação (art. 20); DOU de 24/12/2019, edição extra, em vigor desde 23/1/2020 (LC 95/1998, art. 8º, § 1º).', 'conferida');
+    pl('l13964', 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13964.htm', 'Planalto, texto da Lei 13.964, de 24/12/2019 (DOU 24/12/2019, edição extra; partes vetadas promulgadas no DOU de 30/4/2021); data de vigência calculada pela regra da LC 95/1998, art. 8º, § 1º');
+    n('stj-rhc131263', 'STJ, RHC 131.263/GO (3ª Seção, j. 24/2/2021)', 'juris', 'Por maioria, a conversão do flagrante em preventiva exige requerimento do MP ou representação da autoridade policial; o juiz não converte de ofício. A 6ª Turma admitia a conversão e ficou vencida.', 'pendente');
+    N['stj-rhc131263'].url = 'https://www.conjur.com.br/2021-fev-24/stj-proibe-conversao-oficio-prisao-flagrante-preventiva/';
+    N['stj-rhc131263'].pend = 'Órgão, data, maioria, tese e divergência anterior entre as Turmas conferidos em notícia do Conjur de 24/2/2021. O inteiro teor no SCON (DJe 15/4/2021) não aceita acesso automatizado.';
+  })();
+  /* ---- Linhas do tempo: rodada de pendências (14/12/2026) ---- */
+  (function () {
+    var D = '2026-12-14', INF628 = 'https://scon.stj.jus.br/docs_internet/informativos/PDF/Inf0628.pdf';
+    function ok(id, fonte, url) { var x = N[id]; x.st = 'conferida'; x.conf = D; x.fonte = fonte; if (url) x.url = url; delete x.pend; }
+    N['stj-rhc131263'].ref = 'STJ, RHC 131.263/GO (3ª Seção, Rel. Min. Sebastião Reis Júnior, j. 24/2/2021)';
+    ok('stj-rhc131263', 'Dizer o Direito, comentário ao Informativo 686 do STJ (relator, órgão, data e tese), e Conjur de 24/2/2021 (maioria e divergência anterior entre as Turmas). O inteiro teor no SCON não aceita acesso automatizado', 'https://www.dizerodireito.com.br/2021/04/o-que-acontece-se-o-juiz-decretar.html');
+    N['stj-eresp1623858'].ref = 'STJ, EREsp 1.623.858/MG (2ª Seção, Rel. Des. conv. Lázaro Guimarães, j. 23/5/2018, DJe 30/5/2018)';
+    ok('stj-eresp1623858', 'STJ, Informativo 628 (publicação oficial): órgão, relator, unanimidade, datas e tese destacada', INF628);
+    ok('stf-sum377', 'Enunciado transcrito no inteiro teor do EREsp 1.623.858/MG, conforme o Informativo 628 do STJ (publicação oficial). O portal do STF não responde ao acesso automatizado', INF628);
+    ok('cc1790', 'Planalto, texto compilado do Código Civil (consulta de 13/12/2026), com as notas "Vide RE 646.721" e "Vide RE 878.694"', 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm');
+    N['stj-ce304'].ref = 'STJ, Corte Especial, EREsp 1.797.365/RS (Rel. Min. Mauro Campbell Marques; julgamento iniciado em 5/8/2026)';
+    N['stj-ce304'].url = 'https://www.migalhas.com.br/quentes/461757/contestacao-substitui-agravo-contra-manutencao-de-liminar-stj-julga';
+    N['stj-ce304'].pend = 'Conferido em 14/12/2026 (Migalhas): o relator votou pelo não conhecimento dos embargos, por falta de similitude entre os acórdãos, e o Min. João Otávio de Noronha pediu vista. Nenhum desfecho localizado. Se prevalecer o não conhecimento, a Corte Especial não resolverá o mérito da divergência.';
+    N['stj-agrg-eresp1472945'].pend = 'Acórdão do agravo não localizado em fonte aberta. Achado de 14/12/2026: a Segunda Seção já afirmara a concorrência na separação convencional, na fundamentação (não na tese destacada) do REsp 1.368.123/SP, j. 22/4/2015, DJe 8/6/2015 (Informativo 563). A resposta da faixa não muda; a curadoria decide se o marco da Seção recua para 22/4/2015.';
+  })();
   Object.keys(N).forEach(function (id) { var x = N[id]; if (x.st === 'pendente' && !x.pend) x.pend = 'Sem conferência registrada.'; });
 })(typeof window !== 'undefined' ? window : globalThis);
