@@ -24,7 +24,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 **C0 de Constitucional e Administrativo** · A [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355) aprovou o escopo de CTL-1 a CTL-3, PAD-1 e PAD-2. PAD-3 adiada. Branch `docs/c0-controle-pad` para `main`. Sem alteração das regras. Verificações no PR. A consulta direta aos acórdãos do STF permanece pendente. A Súmula 635 foi lida no Informativo 649 do STJ.
 
-**Ajustes prévios em revisão** · [`fix/controle-pad-revisao`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fcontrole-pad-revisao) para a main, após #60 e [#61](https://github.com/junior-aguiar-eng/Lume-Lab/pull/61). A proposta v0.2.65 ajusta as premissas e a lei seca de Controle e PAD. Os resultados dos testes ficam no PR.
+**Ajustes prévios em revisão** · [`fix/controle-pad-revisao`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fcontrole-pad-revisao) para a main, após #60 e [#61](https://github.com/junior-aguiar-eng/Lume-Lab/pull/61). A v0.2.65 está prevista no [#62](https://github.com/junior-aguiar-eng/Lume-Lab/pull/62). A proposta v0.2.66 ajusta as premissas e a lei seca de Controle e PAD. Os resultados dos testes ficam no PR.
 
 ## Próxima ação
 
