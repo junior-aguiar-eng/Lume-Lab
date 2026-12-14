@@ -836,5 +836,13 @@
     N['stj-ce304'].pend = 'Conferido em 14/12/2026 (Migalhas): o relator votou pelo não conhecimento dos embargos, por falta de similitude entre os acórdãos, e o Min. João Otávio de Noronha pediu vista. Nenhum desfecho localizado. Se prevalecer o não conhecimento, a Corte Especial não resolverá o mérito da divergência.';
     N['stj-agrg-eresp1472945'].pend = 'Acórdão do agravo não localizado em fonte aberta. Achado de 14/12/2026: a Segunda Seção já afirmara a concorrência na separação convencional, na fundamentação (não na tese destacada) do REsp 1.368.123/SP, j. 22/4/2015, DJe 8/6/2015 (Informativo 563). A resposta da faixa não muda; a curadoria decide se o marco da Seção recua para 22/4/2015.';
   })();
+  /* ---- Linhas do tempo: segunda rodada de pendências (14/12/2026) ---- */
+  (function () {
+    var x = N['cc1641-ii-orig'];
+    x.st = 'conferida'; x.conf = '2026-12-14'; delete x.pend;
+    x.fonte = 'MPF/PGR, Parecer AGEP-STF/PGR 573170/2023 no ARE 1.309.642/SP (Tema 1.236), de 3/7/2023: a separação obrigatória do CC/2002 "se destinava inicialmente às pessoas maiores de 60 anos" até a Lei 12.344/2010. Fonte oficial do conteúdo; a letra do DOU de 11/1/2002 não foi lida, porque Planalto, Câmara e Senado servem a página truncada ou não aceitam o acesso automatizado';
+    x.url = 'https://www.mpf.mp.br/pgr/arquivos/2023/ARE1309642_CPTMCTF.pdf';
+    N['cc1916-1806'].pend = 'Tentativas de 14/12/2026 sem sucesso: a página do Planalto chega truncada antes do art. 1.806; Câmara e Senado não exibem o artigo ao acesso automatizado; o download direto foi recusado pela rede. A data de 1º/1/1917 aparece em fontes secundárias.';
+  })();
   Object.keys(N).forEach(function (id) { var x = N[id]; if (x.st === 'pendente' && !x.pend) x.pend = 'Sem conferência registrada.'; });
 })(typeof window !== 'undefined' ? window : globalThis);

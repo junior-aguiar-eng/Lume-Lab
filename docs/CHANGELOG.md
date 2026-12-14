@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.69 — Segunda rodada de fontes das linhas do tempo
+
+- CC, art. 1.641, II, redação original (sessenta anos): conferido pelo conteúdo no parecer da PGR no ARE 1.309.642 (Tema 1.236). A letra do DOU de 11/1/2002 segue sem leitura direta.
+- CC/1916, art. 1.806: continua pendente, com as tentativas registradas na ficha.
+
 ## 0.2.68 — Linha do tempo normativa em Prisão preventiva (L2)
 
 - Prisão preventiva ganha a aba **Evolução normativa**, com três perguntas: decretação de ofício (redações da Lei 5.349/1967, da Lei 12.403/2011 e da Lei 13.964/2019), conversão do flagrante sem pedido (art. 310, II, divergência entre Turmas, RHC 131.263 e Súmula 676, ligada a CAUT-3) e revisão nonagesimal (art. 316, parágrafo único, e ADI 6.581, ligada a CAUT-1).
