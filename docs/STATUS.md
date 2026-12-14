@@ -20,12 +20,12 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 **C5 penal** · Os PRs [#51](https://github.com/junior-aguiar-eng/Lume-Lab/pull/51) e [#52](https://github.com/junior-aguiar-eng/Lume-Lab/pull/52) integraram a revisão editorial e os três contrastes de [Concurso](contraste/penal-concurso.md). [Erro](contraste/penal-erro.md) continua fora da C5. A consulta direta às Súmulas 497 e 723 do STF segue pendente.
 
-**Processo Penal** · O #54 integrou a [C0 de Cautelares](contraste/pp-cautelares.md). Em 14/12/2026 o mantenedor aprovou CAUT-1 a CAUT-3 e os ajustes prévios. [PR de `fix/cautelares-revisao`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fcautelares-revisao) para main, v0.2.61 proposta. Separação de decretação e manutenção e revisão editorial. Testes no PR. ADI 6.582 sem consulta direta. Saneamento posterior e imputação culposa com condenação anterior ficam para estudos separados.
+**Processo Penal** · O #54 integrou a [C0 de Cautelares](contraste/pp-cautelares.md). Em 14/12/2026 o mantenedor aprovou CAUT-1 a CAUT-3 e os ajustes prévios. [PR #56](https://github.com/junior-aguiar-eng/Lume-Lab/pull/56) para main, v0.2.61 proposta, com separação de decretação e manutenção e revisão editorial. [PR de `feat/c5-cautelares`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afeat%2Fc5-cautelares) sobre `fix/cautelares-revisao`, v0.2.62 proposta, com os três contrastes, lei seca e perguntas pareadas. Testes nos PRs. ADI 6.582 sem consulta direta. Saneamento posterior e imputação culposa com condenação anterior ficam para estudos separados.
 
 ## Próxima ação
 
-1. Conciliar a versão com o #55 (L1 em revisão, v0.2.60), integrar os ajustes prévios e conferir a C5 de Cautelares. Controle de Constitucionalidade e PAD formam o próximo par C0.
-2. Conferir fontes e enunciados das 17 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
+1. Conciliar a versão com o #55 (L1 em revisão, v0.2.60), integrar o #56 antes da C5 de Cautelares e conferir o destino, o diff e a CI da C5 contra a main após o squash. Controle de Constitucionalidade e PAD formam o próximo par C0.
+2. Conferir fontes e enunciados das 20 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 3. Decidir o escopo do [levantamento L0 das linhas do tempo](linhas/README.md#3-decisões-solicitadas-ao-mantenedor). Conferir o PR #55 de Sucessão legítima.
 
 ## O que já entrou
