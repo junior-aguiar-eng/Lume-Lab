@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.68 — Linha do tempo normativa em Prisão preventiva (L2)
+
+- Prisão preventiva ganha a aba **Evolução normativa**, com três perguntas: decretação de ofício (redações da Lei 5.349/1967, da Lei 12.403/2011 e da Lei 13.964/2019), conversão do flagrante sem pedido (art. 310, II, divergência entre Turmas, RHC 131.263 e Súmula 676, ligada a CAUT-3) e revisão nonagesimal (art. 316, parágrafo único, e ADI 6.581, ligada a CAUT-1).
+- Vigências calculadas pela LC 95/1998, art. 8º, § 1º: Lei 12.403 desde 4/7/2011 e Lei 13.964 desde 23/1/2020. Seis fontes novas: cinco conferidas no Planalto; o RHC 131.263 fica pendente, porque o inteiro teor no SCON não aceita acesso automatizado.
+
 ## 0.2.67 — Contraste em Controle de Constitucionalidade e PAD
 
 - CTL-1 a CTL-3 comparam a legitimidade da confederação sindical, a disponibilidade da ADI contra direito anterior à CF/88 e a perda de objeto por revogação integral sem ressalvas.

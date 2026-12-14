@@ -192,6 +192,7 @@
           { l: 'Efeito', v: { i: 'Admite a preventiva, se presentes os demais requisitos', ii: 'Admite a preventiva, se presentes os demais requisitos', iii: 'Admite a preventiva, se presentes os demais requisitos', pu: 'Exige os demais requisitos. Liberdade imediata após a identificação, salvo outra hipótese que justifique a prisão' }, b: ['cpp313'] }
         ]
       },
+      { id: 'linha', type: 'linha-normativa', title: 'Evolução normativa', marcos: { ato: 'Decisão que decreta ou converte', julgamento: 'Exame da prisão' } },
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [audiencia(false), arquivo(true), audiencia(true), arquivo(false)] }
     ],
     recall: [

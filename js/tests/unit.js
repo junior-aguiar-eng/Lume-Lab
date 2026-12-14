@@ -1123,6 +1123,19 @@
       eq([r('tut-estabilizacao', { julgamento: '2018-12-03' }).k, r('tut-estabilizacao', { julgamento: '2018-12-04' }).k, r('tut-estabilizacao', { julgamento: '2019-10-03' }).k], ['lei', 'juris', 'controv']);
       eq(LN.conferencia(r('tut-estabilizacao', { julgamento: '2026-12-14' }).normas, L.normas), 'pendente', 'Corte Especial sem desfecho conferido');
     });
+    t('Linhas', 'Prisão preventiva: vigências das Leis 12.403 e 13.964, conversão do flagrante e revisão nonagesimal', function () {
+      function l(id) { return LN.dados.filter(function (x) { return x.id === id; })[0]; }
+      function r(id, datas) { return LN.resolver(l(id), datas, '2026-12-14'); }
+      eq(LN.porModulo('pp.cautelares').map(function (x) { return x.id; }), ['prev-oficio', 'prev-conversao', 'prev-revisao']);
+      eq(LN.marcosDe(LN.porModulo('pp.cautelares')), ['ato', 'julgamento']);
+      /* LC 95/1998, art. 8º, § 1º: DOU 5/5/2011 + 60 dias → 4/7/2011; DOU 24/12/2019 + 30 dias → 23/1/2020. */
+      eq([r('prev-oficio', { ato: '2011-07-03' }).normas[0], r('prev-oficio', { ato: '2011-07-04' }).normas[0]], ['cpp311-5349', 'cpp311-12403']);
+      eq([r('prev-oficio', { ato: '2020-01-22' }).normas[0], r('prev-oficio', { ato: '2020-01-23' }).normas[0]], ['cpp311-12403', 'cpp311']);
+      eq(r('prev-conversao', { ato: '2011-07-03' }).k, 'fora');
+      eq(['2020-01-23', '2021-02-24', '2024-12-11'].map(function (d) { return r('prev-conversao', { ato: d }).k; }), ['controv', 'juris', 'juris']);
+      eq(r('prev-conversao', { ato: '2025-01-10' }).normas[0], 'stj-sum676');
+      eq([r('prev-revisao', { julgamento: '2022-03-07' }).k, r('prev-revisao', { julgamento: '2022-03-08' }).normas[0]], ['lei', 'stf-adi6581']);
+    });
   })();
   L.unitSuite = function () {
     var out = [];

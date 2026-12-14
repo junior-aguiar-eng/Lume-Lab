@@ -803,5 +803,23 @@
       N[id].obs = 'A data da sessão do Plenário que aprovou o enunciado não consta da página oficial e não foi usada como marco: a linha usa a data de publicação da decisão recorrida.';
     });
   })();
+  /* ---- L2 · linhas do tempo: fontes da Prisão preventiva (14/12/2026) ---- */
+  (function () {
+    var D = '2026-12-14';
+    function pl(id, url, fonte) { N[id].conf = D; N[id].url = url; N[id].fonte = fonte; }
+    n('cpp311-5349', 'CPP, art. 311 (redação da Lei 5.349/1967)', 'lei', 'Em qualquer fase do inquérito policial ou da instrução criminal, cabe a preventiva decretada pelo juiz de ofício, a requerimento do MP ou do querelante, ou mediante representação da autoridade policial.', 'conferida');
+    pl('cpp311-5349', 'https://www.planalto.gov.br/ccivil_03/leis/1950-1969/l5349.htm', 'Planalto, texto da Lei 5.349, de 3/11/1967 (DOU 7/11/1967)');
+    n('l12403', 'Lei 12.403/2011', 'lei', 'Reforma as cautelares pessoais do CPP. Vigência 60 dias após a publicação (art. 3º); DOU de 5/5/2011, em vigor desde 4/7/2011 (LC 95/1998, art. 8º, § 1º).', 'conferida');
+    pl('l12403', 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12403.htm', 'Planalto, texto da Lei 12.403, de 4/5/2011 (DOU 5/5/2011); data de vigência calculada pela regra da LC 95/1998, art. 8º, § 1º');
+    n('cpp311-12403', 'CPP, art. 311 (redação da Lei 12.403/2011)', 'lei', 'Em qualquer fase da investigação policial ou do processo penal, cabe a preventiva decretada pelo juiz de ofício, se no curso da ação penal, ou a requerimento do MP, do querelante ou do assistente, ou por representação da autoridade policial.', 'conferida');
+    pl('cpp311-12403', 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12403.htm', 'Planalto, texto da Lei 12.403/2011, art. 1º');
+    n('cpp310-12403', 'CPP, art. 310, II (redação da Lei 12.403/2011)', 'lei', 'Ao receber o auto de prisão em flagrante, o juiz converte a prisão em preventiva quando presentes os requisitos do art. 312 e inadequadas ou insuficientes as cautelares diversas. O texto não menciona requerimento.', 'conferida');
+    pl('cpp310-12403', 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12403.htm', 'Planalto, texto da Lei 12.403/2011, art. 1º');
+    n('l13964', 'Lei 13.964/2019', 'lei', 'Retira do art. 311 do CPP a decretação de ofício e cria a revisão nonagesimal (art. 316, parágrafo único). Vigência após 30 dias da publicação (art. 20); DOU de 24/12/2019, edição extra, em vigor desde 23/1/2020 (LC 95/1998, art. 8º, § 1º).', 'conferida');
+    pl('l13964', 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13964.htm', 'Planalto, texto da Lei 13.964, de 24/12/2019 (DOU 24/12/2019, edição extra; partes vetadas promulgadas no DOU de 30/4/2021); data de vigência calculada pela regra da LC 95/1998, art. 8º, § 1º');
+    n('stj-rhc131263', 'STJ, RHC 131.263/GO (3ª Seção, j. 24/2/2021)', 'juris', 'Por maioria, a conversão do flagrante em preventiva exige requerimento do MP ou representação da autoridade policial; o juiz não converte de ofício. A 6ª Turma admitia a conversão e ficou vencida.', 'pendente');
+    N['stj-rhc131263'].url = 'https://www.conjur.com.br/2021-fev-24/stj-proibe-conversao-oficio-prisao-flagrante-preventiva/';
+    N['stj-rhc131263'].pend = 'Órgão, data, maioria, tese e divergência anterior entre as Turmas conferidos em notícia do Conjur de 24/2/2021. O inteiro teor no SCON (DJe 15/4/2021) não aceita acesso automatizado.';
+  })();
   Object.keys(N).forEach(function (id) { var x = N[id]; if (x.st === 'pendente' && !x.pend) x.pend = 'Sem conferência registrada.'; });
 })(typeof window !== 'undefined' ? window : globalThis);

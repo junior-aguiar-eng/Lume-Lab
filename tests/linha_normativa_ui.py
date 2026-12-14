@@ -154,6 +154,19 @@ class LinhaNormativaUI(TestCase):
         page.get_by_label('Julgamento da controvérsia').fill('2019-01-15')
         expect(tut.locator('.ln-rot')).to_contain_text('3ª Turma')
 
+    def test_prisao_preventiva(self):
+        page = self.abrir(1280, '#pp-cautelares', 3)
+        oficio = self.pergunta(page, 'decretar a preventiva de ofício')
+        campo = page.get_by_label('Decisão que decreta ou converte')
+        campo.fill('2015-05-10')
+        expect(oficio.locator('.ln-rot')).to_contain_text('Só no curso da ação penal')
+        conv = self.pergunta(page, 'converter o flagrante')
+        campo.fill('2020-06-01')
+        expect(conv.locator('.ln-rot')).to_contain_text('Divergência entre as Turmas')
+        rev = self.pergunta(page, 'sem revisão há mais de 90 dias')
+        page.get_by_label('Exame da prisão').fill('2021-05-01')
+        expect(rev.locator('.ln-rot')).to_contain_text('sob pena de tornar a prisão ilegal')
+
     def test_375px_sem_rolagem_horizontal(self):
         page = self.abrir(375)
         largura = page.evaluate('document.documentElement.scrollWidth')

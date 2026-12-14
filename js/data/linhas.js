@@ -213,4 +213,43 @@
       { de: '2019-10-03', ate: null, k: 'controv', rot: 'Divergência entre Turmas: 3ª admite a contestação; 1ª exige o agravo (REsp 1.797.365). Corte Especial sem desfecho conferido', normas: ['stj-resp1760966', 'stj-resp1797365', 'stj-ce304'] }
     ]
   });
+  /* ---------- Prisão preventiva · pp.cautelares (L2) ---------- */
+  var PP = 'pp.cautelares';
+
+  /* O recorte começa na CF/1988; a redação do art. 311 vinha da Lei 5.349/1967, cuja vigência não foi conferida.
+     Vigências das Leis 12.403 e 13.964 calculadas pela LC 95/1998, art. 8º, § 1º (dia da publicação e último dia incluídos). */
+  linha('prev-oficio', {
+    modulo: PP, marco: 'ato',
+    pergunta: 'O juiz podia decretar a preventiva de ofício?',
+    porque: 'A iniciativa é regra do ato de decretação, lida na data da decisão. A Lei 12.403/2011 limitou a atuação de ofício ao curso da ação penal; a Lei 13.964/2019 a retirou do art. 311. O laboratório simula o regime atual.',
+    faixas: [
+      { de: '1988-10-05', ate: '2011-07-03', k: 'lei', rot: 'Sim, em qualquer fase do inquérito ou da instrução', normas: ['cpp311-5349'] },
+      { de: '2011-07-04', ate: '2020-01-22', k: 'lei', rot: 'Só no curso da ação penal; na investigação, dependia de requerimento ou representação', normas: ['cpp311-12403', 'l12403'] },
+      { de: '2020-01-23', ate: null, k: 'lei', rot: 'Não: só a requerimento do MP, do querelante ou do assistente, ou por representação policial', normas: ['cpp311', 'l13964'] }
+    ]
+  });
+
+  /* A conversão do flagrante (art. 310, II) nasce com a Lei 12.403/2011; antes disso a linha fica fora do recorte. */
+  linha('prev-conversao', {
+    modulo: PP, marco: 'ato', contraste: ['caut-pedido'],
+    pergunta: 'O juiz podia converter o flagrante em preventiva sem pedido?',
+    porque: 'Depois da Lei 13.964/2019, as Turmas do STJ divergiram sobre a conversão sem pedido até a Terceira Seção vedá-la em fevereiro de 2021; a Súmula 676 consolidou a orientação em 2024. Ela interpreta a lei de 2019 e não cria regra nova: por isso a faixa de 2021 em diante não muda de resposta. O que conta como pedido suficiente segue em discussão (CAUT-3).',
+    faixas: [
+      { de: '2011-07-04', ate: '2020-01-22', k: 'lei', rot: 'O art. 310, II, previa a conversão ao receber o auto, sem mencionar requerimento', normas: ['cpp310-12403', 'l12403'] },
+      { de: '2020-01-23', ate: '2021-02-23', k: 'controv', rot: 'Divergência entre as Turmas do STJ depois da Lei 13.964/2019', normas: ['cpp311', 'cpp310', 'l13964'] },
+      { de: '2021-02-24', ate: '2024-12-10', k: 'juris', rot: 'Não: exige requerimento ou representação (3ª Seção, RHC 131.263)', normas: ['stj-rhc131263', 'cpp311'] },
+      { de: '2024-12-11', ate: null, k: 'juris', rot: 'Não: Súmula 676 do STJ', normas: ['stj-sum676', 'cpp311'] }
+    ]
+  });
+
+  /* CAUT-1: a ADI 6.581 delimita a incidência do dever, sem modulação temporal expressa; a faixa segue a data do julgamento. */
+  linha('prev-revisao', {
+    modulo: PP, marco: 'julgamento', contraste: ['caut-revisao'],
+    pergunta: 'Prisão sem revisão há mais de 90 dias: que regra se aplica ao exame?',
+    porque: 'A revisão nonagesimal entrou no CPP pela Lei 13.964/2019. Em 2022 o STF deu interpretação conforme: o dever vai até o fim da cognição plena em segundo grau, alcança os processos com foro por prerrogativa e o atraso obriga a reavaliar, sem revogar a prisão automaticamente.',
+    faixas: [
+      { de: '2020-01-23', ate: '2022-03-07', k: 'lei', rot: 'Revisão de ofício a cada 90 dias, sob pena de tornar a prisão ilegal', normas: ['cpp316', 'l13964'] },
+      { de: '2022-03-08', ate: null, k: 'juris', rot: 'Revisão até o fim da cognição plena em segundo grau; o atraso obriga a reavaliar, sem soltura automática (ADI 6.581)', normas: ['stf-adi6581', 'cpp316'] }
+    ]
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
