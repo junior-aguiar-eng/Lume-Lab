@@ -4,6 +4,19 @@
   var L = G.LUME, UI = L.ui, h = UI.h;
   var sessoes = new Map(), pendente = null;
 
+  function novaTentativa(etapas) {
+    var atual = etapas[0];
+    return {
+      respostas: new Map(),
+      get etapas() { return etapas; },
+      get etapa() { return atual; },
+      set etapa(destino) {
+        if (!etapas.includes(destino)) throw L.LumeError('config', 'Etapa fora do percurso desta variante');
+        atual = destino;
+      }
+    };
+  }
+
   UI.registrarCaso = function (caso, render, dica) {
     if (sessoes.has(caso.id)) throw L.LumeError('config', 'Caso duplicado: ' + caso.id);
     var tentativas = new Map();
@@ -11,20 +24,25 @@
       caso: caso, render: render, dica: dica, variante: caso.variantes[0], retomar: false,
       tentativa: function (id) { return tentativas.get(id); },
       selecionar: function (variante) {
+        if (!caso.variantes.includes(variante)) throw L.LumeError('config', 'Variante desconhecida em ' + caso.id);
         sessao.variante = variante;
         if (!tentativas.has(variante.id)) {
-          tentativas.set(variante.id, { etapa: caso.etapas[0], respostas: new Map() });
+          tentativas.set(variante.id, novaTentativa(UI.casos.etapasDaVariante(caso.id, variante.id)));
         }
         return tentativas.get(variante.id);
       },
       excluir: function () { tentativas.delete(sessao.variante.id); },
       responder: function (etapa, opcao) {
+        var t = tentativas.get(sessao.variante.id);
+        if (!t || !t.etapas.includes(etapa)) throw L.LumeError('config', 'Resposta fora do percurso desta variante');
         // Outra resposta ou uma nova tentativa invalida até o histórico da mesma etapa.
         var chave = G.crypto.getRandomValues(new Uint32Array(3)).join('-');
-        tentativas.get(sessao.variante.id).respostas.set(etapa.id, { opcao: opcao, chave: chave });
+        t.respostas.set(etapa.id, { opcao: opcao, chave: chave });
       },
       explorar: function (etapa) {
-        var variante = sessao.variante.id, resposta = tentativas.get(variante).respostas.get(etapa.id);
+        var variante = sessao.variante.id, t = tentativas.get(variante);
+        if (!t || !t.etapas.includes(etapa) || !t.respostas.has(etapa.id)) return null;
+        var resposta = t.respostas.get(etapa.id);
         return h('a', { href: '#' + L.registry.route(etapa.modulo), text: 'Explorar o sublaboratório desta etapa',
           on: { click: function (ev) {
             if (!ev.ctrlKey && !ev.metaKey && !ev.shiftKey && !ev.altKey && ev.button === 0) {
@@ -64,7 +82,7 @@
   UI.progressoCaso = function (caso) {
     var s = sessoes.get(caso.id), t = s.tentativa(s.variante.id);
     if (!t || !t.respostas.size) return '';
-    return 'Retomar · ' + (s.variante.nome || s.variante.id) + ' · Etapa ' + (caso.etapas.indexOf(t.etapa) + 1) + ' de ' + caso.etapas.length;
+    return 'Retomar · ' + (s.variante.nome || s.variante.id) + ' · Etapa ' + (t.etapas.indexOf(t.etapa) + 1) + ' de ' + t.etapas.length;
   };
 
   UI.visitaCaso = function (mod) {
@@ -107,9 +125,9 @@
       if (aba) UI.tabs[mod.id] = aba; else delete UI.tabs[mod.id];
       s.retomar = G.location.hash.split('/')[0] === '#' + caso.rota;
     });
-    var numero = caso.etapas.indexOf(t.etapa) + 1;
+    var numero = t.etapas.indexOf(t.etapa) + 1;
     var guia = h('aside', { class: 'mare-guia oque', 'aria-label': 'Exploração de ' + caso.titulo },
-      h('strong', { text: caso.titulo + ' · Etapa ' + numero + ' de ' + caso.etapas.length + ' · ' + (s.variante.nome || s.variante.id) }),
+      h('strong', { text: caso.titulo + ' · Etapa ' + numero + ' de ' + t.etapas.length + ' · ' + (s.variante.nome || s.variante.id) }),
       s.dica ? h('p', { text: s.dica(t.etapa.id, s.variante.id) }) : null, estado,
       h('div', { class: 'mare-acoes' }, h('a', { class: 'btn primary', href: '#' + caso.rota, text: 'Voltar ao caso' }), restaurar));
     return { guia: guia, store: store, tab: 'lab' };

@@ -195,18 +195,19 @@ O site e o HTML avulso carregam [o contrato](../js/domain/casos.js) e [a declara
 |---|---|
 | Caso | `id`, `revisao` inteira positiva, `titulo`, `rota` sem cerquilha, `fatos`, `variantes` e `etapas` em ordem. Uma revisão ativa por ID. |
 | Fatos | Objeto com nomes no formato das variáveis da DSL. Valores de texto não vazio, números finitos ou booleanos. |
-| Variante | `id` único no caso e `fatos` com substituições de chaves existentes. Use `{}` para repetir a base. |
+| Variante | `id` único no caso e `fatos` com substituições de chaves existentes. Use `{}` para repetir a base. O campo opcional `ateEtapa` indica o ID da última etapa permitida, inclusive. |
 | Etapa | `id` único no caso, `modulo` pelo ID, `premissas` em texto, `entradas`, `fontes` por ID de norma e `resultados` por ID do módulo. As listas e as entradas precisam de conteúdo. |
 
 IDs de caso, etapa e variante e rotas usam letras minúsculas ASCII, dígitos e hífens, começando por letra. A ordem das etapas define o percurso, sem participar da identidade. Em `entradas: { perigo: 'risco' }`, o campo `perigo` de Tutelas recebe o fato `risco` da variante. Use `entradasPorVariante: { renuncia: { forma: 'formaRenuncia' } }` para acrescentar campos exclusivos de uma variante. Repetir uma entrada comum é erro. Para cada variante, `checkInput` verifica os valores e `engine.run` confere o conjunto, inclusive a ordem das datas. Um campo declarado pela etapa precisa estar visível para que o motor use seu valor. A existência de uma referência não valida o mérito jurídico.
 
 - `porId` e `porRota` indexam os casos. Trate as declarações como configuração de leitura. Para alterar o acervo, reconstrua o catálogo.
 - `casosDoModulo(id)` devolve cada história uma vez, mesmo que repita o laboratório. Um módulo sem caso devolve uma lista vazia.
-- `resolver({ caso, revisao, variante, etapa })` devolve a etapa, o módulo e uma cópia das entradas em `dados`. Referências desconhecidas ou de outra revisão devolvem `null`. Respostas do estudante não alimentam os fatos.
+- `etapasDaVariante(casoId, varianteId)` devolve a sequência permitida, somente para leitura, ou `null` para referência desconhecida. Sem `ateEtapa`, a variante percorre a lista completa. O catálogo recusa um limite ausente da lista, uma etapa que nenhuma variante alcança ou entradas específicas de variante fora do seu percurso.
+- `resolver({ caso, revisao, variante, etapa })` devolve a etapa, o módulo e uma cópia das entradas em `dados`. Referências desconhecidas, posteriores ao limite da variante ou de outra revisão devolvem `null`. Respostas do estudante não alimentam os fatos.
 
 Antes de `boot`, use [`UI.registrarCaso(caso, render, dica)`](../js/ui/casos.js). A lista usa `resumo` ou a contagem de etapas, a central pode exibir `pergunta` e a variante pode oferecer `nome`. A opção `desafio` habilita o link com o argumento `/desafio`. A função `render(host, argumento)` devolve o elemento focalizável da resposta, quando houver. A função opcional `dica(etapaId, varianteId)` orienta a exploração.
 
-Cada sessão guarda na aba uma tentativa por variante e respostas por ID de etapa. Após responder, `sessao.explorar(etapa)` leva à rota normal do laboratório com estudo temporário. O histórico guarda a referência e uma chave aleatória da resposta. Trocar a resposta, excluir a tentativa ou recarregar invalida a visita. Referências antigas abrem o estudo livre. A sessão restaura o estudo e a aba do laboratório ao sair. O desafio da Maré conserva sua própria tentativa.
+Cada sessão guarda na aba uma tentativa por variante e respostas por ID de etapa. Use `tentativa.etapas` para navegar e contar etapas. A tentativa rejeita a seleção e a resposta fora desse percurso, mesmo quando o laboratório se repete. Sem resposta válida, `sessao.explorar(etapa)` devolve `null`. Após responder, `sessao.explorar(etapa)` leva à rota normal do laboratório com estudo temporário. O histórico guarda a referência e uma chave aleatória da resposta. Trocar a resposta, excluir a tentativa ou recarregar invalida a visita. Referências antigas abrem o estudo livre. A sessão restaura o estudo e a aba do laboratório ao sair. O desafio da Maré conserva sua própria tentativa.
 
 ## 7. Convenções de identificação
 

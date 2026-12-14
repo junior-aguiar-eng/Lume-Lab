@@ -31,7 +31,7 @@
     return nomes;
   }
 
-  function variantesDoCaso(caso) {
+  function variantesDoCaso(caso, percurso) {
     var variantes = new Map();
     conferirFatos(caso.fatos, caso.id);
     lista(caso.variantes, caso.id + '/variantes').forEach(function (v) {
@@ -39,12 +39,18 @@
       conferirFatos(v.fatos, caso.id + '/' + v.id).forEach(function (nome) {
         exigir(has(caso.fatos, nome), 'Fato inexistente em ' + caso.id + '/' + v.id + ': ' + nome);
       });
-      variantes.set(v.id, Object.assign({}, caso.fatos, v.fatos));
+      var fim = v.ateEtapa === undefined ? percurso.length - 1 :
+        percurso.findIndex(function (e) { return e.id === v.ateEtapa; });
+      exigir(fim >= 0, 'Etapa final inexistente em ' + caso.id + '/' + v.id);
+      variantes.set(v.id, {
+        fatos: Object.assign({}, caso.fatos, v.fatos),
+        etapas: Object.freeze(percurso.slice(0, fim + 1))
+      });
     });
     return variantes;
   }
 
-  function prepararEtapa(caso, etapa, variantes) {
+  function prepararEtapa(caso, etapa, variantes, indice) {
     var onde = caso.id + '/' + etapa.id;
     var modulo = L.registry.get(etapa.modulo);
     exigir(modulo && modulo.id === etapa.modulo, 'Módulo inexistente em ' + onde + ': ' + etapa.modulo);
@@ -60,12 +66,15 @@
     var extras = etapa.entradasPorVariante === undefined ? {} : etapa.entradasPorVariante;
     campos(extras, onde + '/entradasPorVariante').forEach(function (id) {
       exigir(variantes.has(id), 'Variante inexistente em ' + onde + ': ' + id);
+      exigir(indice < variantes.get(id).etapas.length, 'Entradas fora do percurso em ' + onde + '/' + id);
       campos(extras[id], onde + '/' + id).forEach(function (nome) {
         exigir(!has(etapa.entradas, nome), 'Campo repetido em ' + onde + ': ' + nome);
       });
     });
     var dadosPorVariante = new Map();
-    variantes.forEach(function (fatos, id) {
+    variantes.forEach(function (variante, id) {
+      if (indice >= variante.etapas.length) return;
+      var fatos = variante.fatos;
       var dados = {}, origem = onde + '/' + id;
       var adicionais = has(extras, id) ? extras[id] : {};
       var nomes = comuns.concat(Object.keys(adicionais));
@@ -91,6 +100,7 @@
       });
       dadosPorVariante.set(id, dados);
     });
+    exigir(dadosPorVariante.size, 'Etapa inacessível em ' + onde);
     return { modulo: modulo, etapa: etapa, dados: dadosPorVariante };
   }
 
@@ -102,7 +112,7 @@
     registro.familias.forEach(function (f) {
       [f.rota, f.ferramentas].forEach(function (rota) { if (rota) ocupadas.add(rota); });
     });
-    var porId = new Map(), porRota = new Map(), porModulo = new Map(), etapas = new Map();
+    var porId = new Map(), porRota = new Map(), porModulo = new Map(), percursos = new Map();
     exigir(Array.isArray(casos), 'Lista de casos inválida');
     casos.forEach(function (caso) {
       conferirId(caso, porId, 'casos');
@@ -110,10 +120,14 @@
       exigir(Number.isSafeInteger(caso.revisao) && caso.revisao > 0, 'Revisão inválida em ' + caso.id);
       exigir(identificador(caso.rota) && !ocupadas.has(caso.rota) &&
         !laboratorios.porRota.has(caso.rota) && !porRota.has(caso.rota), 'Rota inválida ou ocupada: ' + caso.rota);
-      var variantes = variantesDoCaso(caso), porEtapa = new Map(), modulos = new Set();
-      lista(caso.etapas, caso.id + '/etapas').forEach(function (etapa) {
+      var percurso = lista(caso.etapas, caso.id + '/etapas'), porEtapa = new Map(), modulos = new Set();
+      percurso.forEach(function (etapa) {
         conferirId(etapa, porEtapa, caso.id + '/etapas');
-        porEtapa.set(etapa.id, prepararEtapa(caso, etapa, variantes));
+        porEtapa.set(etapa.id, etapa);
+      });
+      var variantes = variantesDoCaso(caso, percurso);
+      percurso.forEach(function (etapa, indice) {
+        porEtapa.set(etapa.id, prepararEtapa(caso, etapa, variantes, indice));
         modulos.add(etapa.modulo);
       });
       modulos.forEach(function (id) {
@@ -122,15 +136,19 @@
       });
       porId.set(caso.id, caso);
       porRota.set(caso.rota, caso);
-      etapas.set(caso.id, porEtapa);
+      percursos.set(caso.id, { etapas: porEtapa, variantes: variantes });
     });
     return {
       porId: porId, porRota: porRota,
       casosDoModulo: function (id) { return (porModulo.get(id) || []).slice(); },
+      etapasDaVariante: function (id, variante) {
+        var percurso = percursos.get(id), v = percurso && percurso.variantes.get(variante);
+        return v ? v.etapas : null;
+      },
       resolver: function (ref) {
         var caso = ref && porId.get(ref.caso);
         if (!caso || caso.revisao !== ref.revisao) return null;
-        var destino = etapas.get(caso.id).get(ref.etapa);
+        var destino = percursos.get(caso.id).etapas.get(ref.etapa);
         if (!destino || !destino.dados.has(ref.variante)) return null;
         return { modulo: destino.modulo, etapa: destino.etapa, dados: Object.assign({}, destino.dados.get(ref.variante)) };
       }

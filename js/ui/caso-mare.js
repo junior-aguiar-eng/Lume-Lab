@@ -116,9 +116,9 @@
     function desenhar(foco) {
       var variante = sessao.variante, atual = variante.id, t = sessao.selecionar(variante);
       var c = L.suc.casoMare(atual), etapa = t.etapa, e = etapas(c)[etapa.id];
-      var i = caso.etapas.indexOf(etapa), total = caso.etapas.length;
+      var i = t.etapas.indexOf(etapa), total = t.etapas.length;
       var marcada = t.respostas.get(etapa.id), resposta = marcada && marcada.opcao;
-      function ir(j) { t.etapa = caso.etapas[j]; desenhar('h2'); }
+      function ir(j) { t.etapa = t.etapas[j]; desenhar('h2'); }
       function variantes() {
         return h('div', { class: 'mare-acoes' }, caso.variantes.map(function (v) {
           var b = botao(v.nome, function () { mudar(v); }, v === variante ? 'btn on' : 'btn');
@@ -126,7 +126,7 @@
           var tentativa = sessao.tentativa(v.id);
           if (tentativa) {
             var feitas = tentativa.respostas.size;
-            b.appendChild(h('small', { text: feitas + '/' + total, 'aria-label': feitas + ' de ' + total + ' respondidas' }));
+            b.appendChild(h('small', { text: feitas + '/' + tentativa.etapas.length, 'aria-label': feitas + ' de ' + tentativa.etapas.length + ' respondidas' }));
           }
           return b;
         }));
