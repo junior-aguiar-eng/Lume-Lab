@@ -130,6 +130,7 @@
           { f: 'ct', t: 'st', l: 'Só o agravo impede', w: ['eq', '$corrente', 'b'] }, { f: 'ct', t: 'seg', l: 'Contestação impede', w: ['eq', '$corrente', 'a'] }
         ]
       },
+      { id: 'linha', type: 'linha-normativa', title: 'Evolução normativa', marcos: { julgamento: 'Julgamento da controvérsia' } },
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [colecaoDoMuseu(true), acessoAoSistema(true), colecaoDoMuseu(false), acessoAoSistema(false)] }
     ],
     recall: [
