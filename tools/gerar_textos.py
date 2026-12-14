@@ -7,7 +7,7 @@ Ferramenta editorial: roda fora do navegador e não é dependência do Lab.
 Fontes:
   - normas.leg.br (JSON-LD por dispositivo, versões datadas, licença CC BY 4.0): CC, CF, CPC.
   - API de Dados Abertos do Senado: nome da lei alteradora de cada versão (datAssinatura = data da versão).
-  - Textos sem estrutura no normas.leg.br (Lei 9.278/1996) e teses do STF entram de TEXTO_MANUAL, com a fonte conferida.
+  - Textos da Câmara (CPP, arts. 311 e 316, e Lei Maria da Penha, art. 20), Lei 9.278/1996 e teses do STF entram de TEXTO_MANUAL, com a fonte conferida.
 Regra: a versão vigente é a de data mais recente; as anteriores vão para o histórico do dispositivo.
 """
 import html, json, os, re, sys, time, urllib.request, urllib.parse
@@ -64,6 +64,17 @@ DISP_COMPILADOS = [('cp:69', 'cp', '69', 'Art. 69'), ('cp:70', 'cp', '70', 'Art.
                    ('cpp:312', 'cpp', '312', 'Art. 312'), ('cpp:319', 'cpp', '319', 'Art. 319'), ('l8112:238', 'l8112', '238', 'Art. 238'), ('l9605:34', 'l9605', '34', 'Art. 34')]
 
 TEXTO_MANUAL = {
+    'cpp:311': {'dip': 'Código de Processo Penal', 'sigla': 'CPP', 'rot': 'Art. 311', 'urn': 'urn:lex:br:federal:decreto.lei:1941-10-03;3689!art311',
+        'partes': [{'id': 'cpt', 'rot': '', 'txt': 'Em qualquer fase da investigação policial ou do processo penal, caberá a prisão preventiva decretada pelo juiz, a requerimento do Ministério Público, do querelante ou do assistente, ou por representação da autoridade policial.'}],
+        'fonte': 'Câmara dos Deputados, legislação atualizada', 'url': 'https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-3689-3-outubro-1941-322206-normaatualizada-pe.html', 'conf': '2026-12-14'},
+    'cpp:316': {'dip': 'Código de Processo Penal', 'sigla': 'CPP', 'rot': 'Art. 316', 'urn': 'urn:lex:br:federal:decreto.lei:1941-10-03;3689!art316',
+        'partes': [{'id': 'cpt', 'rot': '', 'txt': 'O juiz poderá, de ofício ou a pedido das partes, revogar a prisão preventiva se, no correr da investigação ou do processo, verificar a falta de motivo para que ela subsista, bem como novamente decretá-la, se sobrevierem razões que a justifiquem.'},
+                   {'id': 'par1u', 'rot': 'Parágrafo único.', 'txt': 'Decretada a prisão preventiva, deverá o órgão emissor da decisão revisar a necessidade de sua manutenção a cada 90 (noventa) dias, mediante decisão fundamentada, de ofício, sob pena de tornar a prisão ilegal.'}],
+        'fonte': 'Câmara dos Deputados, legislação atualizada', 'url': 'https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-3689-3-outubro-1941-322206-normaatualizada-pe.html', 'conf': '2026-12-14'},
+    'lmp:20': {'dip': 'Lei Maria da Penha', 'sigla': 'Lei 11.340/2006', 'rot': 'Art. 20', 'urn': 'urn:lex:br:federal:lei:2006-08-07;11340!art20',
+        'partes': [{'id': 'cpt', 'rot': '', 'txt': 'Em qualquer fase do inquérito policial ou da instrução criminal, caberá a prisão preventiva do agressor, decretada pelo juiz, de ofício, a requerimento do Ministério Público ou mediante representação da autoridade policial.'},
+                   {'id': 'par1u', 'rot': 'Parágrafo único.', 'txt': 'O juiz poderá revogar a prisão preventiva se, no curso do processo, verificar a falta de motivo para que subsista, bem como de novo decretá-la, se sobrevierem razões que a justifiquem.'}],
+        'fonte': 'Câmara dos Deputados, legislação atualizada', 'url': 'https://www2.camara.leg.br/legin/fed/lei/2006/lei-11340-7-agosto-2006-545133-normaatualizada-pl.html', 'conf': '2026-12-14'},
     'l9278:7': {'dip': 'Lei 9.278/1996', 'rot': 'Art. 7º', 'urn': 'urn:lex:br:federal:lei:1996-05-10;9278!art7',
                 'partes': [{'id': 'cpt', 'rot': '', 'txt': 'Dissolvida a união estável por rescisão, a assistência material prevista nesta Lei será prestada por um dos conviventes ao que dela necessitar, a título de alimentos.'},
                            {'id': 'par1u', 'rot': 'Parágrafo único.', 'txt': 'Dissolvida a união estável por morte de um dos conviventes, o sobrevivente terá direito real de habitação, enquanto viver ou não constituir nova união ou casamento, relativamente ao imóvel destinado à residência da família.'}],
@@ -92,6 +103,7 @@ NORMA_TEXTO = {'cp69': ['cp:69'], 'cp70': ['cp:70'], 'cp71': ['cp:71'], 'lei9099
                **{'cc%d' % a: ['cc:%d' % a] for a in [2, 80, 166, 1784, 1785, 1787, 1793, 1794, 1798, 1799, 1805, 1808, 1809, 1812, 1817, 1818]}, 'cpc792': ['cpc:792'],
                **{'cc%d' % a: ['cc:%d' % a] for a in [2016, 2017, 2019, 2021, 2022]}, **{'cpc%d' % a: ['cpc:%d' % a] for a in [612, 617, 642, 654, 659, 662, 664, 665, 669]},
                'cc3': ['cc:3'], 'cc4': ['cc:4'], 'cc151': ['cc:151'], 'cpc949': ['cpc:949'], 'cf220-6': ['cf:220-6'],
+               'cpp311': ['cpp:311'], 'cpp316': ['cpp:316'], 'lmp20': ['lmp:20'],
                'cp10': ['cp:10'], 'cp180-3': ['cp:180'], 'cpp282': ['cpp:282'], 'cpp310': ['cpp:310'], 'cpp312': ['cpp:312'], 'cpp319': ['cpp:319'],
                'l8112-238': ['l8112:238'], 'lei9605-art34': ['l9605:34'],
                'cnj-res35-12a': ['res35:12-A'], 'cnj-res35-12b': ['res35:12-B'], 'cnj-res35-15': ['res35:15'],
@@ -101,6 +113,12 @@ for a in [1659, 1660, 1829, 1830, 1831, 1832, 1833, 1835, 1836, 1837, 1838, 1839
     NORMA_TEXTO['cc%d' % a] = ['cc:%d' % a]
 
 LEI_SECA = {
+    'pp.cautelares': {
+        'titulo': 'Lei seca da prisão preventiva',
+        'criterio': 'Distinga o pedido de prisão, a escolha das cautelares e a revisão periódica.',
+        'blocos': [
+            {'t': 'Provocação e alternativas', 'itens': ['cpp:282', 'cpp:310', 'cpp:311', 'lmp:20', 'cpp:319']},
+            {'t': 'Requisitos e manutenção', 'itens': ['cpp:312', 'cpp:316']}]},
     'penal.concurso': {
         'titulo': 'Lei seca do concurso de crimes',
         'criterio': 'Compare os intervalos de aumento e o requisito objetivo da suspensão condicional do processo.',
