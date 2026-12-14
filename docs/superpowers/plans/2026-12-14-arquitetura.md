@@ -1,6 +1,6 @@
 # LUME Lab · Plano de arquitetura para expansão do acervo
 
-**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · execução autorizada até ARQ-4B**
+**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · ARQ-5 com condições para implementação**
 
 Base de análise · [v0.2.67, main em 6ed3891](https://github.com/junior-aguiar-eng/Lume-Lab/tree/6ed3891) · 14 laboratórios, 5 áreas, 66 exercícios e 1 caso integrado. O [PR #65](https://github.com/junior-aguiar-eng/Lume-Lab/pull/65) do Claude estava em rascunho e ficou fora dessa base.
 
@@ -8,7 +8,7 @@ Base de análise · [v0.2.67, main em 6ed3891](https://github.com/junior-aguiar-
 
 Cada laboratório deve funcionar sozinho. O estudante encontra o instituto por área, assunto ou busca. Ao abrir uma história, percorre uma sequência de decisões que pode atravessar áreas e voltar a um laboratório já visitado. A qualidade de um caso depende do que se aprende ao relacionar as etapas. Não haverá meta de incluir todos os laboratórios em narrativas.
 
-**Limite da execução.** O mantenedor aprovou os contratos da [ARQ-4A](https://github.com/junior-aguiar-eng/Lume-Lab/pull/70) e autorizou a migração da Maré. Avaliar a ARQ-4B antes de iniciar a ARQ-5. A narrativa do piloto requer decisão jurídica própria.
+**Limite da execução.** O mantenedor aprovou os contratos da [ARQ-4A](https://github.com/junior-aguiar-eng/Lume-Lab/pull/70) e autorizou a migração da Maré. O mantenedor aprovou V1 a V3 e condicionou V4 às fontes e ao bloqueio do percurso tardio. A programação do caso aguarda esses pré-requisitos e autorização.
 
 | Bloco | Entregas | Decisão ao final |
 |---|---|---|
@@ -64,11 +64,13 @@ Atualizar a base, conferir os PRs pendentes e registrar a situação encontrada 
 
 **4A · Contratos integrados pelo #70.** Os [testes Node](../../../tests/casos_integrados.js) exercitam o [contrato](../../DSL.md#62-casos-integrados) com Civil → Processo Civil → Civil e um segundo caso que reutiliza Invalidade. A consulta por módulo deve devolver dois casos para Invalidade, um para Tutelas e nenhum para PAD. Reordenar etapas conserva o destino por ID. Recusar identificadores repetidos, rotas ocupadas, fatos desconhecidos, entradas inválidas e referências ausentes. Reproduzir com `node js/tests/run.js`. Comparar as duas distribuições com a main em `a4a6520`.
 
-**4B · Migração em revisão** · [`feat/arq4b-migracao-mare`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afeat%2Farq4b-migracao-mare). A [declaração da Maré](../../../js/data/caso-mare.js) identifica cada etapa e os fatos fornecidos. A [sessão](../../../js/ui/casos.js) controla a visita temporária, a restauração e o retorno à resposta. Os cálculos sucessórios e o desafio documental continuam específicos da história. Rotas preservadas em `#sucessoes-caso` e `#sucessoes-caso/desafio`. Comparar com a ARQ-3 em `a4a6520` e com a base da migração em `6856665`.
+**4B · Migração integrada pelo [#72](https://github.com/junior-aguiar-eng/Lume-Lab/pull/72).** A [declaração da Maré](../../../js/data/caso-mare.js) identifica cada etapa e os fatos fornecidos. A [sessão](../../../js/ui/casos.js) controla a visita temporária, a restauração e o retorno à resposta. Os cálculos sucessórios e o desafio documental continuam específicos da história. Rotas preservadas em `#sucessoes-caso` e `#sucessoes-caso/desafio`. Comparar com a ARQ-3 em `a4a6520` e com a base da migração em `6856665`.
 
 **Aceite.** Reexecutar as 3 variantes nas 4 etapas, com acerto, erro, restauração, retorno por teclado e histórico do navegador. Confirmar a independência de “A escritura das 16h”. Excluir uma tentativa somente após confirmação e preservar as demais. Testar duas etapas do mesmo módulo e um caso sintético entre áreas. A Maré permanece utilizável mesmo que o piloto seja adiado.
 
 ### 5 · Validar um caso entre Direito Civil e Processo Civil
+
+**Parecer de 14/12/2026** · [O guindaste de Elisa](../../casos/guindaste.md), pontos V1 a V4 registrados no [#73](https://github.com/junior-aguiar-eng/Lume-Lab/pull/73).
 
 **Depende de 3 e 4.** A primeira entrega é exclusivamente jurídica e pedagógica. Proponho ampliar, em narrativa separada, o exercício [A cessão do guindaste](https://github.com/junior-aguiar-eng/Lume-Lab/blob/6ed3891/js/modules/civil/invalidade.js#L24-L43). Preservar as duas versões já existentes.
 
@@ -79,7 +81,7 @@ Atualizar a base, conferir os PRs pendentes e registrar a situação encontrada 
 | 3 | Tutelas provisórias | Na variante tempestiva, que prova do risco de alienação justificaria pedir proteção cautelar? |
 | 4 | Recursos e prazos | Dada uma decisão interlocutória expressa sobre a tutela e a intimação, qual via impugnativa e qual prazo examinar? |
 
-A cessação da ameaça e a data de ajuizamento alimentam o cálculo. O risco de alienação, a prova disponível, a decisão e a intimação são fatos novos a validar. A tempestividade isolada não demonstra urgência. A variante tardia pode terminar na etapa 2 com explicação do recorte didático. Nenhuma etapa deverá inferir automaticamente o conteúdo da decisão judicial.
+A cessação da ameaça e a data de ajuizamento alimentam o cálculo. O risco de alienação, a prova disponível, a decisão e a intimação são fatos novos a validar. A tempestividade isolada não demonstra urgência. A variante tardia termina na etapa 2 com explicação do recorte didático. Nenhuma etapa deverá inferir automaticamente o conteúdo da decisão judicial.
 
 **Antes de programar.** Submeter narrativa, cronologia, documentos fictícios, alternativas, fontes oficiais, gabaritos, hipóteses excluídas e tratamento de fatos insuficientes. Exigir decisão humana identificável sobre esses itens. Se faltar capacidade em um módulo, delimitar a hipótese ou propor a ampliação separadamente.
 
