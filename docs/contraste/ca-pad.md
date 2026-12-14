@@ -1,0 +1,65 @@
+# Processo administrativo disciplinar · C0
+
+[Laboratório ca.pad](../../js/modules/ca/pad.js) · [cálculo padClock](../../js/domain/calc.js) · main `da92236` · v0.2.63 · 13/12/2026 em Fortaleza (14/12 UTC).
+
+**Escopo aprovado em 13/12/2026 (Fortaleza)** pela [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355). PAD-1 e PAD-2 aprovadas. PAD-3 adiada. As sínteses aguardam curadoria editorial. Os casos fictícios tratam de servidores civis regidos pela Lei 8.112/1990, sem crime, causas especiais ou outro procedimento. Não se aplicam automaticamente a estados ou militares.
+
+## Triagem das regras
+
+| Regra e fonte atual | A letra produz o mesmo desfecho? | Encaminhamento |
+|---|---|---|
+| `m-ini` · art. 142, § 1º, e Súmula 635 | A lei não identifica quem precisa conhecer o fato. O STJ identifica a autoridade competente para abrir o procedimento. | PAD-1 · `integracao` |
+| `m-int` · art. 142, §§ 3º e 4º, e Súmula 635 | Na primeira instauração válida de PAD ordinário, sim quanto à interrupção. Sem decisão após 140 dias, não quanto à duração. | PAD-2 · `restricao` sobre a duração |
+| `m-int` · origem dos 140 dias, arts. 152 e 167 | A soma dos prazos de conclusão, prorrogação e julgamento explica o limite, mas os artigos não fixam sozinhos o efeito prescricional. | Mesmo PAD-2. Não duplicar a contagem. |
+| `m-crime` · art. 142, § 2º, e CP, art. 109 | Sim no recorte de pena máxima em abstrato, sem condenação ou causa especial. A regra remete à lei penal. | Sem contraste. O cartão classificado como `juris` só cita o CP. Rever a classificação e explicitar o limite. |
+
+Não há `controversia` nem `excecao` infralegal. A leitura de `m-semins` e `m-dec`, embora rotulada como lei, também depende da Súmula 635. O aviso `m-pmal` delimita o regime. A investigação preliminar do caso guiado e uma sindicância formal não são necessariamente o mesmo ato.
+
+## PAD-1 · Quem precisa conhecer o fato?
+
+**Proposta de `integracao`.** Em 10/06/2025, a chefia imediata tomou ciência documentada de infração punível com advertência. Não tinha competência para abrir o procedimento. Em 10/12/2025, o relatório chegou ao reitor, única autoridade competente. Não houve instauração. Pergunta em 10/04/2026, como na rodada `relatorio-2025-12-10` do laboratório.
+
+| Leitura | É possível fixar o início e concluir pela prescrição? |
+|---|---|
+| Art. 142, III e § 1º, isolado | Prazo de 180 dias. A expressão “data em que o fato se tornou conhecido” não escolhe entre os dois destinatários. Sem marco único, não calcular um vencimento literal. |
+| Súmula 635 do STJ | Ciência em 10/12/2025. Vencimento nominal em 08/06/2026. Prazo em curso na consulta. |
+
+**Por que isso importa.** Usar 10/06/2025 no simulador leva a 07/12/2025 como vencimento nominal e a “Prescrita” em abril. É uma simulação do erro de escolher a chefia como marco. A lei não manda usar a primeira notícia ou a data da infração. O dever de apuração do art. 143 não resolve por si a competência para instaurar.
+
+**Controle e limite.** Se a própria chefia for a autoridade competente e não houver outro marco, as leituras convergem. O motor recebe apenas `dataCiencia`, já qualificada pela ajuda. Preservar esse significado. Para propor o par de perguntas, identificar expressamente duas ciências e a competência de cada destinatário. Não criar uma ciência anterior nos estudos existentes. Se a competência estiver em disputa, deixar a conclusão em aberto.
+
+## PAD-2 · O prazo fica interrompido até a decisão final?
+
+**Proposta de `restricao`.** A autoridade competente conhece a infração em 10/01/2025. A primeira portaria válida de PAD ordinário é publicada em 12/02/2025, antes do vencimento original em 09/07/2025. Cabe apenas advertência. Em 30/12/2025 ainda não houve decisão. Admita expediente em 29/12/2025 e ausência de causa adicional de suspensão ou interrupção.
+
+| Leitura | Situação em 30/12/2025 |
+|---|---|
+| Art. 142, §§ 3º e 4º, isolado, com a expressão “até a decisão final proferida por autoridade competente” | Prazo ainda interrompido. Sem decisão final, não há data de retomada nem novo vencimento determinado por essa leitura. |
+| Súmula 635 do STJ | Prescrita. A interrupção terminou no 140º dia, 02/07/2025. O primeiro dia do novo prazo integral foi 03/07. Os 180 dias terminaram em 29/12/2025. |
+
+**Memória de cálculo.** O limite de 140 dias corresponde a 60 para conclusão, até 60 de prorrogação quando justificada e 20 para julgamento. O art. 167 conta estes últimos do recebimento do processo. O limite sumular não pressupõe uma prorrogação concedida em cada processo. O vencimento nominal do exemplo é a publicação mais 140 e mais 180 dias corridos. Não somar outro dia ao tomar o 141º como primeiro dia contado. O simples excesso do prazo de julgamento não anula o PAD (art. 169, § 1º) nem consuma sozinho a prescrição.
+
+| Fronteira para futura regressão | Texto isolado | Aplicação esperada |
+|---|---|---|
+| Sem decisão em 02/07, 140º dia | Interrompido | Interrompido |
+| Decisão final em 02/07 | Decidida a tempo | Decidida a tempo, sem retomada |
+| Sem decisão em 03/07, 141º dia | Interrompido | Em curso por inteiro, sem aproveitar apenas o saldo |
+| Sem decisão em 29/12 | Interrompido | Último dia nominal, ainda em curso |
+| Primeira instauração só em 10/07, após o vencimento original, com expediente em 09/07 | Prescrita | Prescrita, sem reabertura |
+
+O motor atual reproduz a coluna aplicada. Condicionar a comparação à instauração efetiva, tempestiva e válida, com o prazo de 140 dias já ultrapassado. Na primeira entrega, restringir a processos sem decisão até a consulta. Não projetar a resposta aplicada para a linha do tempo da leitura isolada. Uma decisão posterior, se incluída futuramente, exige comparar o prazo até o julgamento.
+
+## PAD-3 · Hipótese reservada para sindicância investigativa
+
+Em 10/01/2025, a autoridade competente conhece infração sujeita a advertência. Em 12/05/2025 instaura formalmente sindicância exclusivamente investigativa, sem acusação e sem poder sancionador. Não há outro ato até 11/08/2025. Uma leitura ampla da palavra “sindicância” no § 3º manteria a interrupção. Pela Súmula 635, falta caráter punitivo e o prazo nominal terminou em 09/07/2025, dia com expediente na hipótese.
+
+**Adiamento confirmado.** Seria uma `restricao` se a leitura ampla for aceita. O campo `instaurado` representa apenas PAD ordinário. Não o reutilizar para sindicância. A simples coleta preliminar de informações já exemplificada em `portaria-investigacao` não basta para contrapor as leituras. Examinar a natureza do ato, os arts. 143 a 146 e o regime da sindicância antes de ampliar o laboratório. A primeira instauração punitiva válida é o controle positivo quanto à interrupção. Não transferir automaticamente os 140 dias a outros ritos.
+
+## Fontes, tempo e providências
+
+- [Lei 8.112/1990, texto atualizado da Câmara](https://www2.camara.leg.br/legin/fed/lei/1990/lei-8112-11-dezembro-1990-322161-normaatualizada-pl.html), arts. 1º, 142 a 146, 152, 167, 169, § 1º, 238 e 252. Vigência desde a publicação em 12/12/1990. A contagem exclui o começo e inclui o vencimento. Sem expediente no vencimento, o art. 238 prevê prorrogação ao primeiro dia útil seguinte. O laboratório não conhece o calendário da repartição.
+- [STJ, Informativo 649, p. 1](https://processo.stj.jus.br/docs_internet/informativos/PDF/Inf0649.pdf#page=1), Súmula 635, Primeira Seção, j. 12/06/2019, DJe 17/06/2019. Enunciado lido na publicação institucional de 21/06/2019. O [SCON](https://scon.stj.jus.br/SCON/sumstj/toc.jsp?sumula=635.num.) não respondeu nesta rodada. Sem modulação expressa no enunciado. O DJe não foi adotado como início automático da tese. Os casos são posteriores e não resolvem transições históricas.
+- [CP, art. 109](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html), texto atualizado da Câmara. Conferência limitada ao enquadramento da pena abstrata. A existência de persecução penal, pena concreta e causas especiais fica fora das propostas.
+- A consulta aos textos legislativos e ao Informativo ocorreu na data do levantamento. Os quadros são sínteses, salvo os fragmentos entre aspas. A ficha `stj-sum635` já possui registro de conferência anterior. Recomendo explicitar a competência para instaurar e a natureza punitiva da sindicância na síntese, rever a atribuição dos cartões e incluir o art. 142 na lei seca, que hoje só contém o art. 238 desse diploma. Conferir `q-140` quando o ato for futuro ou tardio. Preservar `padClock`, IDs e estudos antigos até decisão específica.
+
+**Decisão.** PAD-1 aprovada como `integracao` e PAD-2 como `restricao`. Ajustes de fontes, lei seca e enunciados autorizados em separado, preservando `padClock` e os estudos anteriores.
