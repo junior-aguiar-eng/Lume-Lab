@@ -94,7 +94,8 @@
   n('cc206-3-v', 'CC, art. 206, §3º, V', 'lei', 'Prescreve em três anos a pretensão de reparação civil.');
   n('cc206-5-i', 'CC, art. 206, §5º, I', 'lei', 'Prescreve em cinco anos a pretensão de cobrança de dívidas líquidas constantes de instrumento público ou particular.');
   n('cdc27', 'CDC, art. 27', 'lei', 'Prescreve em cinco anos a pretensão de reparação por fato do produto ou do serviço, a partir do conhecimento do dano e de sua autoria.');
-  n('cpc240', 'CPC, art. 240, §§ 1º a 3º', 'lei', 'A interrupção da prescrição, operada pelo despacho que ordena a citação, ainda que proferido por juízo incompetente, retroage à propositura se o autor adotar em dez dias as providências necessárias para viabilizar a citação. A demora exclusiva do serviço judiciário não o prejudica.');
+  n('cpc240', 'CPC, art. 240, §§ 1º a 4º', 'lei', 'A interrupção da prescrição, operada pelo despacho que ordena a citação, ainda que proferido por juízo incompetente, retroage à propositura se o autor adotar em dez dias as providências necessárias para viabilizar a citação. A demora exclusiva do serviço judiciário não o prejudica. A retroação também alcança a decadência e os demais prazos extintivos legais, sem reiniciar o prazo decadencial.');
+  n('cpc312', 'CPC, art. 312', 'lei', 'A ação é proposta com o protocolo da petição inicial. Os efeitos do art. 240 quanto ao réu dependem de citação válida.');
   n('stj-eresp1281594', 'STJ, EREsp 1.281.594/SP (Corte Especial, 15/5/2019)', 'juris', 'A pretensão de reparação por inadimplemento contratual segue o prazo geral de dez anos do art. 205, salvo prazo específico. A Corte Especial restringe o triênio do art. 206, § 3º, V, à reparação extracontratual.', 'conferida', 'Decisão por maioria (7 a 5).');
   n('cc207', 'CC, art. 207', 'lei', 'Salvo disposição legal em contrário, não se aplicam à decadência as normas que impedem, suspendem ou interrompem a prescrição.');
   n('cc208', 'CC, art. 208', 'lei', 'Aplica-se à decadência o disposto nos arts. 195 e 198, I.');
@@ -118,7 +119,9 @@
 
   /* ---- Processo Civil ---- */
   n('cpc294', 'CPC, art. 294', 'lei', 'A tutela provisória pode fundamentar-se em urgência ou evidência; a de urgência pode ser cautelar ou antecipada, antecedente ou incidental.');
+  n('cpc297', 'CPC, art. 297', 'lei', 'O juiz pode determinar as medidas adequadas à efetivação da tutela provisória. Aplicam-se, no que couber, as normas do cumprimento provisório da sentença.');
   n('cpc300', 'CPC, art. 300', 'lei', 'Tutela de urgência exige probabilidade do direito e perigo de dano ou risco ao resultado útil; a antecipada não é concedida se houver perigo de irreversibilidade (§3º); caução possível (§1º).');
+  n('cpc301', 'CPC, art. 301', 'lei', 'Para assegurar o direito, a cautelar admite arresto, sequestro, arrolamento de bens, registro de protesto contra alienação de bem ou outra medida idônea.');
   n('cpc303', 'CPC, art. 303', 'lei', 'Tutela antecipada antecedente: petição limitada ao pedido de tutela; aditamento em 15 dias ou prazo maior; sem aditamento, extinção sem resolução do mérito.');
   n('cpc304', 'CPC, art. 304', 'lei', 'A tutela antecipada antecedente torna-se estável se não houver recurso; o processo é extinto; qualquer parte pode propor ação para rever, em dois anos; não faz coisa julgada.');
   n('cpc305', 'CPC, art. 305', 'lei', 'Tutela cautelar antecedente: a petição indica a lide e seu fundamento, a exposição sumária do direito e o perigo de dano ou risco ao resultado útil. A estabilização do art. 304 refere-se à tutela antecipada concedida nos termos do art. 303, e não à cautelar.');
@@ -131,7 +134,8 @@
   n('cpc224', 'CPC, art. 224', 'lei', 'Exclui-se o dia do começo e inclui-se o do vencimento; o prazo começa no primeiro dia útil após a intimação.');
   n('cpc180', 'CPC, arts. 180, 183 e 186', 'lei', 'Ministério Público, Fazenda Pública e Defensoria Pública têm prazo em dobro para manifestar-se.');
   n('cpc229', 'CPC, art. 229', 'lei', 'Litisconsortes com procuradores distintos, de escritórios diferentes, têm prazos contados em dobro, salvo autos eletrônicos.');
-  n('cpc1003', 'CPC, art. 1.003, §5º', 'lei', 'Exceto embargos de declaração, o prazo para interpor e responder recursos é de 15 dias.');
+  n('cpc995', 'CPC, art. 995', 'lei', 'Em regra, o recurso não impede a eficácia da decisão. Há exceções legais e judiciais. O relator pode suspendê-la se houver probabilidade de provimento e risco de dano grave, de difícil ou impossível reparação, decorrente dos efeitos imediatos.');
+  n('cpc1003', 'CPC, art. 1.003, caput e §§ 1º e 5º', 'lei', 'O prazo recursal tem como marco a intimação dos advogados, da sociedade de advogados, da Advocacia Pública, da Defensoria Pública ou do Ministério Público. Se a decisão é proferida em audiência, consideram-se intimados nessa ocasião. Exceto para embargos de declaração, o prazo para interpor e responder recursos é de 15 dias.');
   n('cpc1009', 'CPC, art. 1.009', 'lei', 'Da sentença cabe apelação; interlocutórias não agraváveis ficam em preliminar de apelação ou nas contrarrazões.');
   n('cpc1012', 'CPC, art. 1.012', 'lei', 'A apelação tem efeito suspensivo, com as exceções do §1º.');
   n('cpc1015', 'CPC, art. 1.015', 'lei', 'Rol de decisões interlocutórias agraváveis, entre elas as sobre tutelas provisórias (I) e mérito do processo (II).');
@@ -227,7 +231,7 @@
   conf('cp', ['cp20', 'cp21', 'cp69', 'cp70', 'cp71', 'cp75', 'cp107', 'cp109', 'cp110', 'cp111', 'cp115', 'cp116', 'cp117', 'cp119']);
   conf('cpp', ['cpp282', 'cpp310', 'cpp311', 'cpp312', 'cpp313', 'cpp316', 'cpp366']);
   conf('cc', ['cc132', 'cc158', 'cc166', 'cc169', 'cc170', 'cc171', 'cc172', 'cc174', 'cc177', 'cc178', 'cc179', 'cc182', 'cc189', 'cc191', 'cc197', 'cc198', 'cc199', 'cc202', 'cc205', 'cc206-2', 'cc206-3-i', 'cc206-3-iv', 'cc206-3-v', 'cc206-5-i', 'cc207', 'cc208', 'cc209', 'cc210', 'cc211', 'cc1641', 'cc1784', 'cc1822', 'cc1829', 'cc1830', 'cc1831', 'cc1832', 'cc1833', 'cc1835', 'cc1836', 'cc1837', 'cc1838', 'cc1839', 'cc1840', 'cc1841', 'cc1844', 'cc1845', 'cc1846', 'cc1851', 'cc1852', 'cc1855']);
-  conf('cpc', ['cpc180', 'cpc219', 'cpc220', 'cpc224', 'cpc229', 'cpc294', 'cpc300', 'cpc303', 'cpc304', 'cpc305', 'cpc311', 'cpc487', 'cpc1003', 'cpc1009', 'cpc1012', 'cpc1015', 'cpc1019', 'cpc1023', 'cpc1026', 'cpc1029', 'cpc1070']);
+  conf('cpc', ['cpc180', 'cpc219', 'cpc220', 'cpc224', 'cpc229', 'cpc294', 'cpc300', 'cpc303', 'cpc304', 'cpc305', 'cpc311', 'cpc487', 'cpc1009', 'cpc1012', 'cpc1015', 'cpc1019', 'cpc1023', 'cpc1026', 'cpc1029', 'cpc1070']);
   conf('cf', ['cf5-xxx', 'cf5-xl', 'cf5-lvii', 'cf5-lxi', 'cf52-x', 'cf97', 'cf102-i-a', 'cf102-2', 'cf103', 'cf103-2', 'cf125-2']);
   conf('l8112', ['l8112-142', 'l8112-142-3', 'l8112-142-2', 'l8112-152']);
   conf('l9868', ['lei9868-27', 'lei12063']);
@@ -250,9 +254,13 @@
   N.cp71.conf = '2026-12-12';
   N.cp71.fonte = 'Câmara dos Deputados — Código Penal atualizado';
   N.cp71.url = 'https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html';
-  N.cpc1070.conf = '2026-12-12';
-  N.cpc1070.fonte = 'Câmara dos Deputados — Código de Processo Civil atualizado';
-  N.cpc1070.url = 'https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html';
+  var cpcCamara = 'https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html';
+  ['cpc240', 'cpc297', 'cpc301', 'cpc312', 'cpc995', 'cpc1003', 'cpc1070'].forEach(function (id) {
+    N[id].st = 'conferida';
+    N[id].conf = id === 'cpc1070' ? '2026-12-12' : '2026-12-14';
+    N[id].fonte = 'Câmara dos Deputados — Código de Processo Civil atualizado';
+    N[id].url = cpcCamara;
+  });
   /* conferidas na v0.1.0 em fontes públicas; mantidas, com a origem registrada */
   ['stf-t809', 'stf-t498', 'stf-t1236', 'stf-hc176473', 'stf-adi6581', 'stj-resp1368123', 'stj-resp1472945', 'stj-resp992749', 'stj-resp1617650', 'stj-eresp1281594', 'stj-resp1760966', 'stj-resp1797365', 'stj-t988', 'stj-sum676', 'stj-sum635', 'cjf-enun527'].forEach(function (id) { var x = N[id]; x.conf = x.conf || DIA; x.fonte = x.fonte || 'Conferência v0.1.0 em portais dos tribunais e notícias institucionais'; });
   /* C5 · escopo aprovado, fichas ainda pendentes de curadoria (docs/contraste/civil-*.md). */
@@ -410,7 +418,7 @@
     pend(id, 'Consulta direta ao verbete pendente. Aplicação corroborada em acórdão do STJ no levantamento de 13/12/2026.');
   });
   N['stj-resp1617650'].ref = 'STJ, REsp 1.617.650/RS (3ª T., Rel. Min. Paulo de Tarso Sanseverino, j. 11/6/2019, Inf. 651)';
-  ['cc138', 'cc167', 'cc168', 'cpc240'].forEach(function (id) {
+  ['cc138', 'cc167', 'cc168'].forEach(function (id) {
     pend(id, 'Síntese da revisão de Civil. Aguardando conferência editorial da redação e das ressalvas.');
   });
 

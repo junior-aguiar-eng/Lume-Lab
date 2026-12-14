@@ -435,7 +435,8 @@ class ContrasteUI(TestCase):
             expect(painel).to_have_count(0)
 
     def test_pc_lei_seca(self):
-        for mod, artigos in [('pc.recursos', (1009, 1015)), ('pc.tutelas', (303, 304))]:
+        for mod, artigos in [('pc.recursos', (995, 1003, 1009, 1015)), ('pc.tutelas', (297, 301, 303, 304)),
+                             ('civil.prescricao', (240, 312))]:
             page = self.abrir(375, mod)
             page.get_by_role('button', name='Lei seca do instituto').click()
             for art in artigos:

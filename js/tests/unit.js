@@ -670,6 +670,25 @@
     trecho('ca.pad', 'l8112:142', 'data em que o fato se tornou conhecido');
     trecho('ca.pad', 'l8112:142', 'até a decisão final');
   });
+  t('Lei seca', 'CPC · retroação, cautelares, intimação e efeito suspensivo', function () {
+    function conferir(modulo, art, trechos) {
+      var id = 'cpc' + art, chave = 'cpc:' + art, ficha = L.normas[id], texto = L.textos[chave];
+      eq(L.usosPorNorma[id].some(function (u) { return u.modulo === modulo; }), true, id);
+      eq(L.normaTexto[id].join(), chave);
+      eq(ficha.url, texto.url);
+      eq(ficha.conf, texto.conf);
+      eq(new Set(texto.partes.map(function (p) { return p.id; })).size, texto.partes.length, chave);
+      Object.keys(trechos).forEach(function (parte) {
+        eq(texto.partes.find(function (p) { return p.id === parte; }).txt.includes(trechos[parte]), true, chave + '/' + parte);
+      });
+    }
+    conferir('civil.prescricao', 240, { par4: '§ 1º aplica-se à decadência' });
+    conferir('civil.prescricao', 312, { cpt: 'quando a petição inicial for protocolada' });
+    conferir('pc.tutelas', 297, { cpt: 'efetivação da tutela provisória' });
+    conferir('pc.tutelas', 301, { cpt: 'qualquer outra medida idônea' });
+    conferir('pc.recursos', 995, { par1u: 'probabilidade de provimento do recurso' });
+    conferir('pc.recursos', 1003, { cpt: 'intimados da decisão', par1: 'intimados em audiência', par5: '15 (quinze) dias' });
+  });
   t('Lei seca', 'Caso Maré e colaterais abrem os artigos correspondentes', function () {
     [1659, 1660, 1842, 1843, 1853].forEach(function (art) {
       eq((L.normaTexto['cc' + art] || []).join(), 'cc:' + art);
