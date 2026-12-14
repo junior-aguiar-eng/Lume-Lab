@@ -81,9 +81,9 @@ class LinhaNormativaUI(TestCase):
         page = self.abrir(1280)
         voc = self.pergunta(page, 'Que código rege')
         expect(voc.locator('.ln-fontes .tag.st')).to_contain_text('conferida')
-        idade = self.pergunta(page, 'Que idade impõe')
-        expect(idade.locator('.ln-fontes .tag.st')).to_contain_text('a validar')
-        idade.get_by_role('button', name='CC, art. 1.641, II (redação original)').click()
+        conv = self.pergunta(page, 'Na separação convencional')
+        expect(conv.locator('.ln-fontes .tag.st')).to_contain_text('a validar')
+        conv.get_by_role('button', name='STJ, AgRg nos EREsp 1.472.945/RJ').click()
         expect(page.locator('.drawer')).to_be_visible()
         expect(page.locator('.drawer')).to_contain_text('Por que está pendente')
 
