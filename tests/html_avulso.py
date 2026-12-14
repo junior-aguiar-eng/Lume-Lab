@@ -86,6 +86,24 @@ class HtmlAvulso(TestCase):
         for par in pares.all():
             self.assertTrue(par.locator('> .btn').evaluate_all(uma_linha))
 
+    def test_compatibilidade_0267(self):
+        # Contrato histórico mínimo. Novos laboratórios podem ser adicionados.
+        page = self.abrir('home', 375)
+        ids = """civil.sucessaogeral civil.sucessoes civil.testamentaria civil.inventario
+                 civil.prescricao civil.invalidade pc.tutelas pc.recursos penal.concurso
+                 penal.prescricao penal.erro pp.cautelares ca.controle ca.pad""".split()
+        page.evaluate("""() => localStorage.setItem('lume.lab.civil.sucessaogeral',
+            JSON.stringify({state: {ato: 'nada'}, progress: {'civil.sucessaogeral:q-ato': {ok: 2, n: 3}}}))""")
+        for mid in ids:
+            with self.subTest(modulo=mid):
+                page.goto(self.url + '#' + mid.replace('.', '-'))
+                expect(page.locator('.mod-head h1')).to_have_text(
+                    page.evaluate('id => LUME.registry.get(id).titulo', mid))
+        self.assertEqual(page.evaluate("""() => {
+          const estudo = LUME.ui.stores['civil.sucessaogeral'];
+          return [estudo.value('ato'), estudo.progress['civil.sucessaogeral:q-ato']];
+        }"""), ['nada', {'ok': 2, 'n': 3}])
+
     def test_gravacao_local_corrompida_nao_quebra_o_laboratorio(self):
         page = self.abrir('civil-inventario', 1280)
         page.evaluate('''localStorage.setItem('lume.lab.civil.inventario', '{"state":"x","progress":"y"}')''')
