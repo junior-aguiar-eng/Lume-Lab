@@ -1107,6 +1107,22 @@
       eq(LN.validar(ruim, ctx()).join(' | ').match(/repete o inicial|intervalo sem fonte/g).length, 2);
       eq(LN.resolver(l('pciv-contratual'), { julgamento: '2019-05-15' }).normas[0], 'stj-eresp1281594');
     });
+    t('Linhas', 'Recursos e Tutelas: Enunciados 2 e 3, modulação do Tema 988 igual à do laboratório e estabilização sem desfecho', function () {
+      function l(id) { return LN.dados.filter(function (x) { return x.id === id; })[0]; }
+      function r(id, datas) { return LN.resolver(l(id), datas, '2026-12-14'); }
+      eq(LN.porModulo('pc.recursos').map(function (x) { return x.id; }), ['rec-codigo', 'rec-agravo-fora-rol']);
+      eq([r('rec-codigo', { ato: '2016-03-17' }).normas, r('rec-codigo', { ato: '2016-03-18' }).normas], [['stj-ea2'], ['stj-ea3']], 'corte dos Enunciados administrativos');
+      eq(r('rec-codigo', { ato: '2015-03-16' }).k, 'fora');
+      /* A faixa do Tema 988 começa no dia seguinte ao último em que o laboratório marca o caso como histórico. */
+      var mod = L.registry.get('pc.recursos');
+      ['2018-12-19', '2018-12-20'].forEach(function (d) {
+        var h = L.engine.run(mod, { decisao: 'int_fora_rol', inutilidade: true, dataIntimacao: '2019-01-10', marco988: 'historico', dataProlacao: d }).env.historico;
+        eq(r('rec-agravo-fora-rol', { ato: d }).k, h ? 'lei' : 'juris', d);
+      });
+      eq(LN.marcosDe(LN.porModulo('pc.tutelas')), ['julgamento']);
+      eq([r('tut-estabilizacao', { julgamento: '2018-12-03' }).k, r('tut-estabilizacao', { julgamento: '2018-12-04' }).k, r('tut-estabilizacao', { julgamento: '2019-10-03' }).k], ['lei', 'juris', 'controv']);
+      eq(LN.conferencia(r('tut-estabilizacao', { julgamento: '2026-12-14' }).normas, L.normas), 'pendente', 'Corte Especial sem desfecho conferido');
+    });
   })();
   L.unitSuite = function () {
     var out = [];

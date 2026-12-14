@@ -171,4 +171,46 @@
       { de: '2019-05-15', ate: null, k: 'juris', rot: 'Dez anos (Corte Especial, EREsp 1.281.594)', normas: ['stj-eresp1281594', 'cc205'] }
     ]
   });
+  /* ---------- Recursos e prazos · pc.recursos (L2) ---------- */
+  var REC = 'pc.recursos';
+
+  /* O recorte começa na publicação da Lei 13.105 (17/3/2015): antes dela não havia outro código a escolher.
+     O corte segue os Enunciados administrativos 2 e 3 do STJ, que usam a data de publicação da decisão recorrida. */
+  linha('rec-codigo', {
+    modulo: REC, marco: 'ato',
+    pergunta: 'Por qual código se aferem os requisitos de admissibilidade do recurso?',
+    porque: 'Os Enunciados administrativos 2 e 3 do STJ ligam a admissibilidade à data de publicação da decisão recorrida, e não à data da interposição. Decisão publicada até 17/3/2016 segue o CPC/1973, mesmo que o recurso seja interposto depois.',
+    faixas: [
+      { de: '2015-03-17', ate: '2016-03-17', k: 'adm', rot: 'CPC/1973, com a jurisprudência do STJ da época', normas: ['stj-ea2'] },
+      { de: '2016-03-18', ate: null, k: 'adm', rot: 'CPC/2015', normas: ['stj-ea3'] }
+    ]
+  });
+
+  /* Modulação do Tema 988: a tese alcança interlocutórias proferidas após a publicação do acórdão (DJe 19/12/2018).
+     Antes disso o laboratório não afirma a via (m-historico em js/modules/pc/recursos.js); a faixa mostra só a letra da lei. */
+  linha('rec-agravo-fora-rol', {
+    modulo: REC, marco: 'ato', contraste: ['rec-agravo-urgente'],
+    pergunta: 'Interlocutória fora do rol do art. 1.015, com urgência: cabe agravo de instrumento?',
+    porque: 'O STJ fixou a taxatividade mitigada no Tema 988 e modulou a tese: ela só se aplica às interlocutórias proferidas após a publicação do acórdão, em 19/12/2018. Para decisões anteriores, vale a letra do rol, e o laboratório não afirma qual era a via segura na época.',
+    faixas: [
+      { de: '2016-03-18', ate: '2018-12-19', k: 'lei', rot: 'Letra do rol: fora dele, a questão vai à apelação ou às contrarrazões (art. 1.009, § 1º)', normas: ['cpc1015', 'cpc1009'] },
+      { de: '2018-12-20', ate: null, k: 'juris', rot: 'Sim, se a questão ficaria inútil no julgamento da apelação (taxatividade mitigada, Tema 988)', normas: ['stj-t988', 'cpc1015'] }
+    ]
+  });
+
+  /* ---------- Tutelas provisórias · pc.tutelas (L2) ---------- */
+  var TUT = 'pc.tutelas';
+
+  /* As faixas seguem as datas de julgamento dos acórdãos das Turmas. O desfecho da Corte Especial (stj-ce304) segue pendente,
+     por isso a última faixa é controvérsia e herda a conferência pendente. */
+  linha('tut-estabilizacao', {
+    modulo: TUT, marco: 'julgamento', contraste: ['tut-contestacao'],
+    pergunta: 'A contestação, sem agravo, impede a estabilização da tutela antecedente?',
+    porque: 'O art. 304 fala só em recurso. A 3ª Turma do STJ passou a aceitar qualquer impugnação inequívoca, inclusive a contestação; a 1ª Turma manteve a leitura literal. A resposta depende da orientação conhecida na data do julgamento, e a Corte Especial ainda não tem desfecho conferido.',
+    faixas: [
+      { de: '2016-03-18', ate: '2018-12-03', k: 'lei', rot: 'Letra do art. 304: só o recurso impede; sem precedente do STJ sobre a contestação', normas: ['cpc304'] },
+      { de: '2018-12-04', ate: '2019-10-02', k: 'juris', rot: 'Sim, a contestação basta (3ª Turma, REsp 1.760.966)', normas: ['stj-resp1760966', 'cpc304'] },
+      { de: '2019-10-03', ate: null, k: 'controv', rot: 'Divergência entre Turmas: 3ª admite a contestação; 1ª exige o agravo (REsp 1.797.365). Corte Especial sem desfecho conferido', normas: ['stj-resp1760966', 'stj-resp1797365', 'stj-ce304'] }
+    ]
+  });
 })(typeof window !== 'undefined' ? window : globalThis);

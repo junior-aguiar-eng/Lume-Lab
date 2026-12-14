@@ -86,7 +86,11 @@ Estado: **implementada na v0.2.64 (L2)**, em curadoria. Diferenças em relação
 | Código que rege o recurso | `ato` (publicação da decisão) | CPC/1973 para decisões publicadas até 17/3/2016 · CPC/2015 desde 18/3/2016 | STJ, Enunciados administrativos 1, 2 e 3 **a cadastrar**; CPC/2015, art. 14 |
 | Interlocutória fora do rol do art. 1.015 | `ato` (prolação) | leitura estrita · taxatividade mitigada para interlocutórias proferidas após a publicação do acórdão do Tema 988 (DJe 19/12/2018) | `cpc1015`, `stj-t988` · contraste REC-1 |
 
-Estado: pronta. O marco da prolação já está implementado no laboratório ([PR #47](https://github.com/junior-aguiar-eng/Lume-Lab/pull/47)); a linha deve ler a mesma variável.
+Estado: **implementada na v0.2.65 (L2)**, em curadoria. Diferenças em relação à tabela:
+
+- Código: cadastrados e conferidos no portal do STJ os Enunciados administrativos 2 e 3 (`stj-ea2`, `stj-ea3`), com estado `adm`. O 1 não foi usado, porque trata do regimento interno e não do corte; o art. 14 do CPC fica fora porque o critério da linha vem dos enunciados. O recorte começa na publicação da Lei 13.105 (17/3/2015). A data da sessão do Plenário não consta da página oficial e não é usada.
+- Agravo fora do rol: a faixa `lei` vai de 18/3/2016 a 19/12/2018 e mostra só a letra do rol, porque o laboratório não afirma a via segura para decisões anteriores à modulação (`m-historico`). A faixa `juris` começa em 20/12/2018. O teste unitário confere o corte contra a variável `historico` do laboratório.
+- As duas perguntas leem um único campo, "Publicação ou prolação da decisão": a admissibilidade usa a publicação; o Tema 988, a prolação.
 
 ### Prisão preventiva · `pp/cautelares` · prioridade 5
 
@@ -120,6 +124,8 @@ Estado: depende de conferência. A data de modulação (12/11/2020) foi vista ap
 ### Tutelas provisórias · `pc/tutelas` · reserva
 
 Pergunta: a contestação impede a estabilização (art. 304)? Marco `julgamento`; faixas: CPC/2015 desde 18/3/2016 · `controv` entre a 3ª Turma (REsp 1.760.966, 4/12/2018) e a 1ª Turma (REsp 1.797.365, 3/10/2019). Fontes `stj-resp1760966`, `stj-resp1797365` · contraste TUT-1. Proposta: entrar em L2 junto com Recursos, porque a única mudança relevante é a abertura da divergência.
+
+Estado: **implementada na v0.2.65 (L2)**, em curadoria. Três faixas: letra do art. 304 de 18/3/2016 a 3/12/2018, sem precedente do STJ sobre a contestação; `juris` da 3ª Turma de 4/12/2018 a 2/10/2019; `controv` desde 3/10/2019. A última faixa cita também a ficha `stj-ce304` (embargos de divergência na Corte Especial, julgamento iniciado em 5/8/2026), por isso herda a conferência pendente até o desfecho ser verificado. As datas seguem o julgamento dos acórdãos, não o DJe.
 
 ### Fora desta frente, com motivo
 
