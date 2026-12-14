@@ -206,6 +206,8 @@
 
   L.registry.register({
     id: 'civil.sucessoes', area: 'civil', titulo: 'Sucessão legítima',
+    pergunta: 'Quem herda, e com quanto fica o cônjuge?',
+    assuntos: ['sucessoes'], termos: ['sucessão legal', 'vocação hereditária', 'quinhões'],
     sub: 'Quem herda, em que proporção e por quê',
     oque: 'Monte a família do falecido e troque o regime de bens. Observe a classe chamada, se o cônjuge concorre e o quinhão de cada um.',
     vars: [

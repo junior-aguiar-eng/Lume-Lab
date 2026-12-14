@@ -67,6 +67,8 @@
 
   L.registry.register({
     id: 'pc.recursos', area: 'pc', titulo: 'Recursos e prazos',
+    pergunta: 'Qual é o recurso, e quando vence o prazo?',
+    assuntos: ['recursos', 'prazos'], termos: ['agravo de instrumento', 'apelação', 'prazo recursal'],
     sub: 'Qual recurso cabe e quando vence, em dias úteis',
     oque: 'Escolha a decisão impugnada e a data da intimação. O laboratório indica o recurso, o prazo e o último dia, saltando fins de semana e o recesso de 20 de dezembro a 20 de janeiro.',
     vars: [

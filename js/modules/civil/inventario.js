@@ -60,6 +60,8 @@
   var rescisoria = ['and', ['not', transitoIncompativel], ['not', '$consenso'], ['ne', '$ataque', 'nenhum'], ['not', '$peticao']];
   L.registry.register({
     id: 'civil.inventario', area: 'civil', titulo: 'Inventário e partilha',
+    pergunta: 'O inventário pode ir ao cartório, e como se desfaz a partilha?',
+    assuntos: ['sucessoes', 'prazos'], termos: ['arrolamento', 'partilha extrajudicial'],
     sub: 'Por onde corre, quem administra e como se desfaz a partilha',
     oque: 'Descreva a herança e os herdeiros. Veja se o inventário pode ir ao cartório, qual rito judicial cabe, se foi aberto a tempo, o que vai à sobrepartilha e como atacar a partilha já feita.',
     vars: [

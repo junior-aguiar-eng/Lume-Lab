@@ -55,6 +55,8 @@
 
   L.registry.register({
     id: 'pp.cautelares', area: 'pp', titulo: 'Prisão preventiva',
+    pergunta: 'Cabe prisão preventiva neste caso?',
+    assuntos: ['cautelares'], termos: ['prisão cautelar', 'revisão nonagesimal'],
     sub: 'Requisitos, admissibilidade e subsidiariedade, na ordem em que o juiz os examina',
     oque: 'Escolha entre decretação e manutenção. Na manutenção, confira os requisitos atuais e, separadamente, o prazo de revisão. O resultado não determina a continuidade da prisão.',
     vars: [

@@ -58,6 +58,8 @@
 
   L.registry.register({
     id: 'ca.pad', area: 'ca', titulo: 'Prescrição no processo disciplinar',
+    pergunta: 'A punição disciplinar ainda é possível?',
+    assuntos: ['disciplinar', 'prazos'], termos: ['PAD', 'prescrição disciplinar'],
     sub: 'Lei 8.112/1990, art. 142, e a Súmula 635 do STJ',
     oque: 'Escolha a penalidade e arraste a ciência, a instauração e a decisão. O prazo para na instauração válida e recomeça por inteiro depois de 140 dias, se o processo não terminar.',
     vars: [

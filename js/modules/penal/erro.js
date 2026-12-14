@@ -50,6 +50,8 @@
 
   L.registry.register({
     "id": "penal.erro", "area": "penal", "titulo": "Erro de tipo e erro de proibição",
+    "pergunta": "O erro exclui o dolo ou a culpabilidade?",
+    "assuntos": ["crime"], "termos": ["dolo", "culpabilidade", "erro sobre a ilicitude do fato"],
     "sub": "Em que camada do crime o erro opera, e com que consequência",
     "oque": "Escolha a natureza do erro e se ele era evitável. Veja se ele atinge o dolo, a culpabilidade ou nenhuma delas, e o que sobra de responsabilidade.",
     "vars": [
