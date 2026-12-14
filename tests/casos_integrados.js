@@ -1,5 +1,5 @@
-/* ARQ-4A. O executor Node já carregou os laboratórios e as fontes reais.
-   Os percursos abaixo não são narrativas jurídicas nem entram na distribuição. */
+/* ARQ-4. O executor Node já carregou os laboratórios e as fontes reais.
+   Os percursos sintéticos não são narrativas jurídicas nem entram na distribuição. */
 'use strict';
 const assert = require('node:assert/strict');
 
@@ -65,7 +65,7 @@ module.exports = function (L) {
   }
   assert.throws(() => L.criarCatalogoCasos([exemplo, exemplo], paginas), /ID duplicado/);
   assert.throws(() => L.criarCatalogoCasos([exemplo, { ...segundo, rota: exemplo.rota }], paginas), /Rota/);
-  for (const rota of ['home', 'civil-invalidade', 'casos', 'sucessoes', 'sucessoes-caso',
+  for (const rota of ['home', 'civil-invalidade', 'casos', 'sucessoes',
     'sucessoes-calculadoras', '#ensaio', 'ensaio/aba']) {
     recusar(c => { c.rota = rota; }, /Rota/);
   }
@@ -94,5 +94,28 @@ module.exports = function (L) {
   recusar((c, e) => { e.resultados = ['ausente']; }, /Resultado/);
   recusar(c => { c.fatos.vicio = 'desconhecido'; }, /defeito/);
   recusar(c => { c.fatos.ato = '2025-02-29'; }, /dataNegocio/);
+  recusar((c, e) => { e.entradasPorVariante = { ausente: {} }; }, /Variante inexistente/);
+  recusar((c, e) => { e.entradasPorVariante = { outra: { defeito: 'vicio' } }; }, /Campo repetido/);
+  recusar((c, e) => { e.entradasPorVariante = { outra: { dataCessacao: 'ato' } }; }, /Campo oculto/);
+  recusar((c, e) => { e.entradasPorVariante = { outra: { referencia: 'risco' } }; }, /outra.*referencia/);
+
+  const mare = L.criarCatalogoCasos([L.mare], paginas);
+  assert.equal(mare.porRota.get('sucessoes-caso'), L.mare);
+  assert.throws(() => L.criarCatalogoCasos([L.mare], { 'sucessoes-caso': {} }), /Rota/);
+  const modulos = ['civil.sucessaogeral', 'civil.sucessoes', 'civil.testamentaria', 'civil.inventario'];
+  assert.deepEqual(L.mare.etapas.map(e => e.modulo), modulos);
+  for (const id of modulos) assert.deepEqual(mare.casosDoModulo(id), [L.mare]);
+  for (const variante of ['base', 'compra', 'renuncia']) {
+    const dados = etapa => mare.resolver({ caso: 'mare', revisao: 1, variante, etapa }).dados;
+    const renuncia = variante === 'renuncia', compra = variante === 'compra';
+    assert.deepEqual(dados('ato'), renuncia
+      ? { dataObito: '2025-03-12', ato: 'renuncia', forma: 'escritura' }
+      : { dataObito: '2025-03-12', ato: 'aceita_expressa' });
+    assert.equal(dados('meacao').filhos, renuncia ? 1 : 2);
+    assert.equal(dados('meacao').pctPart, compra ? 0 : 50);
+    assert.equal(dados('legado').pct, compra ? 53 : 40);
+    assert.equal(dados('legado').conjuge, !compra);
+    assert.equal(dados('escritura').autorizacao, true);
+  }
   console.log('ok    casos integrados · vínculos, etapas, variantes e rejeição de contratos inválidos');
 };

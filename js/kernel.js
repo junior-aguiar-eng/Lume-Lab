@@ -471,7 +471,7 @@
     destaque: 'sucessoes',
     /* v0.2.14: laboratório-mãe que reúne sublaboratórios independentes e ferramentas comuns */
     familias: [
-      { id: 'sucessoes', area: 'civil', nome: 'Sucessões', rota: 'sucessoes', caso: 'sucessoes-caso', modulos: ['civil.sucessaogeral', 'civil.sucessoes', 'civil.testamentaria', 'civil.inventario'], ferramentas: 'sucessoes-calculadoras',
+      { id: 'sucessoes', area: 'civil', nome: 'Sucessões', rota: 'sucessoes', modulos: ['civil.sucessaogeral', 'civil.sucessoes', 'civil.testamentaria', 'civil.inventario'], ferramentas: 'sucessoes-calculadoras',
         sub: 'Direito das sucessões em sublaboratórios independentes, com calculadoras comuns a todos eles.' }
     ],
     familiaDe: function (modId) { for (var i = 0; i < this.familias.length; i++) if (this.familias[i].modulos.indexOf(modId) >= 0) return this.familias[i]; return null; },
@@ -538,7 +538,7 @@
         if (!ids.has(id) || registro.get(id).area !== f.area) throw new Error('Destino inválido: ' + id);
       });
       if (!f.rota) throw new Error('Destino ausente: ' + f.id);
-      [f.rota, f.caso, f.ferramentas].filter(Boolean).forEach(function (rota) {
+      [f.rota, f.ferramentas].filter(Boolean).forEach(function (rota) {
         reservar(rota);
         if (paginas && !has(paginas, rota)) throw new Error('Página ausente: ' + rota);
       });

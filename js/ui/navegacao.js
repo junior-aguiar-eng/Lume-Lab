@@ -35,7 +35,7 @@
   }
 
   UI.secao = function (base, mod, visita) {
-    if (visita || reg.familias.some(function (f) { return f.caso === base; })) return 'casos';
+    if (visita || UI.casos.porRota.has(base)) return 'casos';
     if (mod || reg.familias.some(function (f) { return f.rota === base; })) return 'laboratorios';
     if (base === 'penal-dosimetria' || reg.familias.some(function (f) { return f.ferramentas === base; })) return 'calculadoras';
     if (!UI.site && UI.infraOrder.includes(base)) return 'projeto';
@@ -52,6 +52,9 @@
   }
   UI.entradaCatalogo = function () {
     var catalogo = reg.catalogo(), fam = catalogo.destaque, busca = campo('');
+    var relacionados = fam ? UI.casosDaFamilia(fam) : [];
+    var destaque = relacionados.length === 1 ? ' · Caso integrado · ' + relacionados[0].titulo :
+      relacionados.length ? ' · ' + relacionados.length + ' casos integrados' : '';
     return h('div', { class: 'hm-copy hero' },
       h('p', { class: 'eyebrow', text: 'Preparação para a Magistratura e o ENAM' }),
       h('h1', { id: 'hm-h1', text: 'O que você quer estudar?' }),
@@ -67,7 +70,7 @@
       }),
       fam ? h('a', { href: '#' + fam.rota, class: 'cat-destaque' },
         h('span', { class: 'eyebrow', text: 'Percurso em destaque' }), h('strong', { text: fam.nome }),
-        fam.modulos.length + ' laboratórios' + (fam.caso ? ' · Caso integrado · ' + UI.pages[fam.caso].titulo : '')) : null);
+        fam.modulos.length + ' laboratórios' + destaque) : null);
   };
 
   UI.linkCatalogo = function (mod) {
@@ -198,19 +201,27 @@
   UI.pages.laboratorios = { titulo: 'Laboratórios', render: catalogo };
 
   UI.pages.casos = { titulo: 'Casos integrados', render: function (host) {
-    var fam = reg.familias.find(function (f) { return f.id === 'sucessoes'; });
-    var progresso = UI.progressoMare();
-    var area = reg.areas.find(function (a) { return a.id === fam.area; });
-    host.appendChild(h('div', { class: 'page cat-pagina' },
-      h('h1', { text: 'Casos integrados' }), h('p', { class: 'muted', text: '1 caso disponível' }),
-      h('article', { class: 'cat-caso' },
-        h('span', { class: 'cat-ramo', text: area.nome + ' / ' + fam.nome }),
-        h('h2', { text: UI.pages[fam.caso].titulo }),
-        h('p', { text: progresso || 'Quatro etapas e duas variações' }),
-        h('ol', {}, fam.modulos.map(function (id) { return h('li', { text: reg.get(id).titulo }); })),
+    var casos = UI.casos.porId;
+    var page = h('div', { class: 'page cat-pagina' },
+      h('h1', { text: 'Casos integrados' }),
+      h('p', { class: 'muted', text: casos.size === 1 ? '1 caso disponível' : casos.size + ' casos disponíveis' }));
+    casos.forEach(function (caso) {
+      var modulos = caso.etapas.map(function (e) { return reg.get(e.modulo); });
+      var areas = new Set(modulos.map(function (m) { return m.area; }));
+      var nomes = reg.areas.filter(function (a) { return areas.has(a.id); }).map(function (a) { return a.nome; });
+      var fam = reg.familiaDe(modulos[0].id);
+      if (fam && modulos.every(function (m) { return fam.modulos.includes(m.id); })) nomes.push(fam.nome);
+      var progresso = UI.progressoCaso(caso);
+      page.appendChild(h('article', { class: 'cat-caso' },
+        h('span', { class: 'cat-ramo', text: nomes.join(' / ') }),
+        h('h2', { text: caso.titulo }),
+        h('p', { text: progresso || UI.resumoCaso(caso) }),
+        h('ol', {}, modulos.map(function (m) { return h('li', { text: m.titulo }); })),
         h('div', { class: 'acoes-estudo' },
-          h('a', { class: 'btn primary', href: '#' + fam.caso, text: progresso ? 'Retomar o caso' : 'Iniciar caso' }),
-          h('a', { class: 'btn', href: '#' + fam.caso + '/desafio', text: 'Abrir desafio' })))));
+          h('a', { class: 'btn primary', href: '#' + caso.rota, text: progresso ? 'Retomar o caso' : 'Iniciar caso' }),
+          caso.desafio ? h('a', { class: 'btn', href: '#' + caso.rota + '/desafio', text: 'Abrir desafio' }) : null)));
+    });
+    host.appendChild(page);
   } };
   function destinos(host, titulo, rotas) {
     host.appendChild(h('div', { class: 'page cat-pagina' }, h('h1', { text: titulo }),

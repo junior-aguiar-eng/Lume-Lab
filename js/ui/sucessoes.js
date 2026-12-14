@@ -37,11 +37,13 @@
           h('span', { class: 'lc-q', text: m.sub }), h('span', { class: 'lc-t', text: m.titulo }),
           h('span', { class: 'lc-m' }, mecs.map(function (t) { return h('span', { class: 'mech', text: t }); }))));
       }))));
-    page.appendChild(h('section', { class: 'demo' },
-      h('a', { class: 'labcard case', href: '#' + FAM.caso },
-        h('span', { class: 'lc-q', text: UI.progressoMare() || 'Caso integrado · Quatro etapas e duas variações' }),
-        h('span', { class: 'lc-t', text: 'O arquivo da Maré' }),
-        h('span', { class: 'lc-d', text: 'Helena deixou R$ 240 mil para preservar a memória do bairro. A família pode cumprir o testamento por inteiro?' }))));
+    UI.casosDaFamilia(FAM).forEach(function (caso) {
+      page.appendChild(h('section', { class: 'demo' },
+        h('a', { class: 'labcard case', href: '#' + caso.rota },
+          h('span', { class: 'lc-q', text: UI.progressoCaso(caso) || 'Caso integrado · ' + UI.resumoCaso(caso) }),
+          h('span', { class: 'lc-t', text: caso.titulo }),
+          caso.pergunta ? h('span', { class: 'lc-d', text: caso.pergunta }) : null)));
+    });
     page.appendChild(h('a', { class: 'labcard tool', href: '#' + FAM.ferramentas },
       h('span', { class: 'lc-t', text: UI.pages[FAM.ferramentas].titulo }),
       h('span', { class: 'lc-d', text: CALCS.map(function (c) { return c.nome; }).join(' · ') })));
