@@ -1,6 +1,6 @@
 # Retomada do LUME Lab
 
-**Conferência de 13/12/2026** · [main em 06d36c7](https://github.com/junior-aguiar-eng/Lume-Lab/commit/06d36c7) · v0.2.59 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49165137849) · site desligado.
+**Conferência de 14/12/2026** · [main em 61f8d57](https://github.com/junior-aguiar-eng/Lume-Lab/commit/61f8d57) · v0.2.59 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49181232059) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
@@ -20,13 +20,13 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 **C5 penal** · Os PRs [#51](https://github.com/junior-aguiar-eng/Lume-Lab/pull/51) e [#52](https://github.com/junior-aguiar-eng/Lume-Lab/pull/52) integraram a revisão editorial e os três contrastes de [Concurso](contraste/penal-concurso.md). [Erro](contraste/penal-erro.md) continua fora da C5. A consulta direta às Súmulas 497 e 723 do STF segue pendente.
 
-[PR de `docs/c0-cautelares`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Fc0-cautelares) para a main · A C0 de [Medidas Cautelares](contraste/pp-cautelares.md) examina a revisão periódica, a Lei Maria da Penha e o alcance da provocação. Conferidos 18 casos, 58 referências e 27.648 estados da grade. Consulta direta à ADI 6.582 pendente. Sem mudança de código ou versão. Testes no PR.
+**Processo Penal** · O #54 integrou a [C0 de Cautelares](contraste/pp-cautelares.md). Em 14/12/2026 o mantenedor aprovou CAUT-1 a CAUT-3 e os ajustes prévios. [PR de `fix/cautelares-revisao`](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fcautelares-revisao) para main, v0.2.61 proposta. Separação de decretação e manutenção e revisão editorial. Testes no PR. ADI 6.582 sem consulta direta. Saneamento posterior e imputação culposa com condenação anterior ficam para estudos separados.
 
 ## Próxima ação
 
-1. Decidir sobre [CAUT-1 a CAUT-3 e os ajustes prévios](contraste/pp-cautelares.md#decisões-solicitadas-ao-revisor). A C5 depende de validação jurídica. Controle de Constitucionalidade e PAD formam o próximo par C0.
+1. Conciliar a versão com o #55 (L1 em revisão, v0.2.60), integrar os ajustes prévios e conferir a C5 de Cautelares. Controle de Constitucionalidade e PAD formam o próximo par C0.
 2. Conferir fontes e enunciados das 17 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
-3. Decidir o escopo do [levantamento L0 das linhas do tempo](linhas/README.md#3-decisões-solicitadas-ao-mantenedor). Só então implementar L1 (Sucessão legítima).
+3. Decidir o escopo do [levantamento L0 das linhas do tempo](linhas/README.md#3-decisões-solicitadas-ao-mantenedor). Conferir o PR #55 de Sucessão legítima.
 
 ## O que já entrou
 

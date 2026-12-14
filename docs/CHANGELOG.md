@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.61 — Decretação e manutenção da preventiva
+
+- A revisão de ofício considera a fase e o título da prisão, mesmo quando falta requisito atual. O 90º dia indica vencimento. Estudos sem o campo de exame abrem em decretação inicial e preservam o valor salvo de dias para uso na manutenção.
+- Atualizadas as fontes sobre o alcance da revisão e a persistência do perigo. Os incisos V e VI do art. 313 permanecem fora do cálculo.
+
 ## 0.2.59 — Contraste no concurso de crimes
 
 - CON-1 e CON-2 comparam faixas legais com a escala por número de crimes. CON-3 explicita apenas o requisito objetivo da suspensão. O acervo chega a 17 divergências.
