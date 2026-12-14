@@ -58,7 +58,12 @@ Estado: pronta para L1 depois das correções P-1 a P-7.
 | Escritura com incapaz | `ato` | vedada · art. 12-A (Res. 571/2024), `controv` quanto à compatibilidade com o CPC | `cnj-res35-12a` · contraste I-2 |
 | Prova do ITCMD na escritura | `ato` | exigida · dispensada a prova de recolhimento prévio (Res. 695, de 26/8/2026) | `cnj-res35-15` |
 
-Estado: pronta. **A conferir:** datas de publicação e vigência das Resoluções 571/2024 e 695/2026 (o portal do CNJ não respondeu; os títulos oficiais trazem só a data de assinatura).
+Estado: **implementada na v0.2.63 (L2)**, em curadoria. Vigências adotadas, todas na publicação: Lei 11.441 em 5/1/2007 (Planalto); Res. 571/2024 em 30/8/2024 (cláusula no PDF oficial do CNJ, data do DJe no Portal DORI); Res. 695/2026 em 28/8/2026 (DJe 206/2026, conferido no IRIB). As duas resoluções ficam `pendente` até a leitura do DJe no portal do CNJ. Diferenças em relação à tabela:
+
+- Nova categoria de faixa `adm` (norma administrativa), para as regras da Resolução CNJ 35, que não são texto legal.
+- Testamento: entre o REsp 1.808.767 (15/10/2019) e a Res. 571 a faixa é `juris`; a partir de 30/8/2024, `adm` (art. 12-B). Normas de corregedorias estaduais anteriores ficam fora da linha, que registra só normas nacionais.
+- ITCMD: a primeira faixa começa em 24/4/2007, data da Res. 35. A publicação no DJ, que marca a vigência, não foi localizada (entre 24/4 e 3/5/2007).
+- Antes de 5/1/2007 a linha mostra "fora do recorte": a redação original do art. 982 do CPC/1973 não foi conferida.
 
 ### Prescrição civil · `civil/prescricao` · prioridade 3
 

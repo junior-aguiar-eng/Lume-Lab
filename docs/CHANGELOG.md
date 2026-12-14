@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.63 — Linha do tempo normativa em Inventário (L2)
+
+- Inventário ganha a aba **Evolução normativa**, com quatro perguntas lidas na data da lavratura: escritura de inventário, escritura com testamento, escritura com incapaz e prova prévia do ITCMD. Lei 11.441/2007, CPC/2015, REsp 1.808.767 e Resoluções CNJ 571/2024 e 695/2026.
+- Faixas ganham a categoria `adm` (norma administrativa). A visão aceita `marcos` para nomear o campo de data de cada laboratório. Quatro fontes novas: Lei 11.441 e a redação original do art. 15 da Res. 35 conferidas; Res. 571 e 695 pendentes com motivo.
+
 ## 0.2.61 — Decretação e manutenção da preventiva
 
 - A revisão de ofício considera a fase e o título da prisão, mesmo quando falta requisito atual. O 90º dia indica vencimento. Estudos sem o campo de exame abrem em decretação inicial e preservam o valor salvo de dias para uso na manutenção.

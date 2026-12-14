@@ -38,7 +38,7 @@ linha('suc-comp', {
 });
 ```
 
-Estados das faixas: `lei`, `juris` (firmada), `sup` (orientação depois superada), `controv` (divergência sem posição dominante), `fora`. `ate: null` significa vigente até hoje; a data de hoje vem do relógio do aplicativo, não do arquivo.
+Estados das faixas: `lei`, `adm` (norma administrativa, incluída na L2 para as resoluções do CNJ), `juris` (firmada), `sup` (orientação depois superada), `controv` (divergência sem posição dominante), `fora`. `ate: null` significa vigente até hoje; a data de hoje vem do relógio do aplicativo, não do arquivo.
 
 Regras de validação (L1, testadas):
 

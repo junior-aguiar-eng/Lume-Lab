@@ -5,14 +5,14 @@
   'use strict';
   var L = G.LUME, UI = L.ui, h = UI.h, svg = UI.svg, clear = UI.clear, LN = L.linhas;
 
-  var PADRAO = { fato: '', celebracao: '2008-06-14', abertura: '2016-03-02', ato: '', julgamento: null, partilha: '' };
+  var PADRAO = { fato: '', celebracao: '2008-06-14', abertura: '2016-03-02', ato: null, julgamento: null, partilha: '' };
   var DICA = {
     celebracao: 'Regime de bens e idade',
     abertura: 'Lei que rege a sucessão',
     julgamento: 'Orientação dos tribunais',
     partilha: 'Deixe em branco se não houve',
     fato: 'Lei penal no tempo',
-    ato: 'Recursos e atos processuais'
+    ato: 'Data em que o ato foi praticado'
   };
   var PAD = 14, BAR_Y = 22, BAR_H = 22;
 
@@ -28,7 +28,7 @@
   UI.defComponent('linha-normativa', {
     meta: { nome: 'Linha do tempo normativa', funcao: 'Mostra, para cada pergunta do laboratório, a regra que valia na data que importa para ela (celebração, abertura, julgamento) e a modulação, quando houver.', config: ['dados em js/data/linhas.js, filtrados pelo módulo'], mecanismo: 'linha do tempo normativa' },
     render: function (ctx) {
-      var W = 980, host = ctx.host, lins = LN.porModulo(ctx.mod.id), hoje = LN.hoje(), marcos = LN.marcosDe(lins), datas = {}, abertos = {};
+      var W = 980, host = ctx.host, ROT = (ctx.cfg && ctx.cfg.marcos) || {}, lins = LN.porModulo(ctx.mod.id), hoje = LN.hoje(), marcos = LN.marcosDe(lins), datas = {}, abertos = {};
       if (!lins.length) { host.appendChild(h('p', { class: 'muted', text: 'Este laboratório ainda não tem linha do tempo normativa.' })); return; }
       function restaurar() { marcos.forEach(function (m) { datas[m] = PADRAO[m] === null ? hoje : (PADRAO[m] || ''); }); }
       restaurar();
@@ -40,16 +40,16 @@
       var inputs = {};
       var form = h('fieldset', { class: 'ln-datas' }, h('legend', { text: 'Datas do caso' }),
         h('div', { class: 'ln-campos' }, marcos.map(function (m) {
-          var nome = LN.MARCOS[m] || LN.MARCOS_MOD[m], id = 'ln-' + ctx.mod.id.replace('.', '-') + '-' + m;
+          var nome = ROT[m] || (m === 'partilha' ? 'Partilha definitiva' : LN.MARCOS[m]), id = 'ln-' + ctx.mod.id.replace('.', '-') + '-' + m;
           inputs[m] = h('input', { type: 'date', id: id, min: '1900-01-01', max: '2199-12-31', value: datas[m], 'aria-describedby': id + '-d', on: { change: function (e) { datas[m] = e.target.value; desenhar(); } } });
-          return h('div', { class: 'ln-campo' }, h('label', { for: id, text: m === 'partilha' ? 'Partilha definitiva' : nome }), inputs[m], h('small', { id: id + '-d', text: DICA[m] || '' }));
+          return h('div', { class: 'ln-campo' }, h('label', { for: id, text: nome }), inputs[m], h('small', { id: id + '-d', text: DICA[m] || '' }));
         })),
         h('div', { class: 'acoes-estudo' },
-          h('button', { type: 'button', class: 'btn ghost', text: 'Julgamento hoje', on: { click: function () { datas.julgamento = hoje; inputs.julgamento.value = hoje; desenhar(); } }, hidden: !inputs.julgamento }),
+          inputs.julgamento ? h('button', { type: 'button', class: 'btn ghost', text: 'Julgamento hoje', on: { click: function () { datas.julgamento = hoje; inputs.julgamento.value = hoje; desenhar(); } } }) : null,
           h('button', { type: 'button', class: 'btn ghost', text: 'Restaurar datas', on: { click: function () { restaurar(); marcos.forEach(function (m) { inputs[m].value = datas[m]; }); desenhar(); } } })));
       host.appendChild(form);
 
-      host.appendChild(h('ul', { class: 'ln-legenda', 'aria-label': 'Legenda das faixas' }, ['lei', 'juris', 'sup', 'controv', 'fora'].map(function (k) {
+      host.appendChild(h('ul', { class: 'ln-legenda', 'aria-label': 'Legenda das faixas' }, ['lei', 'adm', 'juris', 'sup', 'controv', 'fora'].filter(function (k) { return k === 'fora' || lins.some(function (l) { return l.faixas.some(function (f) { return f.k === k || (f.mod && f.mod.k === k); }); }); }).map(function (k) {
         return h('li', {}, h('i', { class: 'ln-sw ln-' + k, 'aria-hidden': 'true' }), LN.ESTADOS[k]);
       })));
 
@@ -101,7 +101,7 @@
         var ax = eixo();
         clear(lista);
         lins.forEach(function (lin) {
-          var res = LN.resolver(lin, datas, hoje), nomeMarco = LN.MARCOS[lin.marco];
+          var res = LN.resolver(lin, datas, hoje), nomeMarco = ROT[lin.marco] || LN.MARCOS[lin.marco];
           var conf = res.normas ? LN.conferencia(res.normas, L.normas) : null;
           var resposta = res.k === 'sem-data' || res.k === 'fora'
             ? h('p', { class: 'ln-resp' }, estadoTag(res.k), res.k === 'fora' ? 'Antes do recorte desta linha' : 'Sem data para ler')

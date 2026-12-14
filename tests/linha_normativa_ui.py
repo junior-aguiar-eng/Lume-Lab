@@ -1,6 +1,6 @@
 """Linha do tempo normativa (L1) no HTML avulso, em Chromium com rede bloqueada.
 
-Confere comportamento programado da aba "Evolução normativa" de Sucessão legítima: cada pergunta lê o próprio
+Confere comportamento programado da aba "Evolução normativa" de Sucessão legítima (L1) e de Inventário (L2): cada pergunta lê o próprio
 marco (celebração, abertura, julgamento), a modulação dos Temas 809 e 498 lê a partilha, as fontes herdam o
 estado da base normativa, o teclado alcança as datas e as faixas, e a tela cabe em 375 px.
 Não valida o conteúdo jurídico das faixas, que segue em curadoria (docs/linhas/README.md).
@@ -24,7 +24,7 @@ class LinhaNormativaUI(TestCase):
         cls.browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
         cls.addClassCleanup(cls.browser.close)
 
-    def abrir(self, largura):
+    def abrir(self, largura, rota='#civil-sucessoes', perguntas=7):
         context = self.browser.new_context(offline=True, viewport={'width': largura, 'height': 950})
         self.addCleanup(context.close)
         page = context.new_page()
@@ -40,9 +40,9 @@ class LinhaNormativaUI(TestCase):
         context.route('**/*', responder)
         self.addCleanup(lambda: self.assertEqual(erros, []))
         self.addCleanup(lambda: self.assertEqual(externos, []))
-        page.goto(self.url + '#civil-sucessoes')
+        page.goto(self.url + rota)
         page.get_by_role('tab', name='Evolução normativa').click()
-        expect(page.locator('.ln-q')).to_have_count(7)
+        expect(page.locator('.ln-q')).to_have_count(perguntas)
         return page
 
     def pergunta(self, page, texto):
@@ -98,6 +98,25 @@ class LinhaNormativaUI(TestCase):
         page.keyboard.press('Enter')
         expect(self.pergunta(page, 'Na separação convencional').locator('.ln-faixas li')).to_have_count(4)
         expect(self.pergunta(page, 'Na separação convencional').locator('.ln-faixas li.atual')).to_contain_text('2ª Seção')
+
+    def test_inventario_le_a_lavratura(self):
+        page = self.abrir(1280, '#civil-inventario', 4)
+        expect(page.locator('.ln-legenda')).to_contain_text('Norma administrativa')
+        expect(page.locator('.ln-legenda')).not_to_contain_text('Orientação depois superada')
+        expect(page.get_by_role('button', name='Julgamento hoje')).to_have_count(0)
+        expect(page.locator('.ln-le').first).to_contain_text('lavratura da escritura')
+        campo = page.get_by_label('Lavratura da escritura')
+        incapaz = self.pergunta(page, 'Havendo interessado incapaz')
+        campo.fill('2024-08-29')
+        expect(incapaz.locator('.ln-rot')).to_contain_text('Não: com incapaz')
+        campo.fill('2024-08-30')
+        expect(incapaz.locator('.ln-rot .ln-k')).to_have_text('Divergência sem posição dominante')
+        itcmd = self.pergunta(page, 'recolhimento prévio do ITCMD')
+        campo.fill('2026-08-28')
+        expect(itcmd.locator('.ln-rot')).to_contain_text('dispensada a prova')
+        expect(itcmd.locator('.ln-rot .ln-k')).to_have_text('Norma administrativa')
+        campo.fill('2006-06-01')
+        expect(self.pergunta(page, 'podiam ser feitos por escritura').locator('.ln-resp')).to_contain_text('Antes do recorte')
 
     def test_375px_sem_rolagem_horizontal(self):
         page = self.abrir(375)

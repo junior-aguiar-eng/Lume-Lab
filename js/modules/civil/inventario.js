@@ -251,6 +251,8 @@
           { l: 'Como se desfaz', v: { es: 'Anulação em um ano', su: 'Anulação em um ano', co: 'Conforme haja acordo ou julgamento', in: 'Rescisória em dois anos' }, b: ['cpc657', 'cpc658', 'cpc975'] }
         ]
       },
+      /* L2 das linhas do tempo: dados em js/data/linhas.js; não lê o cenário do laboratório (ligação prevista para L3). */
+      { id: 'linha', type: 'linha-normativa', title: 'Evolução normativa', marcos: { ato: 'Lavratura da escritura' } },
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [anulacao(false), via(false), anulacao(true), via(true)] },
       { id: 'cases', type: 'microcase', title: 'Microcasos' }
     ],

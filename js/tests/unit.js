@@ -1013,6 +1013,17 @@
       eq(r('suc-lei-vocacao', { abertura: '2003-01-10' }).rot, 'CC/1916');
       eq([r('suc-sep-convencional', { julgamento: '2012-01-01' }).k, r('suc-sep-convencional', { julgamento: '2015-06-24' }).normas[0]], ['sup', 'stj-agrg-eresp1472945']);
     });
+    t('Linhas', 'Inventário: lavratura como marco, norma administrativa e vigências da Lei 11.441 e das Resoluções 571 e 695', function () {
+      function r(id, ato) { return LN.resolver(LN.dados.filter(function (l) { return l.id === id; })[0], { ato: ato }, '2026-12-14'); }
+      eq(LN.porModulo('civil.inventario').map(function (l) { return l.id; }), ['inv-escritura', 'inv-testamento', 'inv-incapaz', 'inv-itcmd']);
+      eq(LN.marcosDe(LN.porModulo('civil.inventario')), ['ato']);
+      eq([r('inv-escritura', '2007-01-04').k, r('inv-escritura', '2007-01-05').normas], ['fora', ['lei11441']], 'Lei 11.441 vigora desde o DOU de 5/1/2007');
+      eq(r('inv-escritura', '2016-03-18').normas, ['cpc610']);
+      eq([r('inv-testamento', '2019-10-14').k, r('inv-testamento', '2019-10-15').k, r('inv-testamento', '2024-08-30').k], ['lei', 'juris', 'adm']);
+      eq([r('inv-incapaz', '2024-08-29').k, r('inv-incapaz', '2024-08-30').k], ['lei', 'controv'], 'Res. 571 vigora desde 30/8/2024');
+      eq([r('inv-itcmd', '2026-08-27').normas, r('inv-itcmd', '2026-08-28').normas], [['cnj-res35-15-orig'], ['cnj-res35-15', 'cnj-res695']], 'Res. 695 vigora desde 28/8/2026');
+      eq(LN.ESTADOS.adm, 'Norma administrativa');
+    });
   })();
   L.unitSuite = function () {
     var out = [];

@@ -745,5 +745,19 @@
     n('stf-sum377', 'STF, Súmula 377', 'sumula', 'No regime de separação legal de bens, comunicam-se os adquiridos na constância do casamento.', 'pendente');
     N['stf-sum377'].pend = 'Enunciado não comparado com o portal do STF nesta rodada (o portal não responde ao acesso automatizado).';
   })();
+  /* ---- L2 · linhas do tempo: fontes do Inventário (14/12/2026) ---- */
+  (function () {
+    var D = '2026-12-14';
+    n('lei11441', 'Lei 11.441/2007, art. 1º (CPC/1973, art. 982)', 'lei', 'Havendo testamento ou interessado incapaz, o inventário é judicial; se todos forem capazes e concordes, inventário e partilha podem ser feitos por escritura pública, com assistência de advogado. Vigência na publicação (art. 4º).', 'conferida');
+    N.lei11441.conf = D; N.lei11441.fonte = 'Planalto, texto da Lei 11.441, de 4/1/2007 (DOU 5/1/2007)'; N.lei11441.url = 'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11441.htm';
+    n('cnj-res35-15-orig', 'Resolução CNJ 35/2007, art. 15 (redação original)', 'lei', 'O recolhimento dos tributos incidentes deve anteceder a lavratura da escritura.', 'conferida');
+    N['cnj-res35-15-orig'].conf = D; N['cnj-res35-15-orig'].fonte = 'CNJ, texto original da Resolução 35, de 24/4/2007 (vigência na publicação, art. 54)'; N['cnj-res35-15-orig'].url = 'https://www.cnj.jus.br/wp-content/uploads/2016/07/rescnj_35.pdf';
+    N['cnj-res35-15-orig'].obs = 'A data de publicação no DJ não foi localizada (entre 24/4 e 3/5/2007); a linha começa na data do ato.';
+    n('cnj-res571', 'Resolução CNJ 571/2024', 'lei', 'Altera a Resolução CNJ 35/2007 e inclui os arts. 12-A (interessado incapaz) e 12-B (testamento). Vigência na publicação (art. 3º).', 'pendente');
+    N['cnj-res571'].pend = 'Texto e cláusula de vigência conferidos no PDF oficial do CNJ; a data do DJe (30/8/2024) vem do Portal DORI, porque a página do ato no CNJ não responde ao acesso automatizado.';
+    N['cnj-res571'].url = 'https://atos.cnj.jus.br/files/original2309432024083066d251371bc21.pdf';
+    n('cnj-res695', 'Resolução CNJ 695/2026', 'lei', 'Altera o art. 15 da Resolução CNJ 35/2007 e dispensa a prova de recolhimento prévio do ITCMD na escritura. Vigência na publicação (art. 2º).', 'pendente');
+    N['cnj-res695'].pend = 'Data do ato (26/8/2026) e publicação no DJe de 28/8/2026 (edição 206/2026) conferidas no IRIB; cláusula de vigência em reprodução do texto. O portal de atos do CNJ não responde ao acesso automatizado.';
+  })();
   Object.keys(N).forEach(function (id) { var x = N[id]; if (x.st === 'pendente' && !x.pend) x.pend = 'Sem conferência registrada.'; });
 })(typeof window !== 'undefined' ? window : globalThis);
