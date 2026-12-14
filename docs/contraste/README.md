@@ -2,9 +2,9 @@
 
 Resultados da fase C0 do [plano de contraste](../superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md). Cada arquivo traz a tabela das regras examinadas, as divergências com caso fictício nas duas leituras e as perguntas ao revisor jurídico.
 
-## C0 de Processo Penal · revisão solicitada em 13/12/2026
+## C0 de Processo Penal · escopo aprovado em 14/12/2026
 
-[Medidas cautelares · prisão preventiva](pp-cautelares.md) — CAUT-1 propõe `interpretacao-conforme` sobre o alcance da revisão periódica do art. 316, parágrafo único, do CPP. CAUT-2 trata da iniciativa de ofício no art. 20 da Lei Maria da Penha e CAUT-3 do pedido de cautelares mais brandas. As propostas dependem de novos dados do caso. A falta de revisão não implica revogação automática. O mantenedor aprovou o escopo e os ajustes prévios em 14/12/2026. O índice da C5 permanece em 17.
+[Medidas cautelares · prisão preventiva](pp-cautelares.md) — CAUT-1 aplica `interpretacao-conforme` sobre o alcance da revisão periódica do art. 316, parágrafo único, do CPP. CAUT-2 trata da iniciativa de ofício no art. 20 da Lei Maria da Penha e CAUT-3 do pedido de cautelares mais brandas. Os campos de fase e título, incidência da lei especial e corrente delimitam o contraste. A falta de revisão não implica revogação automática. O mantenedor aprovou o escopo e os ajustes prévios em 14/12/2026. A v0.2.62 inclui os três contrastes na C5. As sínteses aguardam conferência editorial.
 
 ## C0 penal · escopo aprovado em 13/12/2026
 
@@ -86,6 +86,9 @@ Cada divergência no contraste ganhou, na recordação ativa do seu sublaborató
 | G-1 | `q-indig-lei` · ato infracional análogo ao homicídio, pela letra do art. 1.814, I | `q-indig` |
 | T-1 | `q-val-lei` · testemunhas abaixo do mínimo da forma | `q-val` |
 | INV-1 | `q-efeito-lei` · alcance da anulação na pauliana | `q-efeito` |
+| CAUT-1 | `q-fase-lei` · incidência da revisão | `q-fase` |
+| CAUT-2 | `q-lmp-lei` · iniciativa no art. 20 isolado | `q-lmp` |
+| CAUT-3 | `q-pedido-lei` · leitura estrita do pedido | `q-pedido` |
 | CON-1 | `q-formal-lei` · intervalo com teto da soma | `q-formal` |
 | CON-2 | `q-cont-lei` · intervalo na continuidade comum | `q-cont` |
 | CON-3 | `q-limite-lei` · agregação dos mínimos | `q-limite` |
@@ -98,4 +101,4 @@ O rótulo “Como se aplica na prática?” abrange a norma administrativa do CN
 
 ## Contagem na página inicial (C5)
 
-A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "17 pontos em que lei e aplicação divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: hoje, as doze estão `pendente`, nenhuma conferida.
+A faixa de números do início mostra o total de divergências do índice global (`L.divergencias`) como recurso da ferramenta: "20 pontos em que lei e aplicação divergem". Por decisão do mantenedor em 12/12/2026, a página inicial não exibe estados de conferência; ver [decisões permanentes](../DECISOES.md#experiência-de-estudo). O estado de cada divergência segue nas tabelas acima: a aprovação do escopo e a conferência editorial são etapas distintas.
