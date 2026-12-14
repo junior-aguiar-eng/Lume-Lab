@@ -137,6 +137,23 @@ class LinhaNormativaUI(TestCase):
         page.get_by_label('Nascimento da pretensão').fill('1993-01-11')
         expect(cc.locator('.ln-rot')).to_contain_text('contados de 11/1/2003')
 
+    def test_recursos_e_tutelas(self):
+        page = self.abrir(1280, '#pc-recursos', 2)
+        agravo = self.pergunta(page, 'fora do rol do art. 1.015')
+        campo = page.get_by_label('Publicação ou prolação da decisão')
+        campo.fill('2018-12-19')
+        expect(agravo.locator('.ln-rot')).to_contain_text('Letra do rol')
+        campo.fill('2018-12-20')
+        expect(agravo.locator('.ln-rot')).to_contain_text('Tema 988')
+        codigo = self.pergunta(page, 'requisitos de admissibilidade')
+        campo.fill('2016-03-17')
+        expect(codigo.locator('.ln-rot')).to_contain_text('CPC/1973')
+        page = self.abrir(1280, '#pc-tutelas', 1)
+        tut = self.pergunta(page, 'estabilização da tutela antecedente')
+        expect(tut.locator('.ln-rot')).to_contain_text('Divergência entre Turmas')
+        page.get_by_label('Julgamento da controvérsia').fill('2019-01-15')
+        expect(tut.locator('.ln-rot')).to_contain_text('3ª Turma')
+
     def test_375px_sem_rolagem_horizontal(self):
         page = self.abrir(375)
         largura = page.evaluate('document.documentElement.scrollWidth')

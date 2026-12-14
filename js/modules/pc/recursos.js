@@ -144,6 +144,7 @@
           { l: 'Cabimento', v: { apelacao: 'Sentença', agravo: 'Interlocutórias do rol do art. 1.015, e Tema 988', embargos: 'Decisão com omissão, contradição, obscuridade ou erro material', especial: 'Acórdão, nas hipóteses constitucionais' }, b: ['cpc1009', 'cpc1015', 'stj-t988'] }
         ]
       },
+      { id: 'linha', type: 'linha-normativa', title: 'Evolução normativa', marcos: { ato: 'Publicação ou prolação da decisão' } },
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [provaNaFabrica(true), apelacaoConjunta(false), provaNaFabrica(false), apelacaoConjunta(true)] }
     ],
     recall: [
