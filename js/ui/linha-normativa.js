@@ -5,13 +5,13 @@
   'use strict';
   var L = G.LUME, UI = L.ui, h = UI.h, svg = UI.svg, clear = UI.clear, LN = L.linhas;
 
-  var PADRAO = { fato: '', celebracao: '2008-06-14', abertura: '2016-03-02', ato: null, julgamento: null, partilha: '' };
+  var PADRAO = { fato: '2019-03-10', celebracao: '2008-06-14', abertura: '2016-03-02', ato: null, julgamento: null, partilha: '' };
   var DICA = {
     celebracao: 'Regime de bens e idade',
     abertura: 'Lei que rege a sucessão',
     julgamento: 'Orientação dos tribunais',
     partilha: 'Deixe em branco se não houve',
-    fato: 'Lei penal no tempo',
+    fato: 'Termo inicial do prazo ou data do fato',
     ato: 'Data em que o ato foi praticado'
   };
   var PAD = 14, BAR_Y = 22, BAR_H = 22;
@@ -49,9 +49,9 @@
           h('button', { type: 'button', class: 'btn ghost', text: 'Restaurar datas', on: { click: function () { restaurar(); marcos.forEach(function (m) { inputs[m].value = datas[m]; }); desenhar(); } } })));
       host.appendChild(form);
 
-      host.appendChild(h('ul', { class: 'ln-legenda', 'aria-label': 'Legenda das faixas' }, ['lei', 'adm', 'juris', 'sup', 'controv', 'fora'].filter(function (k) { return k === 'fora' || lins.some(function (l) { return l.faixas.some(function (f) { return f.k === k || (f.mod && f.mod.k === k); }); }); }).map(function (k) {
+      host.appendChild(h('ul', { class: 'ln-legenda', 'aria-label': 'Legenda das faixas' }, ['lei', 'adm', 'juris', 'sup', 'controv', 'fora'].filter(function (k) { return k === 'fora' || lins.some(function (l) { return (l.faixas || []).some(function (f) { return f.k === k || (f.mod && f.mod.k === k); }); }); }).map(function (k) {
         return h('li', {}, h('i', { class: 'ln-sw ln-' + k, 'aria-hidden': 'true' }), LN.ESTADOS[k]);
-      })));
+      }).concat(lins.some(function (l) { return l.tipo === 'intervalo'; }) ? [h('li', {}, h('i', { class: 'ln-sw ln-iv', 'aria-hidden': 'true' }), 'Período de suspensão'), h('li', {}, h('i', { class: 'ln-sw ln-curso', 'aria-hidden': 'true' }), 'Curso do prazo')] : [])));
 
       var lista = h('div', { class: 'ln-lista' });
       host.appendChild(lista);
@@ -63,12 +63,25 @@
         return { d0: d0, d1: d1, x: function (s) { return PAD + (Math.max(d0, Math.min(d1, dn(s))) - d0) / (d1 - d0) * (W - 2 * PAD); } };
       }
 
+      /* Linha de intervalo: o período de suspensão aparece sobreposto ao curso do prazo, e não como faixa sucessiva. */
+      function barraIntervalo(lin, res, ax, s) {
+        var iv = lin.intervalo;
+        s.appendChild(svg('rect', { class: 'ln-seg ln-fora', x: PAD, y: BAR_Y, width: W - 2 * PAD, height: BAR_H, rx: 3 }));
+        if (res.data && LN.iso(res.data) && res.fimData && LN.iso(res.fimData) && res.fimData >= res.data) {
+          var a = ax.x(res.data), b = Math.max(ax.x(res.fimData), a + 2);
+          s.appendChild(svg('rect', { class: 'ln-curso', x: a, y: BAR_Y + 6, width: b - a, height: BAR_H - 12, rx: 2 }));
+        }
+        var ia = ax.x(iv.de), ib = Math.max(ax.x(LN.seguinte(iv.ate)), ia + 3);
+        s.appendChild(svg('rect', { class: 'ln-iv', x: ia, y: BAR_Y - 3, width: ib - ia, height: BAR_H + 6, rx: 2 }, svg('title', { text: br(iv.de) + ' a ' + br(iv.ate) + ': ' + iv.rot })));
+      }
+
       function barra(lin, res, ax) {
-        var seg = res.faixa && res.faixa.mod && LN.iso(datas[res.faixa.mod.marco]) ? datas[res.faixa.mod.marco] : null, H = seg ? 88 : 70;
+        var seg = res.faixa && res.faixa.mod && LN.iso(datas[res.faixa.mod.marco]) ? datas[res.faixa.mod.marco] : null, H = seg || lin.tipo === 'intervalo' ? 88 : 70;
         var s = svg('svg', { class: 'ln-svg', viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', focusable: 'false' });
-        var x0 = ax.x(lin.faixas[0].de);
+        if (lin.tipo === 'intervalo') barraIntervalo(lin, res, ax, s);
+        var x0 = lin.faixas ? ax.x(lin.faixas[0].de) : PAD;
         if (x0 > PAD) s.appendChild(svg('rect', { class: 'ln-seg ln-fora', x: PAD, y: BAR_Y, width: x0 - PAD, height: BAR_H, rx: 3 }));
-        lin.faixas.forEach(function (f, i) {
+        (lin.faixas || []).forEach(function (f, i) {
           var a = ax.x(f.de), b = ax.x(f.ate ? LN.seguinte(f.ate) : hoje);
           if (b - a < 0.5) return;
           var g = svg('g', { class: 'ln-seg-g' + (res.faixa === f ? ' atual' : ''), on: { click: function () { abrir(lin.id, i); } } });
@@ -90,6 +103,7 @@
         }
         if (res.data && LN.iso(res.data)) marca(res.data, 'principal', br(res.data));
         if (seg) marca(seg, 'segundo', 'partilha ' + br(seg), true);
+        if (lin.tipo === 'intervalo' && res.fimData && LN.iso(res.fimData)) marca(res.fimData, 'segundo', (ROT[lin.fim] || LN.MARCOS[lin.fim]).toLowerCase() + ' ' + br(res.fimData), true);
         return s;
       }
 
@@ -103,12 +117,13 @@
         lins.forEach(function (lin) {
           var res = LN.resolver(lin, datas, hoje), nomeMarco = ROT[lin.marco] || LN.MARCOS[lin.marco];
           var conf = res.normas ? LN.conferencia(res.normas, L.normas) : null;
-          var resposta = res.k === 'sem-data' || res.k === 'fora'
+          var resposta = res.k === 'sem-data' || (res.k === 'fora' && !res.rot)
             ? h('p', { class: 'ln-resp' }, estadoTag(res.k), res.k === 'fora' ? 'Antes do recorte desta linha' : 'Sem data para ler')
             : h('div', { class: 'ln-resp' },
                 h('p', { class: 'ln-rot' }, estadoTag(res.k), res.rot, res.modulada ? h('span', { class: 'tag ln-mod', text: 'modulação' }) : null),
                 h('p', { class: 'ln-fontes' }, UI.basisChips(res.normas), ' ', UI.statusTag(conf)));
-          var det = h('details', { class: 'ln-faixas', open: abertos[lin.id] !== undefined },
+          var det = lin.tipo === 'intervalo' ? h('details', { class: 'ln-faixas' }, h('summary', { text: 'Período da linha' }),
+            h('ol', {}, h('li', {}, h('span', { class: 'ln-per', text: br(lin.intervalo.de) + ' a ' + br(lin.intervalo.ate) }), h('span', { class: 'ln-frot', text: lin.intervalo.rot }), h('span', { class: 'ln-fb' }, UI.basisChips(lin.intervalo.normas))))) : h('details', { class: 'ln-faixas', open: abertos[lin.id] !== undefined },
             h('summary', { text: 'Faixas da linha (' + lin.faixas.length + ')' }),
             h('ol', {}, lin.faixas.map(function (f, i) {
               return h('li', { class: (res.faixa === f ? 'atual ' : '') + (abertos[lin.id] === i ? 'sel' : ''), tabindex: '-1', 'data-faixa': lin.id + '-' + i },
@@ -121,7 +136,9 @@
           lista.appendChild(h('article', { class: 'ln-q', 'aria-labelledby': 'lnq-' + lin.id },
             h('header', { class: 'ln-qh' },
               h('h3', { id: 'lnq-' + lin.id, text: lin.pergunta }),
-              h('span', { class: 'ln-le' }, 'Lê a data: ', h('strong', { text: nomeMarco.toLowerCase() }), res.data && LN.iso(res.data) ? ' (' + br(res.data) + ')' : '')),
+              lin.tipo === 'intervalo'
+                ? h('span', { class: 'ln-le' }, 'Lê as datas: ', h('strong', { text: nomeMarco.toLowerCase() }), ' e ', h('strong', { text: (ROT[lin.fim] || LN.MARCOS[lin.fim]).toLowerCase() }))
+                : h('span', { class: 'ln-le' }, 'Lê a data: ', h('strong', { text: nomeMarco.toLowerCase() }), res.data && LN.iso(res.data) ? ' (' + br(res.data) + ')' : '')),
             h('div', { class: 'ln-wrap' }, barra(lin, res, ax)),
             resposta,
             res.avisos.length ? h('ul', { class: 'ln-avisos' }, res.avisos.map(function (a) { return h('li', { text: a }); })) : null,

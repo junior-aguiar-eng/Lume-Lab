@@ -136,7 +136,7 @@ Valores em centavos (inteiros) e rateio pelo maior resto, sem perda de centavo. 
 | `results[]` | `id`, `label`, `type` (`kpi`, `row`, `dist`), `expr` ou `var`, `fmt`, `hideWhen`, `cond` (texto da premissa valorativa) e `condWhen` (quando o resultado é condicional; sem ele, sempre) |
 | `key`, `predict` | resultados-chave; pergunta de previsão |
 | `invariants[]` | `id`, `t`, `when`, `expr` |
-| `views[]` | `simulator`, `timeline`, `tree`, `combiner`, `comparison`, `organogram`, `map`, `recall`, `microcase`, `linha-normativa` (dados em `js/data/linhas.js`; `marcos` renomeia os campos de data, por exemplo `{ ato: 'Lavratura da escritura' }`) |
+| `views[]` | `simulator`, `timeline`, `tree`, `combiner`, `comparison`, `organogram`, `map`, `recall`, `microcase`, `linha-normativa` (dados em `js/data/linhas.js`; `marcos` renomeia os campos de data, por exemplo `{ ato: 'Lavratura da escritura' }`; linhas de `tipo: 'intervalo'` desenham um período sobreposto ao curso do prazo) |
 | `recall[]`, `cases[]` | perguntas (`correct` deve dar um dos `opts`; `q` e `expl` aceitam `{nome}`; `leitura`, `div` e `par` para o contraste, seção 6.1) e microcasos (`{t}` só com nomes existentes no ambiente) |
 | `divergencias[]` | `id`, `situacao`, `lei[]`, `aplicacao[]`, `textos[]`, `porque`, `st` (seção 6.1) |
 | `tests[]` | `n`, `s`, `e`, `shares`, `msgs`, `nomsgs`, `invalid`, `lei` (valores esperados na leitura literal) |
