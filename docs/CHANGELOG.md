@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.64 — Linha do tempo normativa em Prescrição civil (L2)
+
+- Prescrição civil ganha a aba **Evolução normativa**: transição do art. 2.028 na reparação civil, com o mesmo corte do laboratório; suspensão da Lei 14.010/2020 como intervalo sobreposto ao curso do prazo (decisão Q-2), com os dias calculados pelo RJET do laboratório; e prazo da reparação contratual antes e depois do EREsp 1.281.594.
+- Novo tipo de linha `intervalo`. Fonte nova: CC/1916, art. 177, na redação da Lei 2.437/1955, conferido no Planalto.
+
 ## 0.2.63 — Linha do tempo normativa em Inventário (L2)
 
 - Inventário ganha a aba **Evolução normativa**, com quatro perguntas lidas na data da lavratura: escritura de inventário, escritura com testamento, escritura com incapaz e prova prévia do ITCMD. Lei 11.441/2007, CPC/2015, REsp 1.808.767 e Resoluções CNJ 571/2024 e 695/2026.

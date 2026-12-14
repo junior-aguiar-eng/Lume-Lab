@@ -118,6 +118,25 @@ class LinhaNormativaUI(TestCase):
         campo.fill('2006-06-01')
         expect(self.pergunta(page, 'podiam ser feitos por escritura').locator('.ln-resp')).to_contain_text('Antes do recorte')
 
+    def test_prescricao_intervalo_sobreposto(self):
+        page = self.abrir(1280, '#civil-prescricao', 3)
+        expect(page.locator('.ln-legenda')).to_contain_text('Período de suspensão')
+        rjet = self.pergunta(page, 'A suspensão da Lei 14.010/2020')
+        expect(rjet.locator('.ln-le')).to_contain_text('nascimento da pretensão e ajuizamento da ação')
+        expect(rjet.locator('svg .ln-iv')).to_have_count(1)
+        expect(rjet.locator('svg .ln-curso')).to_have_count(1)
+        expect(rjet.locator('.ln-rot')).to_contain_text('141 dias')
+        page.get_by_label('Nascimento da pretensão').fill('2020-10-29')
+        expect(rjet.locator('.ln-rot')).to_contain_text('impedido')
+        expect(rjet.locator('.ln-rot')).to_contain_text('1 dia ')
+        page.get_by_label('Nascimento da pretensão').fill('2021-02-01')
+        expect(rjet.locator('.ln-rot')).to_contain_text('começou depois')
+        cc = self.pergunta(page, 'Reparação civil extracontratual')
+        page.get_by_label('Nascimento da pretensão').fill('1993-01-10')
+        expect(cc.locator('.ln-rot')).to_contain_text('Vinte anos')
+        page.get_by_label('Nascimento da pretensão').fill('1993-01-11')
+        expect(cc.locator('.ln-rot')).to_contain_text('contados de 11/1/2003')
+
     def test_375px_sem_rolagem_horizontal(self):
         page = self.abrir(375)
         largura = page.evaluate('document.documentElement.scrollWidth')

@@ -28,7 +28,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 1. Preparar em separado os ajustes autorizados de [Controle](contraste/ca-controle.md) e [PAD](contraste/ca-pad.md). Depois aplicar as cinco divergências aprovadas com testes das duas leituras e das exclusões.
 2. Conferir fontes e enunciados das 20 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
-3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)). Curadoria humana das faixas pendente. Seguem Prescrição civil, Recursos com Tutelas, Prisão preventiva, Prescrição penal e Dosimetria.
+3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)) e a v0.2.64 inclui Prescrição civil, com a Lei 14.010 como intervalo. Curadoria humana das faixas pendente. Seguem Recursos com Tutelas, Prisão preventiva, Prescrição penal e Dosimetria.
 
 ## O que já entrou
 

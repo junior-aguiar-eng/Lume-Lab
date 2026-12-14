@@ -135,4 +135,40 @@
       { de: '2026-08-28', ate: null, k: 'adm', rot: 'Não: dispensada a prova do recolhimento prévio; o imposto continua devido (Res. CNJ 695/2026)', normas: ['cnj-res35-15', 'cnj-res695'] }
     ]
   });
+  /* ---------- Prescrição civil · civil.prescricao (L2) ---------- */
+  var PRE = 'civil.prescricao';
+
+  /* Art. 2.028: a linha usa o mesmo corte de L.cc2028 (js/domain/calc.js). Mais da metade de 20 anos corrida antes de 11/1/2003
+     mantém o prazo antigo; metade exata ou menos aplica o prazo novo a partir de 11/1/2003 (docs/AUDITORIA-CC2028.md).
+     O recorte começa em 11/1/1983: pretensões anteriores já estavam prescritas pelos vinte anos antes do CC/2002, salvo causa
+     impeditiva, suspensiva ou interruptiva. */
+  linha('pciv-cc2028', {
+    modulo: PRE, marco: 'fato',
+    pergunta: 'Reparação civil extracontratual: que prazo rege a pretensão nascida nesta data?',
+    porque: 'O CC/2002 reduziu de vinte para três anos a prescrição da reparação civil. O art. 2.028 manda manter o prazo antigo quando, na entrada em vigor do novo Código, já havia transcorrido mais da metade dele; se não, o prazo novo corre por inteiro a partir de 11/1/2003. A data que decide é o nascimento da pretensão.',
+    faixas: [
+      { de: '1983-01-11', ate: '1993-01-10', k: 'lei', rot: 'Vinte anos do CC/1916, contados do fato: mais da metade já corrida em 11/1/2003', normas: ['cc1916-177', 'cc2028'] },
+      { de: '1993-01-11', ate: '2003-01-10', k: 'lei', rot: 'Três anos do CC/2002, contados de 11/1/2003 (art. 2.028)', normas: ['cc206-3-v', 'cc2028', 'cc2044'] },
+      { de: '2003-01-11', ate: null, k: 'lei', rot: 'Três anos do CC/2002, contados do fato', normas: ['cc206-3-v'] }
+    ]
+  });
+
+  /* Q-2 do levantamento: a Lei 14.010/2020 é intervalo sobreposto ao curso do prazo, não faixa sucessiva.
+     Os dias seguem L.rjet (js/domain/calc.js), o mesmo cálculo do laboratório. */
+  linha('pciv-rjet', {
+    modulo: PRE, tipo: 'intervalo', marco: 'fato', fim: 'ato',
+    pergunta: 'A suspensão da Lei 14.010/2020 alcançou o prazo?',
+    porque: 'A Lei 14.010/2020 impediu ou suspendeu os prazos prescricionais e decadenciais de 12/6/2020, data da publicação, a 30/10/2020. Ela não muda a regra de prazo: acrescenta ao termo final os dias do período que caíram dentro do curso do prazo. Por isso a linha cruza duas datas, o nascimento da pretensão e o ajuizamento.',
+    intervalo: { de: '2020-06-12', ate: '2020-10-30', rot: 'Prazos impedidos ou suspensos (Lei 14.010/2020, art. 3º)', normas: ['l14010-3'] }
+  });
+
+  linha('pciv-contratual', {
+    modulo: PRE, marco: 'julgamento', contraste: ['pciv-reparacao-contratual'],
+    pergunta: 'Reparação por inadimplemento contratual: três ou dez anos?',
+    porque: 'O art. 206, § 3º, V, fala em reparação civil sem distinguir a origem do dano. A divergência entre as Turmas do STJ foi resolvida pela Corte Especial, e a resposta depende da orientação vigente na data do julgamento.',
+    faixas: [
+      { de: '2003-01-11', ate: '2019-05-14', k: 'controv', rot: 'Divergência no STJ: três anos (art. 206, § 3º, V) ou dez anos (art. 205)', normas: ['cc206-3-v', 'cc205'] },
+      { de: '2019-05-15', ate: null, k: 'juris', rot: 'Dez anos (Corte Especial, EREsp 1.281.594)', normas: ['stj-eresp1281594', 'cc205'] }
+    ]
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
