@@ -719,5 +719,29 @@
   });
   n('stj-t585', 'STJ, Tema 585', 'tema', 'Confissão e reincidência simples, inclusive específica, admitem compensação integral. A multirreincidência exige ponderação distinta.');
   N['stj-t585'].url = 'https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=585&cod_tema_final=585';
+  /* ---- L1 · linhas do tempo: fontes da Sucessão legítima (13/12/2026) ---- */
+  (function () {
+    var D = '2026-12-13', PL = 'https://www.planalto.gov.br/ccivil_03/';
+    function planalto(id, ref, sint, fonte, url) { n(id, ref, 'lei', sint, 'conferida'); N[id].conf = D; N[id].fonte = 'Planalto, ' + fonte; N[id].url = PL + url; }
+    var CC = 'texto compilado do Código Civil (Lei 10.406/2002)', URL_CC = 'leis/2002/l10406compilada.htm';
+    planalto('cc1639', 'CC, art. 1.639', 'Os nubentes estipulam o regime antes do casamento; o regime vigora desde a data do casamento (§ 1º); a alteração exige autorização judicial em pedido motivado de ambos, ressalvados direitos de terceiros (§ 2º).', CC, URL_CC);
+    planalto('cc2041', 'CC, art. 2.041', 'As regras do CC/2002 sobre a ordem da vocação hereditária (arts. 1.829 a 1.844) não se aplicam à sucessão aberta antes de sua vigência; prevalece o CC/1916.', CC, URL_CC);
+    planalto('cc2044', 'CC, art. 2.044', 'O Código entra em vigor um ano após a publicação.', CC + '. Publicado no DOU de 11/1/2002; a vigência em 11/1/2003 é a data adotada pelo laboratório, com registro da divergência sobre 10 ou 11/1/2003', URL_CC);
+    N.cc2044.obs = 'A contagem do ano (10 ou 11/1/2003) já foi discutida; o laboratório adota 11/1/2003.';
+    planalto('l12344', 'Lei 12.344/2010', 'Eleva para 70 anos a idade do art. 1.641, II, do CC. Vigência na data da publicação (art. 2º).', 'texto da Lei 12.344, de 9/12/2010 (DOU 10/12/2010)', '_ato2007-2010/2010/lei/l12344.htm');
+    planalto('cc1916-258', 'CC/1916, art. 258, parágrafo único, II', 'Separação obrigatória no casamento do maior de sessenta e da maior de cinquenta anos.', 'texto da Lei 3.071/1916 (revogada pela Lei 10.406/2002)', 'leis/l3071.htm');
+    planalto('l8971-2', 'Lei 8.971/1994, art. 2º', 'Companheiro sobrevivente: usufruto de um quarto dos bens se houver filhos, de metade se não houver filhos mas houver ascendentes; totalidade da herança na falta de descendentes e ascendentes. Vigência na publicação (art. 4º).', 'texto da Lei 8.971, de 29/12/1994 (DOU 30/12/1994)', 'leis/l8971.htm');
+    n('cc1641-ii-orig', 'CC, art. 1.641, II (redação original)', 'lei', 'Separação obrigatória no casamento da pessoa maior de sessenta anos, até a Lei 12.344/2010.', 'pendente');
+    N['cc1641-ii-orig'].pend = 'Redação original não comparada com o DOU de 11/1/2002; a idade de sessenta anos decorre da ementa da Lei 12.344/2010, que eleva a idade para setenta.';
+    n('cc1916-1806', 'CC/1916, art. 1.806', 'lei', 'Vigência do Código Civil de 1916 em 1º/1/1917.', 'pendente');
+    N['cc1916-1806'].pend = 'A página do Planalto aponta a vigência para o art. 1.806, mas o texto do artigo não foi lido nesta rodada.';
+    n('stj-agrg-eresp1472945', 'STJ, AgRg nos EREsp 1.472.945/RJ (2ª Seção, j. 24/6/2015, DJe 29/6/2015)', 'juris', 'A Segunda Seção mantém a concorrência do cônjuge casado em separação convencional com os descendentes.', 'pendente');
+    N['stj-agrg-eresp1472945'].pend = 'Datas reproduzidas da conferência do REsp 992.749 e do REsp 1.472.945; o acórdão do agravo não foi lido nesta rodada.';
+    n('stj-eresp1623858', 'STJ, EREsp 1.623.858/MG (2ª Seção, Rel. Des. conv. Lázaro Guimarães, j. 23/5/2018)', 'juris', 'No regime da separação legal, comunicam-se os bens adquiridos na constância do casamento, desde que comprovado o esforço comum.', 'pendente');
+    N['stj-eresp1623858'].pend = 'Tese, órgão, relator e data conferidos no Dizer o Direito (Informativo 628 do STJ, comentário de 9/2018); acórdão oficial não lido nesta rodada.';
+    N['stj-eresp1623858'].url = 'https://www.dizerodireito.com.br/2018/09/no-regime-de-separacao-legal-de-bens.html';
+    n('stf-sum377', 'STF, Súmula 377', 'sumula', 'No regime de separação legal de bens, comunicam-se os adquiridos na constância do casamento.', 'pendente');
+    N['stf-sum377'].pend = 'Enunciado não comparado com o portal do STF nesta rodada (o portal não responde ao acesso automatizado).';
+  })();
   Object.keys(N).forEach(function (id) { var x = N[id]; if (x.st === 'pendente' && !x.pend) x.pend = 'Sem conferência registrada.'; });
 })(typeof window !== 'undefined' ? window : globalThis);
