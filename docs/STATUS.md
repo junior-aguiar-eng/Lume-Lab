@@ -56,6 +56,8 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 ## Pendências e limites
 
+- **ARQ-1 em revisão** · `fix/arq1-usos-das-fontes` para a main. [Usada em](README.md#localizar-usos-de-uma-fonte) inclui mensagens de regras e exercícios. Ver testes no PR. A cobertura de outras origens e a validação jurídica permanecem separadas.
+
 - A revisão humana da síntese do art. 15 da Resolução CNJ 35 continua pendente. Conferir prova de pagamento, comunicação ao fisco e ressalva de prazo tributário. No contraste, I-1, I-2, I-3, I-4, S-1, S-2, S-3, G-1, T-1, INV-1, INV-2 e PCIV-1 seguem `pendente` até a revisão final das sínteses e fontes. As questões abertas estão nos [levantamentos](contraste/README.md).
 - **Prazos sucessórios.** Continuam pendentes: a prorrogação do vencimento em fim de semana nos laboratórios sucessórios e na calculadora (CC, art. 132, § 1º); a intimação eletrônica em dia não útil em Recursos (Lei 11.419/2006, art. 5º, § 2º); a eventual incidência da Lei 14.010 sobre o prazo da rescisória; e os prazos de outros laboratórios para fatos anteriores a 2003.
 - Preserve a separação do LUME e o funcionamento offline. A publicação exige autorização própria. Consulte [decisões](DECISOES.md), [roteiro](ROADMAP.md) e [histórico](CHANGELOG.md).

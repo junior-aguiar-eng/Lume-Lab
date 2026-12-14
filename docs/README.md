@@ -49,6 +49,12 @@ Em todo o LUME Lab, agrupe os botões que atuam sobre a mesma tarefa em **uma ú
 - Quando um grupo extenso não couber, limite a rolagem horizontal à faixa de ações. Mantenha a ação selecionada visível e a página sem transbordamento.
 - Verifique no desktop e em 375 px. Para pares de ações, confira também em 320 px. Percorra a faixa com Tab e Shift+Tab e acione os controles por teclado. A referência é `.mare-acoes` em `css/lab.css` e o teste `test_desafio_dentro_da_mare` em `tests/html_avulso.py`.
 
+## Localizar usos de uma fonte
+
+A ficha **Usada em** reúne um link por laboratório e distingue regra, exercício ou ambos. A fila editorial e a contagem de normas seguem o mesmo recorte. Para identificar os itens de uma revisão, consulte `LUME.usosPorNorma.cc151`, por exemplo. Cada entrada aponta o módulo e os IDs de regras e exercícios.
+
+O registro deriva esses vínculos de `rules[].say[].b`, `views[].rounds[].basis` e dos exercícios de `caseGroups`. A seção de contrastes tem índice próprio. Linhas do tempo, narrativas e citações em texto livre ainda exigem conferência separada. Um vínculo não altera o estado editorial da fonte.
+
 ## Regenerar os vínculos normativos
 
 Execute `python tools/gerar_textos.py --offline` para reconstruir os vínculos e a lei seca a partir do acervo versionado e das fontes manuais. A geração preserva as datas de consulta. Para cada entrada manual, registre em `conf` a data documentada da conferência no formato AAAA-MM-DD. Se faltar evidência, mantenha a ficha pendente. O gerador recusa entradas manuais sem data. Confira o diff de `js/data/textos.js` e rode `npm run verify`.

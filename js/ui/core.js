@@ -207,12 +207,7 @@
     o = o || {}; var n = L.normas[id], mod = modAtual();
     if (!o.keepFocus && (!drawer || drawer.hidden)) lastFocus = document.activeElement;
     if (!n) { moldura('Norma não encontrada', 'Norma', [], 'norma', h('p', { text: id })); return; }
-    var st = L.status(n), users = [];
-    L.registry.order.forEach(function (mid) {
-      var m = L.registry.get(mid), hit = false;
-      (m.rules || []).forEach(function (r) { (r.say || []).forEach(function (s) { if ((s.b || []).indexOf(id) >= 0) hit = true; }); });
-      if (hit) users.push(m);
-    });
+    var st = L.status(n), users = L.usosPorNorma[id] || [];
     var sel = h('select', { 'aria-label': 'Status editorial local', on: { change: function () { if (sel.value === n.st) delete L.overrides[id]; else L.overrides[id] = sel.value; UI.openNorma(id, { keepFocus: true }); if (UI.refresh) UI.refresh(); } } },
       ['pendente', 'conferida', 'validada'].map(function (s) { return h('option', { value: s, selected: s === st, text: UI.STATUS[s].l }); }));
     var lits = textosDe(id), temLei = mod && L.leiSeca && L.leiSeca[mod.id];
@@ -231,7 +226,12 @@
         h('p', { class: 'warn-note', text: lits.length ? 'A síntese é uma paráfrase do laboratório; o texto oficial está acima.' : 'A síntese acima é uma paráfrase do laboratório, não o texto oficial. Confira a fonte antes de citar.' }),
         UI.site ? null : h('label', { class: 'dw-ed' }, 'Status editorial (sobreposição local deste navegador)', sel),
         UI.contraste ? UI.contraste.fichaNorma(id) : null,
-        users.length ? h('div', { class: 'dw-uses' }, h('h3', { text: 'Usada em' }), h('ul', {}, users.map(function (m) { return h('li', {}, h('a', { href: '#' + L.registry.route(m.id), on: { click: function () { UI.closeNorma(); } } }, m.titulo)); }))) : null)]);
+        users.length ? h('div', { class: 'dw-uses' }, h('h3', { text: 'Usada em' }), h('ul', {}, users.map(function (uso) {
+        var m = L.registry.get(uso.modulo);
+        var origem = uso.regras.length ? (uso.exercicios.length ? 'Regra e exercício' : 'Regra') : 'Exercício';
+        return h('li', {}, h('a', { href: '#' + L.registry.route(m.id), on: { click: function () { UI.closeNorma(); } } }, m.titulo),
+          h('span', { class: 'muted', text: ' · ' + origem }));
+      }))) : null)]);
     var c = d.querySelector(o.keepFocus ? '[role=tab][aria-selected=true]' : '.dw-close'); if (c) c.focus();
   };
 

@@ -17,6 +17,39 @@
   }
   var E = { n: 3, z: 0, s: 'abc', b: true, f: false, nul: null, lst: [{ v: 2, k: 'x' }, { v: 5, k: 'y' }, { v: 1, k: 'x' }], d1: '2024-02-29', d2: '2025-01-01' };
 
+  t('Fontes', 'origens agrupadas inclusive em exercícios de microcasos', function () {
+    var rodada = { id: 'c1', basis: ['a', 'b'] };
+    var fontes = L.fontesDoModulo({ id: 'x', rules: [{ id: 'r', say: [{ b: ['a'] }, { b: ['a'] }] }],
+      views: [{ rounds: [rodada] }, { caseGroups: [[rodada], [{ id: 'c2', basis: ['b'] }]] }] });
+    eq(fontes.a, { modulo: 'x', regras: ['r'], exercicios: ['c1'] });
+    eq(fontes.b, { modulo: 'x', regras: [], exercicios: ['c1', 'c2'] });
+  });
+  t('Fontes', 'índice cobre todas as mensagens e exercícios sem repetir laboratórios', function () {
+    var pares = new Set();
+    L.registry.order.forEach(function (id) {
+      var m = L.registry.get(id);
+      function conferir(origem, item, n) {
+        var usos = (L.usosPorNorma[n] || []).filter(function (u) { return u.modulo === id; });
+        eq(usos.length, 1, id + '/' + n);
+        eq(usos[0][origem].includes(item), true, id + '/' + item + '/' + n);
+        pares.add(id + '/' + n);
+      }
+      m.rules.forEach(function (r) {
+        (r.say || []).forEach(function (s) { (s.b || []).forEach(conferir.bind(null, 'regras', r.id)); });
+      });
+      m.views.forEach(function (v) {
+        (v.rounds || []).concat((v.caseGroups || []).flat()).forEach(function (c) {
+          c.basis.forEach(conferir.bind(null, 'exercicios', c.id));
+        });
+      });
+    });
+    Object.keys(L.usosPorNorma).forEach(function (n) {
+      eq(!!L.normas[n], true, n);
+      L.usosPorNorma[n].forEach(function (uso) { eq(pares.delete(uso.modulo + '/' + n), true, n); });
+    });
+    eq(pares.size, 0);
+  });
+
   /* ---------- DSL: casos positivos ---------- */
   t('DSL', 'literais e referências', function () { eq(ev(5, E), 5); eq(ev('texto', E), 'texto'); eq(ev('$n', E), 3); eq(ev(['lit', '$n'], E), '$n'); eq(ev('$nul', E), null); });
   t('DSL', 'lógicos com curto-circuito', function () {
