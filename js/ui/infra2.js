@@ -30,13 +30,12 @@
     }
     function renderQueue() {
       clear(rowsHost);
-      var used = {};
-      mods().forEach(function (m) { (m.rules || []).forEach(function (r) { (r.say || []).forEach(function (s) { (s.b || []).forEach(function (n) { (used[n] = used[n] || {})[m.id] = m.titulo; }); }); }); });
+      var used = L.usosPorNorma;
       var ids = Object.keys(used).filter(function (id) { return L.normas[id] && (filter === 'todas' || L.status(L.normas[id]) === filter); }).sort(function (a, b) { var ra = L.status(L.normas[a]) === 'pendente' ? 0 : 1, rb = L.status(L.normas[b]) === 'pendente' ? 0 : 1; return ra - rb || L.normas[a].ref.localeCompare(L.normas[b].ref); });
       rowsHost.appendChild(h('p', { class: 'muted', text: ids.length + ' norma(s) exibida(s).' }));
       rowsHost.appendChild(table(['Norma', 'Tipo', 'Status', 'Usada em', 'Fonte ou motivo da pendência'], ids.map(function (id) {
         var n = L.normas[id];
-        return [h('button', { type: 'button', class: 'chip', on: { click: function () { UI.openNorma(id); } } }, n.ref), n.tipo, UI.statusTag(L.status(n)), Object.keys(used[id]).map(function (k) { return used[id][k]; }).join('; '), n.st === 'conferida' ? (n.url ? h('a', { href: n.url, target: '_blank', rel: 'noopener', text: n.fonte + ' (' + U.fmtDate(n.conf) + ')' }) : (n.fonte || '—')) : (n.pend || '—')];
+        return [h('button', { type: 'button', class: 'chip', on: { click: function () { UI.openNorma(id); } } }, n.ref), n.tipo, UI.statusTag(L.status(n)), used[id].map(function (uso) { return L.registry.get(uso.modulo).titulo; }).join('; '), n.st === 'conferida' ? (n.url ? h('a', { href: n.url, target: '_blank', rel: 'noopener', text: n.fonte + ' (' + U.fmtDate(n.conf) + ')' }) : (n.fonte || '—')) : (n.pend || '—')];
       })));
     }
     UI.refresh2 = function () { renderStats(); renderQueue(); };
