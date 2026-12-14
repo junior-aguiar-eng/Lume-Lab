@@ -462,6 +462,13 @@
       { id: 'civil', nome: 'Direito Civil' }, { id: 'pc', nome: 'Processo Civil' }, { id: 'penal', nome: 'Direito Penal' },
       { id: 'pp', nome: 'Processo Penal' }, { id: 'ca', nome: 'Constitucional e Administrativo' }
     ],
+    assuntos: {
+      sucessoes: 'Sucessões', negocios: 'Negócios jurídicos', prazos: 'Prazos',
+      recursos: 'Recursos', tutelas: 'Tutelas provisórias', penas: 'Penas',
+      crime: 'Teoria do crime', cautelares: 'Medidas cautelares penais',
+      constitucionalidade: 'Controle de constitucionalidade', disciplinar: 'Processo disciplinar'
+    },
+    destaque: 'sucessoes',
     /* v0.2.14: laboratório-mãe que reúne sublaboratórios independentes e ferramentas comuns */
     familias: [
       { id: 'sucessoes', area: 'civil', nome: 'Sucessões', rota: 'sucessoes', caso: 'sucessoes-caso', modulos: ['civil.sucessaogeral', 'civil.sucessoes', 'civil.testamentaria', 'civil.inventario'], ferramentas: 'sucessoes-calculadoras',
@@ -480,7 +487,65 @@
     },
     get: function (id) { return this.modules[id]; },
     route: function (id) { return id.replace(/\./g, '-'); },
-    byRoute: function (r) { for (var i = 0; i < this.order.length; i++) if (this.route(this.order[i]) === r) return this.modules[this.order[i]]; return null; }
+    catalogo: function (paginas) {
+      // No boot todas as páginas já existem. O executor Node usa apenas os módulos.
+      if (paginas || !this._catalogo || this._catalogo.porRota.size !== this.order.length) {
+        this._catalogo = L.criarCatalogo(this, paginas);
+      }
+      return this._catalogo;
+    },
+    byRoute: function (r) { return this.catalogo().porRota.get(r) || null; }
+  };
+
+  /* As listas apontam para os módulos originais. Classificação e ordem não definem a rota. */
+  L.criarCatalogo = function (registro, paginas) {
+    var porArea = new Map(), porAssunto = new Map(), porRota = new Map();
+    var ids = new Set(), rotas = new Set(['home']), familias = new Map();
+    function reservar(rota) {
+      if (!rota || rotas.has(rota)) throw new Error('Rota duplicada ou vazia: ' + rota);
+      rotas.add(rota);
+    }
+    registro.areas.forEach(function (a) {
+      if (porArea.has(a.id)) throw new Error('ID de área duplicado: ' + a.id);
+      porArea.set(a.id, []);
+    });
+    Object.keys(registro.assuntos).forEach(function (id) { porAssunto.set(id, []); });
+    registro.order.forEach(function (id) {
+      var m = registro.get(id), rota = registro.route(id);
+      if (!m || m.id !== id) throw new Error('Módulo ausente ou ID divergente: ' + id);
+      if (ids.has(id)) throw new Error('Módulo duplicado: ' + id);
+      ids.add(id);
+      reservar(rota);
+      if (paginas && has(paginas, rota)) throw new Error('Rota duplicada: ' + rota);
+      if (!porArea.has(m.area)) throw new Error('Área inválida: ' + id);
+      if (!Array.isArray(m.assuntos) || !m.assuntos.length || new Set(m.assuntos).size !== m.assuntos.length) {
+        throw new Error('Assunto ausente ou repetido: ' + id);
+      }
+      m.assuntos.forEach(function (assunto) {
+        if (!porAssunto.has(assunto)) throw new Error('Assunto inválido: ' + id + '/' + assunto);
+        porAssunto.get(assunto).push(m);
+      });
+      if (!Array.isArray(m.termos) || m.termos.some(function (t) { return typeof t !== 'string' || !t.trim(); })) {
+        throw new Error('Termos inválidos: ' + id);
+      }
+      porArea.get(m.area).push(m);
+      porRota.set(rota, m);
+    });
+    registro.familias.forEach(function (f) {
+      if (familias.has(f.id)) throw new Error('ID de família duplicado: ' + f.id);
+      familias.set(f.id, f);
+      f.modulos.forEach(function (id) {
+        if (!ids.has(id) || registro.get(id).area !== f.area) throw new Error('Destino inválido: ' + id);
+      });
+      if (!f.rota) throw new Error('Destino ausente: ' + f.id);
+      [f.rota, f.caso, f.ferramentas].filter(Boolean).forEach(function (rota) {
+        reservar(rota);
+        if (paginas && !has(paginas, rota)) throw new Error('Página ausente: ' + rota);
+      });
+    });
+    var destaque = familias.get(registro.destaque);
+    if (registro.destaque && !destaque) throw new Error('Destaque ausente: ' + registro.destaque);
+    return { porArea: porArea, porAssunto: porAssunto, porRota: porRota, destaque: destaque };
   };
 
   /* ---------- status editorial (sobreposição local opcional) ---------- */

@@ -68,6 +68,8 @@
 
   L.registry.register({
     id: 'civil.invalidade', area: 'civil', titulo: 'Invalidade do negócio jurídico',
+    pergunta: 'O negócio é nulo ou anulável, e até quando?',
+    assuntos: ['negocios', 'prazos'], termos: ['nulidade', 'anulabilidade', 'vícios do negócio jurídico'],
     sub: 'Nulidade e anulabilidade: quem alega, até quando, e o que o tempo faz',
     oque: 'Escolha o vício e veja a espécie de invalidade, a legitimidade, a possibilidade de confirmação e o prazo. Mude as datas para encostar no último dia.',
     vars: [

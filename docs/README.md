@@ -103,10 +103,18 @@ node scripts/gerar-html.js
 
 O comando grava `dist/LUME-Lab.html` com o CSS e os scripts locais na ordem de `index.html`. A cada execução, o arquivo gerado recebe as alterações da fonte.
 
+## Catálogo de laboratórios
+
+O próprio módulo declara a pergunta de entrada (`pergunta`), uma lista não vazia de IDs de `assuntos` e uma lista de `termos` com sinônimos, siglas ou expressões de consulta. Use o vocabulário de `LUME.registry.assuntos`. O mesmo assunto pode reunir várias áreas. Por exemplo, `prazos` abrange Prescrição civil e Recursos.
+
+Use `LUME.registry.get(id)` para resolver o ID e `LUME.registry.byRoute(rota)` para a rota sem cerquilha. O catálogo gerado por `LUME.registry.catalogo()` contém mapas `porArea`, `porAssunto` e `porRota` com referências aos módulos. A classificação é declarada antes da inicialização. A entrada em destaque usa o ID de família em `registry.destaque`. Uma família e um caso integrado são opcionais para o laboratório.
+
+Preserve o ID, a rota e os IDs das questões ao alterar classificação ou título. A chave local depende do ID do laboratório. Não mantenha outra lista de institutos na interface.
+
 ## Acrescentar um instituto
 
 1. Cadastre as normas em `js/data/normas.js` (ficam `pendente` até a conferência).
-2. Escreva o módulo em `js/modules/<área>/` e inclua o script em index.html.
+2. Escreva o módulo em `js/modules/<área>/` com os metadados do catálogo e inclua o script em index.html.
 3. Escreva casos a partir da lei, com `msgs`, `nomsgs` e pelo menos um caso negativo.
 4. Rode `AVISOS=1 node js/tests/run.js` até zerar erros e avisos; rode `--mutacao` e escreva casos para os sobreviventes relevantes.
 5. Revise o resultado e gere a referência com `node js/tests/run.js --gerar-referencia`. Para atualizar apenas um módulo, use por exemplo `node js/tests/run.js civil.prescricao --gerar-referencia`. Examine as diferenças e rode `npm run verify`.

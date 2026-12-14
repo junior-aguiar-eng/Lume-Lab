@@ -66,6 +66,8 @@
 
   L.registry.register({
     id: 'penal.concurso', area: 'penal', titulo: 'Concurso de crimes',
+    pergunta: 'Como se somam as penas de vários crimes?',
+    assuntos: ['penas'], termos: ['concurso material', 'concurso formal', 'crime continuado'],
     sub: 'Cúmulo material, exasperação e continuidade delitiva',
     oque: 'Escolha a espécie de concurso, o número de crimes e as penas. Compare o resultado com a soma das penas e veja onde o cúmulo benéfico entra.',
     vars: [

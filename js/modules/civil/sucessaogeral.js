@@ -49,6 +49,8 @@
 
   L.registry.register({
     id: 'civil.sucessaogeral', area: 'civil', titulo: 'Sucessão em geral',
+    pergunta: 'Quem pode herdar, como aceita ou renuncia e quando é excluído?',
+    assuntos: ['sucessoes'], termos: ['abertura da sucessão', 'renúncia', 'indignidade'],
     sub: 'Quem pode herdar, como aceita ou renuncia e quando é excluído',
     oque: 'Defina quem é chamado e o que ele faz com a herança. Veja se tem legitimação para suceder, se aceitou ou renunciou validamente, o que os credores podem fazer, se pode ser excluído por indignidade e se a cessão do quinhão produz efeito.',
     vars: [

@@ -56,6 +56,8 @@
 
   L.registry.register({
     id: 'ca.controle', area: 'ca', titulo: 'Controle de constitucionalidade',
+    pergunta: 'Qual ação de controle cabe, e quem pode propor?',
+    assuntos: ['constitucionalidade'], termos: ['ADI', 'ADC', 'ADPF', 'controle difuso'],
     sub: 'Do ato impugnado à ação cabível, ao órgão competente e aos efeitos da decisão',
     oque: 'Defina o ato, o parâmetro e a via. O laboratório indica a ação, quem a julga, quem pode propô-la e que efeitos a decisão produz. Mude o ato de federal para municipal e observe a ação trocar.',
     vars: [

@@ -4,6 +4,8 @@
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
+**ARQ-2 em revisão** · `feat/arq2-catalogo` para a main. [Catálogo](README.md#catálogo-de-laboratórios) dos 14 laboratórios. Conferir testes no PR e avaliar o bloco com [ARQ-0](https://github.com/junior-aguiar-eng/Lume-Lab/pull/66) e [ARQ-1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/67) antes da ARQ-3.
+
 **C0 civil · escopo aprovado pelo mantenedor em 12/12/2026.** O [PR #33](https://github.com/junior-aguiar-eng/Lume-Lab/pull/33) integrou os levantamentos iniciais. O [PR #34](https://github.com/junior-aguiar-eng/Lume-Lab/pull/34) integrou a ineficácia relativa e a confirmação expressa da ausência de efeitos prospectivos no precedente contratual.
 
 O [PR #39](https://github.com/junior-aguiar-eng/Lume-Lab/pull/39) registrou a aprovação do marco registral de INV-2, com os limites do [levantamento](contraste/civil-pauliana.md).

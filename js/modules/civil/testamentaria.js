@@ -64,6 +64,8 @@
 
   L.registry.register({
     id: 'civil.testamentaria', area: 'civil', titulo: 'Sucessão testamentária',
+    pergunta: 'O testamento vale, e até onde vai a vontade do testador?',
+    assuntos: ['sucessoes'], termos: ['testamento', 'legado', 'deserdação'],
     sub: 'Até onde vai a vontade do testador',
     oque: 'Monte o testamento e a família. Veja se o testamento vale, quanto ele pode deixar a terceiros, se um fato posterior o rompe e se a deserdação produz efeito.',
     vars: [

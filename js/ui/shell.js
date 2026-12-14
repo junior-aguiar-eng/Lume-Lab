@@ -142,7 +142,7 @@
     var nav = h('nav', { 'aria-label': 'Laboratórios', id: 'side-nav' });
     nav.appendChild(h('a', { href: '#home', class: 'nav-i', 'data-r': 'home', text: 'Início' }));
     L.registry.areas.forEach(function (a) {
-      var mods = L.registry.order.map(L.registry.get, L.registry).filter(function (m) { return m.area === a.id; });
+      var mods = L.registry.catalogo().porArea.get(a.id);
       if (!mods.length) return;
       nav.appendChild(h('p', { class: 'nav-h', text: a.nome }));
       if (a.id === 'penal') nav.appendChild(h('a', { href: '#penal-dosimetria', class: 'nav-i', 'data-r': 'penal-dosimetria', text: 'Dosimetria da pena' }));
@@ -208,14 +208,6 @@
   UI.go = function (r, tab) { if (tab) { var m = L.registry.byRoute(r); if (m) UI.tabs[m.id] = tab; } if (location.hash === '#' + r) route(); else location.hash = '#' + r; };
 
   /* ---------- página inicial (v0.2.7: versão comercial) ---------- */
-  var PERGUNTA = {
-    'civil.sucessoes': 'Quem herda, e com quanto fica o cônjuge?', 'civil.prescricao': 'A pretensão ainda pode ser exigida?', 'civil.invalidade': 'O negócio é nulo ou anulável, e até quando?',
-    'pc.tutelas': 'Cabe tutela provisória, e ela se estabiliza?', 'pc.recursos': 'Qual é o recurso, e quando vence o prazo?',
-    'penal.concurso': 'Como se somam as penas de vários crimes?', 'penal.prescricao': 'A pretensão punitiva já prescreveu?', 'penal.erro': 'O erro exclui o dolo ou a culpabilidade?',
-    'pp.cautelares': 'Cabe prisão preventiva neste caso?', 'ca.controle': 'Qual ação de controle cabe, e quem pode propor?', 'ca.pad': 'A punição disciplinar ainda é possível?',
-    'civil.sucessaogeral': 'Quem pode herdar, como aceita ou renuncia e quando é excluído?', 'civil.testamentaria': 'O testamento vale, e até onde vai a vontade do testador?',
-    'civil.inventario': 'O inventário pode ir ao cartório, e como se desfaz a partilha?'
-  };
   var DEMO = { mod: 'civil.sucessoes', state: { vinculo: 'casado', regime: 'separacao_obrigatoria', causaObrig: 'maior70', afastadaVontade: false, filhos: 2 },
     caso: { id: 'demo', titulo: 'Tema 1.236 do STF em um caso', partes: ['Carlos casou-se com Helena aos 72 anos, no regime da separação obrigatória. Ele morreu e deixou ', { v: 'filhos' }, ' filhos. Em vida, os dois afastaram aquele regime por escritura pública: ', { v: 'afastadaVontade' }, '. Helena concorre com os filhos? ', { t: '{concorreTxt}' }, '. Quinhão dela: ', { t: '{conjShare|frac}' }, '.'], pergunta: 'Ligue e desligue a escritura pública, ou mude o número de filhos, e veja o desfecho mudar.' } };
 
@@ -248,8 +240,8 @@
     /* A página inicial apresenta o produto; métricas de conferência e de testes ficam na documentação (DECISOES.md). */
     var nDivs = Object.keys(L.divergencias || {}).length, nPraticos = 0;
     mods.forEach(function (m) { (m.views || []).forEach(function (v) { nPraticos += (v.rounds || []).length; (v.caseGroups || []).forEach(function (g) { nPraticos += g.length; }); }); });
-    var areas = L.registry.areas.filter(function (a) { return mods.some(function (m) { return m.area === a.id; }); });
-    var fam = (L.registry.familias || [])[0];
+    var areas = L.registry.areas.filter(function (a) { return L.registry.catalogo().porArea.get(a.id).length; });
+    var fam = L.registry.catalogo().destaque;
     var demoSec, labsSec;
     function irLabs(e) { if (e) e.preventDefault(); labsSec.scrollIntoView({ behavior: 'smooth', block: 'start' }); var a = labsSec.querySelector('a'); if (a) a.focus({ preventScroll: true }); }
 
@@ -316,7 +308,7 @@
           h('a', { class: 'btn primary', href: '#' + fam.rota, text: 'Explorar Sucessões' })),
         h('ul', { class: 'hm-flag-list' }, fam.modulos.map(function (id) {
           var m = L.registry.get(id); if (!m) return null;
-          return h('li', {}, h('a', { href: '#' + L.registry.route(id) }, h('strong', { text: m.titulo }), h('span', { text: PERGUNTA[id] || m.sub })));
+          return h('li', {}, h('a', { href: '#' + L.registry.route(id) }, h('strong', { text: m.titulo }), h('span', { text: m.pergunta || m.sub })));
         }).concat(fam.caso && UI.pages[fam.caso] ? [h('li', { class: 'tool' }, h('a', { href: '#' + fam.caso }, h('strong', { text: 'Caso integrado: ' + UI.pages[fam.caso].titulo }), h('span', { text: 'Quatro etapas e duas variações sobre um mesmo testamento' })))] : []))) : null,
 
       /* 7. catálogo */
@@ -324,12 +316,12 @@
         h('div', { class: 'hm-head' }, h('p', { class: 'eyebrow', text: 'Catálogo' }), h('h2', { id: 'labs-t', text: 'Os laboratórios' }),
           h('p', { class: 'hm-sub', text: 'Organizados por área e pela pergunta que cada um responde.' })),
         areas.map(function (a) {
-          var ms = mods.filter(function (m) { return m.area === a.id; });
+          var ms = L.registry.catalogo().porArea.get(a.id);
           return h('div', { class: 'area' }, h('h3', { class: 'area-t' }, a.nome, h('span', { class: 'area-n', text: String(ms.length) })), h('ul', { class: 'labcards' }, a.id === 'penal' ? h('li', {}, h('a', { href: '#penal-dosimetria', class: 'labcard tool' },
             h('span', { class: 'lc-q', text: 'Como cada fase altera a pena e o regime inicial?' }),
             h('span', { class: 'lc-t', text: 'Dosimetria da pena' }), h('span', { class: 'lc-d', text: 'Cálculo trifásico · Concurso · Comparação A/B' }))) : null, ms.map(function (m) {
             return h('li', {}, h('a', { href: '#' + L.registry.route(m.id), class: 'labcard' },
-              h('span', { class: 'lc-q', text: PERGUNTA[m.id] || m.sub }), h('span', { class: 'lc-t', text: m.titulo }),
+              h('span', { class: 'lc-q', text: m.pergunta || m.sub }), h('span', { class: 'lc-t', text: m.titulo }),
               h('span', { class: 'lc-m' }, Object.keys(mechs[m.id] || {}).filter(function (t) { return t !== 'simulator'; }).map(function (t) { return h('span', { class: 'mech', text: VIEW_NAME[t] || t }); }))));
           }).concat(L.registry.familias.filter(function (f) { return f.area === a.id && f.ferramentas && UI.pages[f.ferramentas]; }).map(function (f) {
             return h('li', {}, h('a', { href: '#' + f.ferramentas, class: 'labcard tool' }, h('span', { class: 'lc-q', text: 'Quanto cabe a cada um, o que o testamento pode dispor e até quando agir?' }),
@@ -365,6 +357,7 @@
   };
 
   UI.boot = function () {
+    L.registry.catalogo(UI.pages);
     side = document.getElementById('side'); main = document.getElementById('main');
     buildSide(); setCollapsed(savedCollapsed(), false);
     var mb = document.getElementById('menu'); mb.setAttribute('aria-controls', 'side'); mb.setAttribute('aria-expanded', 'false');
