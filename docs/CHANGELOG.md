@@ -1,5 +1,11 @@
 # Registro de alterações
 
+## 0.2.65 — Linha do tempo normativa em Recursos e Tutelas (L2)
+
+- Recursos e prazos ganha a aba **Evolução normativa**, lida na data de publicação ou prolação da decisão: código que rege a admissibilidade (Enunciados administrativos 2 e 3 do STJ, corte em 17/18 de março de 2016) e agravo fora do rol com urgência, com a modulação do Tema 988 no mesmo corte do laboratório (interlocutórias proferidas após 19/12/2018).
+- Tutelas provisórias ganha a mesma aba, lida na data do julgamento: estabilização diante da contestação sem agravo, com a letra do art. 304, o REsp 1.760.966 (3ª T.) e a divergência aberta pelo REsp 1.797.365 (1ª T.). O desfecho da Corte Especial segue pendente, e a faixa atual herda essa conferência.
+- Duas fontes novas conferidas no portal do STJ: Enunciados administrativos 2 e 3.
+
 ## 0.2.64 — Linha do tempo normativa em Prescrição civil (L2)
 
 - Prescrição civil ganha a aba **Evolução normativa**: transição do art. 2.028 na reparação civil, com o mesmo corte do laboratório; suspensão da Lei 14.010/2020 como intervalo sobreposto ao curso do prazo (decisão Q-2), com os dias calculados pelo RJET do laboratório; e prazo da reparação contratual antes e depois do EREsp 1.281.594.

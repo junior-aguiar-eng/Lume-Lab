@@ -777,5 +777,16 @@
     n('cnj-res695', 'Resolução CNJ 695/2026', 'lei', 'Altera o art. 15 da Resolução CNJ 35/2007 e dispensa a prova de recolhimento prévio do ITCMD na escritura. Vigência na publicação (art. 2º).', 'pendente');
     N['cnj-res695'].pend = 'Data do ato (26/8/2026) e publicação no DJe de 28/8/2026 (edição 206/2026) conferidas no IRIB; cláusula de vigência em reprodução do texto. O portal de atos do CNJ não responde ao acesso automatizado.';
   })();
+  /* ---- L2 · linhas do tempo: fontes de Recursos (14/12/2026) ---- */
+  (function () {
+    var D = '2026-12-14', U = 'https://www.stj.jus.br/sites/portalp/Leis-e-normas/Enunciados-administrativos';
+    n('stj-ea2', 'STJ, Enunciado administrativo 2', 'lei', 'Aos recursos interpostos com fundamento no CPC/1973, relativos a decisões publicadas até 17 de março de 2016, exigem-se os requisitos de admissibilidade nele previstos, com as interpretações dadas até então pela jurisprudência do STJ.', 'conferida');
+    n('stj-ea3', 'STJ, Enunciado administrativo 3', 'lei', 'Aos recursos interpostos com fundamento no CPC/2015, relativos a decisões publicadas a partir de 18 de março de 2016, exigem-se os requisitos de admissibilidade recursal na forma do novo CPC.', 'conferida');
+    ['stj-ea2', 'stj-ea3'].forEach(function (id) {
+      N[id].conf = D; N[id].url = U;
+      N[id].fonte = 'STJ, página oficial dos Enunciados administrativos (texto e datas de corte conferidos em 14/12/2026)';
+      N[id].obs = 'A data da sessão do Plenário que aprovou o enunciado não consta da página oficial e não foi usada como marco: a linha usa a data de publicação da decisão recorrida.';
+    });
+  })();
   Object.keys(N).forEach(function (id) { var x = N[id]; if (x.st === 'pendente' && !x.pend) x.pend = 'Sem conferência registrada.'; });
 })(typeof window !== 'undefined' ? window : globalThis);
