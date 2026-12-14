@@ -74,6 +74,8 @@
 
   L.registry.register({
     id: 'civil.prescricao', area: 'civil', titulo: 'Prescrição e decadência',
+    pergunta: 'A pretensão ainda pode ser exigida?',
+    assuntos: ['prazos', 'negocios'], termos: ['prescrição civil', 'decadência civil', 'termo inicial'],
     sub: 'O relógio do direito: quando a pretensão ou o direito se extingue',
     oque: 'Escolha a pretensão, ajuste o termo inicial e, se quiser, a interrupção ou a suspensão. Arraste os marcos na linha do tempo. Troque para anulação (decadência) e veja o que deixa de valer.',
     vars: [

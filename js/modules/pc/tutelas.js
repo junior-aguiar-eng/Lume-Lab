@@ -53,6 +53,8 @@
 
   L.registry.register({
     id: 'pc.tutelas', area: 'pc', titulo: 'Tutelas provisórias',
+    pergunta: 'Cabe tutela provisória, e ela se estabiliza?',
+    assuntos: ['tutelas'], termos: ['tutela de urgência', 'tutela da evidência', 'estabilização'],
     sub: 'Urgência, evidência e a estabilização da tutela antecipada antecedente',
     oque: 'Escolha a espécie de tutela e marque quais requisitos estão presentes. Na antecipada antecedente, mude a reação do réu e veja quando a decisão se estabiliza.',
     vars: [

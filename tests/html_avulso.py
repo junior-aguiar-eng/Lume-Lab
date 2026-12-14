@@ -38,6 +38,131 @@ class HtmlAvulso(TestCase):
         page.goto(self.url + '#' + rota)
         return page
 
+    def test_catalogo_busca_e_retorno(self):
+        page = self.abrir('home', 1280)
+        expect(page.locator('#side-nav a')).to_have_text([
+            'Início', 'Laboratórios', 'Casos integrados', 'Calculadoras', 'Sobre o projeto'])
+        expect(page.locator('.home .labcard')).to_have_count(0)
+        page.locator('.cat-area').filter(has_text='Direito Civil').press('Enter')
+        cards = page.locator('.cat-pagina .labcard')
+        expect(cards).to_have_count(6)
+        page.get_by_role('button', name='Limpar filtros').click()
+        expect(cards).to_have_count(14)
+        busca = page.get_by_role('searchbox')
+        busca.fill('  PRESCRICAO  ')
+        expect(busca).to_be_focused()
+        expect(cards.locator('strong')).to_have_text([
+            'Prescrição da pretensão punitiva', 'Prescrição e decadência', 'Prescrição no processo disciplinar'])
+        area = page.get_by_label('Área do Direito')
+        area.select_option('ca')
+        page.get_by_label('Assunto', exact=True).select_option('prazos')
+        expect(cards).to_have_count(1)
+        cards.press('Enter')
+        expect(page.locator('.mod-head h1')).to_have_text('Prescrição no processo disciplinar')
+        page.get_by_role('link', name='Voltar aos resultados').press('Enter')
+        expect(cards).to_be_focused()
+        expect(area).to_have_value('ca')
+        expect(busca).to_have_value('  PRESCRICAO  ')
+        busca.fill('  AGRAVO   de instrumento ')
+        expect(page.get_by_role('status')).to_have_text('0 laboratórios encontrados')
+        page.get_by_role('button', name='Remover filtros').press('Enter')
+        expect(busca).to_be_focused()
+        expect(cards).to_have_attribute('href', '#pc-recursos')
+        busca.fill('texto-privado-123')
+        self.assertNotIn('texto-privado-123', page.url)
+        self.assertFalse(page.evaluate("""() => JSON.stringify([localStorage, sessionStorage, history.state])
+            .includes('texto-privado-123')"""))
+        page.get_by_role('button', name='Apagar busca').press('Enter')
+        expect(cards).to_have_count(14)
+        page.locator('#side-nav a[href="#projeto"]').click()
+        expect(page.locator('#main a[href="#infra-testes"]')).to_be_visible()
+
+    def test_paginacao_do_catalogo(self):
+        page = self.abrir('home', 375)
+        # Os registros adicionais existem apenas nesta página de teste.
+        page.evaluate("""() => {
+            const r = LUME.registry;
+            for (let i = 0; i < 49; ++i)
+                r.register({...r.get('ca.pad'), id:'ca.extra' + i, titulo:'Exemplo ' + i, divergencias:[]});
+        }""")
+        page.get_by_role('searchbox').fill('exemplo')
+        page.get_by_role('searchbox').press('Enter')
+        anterior = page.get_by_role('button', name='Anterior')
+        proxima = page.get_by_role('button', name='Próxima')
+        total = page.locator('.cat-total')
+        expect(anterior).to_be_disabled()
+        expect(page.locator('.labcard')).to_have_count(24)
+        proxima.press('Enter')
+        expect(total).to_be_focused()
+        expect(total).to_contain_text('25–48 de 49')
+        alvo = page.locator('.labcard').nth(10)
+        alvo.press('Enter')
+        expect(page.locator('.mod-head h1')).to_contain_text('Exemplo')
+        page.go_back()
+        expect(alvo).to_be_focused()
+        expect(total).to_contain_text('25–48 de 49')
+        proxima.press('Enter')
+        expect(page.locator('.labcard')).to_have_count(1)
+        expect(proxima).to_be_disabled()
+        anterior.press('Enter')
+        expect(total).to_contain_text('25–48 de 49')
+        page.get_by_role('searchbox').fill('PAD')
+        expect(total).to_contain_text('1–24 de 50')
+        expect(page.locator('#side-nav a')).to_have_count(5)
+
+    def test_catalogo_filtros_celular(self):
+        for largura in (320, 375):
+            page = self.abrir('home', largura)
+            busca = page.get_by_role('searchbox')
+            busca.fill('Prazos')
+            busca.press('Enter')
+            expect(page.locator('.labcard')).to_have_count(6)
+            filtros = page.locator('[aria-haspopup=dialog]').filter(has_text='Filtros')
+            filtros.press('Enter')
+            area = page.get_by_label('Área do Direito')
+            # Reabrir na mesma tarefa, antes que o navegador dispare o evento close.
+            self.assertEqual(filtros.evaluate('''abrir => {
+                const painel = document.querySelector('.cat-painel');
+                const area = painel.querySelector('select');
+                area.value = 'pc';
+                area.dispatchEvent(new Event('change'));
+                painel.querySelector('button:last-child').click();
+                abrir.click();
+                return area.value;
+            }'''), '')
+            area.select_option('pc')
+            page.keyboard.press('Escape')
+            expect(filtros).to_be_focused()
+            expect(page.locator('.labcard')).to_have_count(6)
+            filtros.press('Enter')
+            expect(area).to_have_value('')
+            area.select_option('pc')
+            page.get_by_label('Assunto', exact=True).select_option('prazos')
+            botoes = page.locator('dialog.cat-painel button')
+            self.assertEqual(len({b.bounding_box()['y'] for b in botoes.all()}), 1)
+            page.get_by_role('button', name='Ver 1 resultado').press('Enter')
+            expect(page.locator('.labcard')).to_have_attribute('href', '#pc-recursos')
+            expect(filtros).to_be_focused()
+            filtros.press('Enter')
+            page.get_by_role('button', name='Limpar filtros').click()
+            page.get_by_role('button', name='Ver 6 resultados').click()
+            expect(busca).to_have_value('Prazos')
+            expect(page.locator('.labcard')).to_have_count(6)
+            self.assertEqual(page.evaluate('document.documentElement.scrollWidth'), largura)
+
+    def test_lista_de_casos(self):
+        page = self.abrir('casos', 320)
+        expect(page.locator('.cat-caso li')).to_have_count(4)
+        page.get_by_role('link', name='Iniciar caso').press('Enter')
+        page.locator('.mare .opt').first.click()
+        page.go_back()
+        expect(page.get_by_role('link', name='Retomar o caso')).to_be_visible()
+        page.get_by_role('link', name='Abrir desafio').press('Enter')
+        expect(page.locator('#mare-desafio')).to_be_focused()
+        page.go_back()
+        page.get_by_role('link', name='Retomar o caso').press('Enter')
+        expect(page.locator('.mare-retorno')).to_be_visible()
+
     def test_faixas_de_sucessao_legitima(self):
         page = self.abrir('civil-sucessoes', 1800)
         botoes = page.locator('.mod-head .btn')
@@ -85,6 +210,24 @@ class HtmlAvulso(TestCase):
         self.assertGreater(pares.count(), 0)
         for par in pares.all():
             self.assertTrue(par.locator('> .btn').evaluate_all(uma_linha))
+
+    def test_compatibilidade_0267(self):
+        # Contrato histórico mínimo. Novos laboratórios podem ser adicionados.
+        page = self.abrir('home', 375)
+        ids = """civil.sucessaogeral civil.sucessoes civil.testamentaria civil.inventario
+                 civil.prescricao civil.invalidade pc.tutelas pc.recursos penal.concurso
+                 penal.prescricao penal.erro pp.cautelares ca.controle ca.pad""".split()
+        page.evaluate("""() => localStorage.setItem('lume.lab.civil.sucessaogeral',
+            JSON.stringify({state: {ato: 'nada'}, progress: {'civil.sucessaogeral:q-ato': {ok: 2, n: 3}}}))""")
+        for mid in ids:
+            with self.subTest(modulo=mid):
+                page.goto(self.url + '#' + mid.replace('.', '-'))
+                expect(page.locator('.mod-head h1')).to_have_text(
+                    page.evaluate('id => LUME.registry.get(id).titulo', mid))
+        self.assertEqual(page.evaluate("""() => {
+          const estudo = LUME.ui.stores['civil.sucessaogeral'];
+          return [estudo.value('ato'), estudo.progress['civil.sucessaogeral:q-ato']];
+        }"""), ['nada', {'ok': 2, 'n': 3}])
 
     def test_gravacao_local_corrompida_nao_quebra_o_laboratorio(self):
         page = self.abrir('civil-inventario', 1280)
@@ -706,6 +849,7 @@ class HtmlAvulso(TestCase):
         page = self.abrir('home', 1440)
         page.set_default_timeout(3500)
         page.emulate_media(reduced_motion='reduce')
+        page.locator('#side-nav a[href="#calculadoras"]').click()
         page.locator('.labcard[href="#penal-dosimetria"]').click()
         painel = page.locator('.dose-resumo')
         expect(painel).to_contain_text('2 anos, 3 meses, 15 d')

@@ -17,6 +17,39 @@
   }
   var E = { n: 3, z: 0, s: 'abc', b: true, f: false, nul: null, lst: [{ v: 2, k: 'x' }, { v: 5, k: 'y' }, { v: 1, k: 'x' }], d1: '2024-02-29', d2: '2025-01-01' };
 
+  t('Fontes', 'origens agrupadas inclusive em exercícios de microcasos', function () {
+    var rodada = { id: 'c1', basis: ['a', 'b'] };
+    var fontes = L.fontesDoModulo({ id: 'x', rules: [{ id: 'r', say: [{ b: ['a'] }, { b: ['a'] }] }],
+      views: [{ rounds: [rodada] }, { caseGroups: [[rodada], [{ id: 'c2', basis: ['b'] }]] }] });
+    eq(fontes.a, { modulo: 'x', regras: ['r'], exercicios: ['c1'] });
+    eq(fontes.b, { modulo: 'x', regras: [], exercicios: ['c1', 'c2'] });
+  });
+  t('Fontes', 'índice cobre todas as mensagens e exercícios sem repetir laboratórios', function () {
+    var pares = new Set();
+    L.registry.order.forEach(function (id) {
+      var m = L.registry.get(id);
+      function conferir(origem, item, n) {
+        var usos = (L.usosPorNorma[n] || []).filter(function (u) { return u.modulo === id; });
+        eq(usos.length, 1, id + '/' + n);
+        eq(usos[0][origem].includes(item), true, id + '/' + item + '/' + n);
+        pares.add(id + '/' + n);
+      }
+      m.rules.forEach(function (r) {
+        (r.say || []).forEach(function (s) { (s.b || []).forEach(conferir.bind(null, 'regras', r.id)); });
+      });
+      m.views.forEach(function (v) {
+        (v.rounds || []).concat((v.caseGroups || []).flat()).forEach(function (c) {
+          c.basis.forEach(conferir.bind(null, 'exercicios', c.id));
+        });
+      });
+    });
+    Object.keys(L.usosPorNorma).forEach(function (n) {
+      eq(!!L.normas[n], true, n);
+      L.usosPorNorma[n].forEach(function (uso) { eq(pares.delete(uso.modulo + '/' + n), true, n); });
+    });
+    eq(pares.size, 0);
+  });
+
   /* ---------- DSL: casos positivos ---------- */
   t('DSL', 'literais e referências', function () { eq(ev(5, E), 5); eq(ev('texto', E), 'texto'); eq(ev('$n', E), 3); eq(ev(['lit', '$n'], E), '$n'); eq(ev('$nul', E), null); });
   t('DSL', 'lógicos com curto-circuito', function () {
@@ -145,6 +178,51 @@
   t('Cálculo', 'partilha recusa combinação impossível em vez de dividir por zero', function () {
     var e = { vinculo: 'casado', classe: 'colaterais', irmaosG: 0, irmaosU: 0 }; throws(function () { L.calc.partilha({}, e); }, 'calc');
     var e2 = { vinculo: 'casado', classe: 'ascendentes', pais: 0, avosPat: 0, avosMat: 0, concAsc: false }; throws(function () { L.calc.partilha({}, e2); }, 'calc');
+  });
+
+  /* Catálogo: o registro é a única lista de laboratórios. */
+  t('Catálogo', 'IDs e rotas sobrevivem à reclassificação e à reordenação', function () {
+    var r = L.registry, original = r.get('civil.invalidade');
+    var m = Object.assign({}, original, { titulo: 'Outro título', assuntos: ['prazos'] });
+    var copia = Object.assign({}, r, { modules: Object.assign({}, r.modules, { [m.id]: m }),
+      order: r.order.slice().reverse(), familias: [{ id: 'outra', area: 'pc', rota: 'outra', modulos: [] }].concat(r.familias) });
+    var c = L.criarCatalogo(copia);
+    eq(c.destaque.id, 'sucessoes');
+    eq(c.porAssunto.get('prazos').includes(m), true);
+    eq(c.porArea.get('civil').includes(m), true);
+    eq(c.porRota.get('civil-invalidade') === m, true);
+    eq(c.porRota.size, r.order.length);
+    var anterior = JSON.stringify({ state: { defeito: 'simulacao' }, progress: { tentativa: { n: 1, ok: 1 } } });
+    var estudo = L.createStore(m, { storage: { getItem: function (k) { return k === 'lume.lab.civil.invalidade' ? anterior : null; } } });
+    eq(estudo.value('defeito'), 'simulacao');
+    eq(estudo.progress.tentativa.n, 1);
+  });
+  t('Catálogo', 'cada destino resolve o próprio módulo, inclusive sem família nem caso', function () {
+    var r = L.registry, c = r.catalogo();
+    r.order.forEach(function (id) {
+      var m = r.get(id);
+      eq(r.byRoute(r.route(id)) === m, true, id);
+      eq(c.porArea.get(m.area).includes(m), true, id);
+    });
+    eq(c.porAssunto.get('prazos').some(function (m) { return m.area === 'pc'; }), true);
+    eq(r.byRoute('rota-inexistente'), null);
+    var livre = Object.assign({}, r, { familias: [], destaque: null });
+    eq(L.criarCatalogo(livre).porRota.size, r.order.length);
+  });
+  t('Catálogo', 'rejeita identidade, classificação ou destino ambíguo', function () {
+    var r = L.registry;
+    function recusar(alteracao, erro) {
+      throws(function () { L.criarCatalogo(Object.assign({}, r, alteracao)); }, null, erro);
+    }
+    recusar({ order: r.order.concat(r.order[0]) }, /duplicado/);
+    recusar({ route: function () { return 'mesma'; } }, /Rota duplicada/);
+    recusar({ order: ['ausente'] }, /ausente/);
+    recusar({ assuntos: {} }, /Assunto inválido/);
+    recusar({ destaque: 'ausente' }, /Destaque/);
+    recusar({ familias: [{ id: 'f', area: 'pc', modulos: [] }] }, /Destino ausente/);
+    recusar({ familias: [{ id: 'f', area: 'pc', rota: 'f', modulos: ['pc.ausente'] }] }, /Destino/);
+    throws(function () { L.criarCatalogo(r, {}); }, null, /Página ausente/);
+    throws(function () { L.criarCatalogo(r, { 'civil-inventario': {} }); }, null, /Rota duplicada/);
   });
 
   /* ---------- Motor ---------- */

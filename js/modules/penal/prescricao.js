@@ -54,6 +54,8 @@
 
   L.registry.register({
     id: 'penal.prescricao', area: 'penal', titulo: 'Prescrição da pretensão punitiva',
+    pergunta: 'A pretensão punitiva já prescreveu?',
+    assuntos: ['penas', 'prazos'], termos: ['prescrição penal', 'PPP'],
     sub: 'Em abstrato, retroativa e intercorrente na mesma linha do tempo',
     oque: 'Escolha a fase do processo e a pena. Arraste fato, denúncia e sentença na linha do tempo e veja qual intervalo prescreve primeiro. Ative o trânsito em julgado para a acusação e a pena concreta passa a ser a régua.',
     vars: [

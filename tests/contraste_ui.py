@@ -64,6 +64,24 @@ class ContrasteUI(TestCase):
         expect(page.locator('.results .kpi').first).to_be_visible()
         return page
 
+    def test_usos_das_fontes(self):
+        page = self.abrir(375)
+        page.evaluate("LUME.ui.openNorma('cc151')")
+        uso = page.locator('.dw-uses li')
+        self.assertEqual(uso.count(), 1, 'CC 151 fundamenta o exercício do guindaste')
+        expect(uso).to_contain_text('Exercício')
+        expect(uso.locator('a')).to_have_attribute('href', '#civil-invalidade')
+        uso.locator('a').press('Enter')
+        expect(page.locator('.mod-head h1')).to_have_text('Invalidade do negócio jurídico')
+        for largura in (375, 1280):
+            page.set_viewport_size({'width': largura, 'height': 900})
+            page.evaluate("LUME.ui.openNorma('cc178')")
+            expect(uso).to_have_count(2)
+            expect(uso.filter(has_text='Invalidade')).to_contain_text('Regra e exercício')
+            expect(uso.filter(has_text='Prescrição e decadência')).to_contain_text('Regra')
+            self.assertTrue(page.locator('.dw-body').evaluate('el => el.scrollWidth <= el.clientWidth'))
+            page.keyboard.press('Escape')
+
     def cenario(self, page, modulo, estado):
         page.evaluate(CENARIO, [modulo, estado])
 

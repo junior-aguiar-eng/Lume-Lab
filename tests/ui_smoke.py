@@ -4,11 +4,14 @@ Uso:  python3 tests/ui_smoke.py
 Cada verificação tem critério objetivo. Qualquer falha, ou erro de console, encerra com código 1.
 Ausência de erro de console NÃO é tratada como prova de funcionamento: ela é só mais uma verificação.
 """
+import os
 from playwright.sync_api import sync_playwright
 import sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 INDEX = (ROOT / 'index.html').as_uri()
+if os.getenv('LUME_TEST_PORT'):
+    INDEX = f"http://127.0.0.1:{int(os.environ['LUME_TEST_PORT'])}/index.html"
 falhas, ok = [], [0]
 
 
@@ -35,7 +38,7 @@ def kpi(pg, rid):
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
     erros_console = []
     pg = b.new_page(viewport={'width': 1280, 'height': 900})
     pg.on('pageerror', lambda e: erros_console.append('pageerror ' + str(e)))
@@ -352,7 +355,7 @@ with sync_playwright() as p:
     q.on('pageerror', lambda e: erros_console.append('pageerror ' + str(e)))
     q.on('console', lambda m: erros_console.append(m.text) if m.type == 'error' else None)
     q.goto(INDEX + '#home'); q.evaluate("localStorage.clear()"); q.reload(); q.wait_for_timeout(400)
-    check(q.locator('.labcard:not(.tool)').count() == 14 and q.locator('.labcard.tool').count() == 2, 'início: deveria haver 14 cartões de laboratório e 2 de ferramentas (calculadoras e dosimetria)')
+    check(q.locator('.cat-area').count() == 5 and q.locator('.home .labcard').count() == 0, 'início: áreas sem montar o catálogo')
     nums = q.locator('.stats strong').all_inner_texts()
     esperado = q.evaluate("(()=>{var n=0;LUME.registry.order.forEach(id=>(LUME.registry.get(id).views||[]).forEach(v=>{n+=(v.rounds||[]).length;(v.caseGroups||[]).forEach(g=>n+=g.length);}));var d=Object.keys(LUME.divergencias).length;return [String(n), String((LUME.ui.calcSucessoes||[]).length+1), String(Object.keys(LUME.textos).length)].concat(d?[String(d)]:[])})()")
     check(nums == esperado, 'início: números da faixa não batem com a base: %s x %s' % (nums, esperado))
@@ -364,9 +367,13 @@ with sync_playwright() as p:
     check('1/4' in q.inner_text('.demo .case-text'), 'início: três filhos deveriam dar 1/4 (quota por cabeça)')
     check(q.evaluate("Object.keys(localStorage).filter(k=>k.indexOf('civil.sucessoes')>=0).length") == 0, 'início: o exemplo gravou estado no laboratório de Sucessão')
     check('Separação obrigatória afastada' in q.inner_text('.hm-msgs'), 'início: fundamentos do exemplo deveriam acompanhar a escritura pública (Tema 1.236)')
-    check(q.locator('.hm-flag-list a').count() == len(q.evaluate("LUME.registry.familias[0].modulos")) + 1, 'início: destaque de Sucessões deveria listar os sublaboratórios e o caso integrado')
-    q.click('.hm-hero a[href="#hm-labs"]'); q.wait_for_timeout(1500)
-    check(q.evaluate("location.hash") in ('', '#home') and q.evaluate("document.getElementById('hm-labs').getBoundingClientRect().top") < 200, 'início: botão do catálogo deveria rolar até os laboratórios sem trocar de rota')
+    check(q.locator('.cat-destaque[href="#sucessoes"]').count() == 1, 'início: acesso à central de Sucessões')
+    q.click('#side-nav a[href="#calculadoras"]')
+    q.wait_for_selector('.labcard.tool')
+    check(q.locator('.labcard.tool').count() == 2, 'calculadoras e dosimetria')
+    q.click('#side-nav a[href="#laboratorios"]')
+    q.wait_for_selector('.cat-total')
+    check(q.locator('.labcard').count() == 14, 'catálogo: 14 laboratórios')
     q.click('.labcard[href="#penal-prescricao"]'); q.wait_for_timeout(400)
     check(q.evaluate("location.hash") == '#penal-prescricao', 'início: cartão não levou ao laboratório')
     q.evaluate("localStorage.clear()"); q.reload(); q.wait_for_timeout(400)
@@ -384,7 +391,8 @@ with sync_playwright() as p:
     check(m.locator('#side').is_hidden(), 'celular: gaveta fechada não deveria estar acessível')
     m.click('#menu'); m.wait_for_timeout(300)
     check(m.locator('#side nav').is_visible(), 'celular: botão Menu não abriu a gaveta')
-    m.click('#side .nav-i[data-r=ca-pad]'); m.wait_for_timeout(400)
+    m.click('#side .nav-i[data-r=laboratorios]')
+    m.click('.labcard[href="#ca-pad"]'); m.wait_for_timeout(400)
     check(m.evaluate("location.hash") == '#ca-pad' and m.locator('#side').is_hidden(), 'celular: gaveta não fechou após navegar')
     m.close()
 
