@@ -26,7 +26,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 1. Confirmar na main a v0.2.62 com 20 divergências e a CI aprovada. Próxima etapa em nova conversa — levantamento C0 de Controle de Constitucionalidade e PAD.
 2. Conferir fontes e enunciados das 20 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
-3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). Curadoria humana das faixas pendente. O [PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58) abre L2 com Inventário (v0.2.63 proposta). Conferir a base após a recuperação de Cautelares.
+3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)). Curadoria humana das faixas pendente. Seguem Prescrição civil, Recursos com Tutelas, Prisão preventiva, Prescrição penal e Dosimetria.
 
 ## O que já entrou
 

@@ -17,7 +17,7 @@
   };
   /* Marcos admitidos só como segundo marco de modulação. */
   var MARCOS_MOD = { partilha: 'Partilha definitiva (trânsito da sentença ou lavratura da escritura)' };
-  var ESTADOS = { lei: 'Texto legal', juris: 'Jurisprudência firmada', sup: 'Orientação depois superada', controv: 'Divergência sem posição dominante', fora: 'Fora do recorte' };
+  var ESTADOS = { lei: 'Texto legal', adm: 'Norma administrativa', juris: 'Jurisprudência firmada', sup: 'Orientação depois superada', controv: 'Divergência sem posição dominante', fora: 'Fora do recorte' };
   var CONF = { pendente: 0, conferida: 1, validada: 2 };
   LN.MARCOS = MARCOS; LN.MARCOS_MOD = MARCOS_MOD; LN.ESTADOS = ESTADOS;
 

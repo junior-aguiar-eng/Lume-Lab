@@ -89,4 +89,50 @@
       { de: '2018-05-23', ate: null, k: 'juris', rot: 'Comunicam-se se provado o esforço comum (2ª Seção, EREsp 1.623.858)', normas: ['stj-eresp1623858', 'stf-sum377'] }
     ]
   });
+  /* ---------- Inventário · civil.inventario (L2) ----------
+     Marco 'ato': a data da lavratura da escritura. Antes da Lei 11.441/2007 o inventário era sempre judicial; essa faixa
+     fica fora do recorte até a conferência da redação original do art. 982 do CPC/1973. */
+  var INV = 'civil.inventario';
+
+  linha('inv-escritura', {
+    modulo: INV, marco: 'ato',
+    pergunta: 'Na data da lavratura, inventário e partilha podiam ser feitos por escritura pública?',
+    porque: 'A via extrajudicial é regra de forma do ato: vale a norma vigente quando a escritura é lavrada, e não a da abertura da sucessão. Por isso uma sucessão aberta em 2005 pôde ser inventariada em cartório depois de 5/1/2007. Antes da Lei 11.441/2007, o inventário era sempre judicial.',
+    faixas: [
+      { de: '2007-01-05', ate: '2016-03-17', k: 'lei', rot: 'Sim, se todos forem capazes e concordes e não houver testamento (CPC/1973, art. 982)', normas: ['lei11441'] },
+      { de: '2016-03-18', ate: null, k: 'lei', rot: 'Sim, nas mesmas condições (CPC/2015, art. 610)', normas: ['cpc610'] }
+    ]
+  });
+
+  linha('inv-testamento', {
+    modulo: INV, marco: 'ato', contraste: ['inv-testamento-escritura'],
+    pergunta: 'Havendo testamento, a escritura de inventário podia ser lavrada?',
+    porque: 'A letra do CPC manda ao inventário judicial quem deixou testamento. O STJ passou a admitir a escritura com testamento registrado ou com autorização do juízo, e o CNJ incorporou a hipótese à Resolução 35. Antes disso, algumas corregedorias estaduais já admitiam a prática; a linha registra só as normas nacionais.',
+    faixas: [
+      { de: '2007-01-05', ate: '2019-10-14', k: 'lei', rot: 'Não: com testamento, o inventário é judicial', normas: ['lei11441', 'cpc610'] },
+      { de: '2019-10-15', ate: '2024-08-29', k: 'juris', rot: 'Sim, com testamento registrado ou autorização do juízo e todos capazes e concordes (REsp 1.808.767)', normas: ['stj-resp1808767'] },
+      { de: '2024-08-30', ate: null, k: 'adm', rot: 'Sim, com autorização do juízo em sentença transitada (Res. CNJ 35, art. 12-B)', normas: ['cnj-res35-12b', 'cnj-res571', 'stj-resp1808767'] }
+    ]
+  });
+
+  linha('inv-incapaz', {
+    modulo: INV, marco: 'ato', contraste: ['inv-incapaz-escritura'],
+    pergunta: 'Havendo interessado incapaz, a escritura de inventário podia ser lavrada?',
+    porque: 'O art. 610 do CPC mantém o inventário judicial quando há incapaz. A Resolução CNJ 571/2024 passou a admitir a escritura se o quinhão do incapaz for pago em parte ideal de cada bem e o Ministério Público se manifestar a favor. A compatibilidade dessa norma administrativa com o CPC é discutida.',
+    faixas: [
+      { de: '2007-01-05', ate: '2024-08-29', k: 'lei', rot: 'Não: com incapaz, o inventário é judicial', normas: ['lei11441', 'cpc610'] },
+      { de: '2024-08-30', ate: null, k: 'controv', rot: 'Admitida pelo art. 12-A da Res. CNJ 35; compatibilidade com o CPC discutida', normas: ['cnj-res35-12a', 'cnj-res571', 'cpc610'] }
+    ]
+  });
+
+  /* A faixa inicial começa na data do ato da Resolução 35 (24/4/2007): a publicação no DJ não foi localizada. */
+  linha('inv-itcmd', {
+    modulo: INV, marco: 'ato',
+    pergunta: 'Para lavrar a escritura, era preciso provar o recolhimento prévio do ITCMD?',
+    porque: 'O momento do recolhimento é regra do ato notarial, lida na data da lavratura. A dispensa da prova prévia não dispensa o imposto: o tabelião registra a declaração das partes e comunica a lavratura ao fisco. A faixa inicial começa em 24/4/2007, data da Resolução 35; a publicação no DJ, que marca a vigência, não foi localizada.',
+    faixas: [
+      { de: '2007-04-24', ate: '2026-08-27', k: 'adm', rot: 'Sim: o recolhimento antecede a lavratura (Res. CNJ 35, art. 15, redação original)', normas: ['cnj-res35-15-orig'] },
+      { de: '2026-08-28', ate: null, k: 'adm', rot: 'Não: dispensada a prova do recolhimento prévio; o imposto continua devido (Res. CNJ 695/2026)', normas: ['cnj-res35-15', 'cnj-res695'] }
+    ]
+  });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -696,6 +696,7 @@ input:not([type]),input[inputmode]{font:inherit;color:var(--ink);background:var(
 .ln-seg-g{cursor:pointer}.ln-seg-g.atual .ln-seg{stroke:var(--ink);stroke-width:2}
 .ln-lei{fill:var(--info);background:var(--info)}
 .ln-juris{fill:var(--ok);background:var(--ok)}
+.ln-adm{fill:var(--excecao);background:var(--excecao)}
 .ln-sup{fill:var(--mute);background:var(--mute)}
 .ln-controv{fill:var(--warn);background:var(--warn)}
 .ln-fora{fill:var(--line);background:var(--line2)}
@@ -706,6 +707,7 @@ input:not([type]),input[inputmode]{font:inherit;color:var(--ink);background:var(
 .tag.ln-k{color:var(--ink);background:var(--surface2);border:1px solid var(--line2);margin-right:6px}
 .tag.ln-k.ln-lei{border-color:var(--info);color:var(--info);background:transparent}
 .tag.ln-k.ln-juris{border-color:var(--ok);color:var(--ok);background:transparent}
+.tag.ln-k.ln-adm{border-color:var(--excecao);color:var(--excecao);background:transparent}
 .tag.ln-k.ln-sup{border-color:var(--mute);color:var(--mute);background:transparent}
 .tag.ln-k.ln-controv{border-color:var(--warn);color:var(--warn);background:transparent}
 .tag.ln-k.ln-fora,.tag.ln-k.ln-sem-data{color:var(--mute);background:transparent}
