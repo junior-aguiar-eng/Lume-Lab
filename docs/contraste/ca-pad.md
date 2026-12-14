@@ -2,7 +2,7 @@
 
 [Laboratório ca.pad](../../js/modules/ca/pad.js) · [cálculo padClock](../../js/domain/calc.js) · main `da92236` · v0.2.63 · 13/12/2026 em Fortaleza (14/12 UTC).
 
-**Para decisão jurídica.** Proponho dois contrastes de prescrição disciplinar federal e a reserva de uma terceira hipótese. Classificações e sínteses em estado `pendente`. Os casos fictícios tratam de servidores civis regidos pela Lei 8.112/1990, sem crime, causas especiais ou outro procedimento. Não se aplicam automaticamente a estados ou militares.
+**Escopo aprovado em 13/12/2026 (Fortaleza)** pela [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355). PAD-1 e PAD-2 aprovadas. PAD-3 adiada. As sínteses aguardam curadoria editorial. Os casos fictícios tratam de servidores civis regidos pela Lei 8.112/1990, sem crime, causas especiais ou outro procedimento. Não se aplicam automaticamente a estados ou militares.
 
 ## Triagem das regras
 
@@ -53,7 +53,7 @@ O motor atual reproduz a coluna aplicada. Condicionar a comparação à instaura
 
 Em 10/01/2025, a autoridade competente conhece infração sujeita a advertência. Em 12/05/2025 instaura formalmente sindicância exclusivamente investigativa, sem acusação e sem poder sancionador. Não há outro ato até 11/08/2025. Uma leitura ampla da palavra “sindicância” no § 3º manteria a interrupção. Pela Súmula 635, falta caráter punitivo e o prazo nominal terminou em 09/07/2025, dia com expediente na hipótese.
 
-**Recomendação de adiamento.** Seria uma `restricao` se a leitura ampla for aceita. O campo `instaurado` representa apenas PAD ordinário. Não o reutilizar para sindicância. A simples coleta preliminar de informações já exemplificada em `portaria-investigacao` não basta para contrapor as leituras. Examinar a natureza do ato, os arts. 143 a 146 e o regime da sindicância antes de ampliar o laboratório. A primeira instauração punitiva válida é o controle positivo quanto à interrupção. Não transferir automaticamente os 140 dias a outros ritos.
+**Adiamento confirmado.** Seria uma `restricao` se a leitura ampla for aceita. O campo `instaurado` representa apenas PAD ordinário. Não o reutilizar para sindicância. A simples coleta preliminar de informações já exemplificada em `portaria-investigacao` não basta para contrapor as leituras. Examinar a natureza do ato, os arts. 143 a 146 e o regime da sindicância antes de ampliar o laboratório. A primeira instauração punitiva válida é o controle positivo quanto à interrupção. Não transferir automaticamente os 140 dias a outros ritos.
 
 ## Fontes, tempo e providências
 
@@ -62,4 +62,4 @@ Em 10/01/2025, a autoridade competente conhece infração sujeita a advertência
 - [CP, art. 109](https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html), texto atualizado da Câmara. Conferência limitada ao enquadramento da pena abstrata. A existência de persecução penal, pena concreta e causas especiais fica fora das propostas.
 - A consulta aos textos legislativos e ao Informativo ocorreu na data do levantamento. Os quadros são sínteses, salvo os fragmentos entre aspas. A ficha `stj-sum635` já possui registro de conferência anterior. Recomendo explicitar a competência para instaurar e a natureza punitiva da sindicância na síntese, rever a atribuição dos cartões e incluir o art. 142 na lei seca, que hoje só contém o art. 238 desse diploma. Conferir `q-140` quando o ato for futuro ou tardio. Preservar `padClock`, IDs e estudos antigos até decisão específica.
 
-**Decisão no PR.** Aprovar, ajustar ou excluir PAD-1 e PAD-2 separadamente. Confirmar a reserva de PAD-3 e decidir sobre os ajustes de fontes e enunciados em revisão própria. A aprovação do escopo não altera os estados da curadoria.
+**Decisão.** PAD-1 aprovada como `integracao` e PAD-2 como `restricao`. Ajustes de fontes, lei seca e enunciados autorizados em separado, preservando `padClock` e os estudos anteriores.

@@ -2,7 +2,7 @@
 
 [Laboratório ca.controle](../../js/modules/ca/controle.js) · main `da92236` · v0.2.63 · 13/12/2026 em Fortaleza (14/12 UTC).
 
-**Para decisão jurídica.** Proponho dois contrastes sobre a admissibilidade da ADI no STF e um terceiro sobre a perda do objeto, condicionado ao exame das exceções. Classificações e sínteses com estado `pendente`. Os casos são fictícios. Cada comparação isola uma pergunta e mantém os demais requisitos satisfeitos. Nenhuma das leituras isoladas serve como orientação para propor a ação.
+**Escopo aprovado em 13/12/2026 (Fortaleza)** pela [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355). Os três contrastes preservam os limites abaixo. A revisão editorial das sínteses e a consulta aos inteiros teores continuam pendentes. Os casos são fictícios. Nenhuma das leituras isoladas serve como orientação para propor a ação.
 
 ## Triagem das regras
 
@@ -41,7 +41,7 @@ São seis regras, com sete fundamentos `juris` ou `controversia`. Não há `exce
 
 **Limites.** Na versão de 2005, cabe ADI e não há contraste. A data de uma intimação não muda a edição da norma. Excluir reedição, alteração material, confronto com emenda posterior e parâmetro exclusivamente estadual. Sem preceito fundamental ou com outro meio eficaz, a exclusão da ADI não assegura ADPF. A ADI 2 precede a Lei 9.882. A base para a ADPF está nos arts. 1º e 4º, § 1º, e o STF examinou norma estadual anterior à Constituição na ADPF 1.029, Pleno, j. 26/03/2025, publ. 30/05/2025.
 
-**Alternativa para o revisor.** Se considerar artificial a leitura ampla isolada, manter apenas `q-ant` e a explicação sobre recepção. A lei já contempla expressamente o direito anterior na ADPF.
+**Decisão.** Manter o contraste apenas sobre a disponibilidade da ADI. O cabimento de ADPF contra direito anterior já consta da Lei 9.882.
 
 ## CTL-3 · O que acontece com a ADI após a revogação?
 
@@ -61,10 +61,10 @@ São seis regras, com sete fundamentos `juris` ou `controversia`. Não há `exce
 - [Lei 9.868](https://normas.leg.br/api/public/binario/148444f1-e003-4d83-8a4d-d9e6d1ff8b7f/texto), arts. 2º, 14, III, 21, 27 e 31, vigência desde 11/11/1999. [Lei 9.882](https://normas.leg.br/api/public/binario/4d9c2b66-123b-4730-a7c4-0b057c6eb1a5/texto), publicação original, arts. 1º, 2º, I, 4º, § 1º, 10, § 3º, 11 e 14, vigência desde 06/12/1999.
 - O [portal temático](https://portal.stf.jus.br/publicacaotematica/vertema.asp?lei=5235) e a [SV 10](https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=1216) retornaram HTTP 403. A ADI 2 vem da ficha existente. Para os demais julgados acima, consultei ementas pela Exordial. Falta conferir o inteiro teor no [STF](https://jurisprudencia.stf.jus.br/pages/search), inclusive a atualidade e eventual modulação de cada tese. Datas de julgamento ou publicação não foram usadas como corte. Os quóruns de modulação de efeitos de mérito não resolvem as perguntas de admissibilidade.
 
-## Ajustes independentes e decisão solicitada
+## Ajustes prévios autorizados em entrega separada
 
 1. Rever `base` quando se combinam lei estadual anterior a 1988 e parâmetro estadual. O motor indica ADPF no STF mesmo sem parâmetro federal. Sinalizar o limite e consultar a disciplina estadual. Preservar o caso de lei posterior contra a CE.
 2. Em `m-frac` e `q-frac`, delimitar a incompatibilidade constitucional, o acolhimento e a ausência de pronunciamento anterior do plenário ou órgão especial do próprio tribunal ou do Plenário do STF (CPC, art. 949, parágrafo único). O caso guiado já explicita esse limite. Na ADC, explicitar a premissa de controvérsia judicial relevante, hoje ausente da entrada (Lei 9.868, art. 14, III).
 3. Levar à revisão separada as referências e os textos ausentes da lei seca, inclusive CF, arts. 102 e 103. Manter os estados atuais do acervo. Não regenerar a referência em C0.
 
-**Decisão no PR.** Aprovar, ajustar ou excluir individualmente CTL-1, CTL-2 e CTL-3, indicando se aceita o recorte e a classificação. Autorizar separadamente os ajustes prévios. A C5 depende da decisão humana identificada e de testes das duas leituras, inclusive das exclusões.
+**Decisão.** CTL-1 e CTL-2 aprovadas como `restricao`. CTL-3 aprovada como `integracao` no recorte estrito. A C5 deve testar as duas leituras e as exclusões.

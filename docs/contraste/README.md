@@ -2,14 +2,14 @@
 
 Resultados da fase C0 do [plano de contraste](../superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md). Cada arquivo traz a tabela das regras examinadas, as divergências com caso fictício nas duas leituras e as perguntas ao revisor jurídico.
 
-## C0 de Constitucional e Administrativo · em revisão jurídica
+## C0 de Constitucional e Administrativo · escopo aprovado em 13/12/2026 (Fortaleza)
 
-| Levantamento | Propostas pendentes de decisão |
+| Levantamento | Decisão do mantenedor |
 |---|---|
 | [Controle de constitucionalidade](ca-controle.md) | CTL-1 · pertinência temática. CTL-2 · ADI e direito anterior à Constituição. CTL-3 · perda do objeto da ADI por revogação, com exclusões. |
-| [Processo administrativo disciplinar](ca-pad.md) | PAD-1 · ciência da autoridade competente. PAD-2 · limite de 140 dias no PAD ordinário federal. Proposta de reservar PAD-3, sindicância investigativa. |
+| [Processo administrativo disciplinar](ca-pad.md) | PAD-1 · ciência da autoridade competente. PAD-2 · limite de 140 dias no PAD ordinário federal. Adiada PAD-3, sindicância investigativa. |
 
-Os casos e suas classificações aguardam decisão individual no PR. Os ajustes de fontes e premissas ficam separados da C5. O índice continua com 20 divergências.
+A [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355) aprovou CTL-1, CTL-2 e PAD-2 como `restricao`, CTL-3 e PAD-1 como `integracao`. Os ajustes de fontes e premissas ficam separados da C5. O índice continua com 20 divergências.
 
 ## C0 de Processo Penal · escopo aprovado em 14/12/2026
 

@@ -22,11 +22,11 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 **Processo Penal** · O [#57](https://github.com/junior-aguiar-eng/Lume-Lab/pull/57) entrou em `fix/cautelares-revisao`. O [#59](https://github.com/junior-aguiar-eng/Lume-Lab/pull/59) recuperou a entrega na main em `3d0f5a0` (v0.2.62, [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49188253832)). [CAUT-1 a CAUT-3](contraste/pp-cautelares.md), lei seca e perguntas pareadas integradas. O índice tem 20 divergências. ADI 6.582 sem consulta direta. Saneamento posterior e imputação culposa com condenação anterior ficam para estudos separados.
 
-**C0 de Constitucional e Administrativo** · [Proposta documental](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Fc0-controle-pad) de `docs/c0-controle-pad` para `main`, sobre a v0.2.63, em revisão. Sem alteração das regras. Verificações no PR. A consulta direta aos acórdãos do STF permanece pendente. A Súmula 635 foi lida no Informativo 649 do STJ.
+**C0 de Constitucional e Administrativo** · A [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355) aprovou o escopo de CTL-1 a CTL-3, PAD-1 e PAD-2. PAD-3 adiada. Branch `docs/c0-controle-pad` para `main`. Sem alteração das regras. Verificações no PR. A consulta direta aos acórdãos do STF permanece pendente. A Súmula 635 foi lida no Informativo 649 do STJ.
 
 ## Próxima ação
 
-1. Registrar no PR a decisão jurídica sobre [CTL-1 a CTL-3](contraste/ca-controle.md), [PAD-1, PAD-2 e a reserva de PAD-3](contraste/ca-pad.md). Decidir separadamente os ajustes de premissas, fontes e enunciados. Aguardar a validação antes de implementar.
+1. Preparar em separado os ajustes autorizados de [Controle](contraste/ca-controle.md) e [PAD](contraste/ca-pad.md). Depois aplicar as cinco divergências aprovadas com testes das duas leituras e das exclusões.
 2. Conferir fontes e enunciados das 20 divergências nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)). Curadoria humana das faixas pendente. Seguem Prescrição civil, Recursos com Tutelas, Prisão preventiva, Prescrição penal e Dosimetria.
 
