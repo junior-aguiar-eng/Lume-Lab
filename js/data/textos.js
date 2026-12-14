@@ -5947,9 +5947,166 @@
   "url": "https://normas.leg.br/?urn=urn:lex:br:federal:lei:1990-12-11;8112",
   "conf": "2026-12-14",
   "nota": "Redação vigente, segundo a compilação: Lei 9.527/1997 (§ 4º)."
+ },
+ "cpc:240": {
+  "dip": "Código de Processo Civil",
+  "sigla": "CPC",
+  "rot": "Art. 240",
+  "urn": "urn:lex:br:federal:lei:2015-03-16;13105!art240",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "A citação válida, ainda quando ordenada por juízo incompetente, induz litispendência, torna litigiosa a coisa e constitui em mora o devedor, ressalvado o disposto nos arts. 397 e 398 da Lei nº 10.406, de 10 de janeiro de 2002 (Código Civil)."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "A interrupção da prescrição, operada pelo despacho que ordena a citação, ainda que proferido por juízo incompetente, retroagirá à data de propositura da ação."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Incumbe ao autor adotar, no prazo de 10 (dez) dias, as providências necessárias para viabilizar a citação, sob pena de não se aplicar o disposto no § 1º."
+   },
+   {
+    "id": "par3",
+    "rot": "§ 3º",
+    "txt": "A parte não será prejudicada pela demora imputável exclusivamente ao serviço judiciário."
+   },
+   {
+    "id": "par4",
+    "rot": "§ 4º",
+    "txt": "O efeito retroativo a que se refere o § 1º aplica-se à decadência e aos demais prazos extintivos previstos em lei."
+   }
+  ],
+  "fonte": "Câmara dos Deputados, legislação atualizada",
+  "conf": "2026-12-14",
+  "url": "https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html"
+ },
+ "cpc:297": {
+  "dip": "Código de Processo Civil",
+  "sigla": "CPC",
+  "rot": "Art. 297",
+  "urn": "urn:lex:br:federal:lei:2015-03-16;13105!art297",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "O juiz poderá determinar as medidas que considerar adequadas para efetivação da tutela provisória."
+   },
+   {
+    "id": "par1u",
+    "rot": "Parágrafo único.",
+    "txt": "A efetivação da tutela provisória observará as normas referentes ao cumprimento provisório da sentença, no que couber."
+   }
+  ],
+  "fonte": "Câmara dos Deputados, legislação atualizada",
+  "conf": "2026-12-14",
+  "url": "https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html"
+ },
+ "cpc:301": {
+  "dip": "Código de Processo Civil",
+  "sigla": "CPC",
+  "rot": "Art. 301",
+  "urn": "urn:lex:br:federal:lei:2015-03-16;13105!art301",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "A tutela de urgência de natureza cautelar pode ser efetivada mediante arresto, sequestro, arrolamento de bens, registro de protesto contra alienação de bem e qualquer outra medida idônea para asseguração do direito."
+   }
+  ],
+  "fonte": "Câmara dos Deputados, legislação atualizada",
+  "conf": "2026-12-14",
+  "url": "https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html"
+ },
+ "cpc:312": {
+  "dip": "Código de Processo Civil",
+  "sigla": "CPC",
+  "rot": "Art. 312",
+  "urn": "urn:lex:br:federal:lei:2015-03-16;13105!art312",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Considera-se proposta a ação quando a petição inicial for protocolada, todavia, a propositura da ação só produz quanto ao réu os efeitos mencionados no art. 240 depois que for validamente citado."
+   }
+  ],
+  "fonte": "Câmara dos Deputados, legislação atualizada",
+  "conf": "2026-12-14",
+  "url": "https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html"
+ },
+ "cpc:995": {
+  "dip": "Código de Processo Civil",
+  "sigla": "CPC",
+  "rot": "Art. 995",
+  "urn": "urn:lex:br:federal:lei:2015-03-16;13105!art995",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "Os recursos não impedem a eficácia da decisão, salvo disposição legal ou decisão judicial em sentido diverso."
+   },
+   {
+    "id": "par1u",
+    "rot": "Parágrafo único.",
+    "txt": "A eficácia da decisão recorrida poderá ser suspensa por decisão do relator, se da imediata produção de seus efeitos houver risco de dano grave, de difícil ou impossível reparação, e ficar demonstrada a probabilidade de provimento do recurso."
+   }
+  ],
+  "fonte": "Câmara dos Deputados, legislação atualizada",
+  "conf": "2026-12-14",
+  "url": "https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html"
+ },
+ "cpc:1003": {
+  "dip": "Código de Processo Civil",
+  "sigla": "CPC",
+  "rot": "Art. 1.003",
+  "urn": "urn:lex:br:federal:lei:2015-03-16;13105!art1003",
+  "partes": [
+   {
+    "id": "cpt",
+    "rot": "",
+    "txt": "O prazo para interposição de recurso conta-se da data em que os advogados, a sociedade de advogados, a Advocacia Pública, a Defensoria Pública ou o Ministério Público são intimados da decisão."
+   },
+   {
+    "id": "par1",
+    "rot": "§ 1º",
+    "txt": "Os sujeitos previstos no caput considerar-se-ão intimados em audiência quando nesta for proferida a decisão."
+   },
+   {
+    "id": "par2",
+    "rot": "§ 2º",
+    "txt": "Aplica-se o disposto no art. 231, incisos I a VI, ao prazo de interposição de recurso pelo réu contra decisão proferida anteriormente à citação."
+   },
+   {
+    "id": "par3",
+    "rot": "§ 3º",
+    "txt": "No prazo para interposição de recurso, a petição será protocolada em cartório ou conforme as normas de organização judiciária, ressalvado o disposto em regra especial."
+   },
+   {
+    "id": "par4",
+    "rot": "§ 4º",
+    "txt": "Para aferição da tempestividade do recurso remetido pelo correio, será considerada como data de interposição a data de postagem."
+   },
+   {
+    "id": "par5",
+    "rot": "§ 5º",
+    "txt": "Excetuados os embargos de declaração, o prazo para interpor os recursos e para responder-lhes é de 15 (quinze) dias."
+   },
+   {
+    "id": "par6",
+    "rot": "§ 6º",
+    "txt": "O recorrente comprovará a ocorrência de feriado local no ato de interposição do recurso, e, se não o fizer, o tribunal determinará a correção do vício formal, ou poderá desconsiderá-lo caso a informação já conste do processo eletrônico."
+   }
+  ],
+  "fonte": "Câmara dos Deputados, legislação atualizada",
+  "conf": "2026-12-14",
+  "url": "https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html",
+  "nota": "§ 6º com redação dada pela Lei 14.939, de 30/07/2024."
  }
 };
-  L.normaTexto = {"cp69": ["cp:69"], "cp70": ["cp:70"], "cp71": ["cp:71"], "lei9099-89": ["l9099:89"], "cpc303": ["cpc:303"], "cpc304": ["cpc:304"], "cpc1009": ["cpc:1009"], "cpc1015": ["cpc:1015"], "cc206-3-i": ["cc:206-3"], "cc206-3-iv": ["cc:206-3"], "cc206-3-v": ["cc:206-3"], "cc158": ["cc:158"], "cc165": ["cc:165"], "cc167": ["cc:167"], "cc168": ["cc:168"], "cc169": ["cc:169"], "cc170": ["cc:170"], "cc171": ["cc:171"], "cc172": ["cc:172"], "cc177": ["cc:177"], "cc178": ["cc:178"], "cc182": ["cc:182"], "cc1245": ["cc:1245"], "cc1246": ["cc:1246"], "cpc790": ["cpc:790"], "cc1815a": ["cc:1815-A"], "cc1800": ["cc:1800"], "cc8": ["cc:8"], "cc132": ["cc:132"], "cc198": ["cc:198"], "cc205": ["cc:205"], "cc208": ["cc:208"], "cc544": ["cc:544"], "cc549": ["cc:549"], "cc1792": ["cc:1792"], "cc1795": ["cc:1795"], "cc1796": ["cc:1796"], "cc1804": ["cc:1804"], "cc1806": ["cc:1806"], "cc1807": ["cc:1807"], "cc1810": ["cc:1810"], "cc1811": ["cc:1811"], "cc1813": ["cc:1813"], "cc1814": ["cc:1814"], "cc1815": ["cc:1815"], "cc1816": ["cc:1816"], "cc1820": ["cc:1820"], "cc1824": ["cc:1824"], "cc1847": ["cc:1847"], "cc1849": ["cc:1849"], "cc1850": ["cc:1850"], "cc1854": ["cc:1854"], "cc1857": ["cc:1857"], "cc1859": ["cc:1859"], "cc1909": ["cc:1909"], "cc1961": ["cc:1961"], "cc1964": ["cc:1964"], "cc1965": ["cc:1965"], "cc1966": ["cc:1966"], "cc1967": ["cc:1967"], "cc1992": ["cc:1992"], "cc1994": ["cc:1994"], "cc1996": ["cc:1996"], "cc2002": ["cc:2002"], "cc2003": ["cc:2003"], "cc2004": ["cc:2004"], "cc2005": ["cc:2005"], "cc2006": ["cc:2006"], "cc2007": ["cc:2007"], "cc2010": ["cc:2010"], "cc2011": ["cc:2011"], "cc2012": ["cc:2012"], "cc2027": ["cc:2027"], "cc2028": ["cc:2028"], "cpc506": ["cpc:506"], "cpc611": ["cpc:611"], "cpc615": ["cpc:615"], "cpc628": ["cpc:628"], "cpc639": ["cpc:639"], "cpc640": ["cpc:640"], "cpc657": ["cpc:657"], "cpc658": ["cpc:658"], "cpc668": ["cpc:668"], "cpc736": ["cpc:736"], "cpc975": ["cpc:975"], "cc1848": ["cc:1848"], "cc1860": ["cc:1860"], "cc1861": ["cc:1861"], "cc1864": ["cc:1864"], "cc1865": ["cc:1865"], "cc1868": ["cc:1868"], "cc1875": ["cc:1875"], "cc1876": ["cc:1876"], "cc1877": ["cc:1877"], "cc1878": ["cc:1878"], "cc1879": ["cc:1879"], "cc1962": ["cc:1962"], "cc1963": ["cc:1963"], "cc1968": ["cc:1968"], "cc1973": ["cc:1973"], "cc1974": ["cc:1974"], "cc1975": ["cc:1975"], "cc2": ["cc:2"], "cc80": ["cc:80"], "cc166": ["cc:166"], "cc1784": ["cc:1784"], "cc1785": ["cc:1785"], "cc1787": ["cc:1787"], "cc1793": ["cc:1793"], "cc1794": ["cc:1794"], "cc1798": ["cc:1798"], "cc1799": ["cc:1799"], "cc1805": ["cc:1805"], "cc1808": ["cc:1808"], "cc1809": ["cc:1809"], "cc1812": ["cc:1812"], "cc1817": ["cc:1817"], "cc1818": ["cc:1818"], "cpc792": ["cpc:792"], "cc2016": ["cc:2016"], "cc2017": ["cc:2017"], "cc2019": ["cc:2019"], "cc2021": ["cc:2021"], "cc2022": ["cc:2022"], "cpc612": ["cpc:612"], "cpc617": ["cpc:617"], "cpc642": ["cpc:642"], "cpc654": ["cpc:654"], "cpc659": ["cpc:659"], "cpc662": ["cpc:662"], "cpc664": ["cpc:664"], "cpc665": ["cpc:665"], "cpc669": ["cpc:669"], "cc3": ["cc:3"], "cc4": ["cc:4"], "cc151": ["cc:151"], "cpc949": ["cpc:949"], "cf220-6": ["cf:220-6"], "cf97": ["cf:97"], "cf102-i-a": ["cf:102"], "cf102-2": ["cf:102"], "cf103": ["cf:103"], "cf103-2": ["cf:103"], "lei9868-2": ["lei9868:2"], "lei9868-14": ["lei9868:14"], "l8112-142": ["l8112:142"], "l8112-142-2": ["l8112:142"], "l8112-142-3": ["l8112:142"], "l8112-152": ["l8112:152", "l8112:167"], "cpp311": ["cpp:311"], "cpp316": ["cpp:316"], "lmp20": ["lmp:20"], "cp10": ["cp:10"], "cp180-3": ["cp:180"], "cpp282": ["cpp:282"], "cpp310": ["cpp:310"], "cpp312": ["cpp:312"], "cpp319": ["cpp:319"], "l8112-238": ["l8112:238"], "lei9605-art34": ["l9605:34"], "cnj-res35-12a": ["res35:12-A"], "cnj-res35-12b": ["res35:12-B"], "cnj-res35-15": ["res35:15"], "cf5-xxx": ["cf:5-xxx"], "cf226-3": ["cf:226-3"], "cc1641": ["cc:1641"], "cc1790": ["cc:1790"], "cc1822": ["cc:1822"], "cpc610": ["cpc:610"], "l9278-7": ["l9278:7"], "cc1845": ["cc:1845"], "cc1846": ["cc:1846"], "stf-t809": ["tese:809"], "stf-t498": ["tese:809"], "stf-t1236": ["tese:1236"], "cc1659": ["cc:1659"], "cc1660": ["cc:1660"], "cc1829": ["cc:1829"], "cc1830": ["cc:1830"], "cc1831": ["cc:1831"], "cc1832": ["cc:1832"], "cc1833": ["cc:1833"], "cc1835": ["cc:1835"], "cc1836": ["cc:1836"], "cc1837": ["cc:1837"], "cc1838": ["cc:1838"], "cc1839": ["cc:1839"], "cc1840": ["cc:1840"], "cc1841": ["cc:1841"], "cc1842": ["cc:1842"], "cc1843": ["cc:1843"], "cc1844": ["cc:1844"], "cc1851": ["cc:1851"], "cc1852": ["cc:1852"], "cc1853": ["cc:1853"], "cc1855": ["cc:1855"]};
+  L.normaTexto = {"cp69": ["cp:69"], "cp70": ["cp:70"], "cp71": ["cp:71"], "lei9099-89": ["l9099:89"], "cpc303": ["cpc:303"], "cpc304": ["cpc:304"], "cpc1009": ["cpc:1009"], "cpc1015": ["cpc:1015"], "cpc240": ["cpc:240"], "cpc297": ["cpc:297"], "cpc301": ["cpc:301"], "cpc312": ["cpc:312"], "cpc995": ["cpc:995"], "cpc1003": ["cpc:1003"], "cc206-3-i": ["cc:206-3"], "cc206-3-iv": ["cc:206-3"], "cc206-3-v": ["cc:206-3"], "cc158": ["cc:158"], "cc165": ["cc:165"], "cc167": ["cc:167"], "cc168": ["cc:168"], "cc169": ["cc:169"], "cc170": ["cc:170"], "cc171": ["cc:171"], "cc172": ["cc:172"], "cc177": ["cc:177"], "cc178": ["cc:178"], "cc182": ["cc:182"], "cc1245": ["cc:1245"], "cc1246": ["cc:1246"], "cpc790": ["cpc:790"], "cc1815a": ["cc:1815-A"], "cc1800": ["cc:1800"], "cc8": ["cc:8"], "cc132": ["cc:132"], "cc198": ["cc:198"], "cc205": ["cc:205"], "cc208": ["cc:208"], "cc544": ["cc:544"], "cc549": ["cc:549"], "cc1792": ["cc:1792"], "cc1795": ["cc:1795"], "cc1796": ["cc:1796"], "cc1804": ["cc:1804"], "cc1806": ["cc:1806"], "cc1807": ["cc:1807"], "cc1810": ["cc:1810"], "cc1811": ["cc:1811"], "cc1813": ["cc:1813"], "cc1814": ["cc:1814"], "cc1815": ["cc:1815"], "cc1816": ["cc:1816"], "cc1820": ["cc:1820"], "cc1824": ["cc:1824"], "cc1847": ["cc:1847"], "cc1849": ["cc:1849"], "cc1850": ["cc:1850"], "cc1854": ["cc:1854"], "cc1857": ["cc:1857"], "cc1859": ["cc:1859"], "cc1909": ["cc:1909"], "cc1961": ["cc:1961"], "cc1964": ["cc:1964"], "cc1965": ["cc:1965"], "cc1966": ["cc:1966"], "cc1967": ["cc:1967"], "cc1992": ["cc:1992"], "cc1994": ["cc:1994"], "cc1996": ["cc:1996"], "cc2002": ["cc:2002"], "cc2003": ["cc:2003"], "cc2004": ["cc:2004"], "cc2005": ["cc:2005"], "cc2006": ["cc:2006"], "cc2007": ["cc:2007"], "cc2010": ["cc:2010"], "cc2011": ["cc:2011"], "cc2012": ["cc:2012"], "cc2027": ["cc:2027"], "cc2028": ["cc:2028"], "cpc506": ["cpc:506"], "cpc611": ["cpc:611"], "cpc615": ["cpc:615"], "cpc628": ["cpc:628"], "cpc639": ["cpc:639"], "cpc640": ["cpc:640"], "cpc657": ["cpc:657"], "cpc658": ["cpc:658"], "cpc668": ["cpc:668"], "cpc736": ["cpc:736"], "cpc975": ["cpc:975"], "cc1848": ["cc:1848"], "cc1860": ["cc:1860"], "cc1861": ["cc:1861"], "cc1864": ["cc:1864"], "cc1865": ["cc:1865"], "cc1868": ["cc:1868"], "cc1875": ["cc:1875"], "cc1876": ["cc:1876"], "cc1877": ["cc:1877"], "cc1878": ["cc:1878"], "cc1879": ["cc:1879"], "cc1962": ["cc:1962"], "cc1963": ["cc:1963"], "cc1968": ["cc:1968"], "cc1973": ["cc:1973"], "cc1974": ["cc:1974"], "cc1975": ["cc:1975"], "cc2": ["cc:2"], "cc80": ["cc:80"], "cc166": ["cc:166"], "cc1784": ["cc:1784"], "cc1785": ["cc:1785"], "cc1787": ["cc:1787"], "cc1793": ["cc:1793"], "cc1794": ["cc:1794"], "cc1798": ["cc:1798"], "cc1799": ["cc:1799"], "cc1805": ["cc:1805"], "cc1808": ["cc:1808"], "cc1809": ["cc:1809"], "cc1812": ["cc:1812"], "cc1817": ["cc:1817"], "cc1818": ["cc:1818"], "cpc792": ["cpc:792"], "cc2016": ["cc:2016"], "cc2017": ["cc:2017"], "cc2019": ["cc:2019"], "cc2021": ["cc:2021"], "cc2022": ["cc:2022"], "cpc612": ["cpc:612"], "cpc617": ["cpc:617"], "cpc642": ["cpc:642"], "cpc654": ["cpc:654"], "cpc659": ["cpc:659"], "cpc662": ["cpc:662"], "cpc664": ["cpc:664"], "cpc665": ["cpc:665"], "cpc669": ["cpc:669"], "cc3": ["cc:3"], "cc4": ["cc:4"], "cc151": ["cc:151"], "cpc949": ["cpc:949"], "cf220-6": ["cf:220-6"], "cf97": ["cf:97"], "cf102-i-a": ["cf:102"], "cf102-2": ["cf:102"], "cf103": ["cf:103"], "cf103-2": ["cf:103"], "lei9868-2": ["lei9868:2"], "lei9868-14": ["lei9868:14"], "l8112-142": ["l8112:142"], "l8112-142-2": ["l8112:142"], "l8112-142-3": ["l8112:142"], "l8112-152": ["l8112:152", "l8112:167"], "cpp311": ["cpp:311"], "cpp316": ["cpp:316"], "lmp20": ["lmp:20"], "cp10": ["cp:10"], "cp180-3": ["cp:180"], "cpp282": ["cpp:282"], "cpp310": ["cpp:310"], "cpp312": ["cpp:312"], "cpp319": ["cpp:319"], "l8112-238": ["l8112:238"], "lei9605-art34": ["l9605:34"], "cnj-res35-12a": ["res35:12-A"], "cnj-res35-12b": ["res35:12-B"], "cnj-res35-15": ["res35:15"], "cf5-xxx": ["cf:5-xxx"], "cf226-3": ["cf:226-3"], "cc1641": ["cc:1641"], "cc1790": ["cc:1790"], "cc1822": ["cc:1822"], "cpc610": ["cpc:610"], "l9278-7": ["l9278:7"], "cc1845": ["cc:1845"], "cc1846": ["cc:1846"], "stf-t809": ["tese:809"], "stf-t498": ["tese:809"], "stf-t1236": ["tese:1236"], "cc1659": ["cc:1659"], "cc1660": ["cc:1660"], "cc1829": ["cc:1829"], "cc1830": ["cc:1830"], "cc1831": ["cc:1831"], "cc1832": ["cc:1832"], "cc1833": ["cc:1833"], "cc1835": ["cc:1835"], "cc1836": ["cc:1836"], "cc1837": ["cc:1837"], "cc1838": ["cc:1838"], "cc1839": ["cc:1839"], "cc1840": ["cc:1840"], "cc1841": ["cc:1841"], "cc1842": ["cc:1842"], "cc1843": ["cc:1843"], "cc1844": ["cc:1844"], "cc1851": ["cc:1851"], "cc1852": ["cc:1852"], "cc1853": ["cc:1853"], "cc1855": ["cc:1855"]};
   L.leiSeca = {
  "ca.controle": {
   "titulo": "Lei seca do controle de constitucionalidade",
@@ -6043,8 +6200,8 @@
   ]
  },
  "pc.recursos": {
-  "titulo": "Lei seca do contraste de recursos",
-  "criterio": "Impugnação imediata e diferida na fase de conhecimento.",
+  "titulo": "Lei seca de recursos e prazos",
+  "criterio": "Cabimento, intimação e eficácia da decisão recorrida.",
   "blocos": [
    {
     "t": "CPC · Apelação e agravo de instrumento",
@@ -6052,12 +6209,19 @@
      "cpc:1009",
      "cpc:1015"
     ]
+   },
+   {
+    "t": "CPC · Efeitos e intimação",
+    "itens": [
+     "cpc:995",
+     "cpc:1003"
+    ]
    }
   ]
  },
  "pc.tutelas": {
-  "titulo": "Lei seca do contraste de tutelas",
-  "criterio": "Tutela antecipada antecedente, aditamento e estabilização.",
+  "titulo": "Lei seca de tutelas provisórias",
+  "criterio": "Efetivação da cautelar, aditamento e estabilização da antecipada antecedente.",
   "blocos": [
    {
     "t": "CPC · Tutela antecipada antecedente",
@@ -6065,18 +6229,32 @@
      "cpc:303",
      "cpc:304"
     ]
+   },
+   {
+    "t": "CPC · Efetivação da tutela cautelar",
+    "itens": [
+     "cpc:297",
+     "cpc:301"
+    ]
    }
   ]
  },
  "civil.prescricao": {
-  "titulo": "Lei seca do contraste de prescrição civil",
-  "criterio": "Prazo residual e hipóteses do prazo de três anos. Confira se há prazo específico para a pretensão.",
+  "titulo": "Lei seca de prescrição e decadência",
+  "criterio": "Prazos de reparação civil, propositura da ação e retroação dos efeitos da citação.",
   "blocos": [
    {
     "t": "Código Civil · Prazos de reparação civil",
     "itens": [
      "cc:205",
      "cc:206-3"
+    ]
+   },
+   {
+    "t": "CPC · Protocolo e citação",
+    "itens": [
+     "cpc:312",
+     "cpc:240"
     ]
    }
   ]

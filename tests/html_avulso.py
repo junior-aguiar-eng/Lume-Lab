@@ -677,6 +677,50 @@ class HtmlAvulso(TestCase):
         expect(page.locator('.mare-guia')).to_have_count(0)
         expect(page.get_by_role('tab').first).to_be_visible()
 
+    def test_variante_curta_bloqueia_etapas_e_historico(self):
+        # A cópia de teste tem quatro etapas e uma variante que só admite as duas primeiras.
+        page = self.abrir('ensaio-curto', 375, """
+          const ui = LUME.ui;
+          const caso = { ...LUME.mare, id: 'curto', rota: 'ensaio-curto',
+            variantes: [...LUME.mare.variantes, {id: 'tardia', ateEtapa: 'meacao', fatos: {}}] };
+          const sessao = ui.registrarCaso(caso, host => {
+            const t = sessao.selecionar(caso.variantes.at(-1));
+            host.append(ui.h('h1', { text: ui.progressoCaso(caso) || 'Início' }));
+            t.etapas.forEach(e => host.append(ui.h('button', { text: e.id, on: { click() {
+              t.etapa = e;
+              sessao.responder(e, 0);
+              host.append(sessao.explorar(e));
+            } } })));
+          });
+        """)
+        expect(page.locator('#main button')).to_have_text(['ato', 'meacao'])
+        page.get_by_role('button', name='meacao').press('Enter')
+        page.get_by_text('Explorar o sublaboratório desta etapa').press('Enter')
+        expect(page.locator('.mare-guia')).to_contain_text('Etapa 2 de 2')
+        ref = page.evaluate('history.state.visitaCaso')
+        page.go_back()
+        expect(page.locator('h1').first).to_contain_text('Etapa 2 de 2')
+        for etapa, rota in [('legado', 'civil-testamentaria'), ('escritura', 'civil-inventario')]:
+            self.assertTrue(page.evaluate("""id => {
+              const e = caso.etapas.find(item => item.id === id);
+              const t = sessao.tentativa('tardia');
+              function recusada(fn) {
+                try { fn(); } catch (err) { return err.kind === 'config'; }
+                return false;
+              }
+              return recusada(() => { t.etapa = e; }) && recusada(() => sessao.responder(e, 1))
+                && !t.respostas.has(id) && !sessao.explorar(e) && t.etapa.id === 'meacao';
+            }""", etapa))
+            page.goto(self.url + '#' + rota)
+            page.evaluate("""ref => {
+              history.replaceState({visitaCaso: ref}, '');
+              LUME.ui.refresh();
+            }""", {**ref, 'etapa': etapa})
+            expect(page.get_by_role('tab').first).to_be_visible()
+            expect(page.locator('.mare-guia')).to_have_count(0)
+            page.go_back()
+            expect(page.locator('#main h1')).to_contain_text('Etapa 2 de 2')
+
     def test_caso_sintetico_entre_areas_e_modulo_repetido(self):
         # Ensaio exclusivo desta cópia em memória, sem cadastrar outro caso na distribuição.
         page = self.abrir('casos', 375, """

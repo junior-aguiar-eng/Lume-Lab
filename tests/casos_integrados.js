@@ -58,6 +58,18 @@ module.exports = function (L) {
   const invertido = L.criarCatalogoCasos([{ ...exemplo, etapas: exemplo.etapas.toReversed() }], paginas);
   assert.deepEqual(invertido.resolver(ref).dados, resolver().dados);
 
+  // Uma variante curta não envia fatos a laboratórios que ela não pode visitar.
+  const curto = structuredClone(exemplo);
+  curto.variantes[1].ateEtapa = 'meio';
+  curto.variantes[1].fatos.referencia = '2020-01-01'; // data inválida só na terceira etapa
+  const parcial = L.criarCatalogoCasos([curto], paginas);
+  assert.deepEqual(parcial.etapasDaVariante('ensaio', 'outra').map(e => e.id), ['inicial', 'meio']);
+  assert.equal(parcial.etapasDaVariante('ensaio', 'base').length, 3);
+  assert.equal(parcial.etapasDaVariante('ensaio', 'ausente'), null);
+  assert.equal(parcial.resolver({ ...ref, variante: 'outra', etapa: 'meio' }).dados.perigo, false);
+  assert.equal(parcial.resolver({ ...ref, variante: 'outra', etapa: 'retorno' }), null);
+  assert.equal(parcial.resolver({ ...ref, etapa: 'retorno' }).etapa.id, 'retorno');
+
   function recusar(mudar, mensagem) {
     const c = structuredClone(exemplo);
     mudar(c, c.etapas[0], c.variantes[1]);
@@ -69,6 +81,12 @@ module.exports = function (L) {
     'sucessoes-calculadoras', '#ensaio', 'ensaio/aba']) {
     recusar(c => { c.rota = rota; }, /Rota/);
   }
+  recusar((c, e, v) => { v.ateEtapa = 'ausente'; }, /Etapa final inexistente/);
+  recusar(c => { c.variantes.forEach(v => { v.ateEtapa = 'meio'; }); }, /Etapa inacessível/);
+  recusar((c, e, v) => {
+    v.ateEtapa = 'inicial';
+    c.etapas[1].entradasPorVariante = { outra: { campo: 'risco' } };
+  }, /fora do percurso/);
   recusar(c => { c.id = ''; }, /ID inválido/);
   recusar(c => { c.revisao = 0; }, /Revisão/);
   recusar(c => { c.titulo = ' '; }, /Título/);

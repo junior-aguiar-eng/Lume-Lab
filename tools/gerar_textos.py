@@ -7,7 +7,7 @@ Ferramenta editorial: roda fora do navegador e não é dependência do Lab.
 Fontes:
   - normas.leg.br (JSON-LD por dispositivo, versões datadas, licença CC BY 4.0): CC, CF, CPC.
   - API de Dados Abertos do Senado: nome da lei alteradora de cada versão (datAssinatura = data da versão).
-  - Textos da Câmara (CPP, arts. 311 e 316, e Lei Maria da Penha, art. 20), Lei 9.278/1996 e teses do STF entram de TEXTO_MANUAL, com a fonte conferida.
+  - Textos da Câmara (CPC, CPP, arts. 311 e 316, e Lei Maria da Penha, art. 20), Lei 9.278/1996 e teses do STF entram de TEXTO_MANUAL, com a fonte conferida.
 Regra: a versão vigente é a de data mais recente; as anteriores vão para o histórico do dispositivo.
 """
 import html, json, os, re, sys, time, urllib.request, urllib.parse
@@ -94,11 +94,54 @@ TEXTO_MANUAL = {
     'res35:12-B': {'dip': 'Resolução CNJ 35/2007', 'sigla': 'Res. CNJ 35/2007', 'rot': 'Art. 12-B', 'urn': None, 'partes': [{'id': 'cpt', 'rot': '', 'txt': 'É autorizado o inventário e a partilha consensuais promovidos extrajudicialmente por escritura pública, ainda que o autor da herança tenha deixando testamento, desde que obedecidos os seguintes requisitos:'}, {'id': 'cpt_inc1', 'rot': 'I –', 'txt': 'os interessados estejam todos representados por advogado devidamente habilitado;'}, {'id': 'cpt_inc2', 'rot': 'II –', 'txt': 'exista expressa autorização do juízo sucessório competente em ação de abertura e cumprimento de testamento válido e eficaz, em sentença transitada em julgado;'}, {'id': 'cpt_inc3', 'rot': 'III –', 'txt': 'todos os interessados sejam capazes e concordes;'}, {'id': 'cpt_inc4', 'rot': 'IV –', 'txt': 'no caso de haver interessados menores ou incapazes, sejam também observadas as exigências do art. 12-A desta Resolução;'}, {'id': 'cpt_inc5', 'rot': 'V –', 'txt': 'nos casos de testamento invalidado, revogado, rompido ou caduco, a invalidade ou ineficácia tenha sido reconhecida por sentença judicial transitada em julgado na ação de abertura e cumprimento de testamento.'}, {'id': 'par1', 'rot': '§ 1º', 'txt': 'Formulado o pedido de escritura pública de inventário e partilha nas hipóteses deste artigo, deve ser apresentada, junto com o pedido, a certidão do testamento e, constatada a existência de disposição reconhecendo filho ou qualquer outra declaração irrevogável, a lavratura de escritura pública de inventário e partilha ficará vedada e o inventário deverá ser feito obrigatoriamente pela via judicial.'}, {'id': 'par2', 'rot': '§ 2º', 'txt': 'Sempre que o tabelião tiver dúvidas quanto ao cabimento da escritura de inventário e partilha consensual, deverá suscitá-la ao juízo competente em matéria de registros públicos.'}], 'fonte': 'CNJ, Resolução 35/2007, texto compilado até a Resolução 695/2026, p. 5–6', 'url': 'https://atos.cnj.jus.br/files/compilado133356202608286a918e449c75c.pdf#page=5', 'nota': 'Incluído pela Resolução CNJ 571, de 26/8/2024. O caput diz "deixando" no texto oficial.', 'conf': '2026-12-11'},
     'res35:15': {'dip': 'Resolução CNJ 35/2007', 'sigla': 'Res. CNJ 35/2007', 'rot': 'Art. 15', 'urn': None, 'partes': [{'id': 'cpt', 'rot': '', 'txt': 'A lavratura das escrituras públicas de inventário e partilha não se condiciona à comprovação do prévio recolhimento do Imposto sobre Transmissão Causa Mortis e Doação (ITCMD).'}, {'id': 'par1', 'rot': '§ 1º', 'txt': 'O tabelião consignará na escritura a declaração das partes, devidamente orientadas pelo(s) seu(s) advogado(s) assistente(s), quanto à ciência da obrigação tributária principal e acessória, e sobre a apuração e recolhimento do ITCMD conforme a legislação estadual ou distrital aplicável, mencionando eventuais isenções ou não incidências.'}, {'id': 'par2', 'rot': '§ 2º', 'txt': 'Não sendo previamente recolhido o ITCMD, deverá o tabelião informar a lavratura da escritura pública de inventário e partilha ao fisco, no prazo de 5 dias, ou conforme dispuser a legislação tributária.'}], 'fonte': 'CNJ, Resolução 35/2007, texto compilado até a Resolução 695/2026, p. 6–7', 'url': 'https://atos.cnj.jus.br/files/compilado133356202608286a918e449c75c.pdf#page=6', 'nota': 'Redação dada pela Resolução CNJ 695, de 26/8/2026; a redação anterior exigia o recolhimento dos tributos antes da escritura.', 'conf': '2026-12-11'},
 }
+# CPC em vigor nos atos de 2026. A nota sobre o § 6º do art. 1.003 fica fora da transcrição.
+CPC_CAMARA = {
+    240: [
+        ('cpt', '', 'A citação válida, ainda quando ordenada por juízo incompetente, induz litispendência, torna litigiosa a coisa e constitui em mora o devedor, ressalvado o disposto nos arts. 397 e 398 da Lei nº 10.406, de 10 de janeiro de 2002 (Código Civil).'),
+        ('par1', '§ 1º', 'A interrupção da prescrição, operada pelo despacho que ordena a citação, ainda que proferido por juízo incompetente, retroagirá à data de propositura da ação.'),
+        ('par2', '§ 2º', 'Incumbe ao autor adotar, no prazo de 10 (dez) dias, as providências necessárias para viabilizar a citação, sob pena de não se aplicar o disposto no § 1º.'),
+        ('par3', '§ 3º', 'A parte não será prejudicada pela demora imputável exclusivamente ao serviço judiciário.'),
+        ('par4', '§ 4º', 'O efeito retroativo a que se refere o § 1º aplica-se à decadência e aos demais prazos extintivos previstos em lei.'),
+    ],
+    297: [
+        ('cpt', '', 'O juiz poderá determinar as medidas que considerar adequadas para efetivação da tutela provisória.'),
+        ('par1u', 'Parágrafo único.', 'A efetivação da tutela provisória observará as normas referentes ao cumprimento provisório da sentença, no que couber.'),
+    ],
+    301: [
+        ('cpt', '', 'A tutela de urgência de natureza cautelar pode ser efetivada mediante arresto, sequestro, arrolamento de bens, registro de protesto contra alienação de bem e qualquer outra medida idônea para asseguração do direito.'),
+    ],
+    312: [
+        ('cpt', '', 'Considera-se proposta a ação quando a petição inicial for protocolada, todavia, a propositura da ação só produz quanto ao réu os efeitos mencionados no art. 240 depois que for validamente citado.'),
+    ],
+    995: [
+        ('cpt', '', 'Os recursos não impedem a eficácia da decisão, salvo disposição legal ou decisão judicial em sentido diverso.'),
+        ('par1u', 'Parágrafo único.', 'A eficácia da decisão recorrida poderá ser suspensa por decisão do relator, se da imediata produção de seus efeitos houver risco de dano grave, de difícil ou impossível reparação, e ficar demonstrada a probabilidade de provimento do recurso.'),
+    ],
+    1003: [
+        ('cpt', '', 'O prazo para interposição de recurso conta-se da data em que os advogados, a sociedade de advogados, a Advocacia Pública, a Defensoria Pública ou o Ministério Público são intimados da decisão.'),
+        ('par1', '§ 1º', 'Os sujeitos previstos no caput considerar-se-ão intimados em audiência quando nesta for proferida a decisão.'),
+        ('par2', '§ 2º', 'Aplica-se o disposto no art. 231, incisos I a VI, ao prazo de interposição de recurso pelo réu contra decisão proferida anteriormente à citação.'),
+        ('par3', '§ 3º', 'No prazo para interposição de recurso, a petição será protocolada em cartório ou conforme as normas de organização judiciária, ressalvado o disposto em regra especial.'),
+        ('par4', '§ 4º', 'Para aferição da tempestividade do recurso remetido pelo correio, será considerada como data de interposição a data de postagem.'),
+        ('par5', '§ 5º', 'Excetuados os embargos de declaração, o prazo para interpor os recursos e para responder-lhes é de 15 (quinze) dias.'),
+        ('par6', '§ 6º', 'O recorrente comprovará a ocorrência de feriado local no ato de interposição do recurso, e, se não o fizer, o tribunal determinará a correção do vício formal, ou poderá desconsiderá-lo caso a informação já conste do processo eletrônico.'),
+    ],
+}
+for art, trechos in CPC_CAMARA.items():
+    TEXTO_MANUAL[f'cpc:{art}'] = {
+        'dip': DIPLOMAS['cpc']['nome'], 'sigla': 'CPC', 'rot': 'Art. ' + format(art, ',').replace(',', '.'),
+        'urn': DIPLOMAS['cpc']['urn'] + f'!art{art}',
+        'partes': [{'id': chave, 'rot': rot, 'txt': texto} for chave, rot, texto in trechos],
+        'fonte': 'Câmara dos Deputados, legislação atualizada', 'conf': '2026-12-14',
+        'url': 'https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html',
+    }
+TEXTO_MANUAL['cpc:1003']['nota'] = '§ 6º com redação dada pela Lei 14.939, de 30/07/2024.'
+
 NOTAS = {'cc:1790': 'Nota do laboratório: dispositivo declarado inconstitucional pelo STF (Temas 809 e 498). Aplica-se ao companheiro o regime do art. 1.829. O texto permanece publicado e é exibido para estudo.'}
 
 # norma da base -> dispositivos com texto literal
 NORMA_TEXTO = {'cp69': ['cp:69'], 'cp70': ['cp:70'], 'cp71': ['cp:71'], 'lei9099-89': ['l9099:89'],
-               **{'cpc%d' % a: ['cpc:%d' % a] for a in CPC_CONTRASTE}, **{k: ['cc:206-3'] for k in ['cc206-3-i', 'cc206-3-iv', 'cc206-3-v']}, **{'cc%d' % a: ['cc:%d' % a] for a in CC_INVALIDADE}, 'cpc790': ['cpc:790'],
+               **{'cpc%d' % a: ['cpc:%d' % a] for a in CPC_CONTRASTE + list(CPC_CAMARA)}, **{k: ['cc:206-3'] for k in ['cc206-3-i', 'cc206-3-iv', 'cc206-3-v']}, **{'cc%d' % a: ['cc:%d' % a] for a in CC_INVALIDADE}, 'cpc790': ['cpc:790'],
                'cc1815a': ['cc:1815-A'], 'cc1800': ['cc:1800'],
                **{'cc%d' % a: ['cc:%d' % a] for a in [8, 132, 198, 205, 208, 544, 549, 1792, 1795, 1796, 1804, 1806, 1807, 1810, 1811, 1813, 1814, 1815, 1816, 1820, 1824, 1847, 1849, 1850,
                                                        1854, 1857, 1859, 1909, 1961, 1964, 1965, 1966, 1967, 1992, 1994, 1996, *range(2002, 2008), 2010, 2011, 2012, 2027, 2028]},
@@ -146,18 +189,21 @@ LEI_SECA = {
             {'t': 'Código Penal · Concurso e continuidade', 'itens': ['cp:69', 'cp:70', 'cp:71']},
             {'t': 'Lei 9.099/1995 · Suspensão do processo', 'itens': ['l9099:89']}]},
     'pc.recursos': {
-        'titulo': 'Lei seca do contraste de recursos',
-        'criterio': 'Impugnação imediata e diferida na fase de conhecimento.',
-        'blocos': [{'t': 'CPC · Apelação e agravo de instrumento', 'itens': ['cpc:1009', 'cpc:1015']}]},
+        'titulo': 'Lei seca de recursos e prazos',
+        'criterio': 'Cabimento, intimação e eficácia da decisão recorrida.',
+        'blocos': [{'t': 'CPC · Apelação e agravo de instrumento', 'itens': ['cpc:1009', 'cpc:1015']},
+                   {'t': 'CPC · Efeitos e intimação', 'itens': ['cpc:995', 'cpc:1003']}]},
     'pc.tutelas': {
-        'titulo': 'Lei seca do contraste de tutelas',
-        'criterio': 'Tutela antecipada antecedente, aditamento e estabilização.',
-        'blocos': [{'t': 'CPC · Tutela antecipada antecedente', 'itens': ['cpc:303', 'cpc:304']}]},
+        'titulo': 'Lei seca de tutelas provisórias',
+        'criterio': 'Efetivação da cautelar, aditamento e estabilização da antecipada antecedente.',
+        'blocos': [{'t': 'CPC · Tutela antecipada antecedente', 'itens': ['cpc:303', 'cpc:304']},
+                   {'t': 'CPC · Efetivação da tutela cautelar', 'itens': ['cpc:297', 'cpc:301']}]},
     'civil.prescricao': {
-    'titulo': 'Lei seca do contraste de prescrição civil',
-    'criterio': 'Prazo residual e hipóteses do prazo de três anos. Confira se há prazo específico para a pretensão.',
+    'titulo': 'Lei seca de prescrição e decadência',
+    'criterio': 'Prazos de reparação civil, propositura da ação e retroação dos efeitos da citação.',
     'blocos': [
         {'t': 'Código Civil · Prazos de reparação civil', 'itens': ['cc:205', 'cc:206-3']},
+        {'t': 'CPC · Protocolo e citação', 'itens': ['cpc:312', 'cpc:240']},
     ]},
     'civil.invalidade': {
     'titulo': 'Lei seca do instituto: invalidade do negócio jurídico',
