@@ -1,6 +1,6 @@
 # Registro de alterações
 
-## 0.2.65 — Premissas e fontes de Controle e PAD
+## 0.2.66 — Premissas e fontes de Controle e PAD
 
 - Controle separa recepção estadual, pertinência temática da confederação sindical e revogação integral sem ressalvas. Explicita as condições de remessa ao plenário e a controvérsia judicial exigida na ADC. Estudos sem prova do vínculo ou sem detalhes da revogação ficam condicionais.
 - O PAD distingue a ciência da chefia da ciência de quem pode instaurar. A pergunta dos 140 dias exige instauração efetiva e tempestiva. Mantidos o cálculo e o significado de `dataCiencia`.
