@@ -50,7 +50,7 @@
 
       /* barra de ações */
       var actions = h('div', { class: 'actions acoes-estudo' },
-        mod.casoMare ? null : h('button', { type: 'button', class: 'btn', on: { click: function () { store.reset(); } } }, 'Restaurar padrão'),
+        mod.visitaCaso ? null : h('button', { type: 'button', class: 'btn', on: { click: function () { store.reset(); } } }, 'Restaurar padrão'),
         h('button', { type: 'button', class: 'btn', on: { click: function () { store.randomize(); } } }, 'Sortear cenário'),
         h('button', { type: 'button', class: 'btn', on: { click: function () { UI.copy(summary()); } } }, 'Copiar resumo'));
       var sensBtn = h('button', { type: 'button', class: 'btn', 'aria-pressed': 'false', on: { click: function () { sensOn = !sensOn; sensBtn.setAttribute('aria-pressed', sensOn); sensBtn.classList.toggle('on', sensOn); update(); } } }, 'Mostrar variáveis decisivas');

@@ -20,15 +20,21 @@ class HtmlAvulso(TestCase):
         cls.browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
         cls.addClassCleanup(cls.browser.close)
 
-    def abrir(self, rota, largura):
+    def abrir(self, rota, largura, antes_do_boot=None):
         context = self.browser.new_context(offline=True, viewport={'width': largura, 'height': 950})
         self.addCleanup(context.close)
         page = context.new_page()
         erros, externos = [], []
         page.on('pageerror', lambda erro: erros.append(str(erro)))
+        arquivo = {'path': self.html}
+        if antes_do_boot:
+            html = self.html.read_text(encoding='utf-8')
+            boot = '<script>LUME.ui.boot();</script>'
+            self.assertEqual(html.count(boot), 1)
+            arquivo = {'body': html.replace(boot, '<script>' + antes_do_boot + '</script>' + boot)}
         def responder(rota):
             if rota.request.url == self.url:
-                rota.fulfill(path=self.html, content_type='text/html; charset=utf-8')
+                rota.fulfill(**arquivo, content_type='text/html; charset=utf-8')
             else:
                 externos.append(rota.request.url)
                 rota.abort()
@@ -623,10 +629,15 @@ class HtmlAvulso(TestCase):
                     expect(guia).to_contain_text('15.000')
                 if i == 3:
                     self.assertTrue(env['extraOk'])
-                    page.evaluate("LUME.ui.stores['civil.inventario'].set('autorizacao', false)")
-                    expect(guia).to_contain_text('alterada')
-                    guia.get_by_role('button', name='Restaurar fatos').press('Enter')
-                    self.assertTrue(page.evaluate("LUME.ui.stores['civil.inventario'].result.env.extraOk"))
+                page.evaluate('([id, campo, valor]) => LUME.ui.stores[id].set(campo, valor)',
+                              [mid, campos[i], ['nada', 3, 55, False][i]])
+                expect(guia).to_contain_text('alterada')
+                guia.get_by_role('button', name='Restaurar fatos').press('Enter')
+                self.assertEqual(page.evaluate('id => LUME.ui.stores[id].result.env', mid), env)
+                page.go_back()
+                expect(retorno).to_be_focused()
+                page.go_forward()
+                expect(guia).to_contain_text(f'Etapa {i + 1} de 4')
                 self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 375)
                 guia.get_by_role('link', name='Voltar ao caso').press('Enter')
                 expect(retorno).to_be_focused()
@@ -635,15 +646,95 @@ class HtmlAvulso(TestCase):
                 if i < 3:
                     page.get_by_text('Próxima etapa').press('Enter')
 
+    def test_mare_historico_apos_exclusao(self):
+        page = self.abrir('sucessoes-caso', 375)
+        page.locator('.mare .opt').first.press('Enter')
+        page.get_by_text('Explorar o sublaboratório desta etapa').press('Enter')
+        expect(page.locator('.mare-guia')).to_be_visible()
+        ref = page.evaluate('history.state.visitaCaso')
+        self.assertEqual(set(ref), {'caso', 'revisao', 'variante', 'etapa', 'chave'})
+        self.assertEqual((ref['caso'], ref['etapa']), ('mare', 'ato'))
+        self.assertEqual(page.url, self.url + '#civil-sucessaogeral')
+        page.go_back()
+        self.confirmar_exclusao(page, 'Excluir tentativa deste cenário', True)
+        expect(page.locator('.mare-retorno')).to_contain_text('Reveja')
+        self.confirmar_exclusao(page, 'Excluir tentativa deste cenário')
+        expect(page.locator('.mare-retorno')).to_have_count(0)
+        # Mesmo respondendo de novo, a visita anterior só pode abrir o estudo livre.
+        page.locator('.mare .opt').first.press('Enter')
+        page.go_forward()
+        page.wait_for_url('**#civil-sucessaogeral')
+        expect(page.get_by_role('tab').first).to_be_visible()
+        expect(page.locator('.mare-guia')).to_have_count(0)
+        page.go_back()
+        page.get_by_text('Explorar o sublaboratório desta etapa').press('Enter')
+        expect(page.locator('.mare-guia')).to_be_visible()
+        page.evaluate('''() => {
+          const ref = history.state.visitaCaso;
+          history.replaceState({visitaCaso: {...ref, revisao: 0}}, '');
+          LUME.ui.refresh();
+        }''')
+        expect(page.locator('.mare-guia')).to_have_count(0)
+        expect(page.get_by_role('tab').first).to_be_visible()
+
+    def test_caso_sintetico_entre_areas_e_modulo_repetido(self):
+        # Ensaio exclusivo desta cópia em memória, sem cadastrar outro caso na distribuição.
+        page = self.abrir('casos', 375, """
+          const ui = LUME.ui, civil = LUME.mare.etapas[1];
+          const caso = { id: 'ensaio', revisao: 1, rota: 'ensaio', titulo: 'Ensaio',
+            fatos: { ...LUME.mare.fatos, risco: true, outros: 3 },
+            variantes: [{ id: 'base', nome: 'Base', fatos: {} }],
+            etapas: [
+              { ...civil, id: 'ida' },
+              { id: 'meio', modulo: 'pc.tutelas', premissas: ['Risco informado'],
+                entradas: { perigo: 'risco' }, fontes: ['cpc300'], resultados: ['resultado'] },
+              { ...civil, id: 'volta', entradas: { ...civil.entradas, filhos: 'outros' } }
+            ] };
+          const sessao = ui.registrarCaso(caso, host => {
+            const t = sessao.selecionar(sessao.variante);
+            const alvo = ui.h('h1', { text: t.etapa.id, tabindex: '-1' });
+            host.append(alvo);
+            caso.etapas.forEach(e => host.append(ui.h('button', { text: e.id, on: { click() {
+              t.etapa = e;
+              sessao.responder(e, 0);
+              host.append(sessao.explorar(e));
+            } } })));
+            return alvo;
+          });
+        """)
+        cards = page.locator('.cat-caso')
+        expect(cards).to_have_count(2)
+        expect(cards.last.locator('.cat-ramo')).to_have_text('Direito Civil / Processo Civil')
+        expect(cards.last.locator('a')).to_have_count(1)
+        cards.last.locator('a').press('Enter')
+        for i, (etapa, modulo, campo, valor) in enumerate([
+            ('ida', 'civil.sucessoes', 'filhos', 2), ('meio', 'pc.tutelas', 'perigo', True),
+            ('volta', 'civil.sucessoes', 'filhos', 3)
+        ], 1):
+            page.get_by_role('button', name=etapa, exact=True).press('Enter')
+            page.get_by_text('Explorar o sublaboratório desta etapa').press('Enter')
+            expect(page.locator('.mare-guia')).to_contain_text(f'Etapa {i} de 3')
+            self.assertEqual(page.evaluate('([id, k]) => LUME.ui.stores[id].value(k)', [modulo, campo]), valor)
+            page.get_by_text('Voltar ao caso').press('Enter')
+            expect(page.get_by_role('heading', name=etapa, exact=True)).to_be_focused()
+        page.goto(self.url + '#casos')
+        expect(cards.first).to_contain_text('Iniciar caso')
+        expect(cards.last).to_contain_text('Retomar · Base · Etapa 3 de 3')
+
     def test_mare_preserva_estudo_e_resposta_errada(self):
         page = self.abrir('civil-sucessaogeral', 1440)
-        page.evaluate("LUME.ui.stores['civil.sucessaogeral'].set('ato', 'nada')")
+        store = "LUME.ui.stores['civil.sucessaogeral']"
+        page.evaluate(store + ".set('ato', 'nada')")
+        page.evaluate(store + ".track('teste', true)")
+        salvo = page.evaluate("localStorage.getItem('lume.lab.civil.sucessaogeral')")
         page.get_by_role('tab').nth(1).click()
         anterior = page.locator('[role=tab][aria-selected=true]').inner_text()
         page.goto(self.url + '#sucessoes-caso')
         page.locator('.mare .opt').first.click()
         page.get_by_text('Explorar o sublaboratório desta etapa').click()
         expect(page.locator('.mare-guia')).to_be_visible()
+        self.assertEqual(page.evaluate(store + ".progress"), {})
+        page.evaluate(store + ".track('teste', false)")
         page.go_back()
         expect(page.locator('.mare-retorno')).to_contain_text('Reveja')
         page.get_by_role('button', name='E se Bento renunciou?').click()
@@ -658,7 +749,9 @@ class HtmlAvulso(TestCase):
         page.goto(self.url + '#civil-sucessaogeral')
         expect(page.locator('.mare-guia')).to_have_count(0)
         expect(page.locator('[role=tab][aria-selected=true]')).to_have_text(anterior)
-        self.assertEqual(page.evaluate("LUME.ui.stores['civil.sucessaogeral'].value('ato')"), 'nada')
+        self.assertEqual(page.evaluate(store + ".value('ato')"), 'nada')
+        self.assertEqual(page.evaluate(store + ".progress.teste"), {'n': 1, 'ok': 1})
+        self.assertEqual(page.evaluate("localStorage.getItem('lume.lab.civil.sucessaogeral')"), salvo)
 
     def test_desafio_dentro_da_mare(self):
         page = self.abrir('sucessoes-caso', 375)
@@ -734,10 +827,9 @@ class HtmlAvulso(TestCase):
         ]:
             page.locator('.mare-acoes').first.locator('button').nth(indice).click()
             for i, correta in enumerate(respostas):
-                if not i:
-                    page.locator('.mare .opt').first.click()
-                    expect(page.locator('.mare-retorno')).to_contain_text('Reveja')
-                    page.get_by_text('Tentar de novo').click()
+                page.locator('.mare .opt').nth((correta + 1) % 3).click()
+                expect(page.locator('.mare-retorno')).to_contain_text('Reveja')
+                page.get_by_text('Tentar de novo').click()
                 page.locator('.mare .opt').nth(correta).click()
                 expect(page.locator('.mare-retorno')).to_contain_text('Você acertou')
                 self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 375)
@@ -835,6 +927,8 @@ class HtmlAvulso(TestCase):
         page.locator('.mare .opt').first.click()
         page.get_by_text('Aceitar desafio', exact=True).click()
         page.locator('.desafio input').first.check()
+        self.confirmar_exclusao(page, 'Excluir tentativa do desafio', True)
+        expect(page.locator('.desafio input').first).to_be_checked()
         self.confirmar_exclusao(page, 'Excluir tentativa do desafio')
         expect(page.get_by_text('Aceitar desafio', exact=True)).to_be_visible()
         expect(page.locator('.mare-retorno')).to_be_visible()

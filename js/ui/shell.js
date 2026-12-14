@@ -168,7 +168,7 @@
     clear(main);
     var mod = L.registry.byRoute(r);
     try {
-      var visita = UI.visitaMare && UI.visitaMare(mod);
+      var visita = UI.visitaCaso(mod);
       var secao = UI.secao(base, mod, visita);
       side.querySelectorAll('.nav-i').forEach(function (a) {
         var ativa = a.getAttribute('data-r') === secao;
@@ -310,6 +310,7 @@
 
   UI.boot = function () {
     L.registry.catalogo(UI.pages);
+    UI.iniciarCasos();
     side = document.getElementById('side'); main = document.getElementById('main');
     buildSide(); setCollapsed(savedCollapsed(), false);
     var mb = document.getElementById('menu'); mb.setAttribute('aria-controls', 'side'); mb.setAttribute('aria-expanded', 'false');

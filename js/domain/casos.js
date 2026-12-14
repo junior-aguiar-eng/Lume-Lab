@@ -55,19 +55,26 @@
     lista(etapa.resultados, onde + '/resultados').forEach(function (id) {
       exigir(modulo.results.some(function (r) { return r.id === id; }), 'Resultado inexistente em ' + onde + ': ' + id);
     });
-    var nomes = campos(etapa.entradas, onde + '/entradas');
-    var entradas = lista(nomes, onde + '/entradas').map(function (nome) {
-      var campo = modulo.vars.find(function (v) { return v.id === nome; });
-      exigir(campo, 'Campo inexistente em ' + onde + ': ' + nome);
-      var fato = etapa.entradas[nome];
-      exigir(texto(fato) && has(caso.fatos, fato), 'Fato inexistente em ' + onde + ': ' + fato);
-      return { campo: campo, fato: fato };
+    // Entradas condicionais só são fornecidas nas variantes em que o campo existe na tela.
+    var comuns = lista(campos(etapa.entradas, onde + '/entradas'), onde + '/entradas');
+    var extras = etapa.entradasPorVariante === undefined ? {} : etapa.entradasPorVariante;
+    campos(extras, onde + '/entradasPorVariante').forEach(function (id) {
+      exigir(variantes.has(id), 'Variante inexistente em ' + onde + ': ' + id);
+      campos(extras[id], onde + '/' + id).forEach(function (nome) {
+        exigir(!has(etapa.entradas, nome), 'Campo repetido em ' + onde + ': ' + nome);
+      });
     });
     var dadosPorVariante = new Map();
     variantes.forEach(function (fatos, id) {
       var dados = {}, origem = onde + '/' + id;
-      entradas.forEach(function (entrada) {
-        var campo = entrada.campo, valor = fatos[entrada.fato];
+      var adicionais = has(extras, id) ? extras[id] : {};
+      var nomes = comuns.concat(Object.keys(adicionais));
+      nomes.forEach(function (nome) {
+        var campo = modulo.vars.find(function (v) { return v.id === nome; });
+        exigir(campo, 'Campo inexistente em ' + origem + ': ' + nome);
+        var fato = has(adicionais, nome) ? adicionais[nome] : etapa.entradas[nome];
+        exigir(texto(fato) && has(caso.fatos, fato), 'Fato inexistente em ' + origem + ': ' + fato);
+        var valor = fatos[fato];
         var erro = L.checkInput(campo, valor);
         exigir(!erro, origem + '/' + campo.id + ': ' + erro);
         dados[campo.id] = valor;
@@ -93,7 +100,7 @@
     var ocupadas = new Set(campos(paginas, 'páginas'));
     ocupadas.add('home');
     registro.familias.forEach(function (f) {
-      [f.rota, f.caso, f.ferramentas].forEach(function (rota) { if (rota) ocupadas.add(rota); });
+      [f.rota, f.ferramentas].forEach(function (rota) { if (rota) ocupadas.add(rota); });
     });
     var porId = new Map(), porRota = new Map(), porModulo = new Map(), etapas = new Map();
     exigir(Array.isArray(casos), 'Lista de casos inválida');
