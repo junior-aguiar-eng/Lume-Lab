@@ -434,6 +434,28 @@
     });
     return idx;
   };
+  /* Um vínculo por norma e módulo, inclusive quando a mesma fonte aparece
+     em várias mensagens, rodadas ou grupos. IDs preservam o caminho da revisão. */
+  L.usosPorNorma = Object.create(null);
+  L.fontesDoModulo = function (mod) {
+    var usos = Object.create(null);
+    function incluir(fontes, origem, id) {
+      (fontes || []).forEach(function (n) {
+        if (!usos[n]) usos[n] = { modulo: mod.id, regras: [], exercicios: [] };
+        if (!usos[n][origem].includes(id)) usos[n][origem].push(id);
+      });
+    }
+    (mod.rules || []).forEach(function (r) {
+      (r.say || []).forEach(function (s) { incluir(s.b, 'regras', r.id); });
+    });
+    function exercicio(c) { incluir(c.basis, 'exercicios', c.id); }
+    (mod.views || []).forEach(function (v) {
+      (v.rounds || []).forEach(exercicio);
+      (v.caseGroups || []).forEach(function (grupo) { grupo.forEach(exercicio); });
+    });
+    return usos;
+  };
+
   L.registry = {
     modules: {}, order: [],
     areas: [
@@ -456,6 +478,11 @@
     register: function (mod) {
       if (this.modules[mod.id]) throw new Error('Módulo duplicado: ' + mod.id);
       L.indexarDivergencias(mod, L.divergencias);
+      var usos = L.fontesDoModulo(mod);
+      Object.keys(usos).forEach(function (n) {
+        if (!L.usosPorNorma[n]) L.usosPorNorma[n] = [];
+        L.usosPorNorma[n].push(usos[n]);
+      });
       this.modules[mod.id] = mod; this.order.push(mod.id); return mod;
     },
     get: function (id) { return this.modules[id]; },
@@ -737,8 +764,7 @@
       if (!ok) errors.push('Divergência ' + id + ': falta caso de teste (tests[].lei) em que ela dispara e as duas leituras diferem');
     });
     /* base normativa */
-    var cnt = { validada: 0, conferida: 0, pendente: 0, 'sem-base': 0 }, ids = {};
-    (mod.rules || []).forEach(function (r) { (r.say || []).forEach(function (s) { (s.b || []).forEach(function (n) { ids[n] = 1; }); }); });
+    var cnt = { validada: 0, conferida: 0, pendente: 0, 'sem-base': 0 }, ids = L.fontesDoModulo(mod);
     Object.keys(ids).forEach(function (n) { var nn = L.normas[n]; if (nn) cnt[L.status(nn)]++; });
     return {
       errors: errors, warns: warns, bad: bad, inv: inv,

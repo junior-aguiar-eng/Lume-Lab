@@ -143,7 +143,8 @@
   UI.infra('infra-inventario', 'Inventário', function (host) {
     var p = UI.page(host, 'Inventário de componentes e módulos', 'Gerado a partir do que está carregado agora, sem lista manual.');
     var rows = mods().map(function (m) {
-      var msgs = 0, norms = {}; (m.rules || []).forEach(function (r) { (r.say || []).forEach(function (s) { msgs++; (s.b || []).forEach(function (n) { norms[n] = 1; }); }); });
+      var norms = L.fontesDoModulo(m);
+      var msgs = (m.rules || []).reduce(function (total, r) { return total + (r.say || []).length; }, 0);
       return [h('a', { href: '#' + L.registry.route(m.id), text: m.titulo }), String(m.vars.length), String((m.rules || []).length), String(msgs), String((m.results || []).length), (m.views || []).map(function (v) { return v.type; }).join(', '), String((m.tests || []).length), String(Object.keys(norms).length)];
     });
     p.appendChild(h('h2', { text: 'Microecossistemas' }));
