@@ -920,6 +920,11 @@
         return String(L.dsl.ev(q.correct, r.env));
       }
       var casos = [
+        ['ca.controle', { legitimado: 'confederacao', pertinencia: 'ausente' }, 'q-pert-lei', 'sim', 'q-pert', 'nao'],
+        ['ca.controle', { momento: 'anterior_cf88' }, 'q-ant-lei', 'sim', 'q-ant', 'nao'],
+        ['ca.controle', { momento: 'revogada', revogacao: 'integral' }, 'q-prej-lei', 'lacuna', 'q-prej', 'sim'],
+        ['ca.pad', { instaurado: false, cienciaChefia: true, dataChefia: '2018-08-10' }, 'q-ciencia-lei', 'aberto', 'q-ciencia', 'competente'],
+        ['ca.pad', {}, 'q-interrupcao-lei', 'interrompido', 'q-interrupcao', 'integral'],
         ['penal.concurso', {}, 'q-formal-lei', 'faixa', 'q-formal', 'valor'],
         ['penal.concurso', { especie: 'continuado' }, 'q-cont-lei', 'faixa', 'q-cont', 'valor'],
         ['penal.concurso', { especie: 'material', nCrimes: 2, penaMinima: 8 }, 'q-limite-lei', 'aberto', 'q-limite', 'nao'],
@@ -960,9 +965,32 @@
       eq(l.msgs.filter(function (x) { return x.rule === 'pz-contratual'; })[0].b, ['cc206-3-v']);
       ['divida', 'extracontratual', 'geral'].forEach(function (tipo) { eq(simular(tipo, 'lei').divs, [], tipo); });
     });
+    t('Contraste', 'Controle e PAD isolam o resultado e ignoram valores ocultos', function () {
+      function conferir(mod, estado, divergencia, resultados) {
+        var m = L.registry.get('ca.' + mod);
+        var a = L.engine.run(m, estado, { strict: true }), b = L.engine.run(m, estado, { strict: true, leitura: 'lei' });
+        var contraste = L.contraste(m, a, b);
+        eq(contraste.ok, true);
+        eq(b.divs, divergencia ? [divergencia] : []);
+        eq(contraste.res.map(function (r) { return r.id; }).sort(), resultados || []);
+      }
+      conferir('controle', { legitimado: 'confederacao', pertinencia: 'ausente' }, 'ctl-pertinencia', ['situ']);
+      conferir('controle', { momento: 'anterior_cf88', pertinencia: 'ausente' }, 'ctl-recepcao', ['adi']);
+      conferir('controle', { momento: 'revogada', revogacao: 'integral' }, 'ctl-revogacao', ['situ']);
+      conferir('controle', { momento: 'revogada' });
+      conferir('controle', { momento: 'anterior_cf88', ato: 'lei_municipal' });
+      conferir('controle', { momento: 'anterior_cf88', ato: 'lei_estadual', parametro: 'ce' });
+      conferir('controle', { via: 'difusa', momento: 'revogada', revogacao: 'integral' });
+      conferir('pad', { instaurado: false, cienciaChefia: true, dataChefia: '2019-02-09' }, 'pad-ciencia', ['inicio', 'limite', 'situ']);
+      conferir('pad', { instaurado: false, cienciaChefia: true, dataChefia: '2019-02-10' });
+      conferir('pad', { cienciaChefia: true, dataChefia: '2019-02-09' }, 'pad-interrupcao', ['limite', 'ret', 'situ']);
+      conferir('pad', { crime: true });
+      conferir('pad', { decidido: true });
+      conferir('pad', { penalidade: 'advertencia', dataInstauracao: '2019-09-01' });
+    });
     t('Contraste', 'índice global de divergências', function () {
       eq(Object.keys(L.divergencias).sort().map(function (k) { return k + '@' + L.divergencias[k].modulo; }),
-        ['caut-iniciativa@pp.cautelares', 'caut-pedido@pp.cautelares', 'caut-revisao@pp.cautelares', 'con-continuidade@penal.concurso', 'con-formal@penal.concurso', 'con-suspensao@penal.concurso', 'ger-ato-infracional@civil.sucessaogeral', 'inv-incapaz-escritura@civil.inventario', 'inv-ordem-fundada@civil.inventario', 'inv-preterido-julgada@civil.inventario', 'inv-testamento-escritura@civil.inventario', 'pauliana-efeitos@civil.invalidade', 'pauliana-registro@civil.invalidade', 'pciv-reparacao-contratual@civil.prescricao', 'rec-agravo-urgente@pc.recursos', 'suc-companheiro-1790@civil.sucessoes', 'suc-maior70-1641@civil.sucessoes', 'suc-parcial-base@civil.sucessoes', 'test-testemunhas-minimo@civil.testamentaria', 'tut-contestacao@pc.tutelas'], 'divergências do piloto (C4) e da expansão (C5)');
+        ['caut-iniciativa@pp.cautelares', 'caut-pedido@pp.cautelares', 'caut-revisao@pp.cautelares', 'con-continuidade@penal.concurso', 'con-formal@penal.concurso', 'con-suspensao@penal.concurso', 'ctl-pertinencia@ca.controle', 'ctl-recepcao@ca.controle', 'ctl-revogacao@ca.controle', 'ger-ato-infracional@civil.sucessaogeral', 'inv-incapaz-escritura@civil.inventario', 'inv-ordem-fundada@civil.inventario', 'inv-preterido-julgada@civil.inventario', 'inv-testamento-escritura@civil.inventario', 'pad-ciencia@ca.pad', 'pad-interrupcao@ca.pad', 'pauliana-efeitos@civil.invalidade', 'pauliana-registro@civil.invalidade', 'pciv-reparacao-contratual@civil.prescricao', 'rec-agravo-urgente@pc.recursos', 'suc-companheiro-1790@civil.sucessoes', 'suc-maior70-1641@civil.sucessoes', 'suc-parcial-base@civil.sucessoes', 'test-testemunhas-minimo@civil.testamentaria', 'tut-contestacao@pc.tutelas'], 'divergências do piloto (C4) e da expansão (C5)');
       var idx = L.indexarDivergencias(divMod(), {});
       eq([idx['fx-escritura'].modulo, idx['fx-escritura'].situacao], ['teste.contraste', 'ampliacao']);
       throws(function () { L.indexarDivergencias(divMod(), idx); }, undefined, /Divergência duplicada/);

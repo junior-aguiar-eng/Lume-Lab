@@ -67,6 +67,70 @@ class ContrasteUI(TestCase):
     def cenario(self, page, modulo, estado):
         page.evaluate(CENARIO, [modulo, estado])
 
+    def conferir_leituras_ca(self, page, resultado, lei, aplicacao, pergunta, largura):
+        painel = page.locator(f'details[data-ct="{resultado}"]')
+        painel.locator('summary').press('Enter')
+        expect(painel.locator('.ct-lei')).to_contain_text(lei)
+        expect(painel.locator('.ct-apl')).to_contain_text(aplicacao)
+        expect(painel.locator('.ct-why .tag.st')).to_contain_text('a validar')
+        self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), largura)
+        page.get_by_role('tab', name='Recordação ativa').press('Enter')
+        par = page.locator('.rq-par')
+        expect(par).to_have_count(1)
+        for sufixo in ('-lei', ''):
+            expect(par.locator(f'[data-q="q-{pergunta}{sufixo}"]')).to_be_visible()
+        page.get_by_role('tab', name='Laboratório').press('Enter')
+
+    def test_controle_contrastes(self):
+        for largura in (375, 1280):
+            with self.subTest(largura=largura):
+                page = self.abrir(largura, 'ca.controle')
+                page.get_by_label('Quem propõe').select_option('confederacao')
+                expect(page.locator('details.contraste')).to_have_count(0)
+                page.get_by_role('radio', name='Ausência comprovada de vínculo').press('Space')
+                self.conferir_leituras_ca(page, 'situ', 'Legitimada pelo rol', 'falta de pertinência', 'pert', largura)
+                page.get_by_label('Quem propõe').select_option('universal')
+                page.get_by_role('radio', name='Anterior à Constituição').press('Space')
+                expect(page.locator('[data-res=acao] .kv')).to_contain_text('ADPF')
+                self.conferir_leituras_ca(page, 'adi', 'Sim', 'Não', 'ant', largura)
+                page.get_by_role('radio', name='Revogado depois').press('Space')
+                expect(page.locator('details.contraste')).to_have_count(0)
+                page.get_by_role('radio', name='Revogação integral de lei permanente').press('Space')
+                self.conferir_leituras_ca(page, 'situ', 'não resolve expressamente', 'Ação prejudicada', 'prej', largura)
+
+    def test_pad_contrastes(self):
+        for largura in (375, 1280):
+            with self.subTest(largura=largura):
+                page = self.abrir(largura, 'ca.pad')
+                self.cenario(page, 'ca.pad', {'penalidade': 'advertencia', 'dataCiencia': '2025-01-10',
+                                             'dataInstauracao': '2025-02-12', 'referencia': '2025-07-02'})
+                expect(page.locator('details.contraste')).to_have_count(0)
+                page.get_by_label('Data de referência (hoje)').fill('2025-07-03')
+                expect(page.locator('[data-res=situ] .kv')).to_have_text('Em curso')
+                expect(page.locator('details[data-ct="situ"]')).to_have_count(1)
+                page.get_by_label('Data de referência (hoje)').fill('2025-12-30')
+                self.conferir_leituras_ca(page, 'situ', 'Prazo interrompido', 'Prescrita', 'interrupcao', largura)
+                self.cenario(page, 'ca.pad', {'instaurado': False, 'dataCiencia': '2025-12-10', 'referencia': '2026-04-10'})
+                page.get_by_role('switch', name='A chefia sem competência').press('Space')
+                expect(page.locator('.results .invalid-box')).to_contain_text('Informe a data')
+                data = page.get_by_label('Ciência da chefia sem competência')
+                data.fill('2025-12-10')
+                expect(page.locator('details.contraste')).to_have_count(0)
+                data.fill('2025-06-10')
+                expect(page.locator('[data-res=limite] .kv')).to_have_text('08/06/2026')
+                self.conferir_leituras_ca(page, 'inicio', 'não identifica', '10/12/2025', 'ciencia', largura)
+
+    def test_lei_seca_controle_pad(self):
+        for modulo, artigo, total in [('ca.controle', 'cf:102', 2), ('ca.pad', 'l8112:142', 2)]:
+            with self.subTest(modulo=modulo):
+                page = self.abrir(375, modulo)
+                page.get_by_role('button', name='Lei seca do instituto').press('Enter')
+                quadro = page.locator(f'.drawer article.lit[data-k="{artigo}"] details.ct-lit')
+                quadro.locator('summary').press('Enter')
+                expect(quadro.locator('.ct-item')).to_have_count(total)
+                expect(quadro.locator('.tag.st').first).to_contain_text('a validar')
+                self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 375)
+
     def test_revisao_da_preventiva(self):
         page = self.abrir(375, 'pp.cautelares')
         prazo = page.locator('.results [data-res="rev"]')
@@ -649,7 +713,7 @@ class ContrasteUI(TestCase):
             with self.subTest(largura=largura):
                 page = self.abrir(largura)
                 stat = self.inicio(page)
-                expect(stat.locator('strong')).to_have_text('20')
+                expect(stat.locator('strong')).to_have_text('25')
                 expect(stat.locator('span')).to_have_text('pontos em que lei e aplicação divergem')
                 for bastidor in ('conferid', 'testados automaticamente', 'regras declarativas', 'a validar', 'sublaboratório', 'modelo fez', 'paráfrase'):
                     expect(page.locator('.home')).not_to_contain_text(bastidor)

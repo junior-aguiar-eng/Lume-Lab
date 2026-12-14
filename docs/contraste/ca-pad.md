@@ -4,6 +4,10 @@
 
 **Escopo aprovado em 13/12/2026 (Fortaleza)** pela [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355). PAD-1 e PAD-2 aprovadas. PAD-3 adiada. As sínteses aguardam curadoria editorial. Os casos fictícios tratam de servidores civis regidos pela Lei 8.112/1990, sem crime, causas especiais ou outro procedimento. Não se aplicam automaticamente a estados ou militares.
 
+## Implementação em revisão
+
+Em `#ca-pad`, a v0.2.66 preserva `dataCiencia` e acrescenta a ciência opcional da chefia. A v0.2.67 compara os dois marcos no caso sem instauração até a consulta, desde que a notícia à chefia seja anterior. Após instauração tempestiva, PAD-2 só aparece depois do 140º dia sem decisão até a referência. A linha do tempo continua a representar a aplicação da Súmula 635. Os dois contrastes excluem o prazo penal e não abrangem sindicância.
+
 ## Triagem das regras
 
 | Regra e fonte atual | A letra produz o mesmo desfecho? | Encaminhamento |
