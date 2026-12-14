@@ -66,7 +66,7 @@ class Testamentaria(unittest.TestCase):
         self.assertEqual(cards.count(), len(self.page.evaluate("LUME.registry.familias[0].modulos")))
         card = self.page.locator(".page.fam section[aria-labelledby=fam-sub] .labcard[href='#civil-testamentaria']")
         self.assertEqual(card.count(), 1)
-        sub = self.page.locator(".nav-sub a[href='#civil-testamentaria']")
+        sub = self.page.locator("#side-nav a.on[href='#laboratorios']")
         self.assertEqual(sub.count(), 1)
         card.click(); self.page.wait_for_timeout(300)
         self.assertEqual(self.page.evaluate("location.hash"), "#civil-testamentaria")

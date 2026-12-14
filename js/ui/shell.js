@@ -38,6 +38,7 @@
     var tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Visões do laboratório' }), panel = h('div', { class: 'panel', role: 'tabpanel', tabindex: '-1' }), strip = h('div', { class: 'strip' });
     var fam = L.registry.familiaDe(mod.id);
     var crumb = fam ? h('p', { class: 'crumb' }, (area ? area.nome : '') + ' › ', h('a', { href: '#' + fam.rota, text: fam.nome })) : h('p', { class: 'crumb', text: area ? area.nome : '' });
+    if (!opts.guia && !opts.noHow) crumb.prepend(UI.linkCatalogo(mod), ' › ');
     host.appendChild(h('header', { class: 'mod-head' }, crumb, h('h1', { text: mod.titulo }), h('p', { class: 'sub', text: mod.sub }), opts.guia || h('div', { class: 'oque' }, h('p', {}, h('strong', { text: 'O que fazer: ' }), mod.oque), h('p', { class: 'oque-dica', text: 'Mude um dado por vez e veja o que muda. Cada conclusão diz se vem da lei, de uma exceção, da jurisprudência ou de controvérsia, e a norma indicada abre o texto e a fonte.' })), h('div', { class: 'mh-row' }, L.leiSeca && L.leiSeca[mod.id] && !opts.noHow ? h('button', { type: 'button', class: 'btn ls-btn', on: { click: function () { UI.openLeiSeca(mod.id); } } }, 'Lei seca do instituto') : null,
       mod.id === 'penal.concurso' && !opts.noHow ? h('a', { class: 'btn', href: '#penal-dosimetria', text: 'Dosar cada crime' }) : null,
       fam && fam.ferramentas && UI.pages[fam.ferramentas] && !opts.noHow ? h('a', { class: 'btn ls-btn', href: '#' + fam.ferramentas, text: UI.pages[fam.ferramentas].titulo }) : null)));
@@ -139,28 +140,15 @@
     clear(side);
     var tg = h('button', { type: 'button', class: 'side-tg', id: 'side-tg', 'aria-controls': 'side-nav', on: { click: function () { setCollapsed(!document.body.classList.contains('side-collapsed'), true); } } }, h('span', { class: 'side-tg-i', 'aria-hidden': 'true' }));
     side.appendChild(h('div', { class: 'side-head' }, h('a', { class: 'brand', href: '#home' }, h('span', { class: 'lume-dot', 'aria-hidden': 'true' }), h('strong', { text: 'LUME Lab' }), h('small', { class: 'ver', title: 'versão ' + L.version, text: 'v' + L.version }), h('small', { class: 'tagline', text: 'Laboratório Jurídico Interativo' })), tg));
-    var nav = h('nav', { 'aria-label': 'Laboratórios', id: 'side-nav' });
-    nav.appendChild(h('a', { href: '#home', class: 'nav-i', 'data-r': 'home', text: 'Início' }));
-    L.registry.areas.forEach(function (a) {
-      var mods = L.registry.catalogo().porArea.get(a.id);
-      if (!mods.length) return;
-      nav.appendChild(h('p', { class: 'nav-h', text: a.nome }));
-      if (a.id === 'penal') nav.appendChild(h('a', { href: '#penal-dosimetria', class: 'nav-i', 'data-r': 'penal-dosimetria', text: 'Dosimetria da pena' }));
-      var feitas = {};
-      mods.forEach(function (m) {
-        var f = L.registry.familiaDe(m.id);
-        if (!f) { nav.appendChild(h('a', { href: '#' + L.registry.route(m.id), class: 'nav-i', 'data-r': L.registry.route(m.id), text: m.titulo })); return; }
-        if (feitas[f.id]) return; feitas[f.id] = 1;
-        nav.appendChild(h('a', { href: '#' + f.rota, class: 'nav-i nav-fam', 'data-r': f.rota, text: f.nome }));
-        var sub = h('div', { class: 'nav-sub', role: 'group', 'aria-label': f.nome });
-        f.modulos.forEach(function (id) { var mm = L.registry.get(id); if (mm) sub.appendChild(h('a', { href: '#' + L.registry.route(id), class: 'nav-i', 'data-r': L.registry.route(id), text: mm.titulo })); });
-        if (f.caso && UI.pages[f.caso]) sub.appendChild(h("a", { href: "#" + f.caso, class: "nav-i nav-tool", "data-r": f.caso, text: "Caso integrado" }));
-        if (f.ferramentas && UI.pages[f.ferramentas]) sub.appendChild(h('a', { href: '#' + f.ferramentas, class: 'nav-i nav-tool', 'data-r': f.ferramentas, text: UI.pages[f.ferramentas].titulo }));
-        nav.appendChild(sub);
-      });
+    var nav = h('nav', { 'aria-label': 'Principal', id: 'side-nav' });
+    ['home', 'laboratorios', 'casos', 'calculadoras', UI.site ? 'sobre-lab' : 'projeto'].forEach(function (id) {
+      var titulo = id === 'home' ? 'Início' : id === 'sobre-lab' ? 'Sobre o projeto' : UI.pages[id].titulo;
+      nav.appendChild(h('a', { href: '#' + id, class: 'nav-i', 'data-r': id, text: titulo }));
     });
-    nav.appendChild(h('p', { class: 'nav-h', text: 'Sobre o projeto' }));
-    UI.infraOrder.forEach(function (id) { nav.appendChild(h('a', { href: '#' + id, class: 'nav-i', 'data-r': id, text: UI.pages[id].titulo })); });
+    side.addEventListener('click', function (e) {
+      var link = e.target.closest('a');
+      if (link && link.hash === location.hash) { setNav(false); focoNoTitulo(); }
+    });
     side.appendChild(nav);
   }
   /* menu lateral retrátil (telas largas); em telas estreitas continua a gaveta do botão Menu */
@@ -177,11 +165,17 @@
     var partes = r.split('/'), base = partes[0], arg = partes[1] || null;  /* v0.2.14: páginas aceitam um argumento (#pagina/aba) */
     if (UI.closeNorma && current !== null && current !== r) UI.closeNorma();
     dispose(); current = r;
-    Array.prototype.slice.call(side.querySelectorAll('.nav-i')).forEach(function (a) { var on = a.getAttribute('data-r') === r; a.classList.toggle('on', on || a.getAttribute('data-r') === base); if (on || a.getAttribute('data-r') === base) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     clear(main);
     var mod = L.registry.byRoute(r);
     try {
       var visita = UI.visitaMare && UI.visitaMare(mod);
+      var secao = UI.secao(base, mod, visita);
+      side.querySelectorAll('.nav-i').forEach(function (a) {
+        var ativa = a.getAttribute('data-r') === secao;
+        a.classList.toggle('on', ativa);
+        if (ativa) a.setAttribute('aria-current', secao === r ? 'page' : 'location');
+        else a.removeAttribute('aria-current');
+      });
       if (mod) { UI.renderLab(visita ? visita.store.mod : mod, main, visita); document.title = mod.titulo + ' · LUME Lab'; }
       else if (UI.pages[r]) { UI.pages[r].render(main); document.title = UI.pages[r].titulo + ' · LUME Lab'; }
       else if (arg && UI.pages[base] && UI.pages[base].aceitaArg) { UI.pages[base].render(main, arg); document.title = UI.pages[base].titulo + ' · LUME Lab'; }
@@ -189,7 +183,7 @@
       else { main.appendChild(h('div', { class: 'page' }, h('h1', { text: 'Página não encontrada' }), h('p', {}, h('a', { href: '#home', text: 'Voltar ao início' })))); }
     } catch (e) { main.appendChild(h('div', { class: 'error', role: 'alert' }, 'Erro ao montar a página: ' + e.message)); if (G.console) console.error(e); }
     if (UI.site) main.prepend(h('div', { class: 'lab-aviso' }, 'LUME Lab · Estudo experimental com casos fictícios. ', h('a', { href: '#sobre-lab', text: 'Fontes e limites' })));
-    main.scrollTop = 0; G.scrollTo(0, 0);
+    main.scrollTop = 0; G.scrollTo({ top: 0, behavior: 'instant' });
     setNav(false);
   }
   function setNav(open, devolverFoco) {
@@ -201,6 +195,7 @@
   function focoNoTitulo() {
     var retorno = main.querySelector('[data-retomar]');
     if (retorno) { retorno.focus(); return; }
+    if (current === 'laboratorios' && UI.retomarCatalogo(main)) return;
     var t = main.querySelector('h1');
     if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
   }
@@ -231,33 +226,19 @@
 
   UI.renderHome = function (host) {
     var mods = L.registry.order.map(L.registry.get, L.registry);
-    var mechs = {}, usoMec = {};
+    var usoMec = {};
     mods.forEach(function (m) {
-      (m.views || []).forEach(function (v) { (mechs[m.id] = mechs[m.id] || {})[v.type] = 1; });
-      Object.keys(mechs[m.id] || {}).forEach(function (t) { usoMec[t] = (usoMec[t] || 0) + 1; });
+      var tipos = new Set((m.views || []).map(function (v) { return v.type; }));
+      tipos.forEach(function (t) { usoMec[t] = (usoMec[t] || 0) + 1; });
     });
     var nTextos = Object.keys(L.textos || {}).length, nLeiSeca = Object.keys(L.leiSeca || {}).length;
     /* A página inicial apresenta o produto; métricas de conferência e de testes ficam na documentação (DECISOES.md). */
     var nDivs = Object.keys(L.divergencias || {}).length, nPraticos = 0;
     mods.forEach(function (m) { (m.views || []).forEach(function (v) { nPraticos += (v.rounds || []).length; (v.caseGroups || []).forEach(function (g) { nPraticos += g.length; }); }); });
-    var areas = L.registry.areas.filter(function (a) { return L.registry.catalogo().porArea.get(a.id).length; });
-    var fam = L.registry.catalogo().destaque;
-    var demoSec, labsSec;
-    function irLabs(e) { if (e) e.preventDefault(); labsSec.scrollIntoView({ behavior: 'smooth', block: 'start' }); var a = labsSec.querySelector('a'); if (a) a.focus({ preventScroll: true }); }
-
+    var demoSec;
     var page = h('div', { class: 'page home' },
-      /* 1. abertura com o produto funcionando */
       h('section', { class: 'hm-hero', 'aria-labelledby': 'hm-h1' },
-        h('div', { class: 'hm-copy hero' },
-          h('p', { class: 'eyebrow', text: 'Preparação para a Magistratura e o ENAM' }),
-          h('h1', { id: 'hm-h1', text: 'Do caso concreto à decisão fundamentada.' }),
-          h('p', { class: 'lead', text: 'Simuladores de institutos jurídicos: monte o caso, veja a solução e confira o fundamento na lei e na jurisprudência.' }),
-          h('div', { class: 'actions acoes-estudo' },
-            h('a', { class: 'btn primary lg', href: fam ? '#' + fam.rota : '#civil-sucessoes', text: 'Começar por Sucessões' }),
-            h('a', { class: 'btn lg', href: '#hm-labs', on: { click: irLabs }, text: 'Ver os laboratórios' })),
-          h('ul', { class: 'hm-proof' },
-            h('li', {}, h('strong', { text: mods.length + ' laboratórios' }), ' em ' + areas.length + ' áreas'),
-            h('li', {}, h('strong', { text: 'Sem cadastro' }), ', direto no navegador'))),
+        UI.entradaCatalogo(),
         demoSec = h('section', { class: 'hm-product demo', 'aria-labelledby': 'demo-t' },
           h('div', { class: 'hm-bar' }, h('span', { class: 'hm-live', text: 'Ao vivo' }), h('h2', { id: 'demo-t', text: 'Experimente: Tema 1.236 do STF' })),
           h('div', { class: 'demo-in' }),
@@ -299,41 +280,12 @@
             return h('li', {}, h('h3', { text: t === 'simulator' ? 'Simulador' : (VIEW_NAME[t] === 'Árvore' ? 'Árvore de decisão' : VIEW_NAME[t] === 'Recordação' ? 'Recordação ativa' : VIEW_NAME[t]) }), h('p', { text: FERRAMENTA[t] }));
           }).concat(nLeiSeca ? [h('li', {}, h('h3', { text: 'Lei seca do instituto' }), h('p', { text: 'Os artigos de cada instituto na redação vigente, com o histórico de alterações quando houver.' }))] : []))),
 
-      /* 6. destaque: família de Sucessões */
-      fam ? h('section', { class: 'hm-flag', 'aria-labelledby': 'flag-t' },
-        h('div', { class: 'hm-flag-txt' },
-          h('p', { class: 'eyebrow', text: 'Em destaque' }),
-          h('h2', { id: 'flag-t', text: 'Sucessões, do óbito à partilha' }),
-          h('p', { text: fam.modulos.length + ' laboratórios, ' + (UI.calcSucessoes || []).length + ' calculadoras' + (fam.caso && UI.pages[fam.caso] ? ' e um caso integrado' : '') + ' cobrem quem herda, quanto cabe a cada um, o que o testamento pode dispor e como se faz e se desfaz a partilha.' }),
-          h('a', { class: 'btn primary', href: '#' + fam.rota, text: 'Explorar Sucessões' })),
-        h('ul', { class: 'hm-flag-list' }, fam.modulos.map(function (id) {
-          var m = L.registry.get(id); if (!m) return null;
-          return h('li', {}, h('a', { href: '#' + L.registry.route(id) }, h('strong', { text: m.titulo }), h('span', { text: m.pergunta || m.sub })));
-        }).concat(fam.caso && UI.pages[fam.caso] ? [h('li', { class: 'tool' }, h('a', { href: '#' + fam.caso }, h('strong', { text: 'Caso integrado: ' + UI.pages[fam.caso].titulo }), h('span', { text: 'Quatro etapas e duas variações sobre um mesmo testamento' })))] : []))) : null,
-
-      /* 7. catálogo */
-      labsSec = h('section', { class: 'hm-sec labs', id: 'hm-labs', 'aria-labelledby': 'labs-t', tabindex: '-1' },
-        h('div', { class: 'hm-head' }, h('p', { class: 'eyebrow', text: 'Catálogo' }), h('h2', { id: 'labs-t', text: 'Os laboratórios' }),
-          h('p', { class: 'hm-sub', text: 'Organizados por área e pela pergunta que cada um responde.' })),
-        areas.map(function (a) {
-          var ms = L.registry.catalogo().porArea.get(a.id);
-          return h('div', { class: 'area' }, h('h3', { class: 'area-t' }, a.nome, h('span', { class: 'area-n', text: String(ms.length) })), h('ul', { class: 'labcards' }, a.id === 'penal' ? h('li', {}, h('a', { href: '#penal-dosimetria', class: 'labcard tool' },
-            h('span', { class: 'lc-q', text: 'Como cada fase altera a pena e o regime inicial?' }),
-            h('span', { class: 'lc-t', text: 'Dosimetria da pena' }), h('span', { class: 'lc-d', text: 'Cálculo trifásico · Concurso · Comparação A/B' }))) : null, ms.map(function (m) {
-            return h('li', {}, h('a', { href: '#' + L.registry.route(m.id), class: 'labcard' },
-              h('span', { class: 'lc-q', text: m.pergunta || m.sub }), h('span', { class: 'lc-t', text: m.titulo }),
-              h('span', { class: 'lc-m' }, Object.keys(mechs[m.id] || {}).filter(function (t) { return t !== 'simulator'; }).map(function (t) { return h('span', { class: 'mech', text: VIEW_NAME[t] || t }); }))));
-          }).concat(L.registry.familias.filter(function (f) { return f.area === a.id && f.ferramentas && UI.pages[f.ferramentas]; }).map(function (f) {
-            return h('li', {}, h('a', { href: '#' + f.ferramentas, class: 'labcard tool' }, h('span', { class: 'lc-q', text: 'Quanto cabe a cada um, o que o testamento pode dispor e até quando agir?' }),
-              h('span', { class: 'lc-t', text: UI.pages[f.ferramentas].titulo }), h('span', { class: 'lc-m' }, (UI.calcSucessoes || []).map(function (c) { return h('span', { class: 'mech', text: c.nome }); }))));
-          }))));
-        })),
-
-      /* 8. chamada final */
       h('section', { class: 'hm-cta', 'aria-labelledby': 'cta-t' },
         h('h2', { id: 'cta-t', text: 'Escolha um instituto e teste um caso' }),
         h('p', { text: 'Sem cadastro e sem instalação. O progresso fica salvo neste navegador.' }),
-        h('div', { class: 'actions acoes-estudo' }, h('a', { class: 'btn primary lg', href: fam ? '#' + fam.rota : '#civil-sucessoes', text: 'Começar por Sucessões' }), h('a', { class: 'btn lg', href: '#hm-labs', on: { click: irLabs }, text: 'Ver o catálogo' }))),
+        h('div', { class: 'actions acoes-estudo' },
+          h('a', { class: 'btn primary lg', href: '#laboratorios', text: 'Laboratórios' }),
+          h('a', { class: 'btn lg', href: '#casos', text: 'Casos integrados' }))),
       h('p', { class: 'muted foot-note' }, 'Material de estudo. Os resumos das normas têm finalidade didática; antes de citar lei ou precedente, consulte a fonte indicada. Versão ' + L.version + '.'));
     host.appendChild(page);
 
@@ -366,5 +318,6 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { e.preventDefault(); setNav(false, true); } });
     G.addEventListener('hashchange', function () { route(); focoNoTitulo(); });
     route();
+    if (main.querySelector('[data-retomar]')) focoNoTitulo();
   };
 })(window);

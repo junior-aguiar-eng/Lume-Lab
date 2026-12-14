@@ -1,9 +1,12 @@
 """Regressão da v0.2.12: os cinco defeitos achados na depuração de 11/12/2026.
 Uso: python3 tests/regressao_v0212.py  (Playwright + Chromium)"""
 import pathlib, sys
+import os
 from playwright.sync_api import sync_playwright
 
 URL = (pathlib.Path(__file__).resolve().parent.parent / 'index.html').as_uri()
+if os.getenv('LUME_TEST_PORT'):
+    URL = f"http://127.0.0.1:{int(os.environ['LUME_TEST_PORT'])}/index.html"
 falhas = []
 
 
@@ -18,7 +21,7 @@ def caixa(pg):
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
     pg = b.new_page(viewport={'width': 1440, 'height': 900})
     erros = []
     pg.on('pageerror', lambda e: erros.append(str(e)))
@@ -72,7 +75,7 @@ with sync_playwright() as p:
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
     ok('nav-open' not in pg.evaluate("document.body.className") and pg.evaluate("document.activeElement.id") == 'menu', '4. Esc fecha o menu e devolve o foco ao botão')
     pg.click('#menu'); pg.wait_for_timeout(200)
-    pg.click('#side a[href="#penal-erro"]'); pg.wait_for_timeout(400)
+    pg.click('#side a[href="#laboratorios"]'); pg.wait_for_timeout(400)
     ok(pg.evaluate("document.activeElement.tagName") == 'H1', '4. ao trocar de página o foco vai para o título')
     ok(pg.get_attribute('#menu', 'aria-expanded') == 'false', '4. navegar fecha o menu')
     pg.close()

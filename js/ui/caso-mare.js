@@ -189,7 +189,7 @@
         c.renuncia ? 'A renúncia mudou os quinhões de Clara e Raul. O patrimônio de Helena continuou o mesmo e o projeto manteve os R$ 240 mil.' :
         'O projeto recebe os R$ 240 mil. Mas o que aconteceria se a matrícula mostrasse uma compra pelo casal? E se Bento tivesse renunciado?' }));
   }
-  UI.pages[fam.caso] = { titulo: 'O arquivo da Maré', render: function (host) {
+  UI.pages[fam.caso] = { titulo: 'O arquivo da Maré', aceitaArg: true, render: function (host, destino) {
     var page = h('div', { class: 'page mare' });
     host.appendChild(page);
     function mudar(id) { atual = id; desenhar('h1'); }
@@ -268,7 +268,8 @@
       }
     }
     desenhar();
-    if (retomar) {
+    if (destino === 'desafio') page.querySelector('#mare-desafio').setAttribute('data-retomar', '');
+    else if (retomar) {
       retomar = false;
       page.querySelector('.mare-retorno').setAttribute('data-retomar', '');
     }
