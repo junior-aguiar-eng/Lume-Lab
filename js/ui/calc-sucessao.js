@@ -30,6 +30,7 @@
     });
     if (!lits.length) leitura.appendChild(h('p', { text: n.sint }));
     var st = L.status(n);
+    if (!UI.editor()) { var fo = UI.fonteOficial(n, 'cs-st'); if (fo) leitura.appendChild(fo); return h('details', { class: 'fonte-partilha' }, h('summary', { class: 'chip', text: n.ref }), leitura); }
     leitura.appendChild(h('p', { class: 'cs-st' }, UI.statusTag(st), n.conf ? ' Conferida em ' + U.fmtDate(n.conf) + '. ' : ' ', n.url ? h('a', { href: n.url, target: '_blank', rel: 'noopener', text: 'Fonte oficial · ' + (n.fonte || n.ref) }) : (n.fonte || '')));
     return h('details', { class: 'fonte-partilha' }, h('summary', { class: 'chip st-' + st, text: n.ref }), leitura);
   }

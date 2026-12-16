@@ -132,7 +132,7 @@ Valores em centavos (inteiros) e rateio pelo maior resto, sem perda de centavo. 
 |---|---|
 | `id`, `area`, `titulo`, `sub`, `oque` | identificação e instrução de uma linha |
 | `vars[]` | `id`, `label`, `type`, `def`, `options`, `min`, `max`, `step`, `probe`, `showWhen`, `notBefore`, `notAfter`, `help` |
-| `rules[]` | `id`, `when`, `call`, `with`, `out`, `set`, `say[{k, tone, t, x, b, fm, when}]`, `div`, `lei` (seção 6.1) |
+| `rules[]` | `id`, `when`, `call`, `with`, `out`, `set`, `say[{k, tone, t, x, b, fm, ed, when}]`, `div`, `lei` (seção 6.1) |
 | `results[]` | `id`, `label`, `type` (`kpi`, `row`, `dist`), `expr` ou `var`, `fmt`, `hideWhen`, `cond` (texto da premissa valorativa) e `condWhen` (quando o resultado é condicional; sem ele, sempre) |
 | `key`, `predict` | resultados-chave; pergunta de previsão |
 | `invariants[]` | `id`, `t`, `when`, `expr` |
@@ -143,7 +143,7 @@ Valores em centavos (inteiros) e rateio pelo maior resto, sem perda de centavo. 
 
 Natureza do resultado: **determinado** (padrão); **condicional** (`cond`: depende de premissa que o aluno afirma e que, no caso real, exige prova ou juízo do julgador); **controvertido** (mensagem `controversia`, com a corrente escolhida declarada); **indeterminado** (`indet: true` no ambiente; o modelo mostra faixa ou aviso, nunca número).
 
-Proveniência (`say.k`): `lei`, `excecao`, `juris`, `doutrina`, `controversia`, `simpl`. `fm: true` marca hipótese fora do modelo. O ambiente expõe `indet: true` quando o resultado é juridicamente indeterminado.
+Proveniência (`say.k`): `lei`, `excecao`, `juris`, `doutrina`, `controversia`, `simpl`. `fm: true` marca hipótese fora do modelo. `ed: true` marca aviso editorial (por exemplo, julgado em verificação): aparece só no modo editor e continua valendo nos testes e na referência. O ambiente expõe `indet: true` quando o resultado é juridicamente indeterminado.
 
 ### 6.1 Contraste entre lei e jurisprudência
 
@@ -247,7 +247,15 @@ O executor sai com código 1 em qualquer falha, inclusive execução sem testes,
 | `conferida` | síntese comparada com a fonte oficial; grava `conf` (data), `fonte` e `url` | rotina de conferência |
 | `validada` | revisão editorial humana do enunciado, do enquadramento e das exceções | editor jurídico |
 
-Regras: nada é marcado `validada` por automação; texto doutrinário e orientação sem precedente indicado permanecem `pendente`; mudança de lei, súmula ou tema que toque a norma deve voltar o status a `pendente` (revalidação por gatilho ainda não implementada). A interface sempre mostra o status ao lado da afirmação.
+Regras: nada é marcado `validada` por automação; texto doutrinário e orientação sem precedente indicado permanecem `pendente`; mudança de lei, súmula ou tema que toque a norma deve voltar o status a `pendente` (revalidação por gatilho ainda não implementada). O status aparece ao lado da afirmação apenas no **modo editor**.
+
+### 10.1 Modo editor e visão do estudante
+
+O site publicado (`dist/site`) é sempre a visão do estudante: as referências mostram a síntese, o texto legal, a nota ao estudante (`obs`) e, para normas `conferida` ou `validada`, a fonte oficial com a data da consulta. Não aparecem selos de status, motivo da pendência (`pend`), nota editorial (`ed`) nem mensagens `say` com `ed: true`.
+
+O ambiente de desenvolvimento (`index.html` servido da raiz do repositório) é o modo editor: mostra selos, fila de validação, motivo da pendência, notas editoriais e o seletor local de status. Para revisar a visão do estudante sem gerar o site, acrescente `?aluno` à URL (por exemplo, `http://127.0.0.1:8000/?aluno#pc-tutelas`). O pacote publicado não tem chave para ligar o modo editor; os dados de status continuam no código-fonte do pacote, mas não são exibidos.
+
+Na base normativa, `obs` é texto para o estudante e `ed` guarda a anotação de curadoria. Texto de módulo, linha do tempo ou caso não deve mencionar conferência, acervo ou revisão interna; use `ed` ou `say.ed`.
 
 
 ## 11. Texto literal e lei seca (v0.2.8)

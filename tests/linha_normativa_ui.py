@@ -54,13 +54,15 @@ class LinhaNormativaUI(SiteLocal):
     def test_fontes_herdam_estado_e_abrem_a_ficha(self):
         page = self.abrir(1280)
         voc = self.pergunta(page, 'Que código rege')
-        expect(voc.locator('.ln-fontes .tag.st')).to_contain_text('conferida')
+        expect(voc.locator('.ln-fontes .chip').first).to_be_visible()
+        expect(voc.locator('.ln-fontes .tag.st')).to_have_count(0)  # selos só no modo editor
         page = self.abrir(1280, '#pc-tutelas', 1)
         tut = self.pergunta(page, 'estabilização da tutela antecedente')
-        expect(tut.locator('.ln-fontes .tag.st')).to_contain_text('a validar')
+        expect(tut.locator('.ln-fontes .tag.st')).to_have_count(0)
         tut.get_by_role('button', name='STJ, Corte Especial, EREsp 1.797.365/RS').click()
         expect(page.locator('.drawer')).to_be_visible()
-        expect(page.locator('.drawer')).to_contain_text('Por que está pendente')
+        expect(page.locator('.drawer')).not_to_contain_text('Por que está pendente')
+        expect(page.locator('.drawer')).not_to_contain_text('Fonte oficial')
 
     def test_teclado_e_restauracao(self):
         page = self.abrir(1280)

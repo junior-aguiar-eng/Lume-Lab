@@ -383,7 +383,7 @@
             simularBase('Enunciado 270 do CJF', particular, 'Orientação interpretativa', 'CJF, III Jornada de Direito Civil, Enunciado 270.',
               'Nesta orientação doutrinária, a concorrência alcança apenas os bens particulares do falecido. O restante da herança cabe aos descendentes.');
             simularBase('Hipótese sobre toda a herança', heranca, 'Hipótese interpretativa', 'CC, art. 1.829, I.',
-              'Esta leitura considera que a participação final nos aquestos não consta das exceções expressas. Não há precedente específico do STJ identificado no acervo para afirmar esta base como solução consolidada.');
+              'Esta leitura considera que a participação final nos aquestos não consta das exceções expressas. Não se localizou precedente específico do STJ que a afirme como solução consolidada.');
             comparacao.appendChild(baseReserva());
             if (representacao) comparacao.appendChild(fundamento('Divisor com representação', 'Interpretação conjunta', 'CC, arts. 1.832, 1.835, 1.854 e 1.855.',
               'As duas simulações contam uma quota ordinária para o cônjuge e uma por ramo. Sobre a base concorrente, aplica-se o piso quando cabível. Cada estirpe divide sua parcela.'));

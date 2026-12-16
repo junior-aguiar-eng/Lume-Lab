@@ -297,6 +297,7 @@
           (r.say || []).forEach(function (s, j) {
             cur = 'regra ' + r.id + ', mensagem ' + j;
             if (s.when !== undefined && !bool(ev(s.when, env), s.when)) return;
+            if (s.ed && L.publico && !opts.strict) return;  /* aviso editorial: só no modo editor */
             var miss = Object.keys(U.tplRefs(s.x, U.tplRefs(s.t, {}))).filter(function (q) { return !has(env, q) || env[q] === undefined; });
             if (miss.length) throw LumeError('ref', 'Texto usa valor indefinido: ' + miss.join(', '));
             msgs.push({ rule: r.id, k: s.k, tone: s.tone || 'info', t: U.tpl(s.t, env), x: U.tpl(s.x || '', env), b: s.b || [], st: statusOf(s.b), fm: !!s.fm });
@@ -551,6 +552,8 @@
   /* ---------- status editorial (sobreposição local opcional) ---------- */
   L.overrides = {};
   L.status = function (n) { return L.overrides[n.id] || n.st; };
+  /* Visão do estudante: sem selos de conferência nem avisos editoriais (say.ed). O site publicado liga a flag (js/ui/site.js). */
+  L.publico = false;
 
   /* ---------- validador ---------- */
   function enumerate(mod, cap) {

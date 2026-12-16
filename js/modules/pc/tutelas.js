@@ -70,7 +70,7 @@
     divergencias: [
       { id: 'tut-contestacao', situacao: 'controvertida', st: 'pendente',
         lei: ['cpc304'], aplicacao: ['stj-resp1760966', 'stj-resp2025626', 'stj-resp1938645', 'stj-resp1797365'], textos: ['cpc:304', 'cpc:303'],
-        porque: 'O art. 304 menciona recurso. Na linha A (3ª e 4ª Turmas), a contestação tempestiva com oposição inequívoca também impede a estabilização. Na linha B (1ª Turma), só o agravo impede. O desfecho da Corte Especial aguarda confirmação. Sem estabilização, o prosseguimento depende de aditamento após intimação específica.' }
+        porque: 'O art. 304 menciona recurso. Na linha A (3ª e 4ª Turmas), a contestação tempestiva com oposição inequívoca também impede a estabilização. Na linha B (1ª Turma), só o agravo impede. A Corte Especial começou a julgar a divergência em 5/8/2026 (EREsp 1.797.365/RS). Sem estabilização, o prosseguimento depende de aditamento após intimação específica.' }
     ],
     rules: [
       {
@@ -97,13 +97,13 @@
       { id: 'm-ante', when: '$estavelPossivel', say: [{ k: 'lei', t: 'Aditamento para a tutela definitiva', x: 'Se afastada a estabilização, o prosseguimento depende de aditamento em 15 dias ou no prazo maior fixado pelo juiz. A 4ª Turma exige intimação específica do autor. Sua inércia após essa intimação extingue o processo sem resolução do mérito e sem estabilização.', b: ['cpc303', 'stj-resp1938645', 'stj-resp2025626'] }] },
       { id: 'm-estab', when: '$estabiliza', say: [{ k: 'lei', t: 'Estabilização', x: 'Sem recurso, a decisão se estabiliza e o processo é extinto. Qualquer das partes pode propor ação para rever, reformar ou invalidar a tutela em dois anos da ciência da decisão que extinguiu o processo. A estabilidade não faz coisa julgada.', b: ['cpc304'] }] },
       { id: 'm-ag', when: ['and', '$estavelPossivel', ['eq', '$reacao', 'agravo']], say: [{ k: 'lei', t: 'Agravo impede a estabilização', x: 'A interposição do recurso previsto afasta a estabilidade.', b: ['cpc304'] }] },
-      { id: 'm-cont', when: ['and', '$estavelPossivel', ['eq', '$reacao', 'contestacao']], say: [{ k: 'controversia', tone: 'alert', t: 'Contestação basta?', x: 'Na linha A (3ª e 4ª Turmas), a oposição inequívoca em contestação tempestiva impede a estabilização. Na linha B (1ª Turma, acórdão redigido pela Min. Regina Helena Costa, vencido o relator Min. Sérgio Kukina), só o agravo impede. O desfecho na Corte Especial ainda precisa de confirmação oficial.', b: ['stj-resp1760966', 'stj-resp2025626', 'stj-resp1938645', 'stj-resp1797365', 'stj-ce304'] }] }
+      { id: 'm-cont', when: ['and', '$estavelPossivel', ['eq', '$reacao', 'contestacao']], say: [{ k: 'controversia', tone: 'alert', t: 'Contestação basta?', x: 'Na linha A (3ª e 4ª Turmas), a oposição inequívoca em contestação tempestiva impede a estabilização. Na linha B (1ª Turma, acórdão redigido pela Min. Regina Helena Costa, vencido o relator Min. Sérgio Kukina), só o agravo impede. A Corte Especial começou a julgar a divergência em 5/8/2026 (EREsp 1.797.365/RS).', b: ['stj-resp1760966', 'stj-resp2025626', 'stj-resp1938645', 'stj-resp1797365', 'stj-ce304'] }] }
     ],
     results: [
       { id: 'resultado', label: 'Resultado', expr: '$resultado', type: 'kpi', cond: 'probabilidade do direito, perigo de dano e irreversibilidade são juízos do julgador, aqui tomados como premissas.', condWhen: ['ne', '$natureza', 'evidencia'] },
       { id: 'motivo', label: 'Fundamento', expr: '$motivo', type: 'row' },
       { id: 'liminar', label: 'Cabe decidir liminarmente', expr: ['if', ['eq', '$natureza', 'evidencia'], '$liminarEv', '$concedida'], fmt: 'bool', type: 'row' },
-      { id: 'estab', label: 'Estabilização (art. 304)', expr: '$estabTxt', type: 'kpi', cond: 'com contestação e sem agravo, a estabilização depende da corrente escolhida. O desfecho na Corte Especial do STJ ainda aguarda conferência no acervo.', condWhen: ['and', '$estavelPossivel', ['eq', '$reacao', 'contestacao']] }
+      { id: 'estab', label: 'Estabilização (art. 304)', expr: '$estabTxt', type: 'kpi', cond: 'com contestação e sem agravo, a estabilização depende da corrente escolhida. A Corte Especial do STJ começou a julgar a divergência em 5/8/2026.', condWhen: ['and', '$estavelPossivel', ['eq', '$reacao', 'contestacao']] }
     ],
     key: ['resultado', 'estab'],
     predict: { result: 'estab', pergunta: 'Neste cenário, a decisão se estabiliza?' },

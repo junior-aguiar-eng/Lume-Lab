@@ -364,6 +364,26 @@ class Site(unittest.TestCase):
         expect(motivos).not_to_contain_text('Interrupção tardia')
         expect(page.locator('.invalid-box')).to_have_count(0)
 
+    def conferir_visao_estudante(self, page, base):
+        page.goto(base + '#penal-prescricao')
+        page.get_by_label('Fase do processo').select_option('acordao')
+        mensagens = page.locator('.msgs')
+        expect(mensagens).to_contain_text('Acórdão condenatório')
+        expect(mensagens).not_to_contain_text('Julgado em verificação')
+        expect(page.locator('.tag.st')).to_have_count(0)
+        expect(page.locator('.chip .g')).to_have_count(0)
+        expect(page.locator('main')).not_to_contain_text('a validar')
+        mensagens.locator('.chip', has_text='176.473').first.press('Enter')
+        gaveta = page.locator('.dw-sin')
+        expect(gaveta).to_contain_text('Fonte oficial:')
+        expect(gaveta).not_to_contain_text('Conferida em')
+        expect(gaveta).not_to_contain_text('a validar')
+        expect(page.locator('.dw-ed')).to_have_count(0)
+        page.keyboard.press('Escape')
+        page.goto(base + '#pc-tutelas')
+        expect(page.locator('main')).not_to_contain_text('acervo')
+        expect(page.locator('main')).not_to_contain_text('confirmação oficial')
+
     def test_publicacao(self):
         conferir_arquivos(SITE)
         with sync_playwright() as p:
@@ -395,6 +415,7 @@ class Site(unittest.TestCase):
                     self.conferir_cautelares(page, base)
                     self.conferir_controle(page, base)
                     self.conferir_pad(page, base)
+                    self.conferir_visao_estudante(page, base)
                     page.goto(base + '#home')
                     page.locator('.hero a[href="#sucessoes"]').press('Enter')
                     expect(page.locator('.fam h1')).to_have_text('Sucessões')
@@ -427,7 +448,7 @@ class Site(unittest.TestCase):
                     expect(page.locator('.dw-src')).to_contain_text('11/12/2026')
                     expect(page.locator('.dw-src a')).to_have_attribute('href', 'https://atos.cnj.jus.br/files/compilado133356202608286a918e449c75c.pdf#page=6')
                     expect(page.locator('.dw-lit')).to_contain_text('5 dias, ou conforme dispuser a legislação tributária')
-                    expect(page.locator('.dw-sin')).to_contain_text('Ainda sem validação editorial')
+                    expect(page.locator('.dw-sin')).not_to_contain_text('validação editorial')
                     page.keyboard.press('Escape')
                     page.goto(base + '#home')
                     page.locator('.cat-busca').fill('PAD')
