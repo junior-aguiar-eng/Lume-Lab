@@ -4,16 +4,18 @@ Consulte o [estado atual](STATUS.md) para escolher o próximo trabalho. Este ín
 
 | Frente | Sequência | Referência |
 |---|---|---|
-| Arquitetura | ARQ-0 a [ARQ-6C](superpowers/plans/2026-12-16-arq6c.md) integradas · adoção do carregamento por assunto adiada → [rastreabilidade das fontes](superpowers/plans/2026-12-16-rastreabilidade.md) · etapa 3 em revisão | [Plano e medições](superpowers/plans/2026-12-14-arquitetura.md#ensaio-da-arq-6a) |
+| Arquitetura | ARQ-0 a [ARQ-6C](superpowers/plans/2026-12-16-arq6c.md) integradas · adoção do carregamento por assunto adiada → [rastreabilidade das fontes](superpowers/plans/2026-12-16-rastreabilidade.md) · três etapas integradas | [Plano e medições](superpowers/plans/2026-12-14-arquitetura.md#ensaio-da-arq-6a) |
 | Acervo atual | 0 · fontes e orientação → S1 · vocação e quinhões → S2 · percurso de Sucessões → P1 · dosimetria e prescrição → A1 · demais laboratórios | [Plano de evolução](superpowers/plans/2026-12-11-evolucao.md) |
 | Lei e jurisprudência | C0 · levantamento → C1 · motor → C2 · resultado → C3 · lei seca → C4 · piloto → C5 · expansão | [Plano de contraste](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md) e [levantamentos jurídicos](contraste/README.md) |
 | Linhas do tempo (frente própria, aprovada em 13/12/2026; L1 na v0.2.60; L2 de Inventário na v0.2.63, de Prescrição civil na v0.2.64, de Recursos com Tutelas na v0.2.65 e de Prisão preventiva na v0.2.68) | L0 · levantamento → L1 · motor e Sucessão legítima → L2 · expansão por área → L3 · ligação com casos, contraste e recordação | [Plano das linhas do tempo](superpowers/plans/2026-12-13-linhas-do-tempo.md) e [levantamento L0](linhas/README.md) |
 
 ## Ponto de retomada
 
-**Arquitetura.** O [#80](https://github.com/junior-aguiar-eng/Lume-Lab/pull/80) consolidou o site como única entrega. O [#81](https://github.com/junior-aguiar-eng/Lume-Lab/pull/81) integrou o experimento isolado. O mantenedor adiou a adoção. O [#82](https://github.com/junior-aguiar-eng/Lume-Lab/pull/82) integrou a proposta de rastreabilidade. O [#83](https://github.com/junior-aguiar-eng/Lume-Lab/pull/83) integrou o índice da etapa 1. O [#84](https://github.com/junior-aguiar-eng/Lume-Lab/pull/84) levou os destinos à ficha do estudante. A etapa 3 aguarda avaliação do [relatório de impacto](README.md#comparar-o-impacto-nas-fontes) para revisão jurídica dos PRs.
+**Arquitetura.** O [#80](https://github.com/junior-aguiar-eng/Lume-Lab/pull/80) consolidou o site como única entrega. O [#81](https://github.com/junior-aguiar-eng/Lume-Lab/pull/81) integrou o experimento isolado. O mantenedor adiou a adoção. O [#82](https://github.com/junior-aguiar-eng/Lume-Lab/pull/82) integrou a proposta de rastreabilidade. O [#83](https://github.com/junior-aguiar-eng/Lume-Lab/pull/83) integrou o índice da etapa 1. O [#84](https://github.com/junior-aguiar-eng/Lume-Lab/pull/84) levou os destinos à ficha do estudante. O [#85](https://github.com/junior-aguiar-eng/Lume-Lab/pull/85) integrou o [relatório de impacto](README.md#comparar-o-impacto-nas-fontes) para revisão jurídica dos PRs.
 
 O [PR #30](https://github.com/junior-aguiar-eng/Lume-Lab/pull/30) concluiu a verificação técnica de A1 na v0.2.45. A revisão humana das sínteses e das fontes continua aberta. O [PR #29](https://github.com/junior-aguiar-eng/Lume-Lab/pull/29) já incorporou as perguntas pareadas nos quatro módulos de Sucessões.
+
+**Curadoria jurídica do acervo.** O primeiro lote submete a [curadoria de PAD-1 e PAD-2](contraste/ca-pad.md#curadoria-de-pad-1-e-pad-2) ao mantenedor. O ajuste de explicação na recordação ativa depende de decisão própria. Controle de Constitucionalidade é o próximo lote proposto.
 
 Situação da [C5](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md#c5--expansão-e-treino).
 
