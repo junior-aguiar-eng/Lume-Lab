@@ -4,6 +4,8 @@ import unittest
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
+from site_local import conferir_arquivos
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'dist' / 'site'
 
@@ -363,6 +365,7 @@ class Site(unittest.TestCase):
         expect(page.locator('.invalid-box')).to_have_count(0)
 
     def test_publicacao(self):
+        conferir_arquivos(SITE)
         with sync_playwright() as p:
             browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
             for prefix, width in [('/', 1440), ('/Lume-Lab/', 375)]:
@@ -375,7 +378,6 @@ class Site(unittest.TestCase):
                     page.on('console', lambda msg: erros.append(msg.text) if msg.type == 'error' else None)
                     base = 'https://exemplo.test' + prefix
                     arquivos = {base + f.name: f for f in SITE.iterdir()}
-                    self.assertEqual(len(arquivos), 3)
                     arquivos[base] = SITE / 'index.html'
 
                     def servir(route):
