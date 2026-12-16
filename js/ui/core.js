@@ -203,11 +203,46 @@
     else { var c = d.querySelector('.dw-close'); if (c) c.focus(); }
   };
 
+  // O catálogo já está completo na primeira consulta. Guardar só o resumo de estudo.
+  var fichas;
+  function usosDaFonte(id) {
+    if (!fichas) fichas = L.criarUsosFicha(UI.casos);
+    var usos = fichas[id];
+    if (!usos) return null;
+
+    function destino(rota, titulo, papel) {
+      return h('li', {}, h('a', { href: '#' + rota, text: titulo, on: { click: UI.closeNorma } }),
+        papel ? h('span', { class: 'muted', text: papel }) : null);
+    }
+    function laboratorio(u) {
+      var papeis = [];
+      if (u.regra && u.exercicio) papeis.push('Regra e exercício');
+      else if (u.regra || u.exercicio) papeis.push(u.regra ? 'Regra' : 'Exercício');
+      if (u.lei) papeis.push('Contraste na leitura literal');
+      if (u.aplicacao) papeis.push('Contraste na aplicação');
+      if (u.evolucao) papeis.push('Evolução normativa');
+      return destino(L.registry.route(u.modulo), L.registry.get(u.modulo).titulo, papeis.join(' · '));
+    }
+    function historia(casoId) {
+      var caso = UI.casos.porId.get(casoId);
+      return destino(caso.rota, caso.titulo);
+    }
+    function grupo(classe, titulo, itens, render) {
+      if (!itens.length) return null;
+      return h('details', { class: classe, open: itens.length <= 3 },
+        h('summary', { text: titulo + ' (' + itens.length + ')' }), h('ul', {}, itens.map(render)));
+    }
+    return h('section', { class: 'dw-uses', 'aria-labelledby': 'dw-usos' },
+      h('h3', { id: 'dw-usos', class: 'dw-sec', text: 'Usada em' }),
+      grupo('dw-labs', 'Laboratórios', usos.laboratorios, laboratorio),
+      grupo('dw-casos', 'Casos integrados', usos.casos, historia));
+  }
+
   UI.openNorma = function (id, o) {
     o = o || {}; var n = L.normas[id], mod = modAtual();
     if (!o.keepFocus && (!drawer || drawer.hidden)) lastFocus = document.activeElement;
     if (!n) { moldura('Norma não encontrada', 'Norma', [], 'norma', h('p', { text: id })); return; }
-    var st = L.status(n), users = L.usosPorNorma[id] || [];
+    var st = L.status(n);
     var sel = h('select', { 'aria-label': 'Status editorial local', on: { change: function () { if (sel.value === n.st) delete L.overrides[id]; else L.overrides[id] = sel.value; UI.openNorma(id, { keepFocus: true }); if (UI.refresh) UI.refresh(); } } },
       ['pendente', 'conferida', 'validada'].map(function (s) { return h('option', { value: s, selected: s === st, text: UI.STATUS[s].l }); }));
     var lits = textosDe(id), temLei = mod && L.leiSeca && L.leiSeca[mod.id];
@@ -226,12 +261,7 @@
         h('p', { class: 'warn-note', text: lits.length ? 'A síntese é uma paráfrase do laboratório; o texto oficial está acima.' : 'A síntese acima é uma paráfrase do laboratório, não o texto oficial. Confira a fonte antes de citar.' }),
         UI.site ? null : h('label', { class: 'dw-ed' }, 'Status editorial (sobreposição local deste navegador)', sel),
         UI.contraste ? UI.contraste.fichaNorma(id) : null,
-        users.length ? h('div', { class: 'dw-uses' }, h('h3', { text: 'Usada em' }), h('ul', {}, users.map(function (uso) {
-        var m = L.registry.get(uso.modulo);
-        var origem = uso.regras.length ? (uso.exercicios.length ? 'Regra e exercício' : 'Regra') : 'Exercício';
-        return h('li', {}, h('a', { href: '#' + L.registry.route(m.id), on: { click: function () { UI.closeNorma(); } } }, m.titulo),
-          h('span', { class: 'muted', text: ' · ' + origem }));
-      }))) : null)]);
+        usosDaFonte(id))]);
     var c = d.querySelector(o.keepFocus ? '[role=tab][aria-selected=true]' : '.dw-close'); if (c) c.focus();
   };
 

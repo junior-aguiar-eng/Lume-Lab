@@ -51,9 +51,11 @@ Em todo o LUME Lab, agrupe os botões que atuam sobre a mesma tarefa em **uma ú
 
 ## Localizar usos de uma fonte
 
-A ficha **Usada em** reúne um link por laboratório e distingue regra, exercício ou ambos. A fila editorial e a contagem de normas seguem o mesmo recorte. Para identificar os itens de uma revisão, consulte `LUME.usosPorNorma.cc151`, por exemplo. Cada entrada aponta o módulo e os IDs de regras e exercícios.
+Na ficha da fonte, **Usada em** reúne um link por laboratório com os papéis de regra, exercício, contraste na leitura literal ou na aplicação e evolução normativa. A explicação jurídica fica na seção de contraste. **Casos integrados** traz um link por história, mesmo quando a fonte se repete em etapas distintas. O link abre a entrada normal ou retoma a tentativa da aba.
 
-O registro deriva esses vínculos de `rules[].say[].b`, `views[].rounds[].basis` e dos exercícios de `caseGroups`. A seção de contrastes tem índice próprio.
+A primeira consulta deriva o resumo de estudo com `LUME.criarUsosFicha` e o mantém em memória, sem etapas, variantes ou respostas. Cada grupo pode ser aberto ou fechado com Enter ou Espaço. Grupos com mais de três destinos começam recolhidos. Esc fecha a ficha e devolve o foco a quem a abriu.
+
+A fila editorial e a contagem de normas conservam o recorte de regras e exercícios em `LUME.usosPorNorma`. O registro deriva esses vínculos de `rules[].say[].b`, `views[].rounds[].basis` e dos exercícios de `caseGroups`.
 
 Para a **revisão interna**, use os comandos abaixo na raiz do projeto.
 

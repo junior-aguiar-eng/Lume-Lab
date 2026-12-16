@@ -17,7 +17,6 @@ function carregarAcervo() {
     if (!/^js\/(tests\/|ui\/infra)/.test(arquivo)) carregar(arquivo);
   }
   carregar('js/ui/site.js');
-  carregar('js/domain/fontes.js');
   const L = contexto.LUME;
   L.registry.catalogo(L.ui.pages);
   L.ui.iniciarCasos();
