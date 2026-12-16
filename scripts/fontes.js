@@ -4,19 +4,23 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function carregarAcervo() {
+const lerLocal = arquivo => fs.readFileSync(path.join(__dirname, '..', arquivo), 'utf8');
+
+function carregarAcervo(ler = lerLocal) {
   // Inicializa os mesmos registros do site sem montar páginas, abrir estudos
   // ou manter uma segunda lista de laboratórios e histórias no executor.
-  const ler = arquivo => fs.readFileSync(path.join(__dirname, '..', arquivo), 'utf8');
   const contexto = vm.createContext({ document: { addEventListener() {} } });
   contexto.window = contexto;
   function carregar(arquivo) {
     vm.runInContext(ler(arquivo), contexto, { filename: arquivo });
   }
   for (const [, arquivo] of ler('index.html').matchAll(/<script src="(js\/[\w./-]+)"><\/script>/g)) {
-    if (!/^js\/(tests\/|ui\/infra)/.test(arquivo)) carregar(arquivo);
+    if (arquivo !== 'js/domain/fontes.js' && !/^js\/(tests\/|ui\/infra)/.test(arquivo)) carregar(arquivo);
   }
   carregar('js/ui/site.js');
+  // Uma única definição de vínculo para os dois lados, inclusive antes do #83.
+  const indice = 'js/domain/fontes.js';
+  vm.runInContext(lerLocal(indice), contexto, { filename: indice });
   const L = contexto.LUME;
   L.registry.catalogo(L.ui.pages);
   L.ui.iniciarCasos();

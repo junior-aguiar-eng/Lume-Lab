@@ -40,7 +40,7 @@ Atualizar a base, conferir os PRs pendentes e registrar a situação encontrada 
 
 ### 1 · Corrigir a rastreabilidade das fontes
 
-O [#83](https://github.com/junior-aguiar-eng/Lume-Lab/pull/83) integrou os vínculos de contrastes, linhas normativas e etapas de casos. A [etapa 2](2026-12-16-rastreabilidade.md#conferência-da-etapa-2) reúne os destinos na ficha do estudante e aguarda avaliação.
+O [#83](https://github.com/junior-aguiar-eng/Lume-Lab/pull/83) integrou os vínculos de contrastes, linhas normativas e etapas de casos. O [#84](https://github.com/junior-aguiar-eng/Lume-Lab/pull/84) integrou a ficha do estudante. A [etapa 3](2026-12-16-rastreabilidade.md#conferência-da-etapa-3) compara as revisões para orientar a análise humana.
 
 **Depende de 0.** Começar pela [ficha da norma](https://github.com/junior-aguiar-eng/Lume-Lab/blob/6ed3891/js/ui/core.js#L210-L215). Reunir os usos em mensagens de regras e exercícios, diferenciando cada origem. Em entrega posterior, estender o índice aos contrastes, às linhas do tempo e às etapas de casos. Explicitar os conteúdos ainda sem referências estruturadas.
 
