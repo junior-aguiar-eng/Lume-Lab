@@ -897,5 +897,20 @@
       y.fonte = 'CNJ, PDF oficial da resolução (texto e cláusula de vigência na publicação); publicação no DJe/CNJ em ' + r[1] + ' confirmada pelo mantenedor em 16/12/2026, coincidente com o ' + r[2] + ' e com a data do arquivo no portal de atos do CNJ';
     });
   })();
+  /* ---- L2 · linhas do tempo: fontes da Prescrição penal (16/12/2026) ---- */
+  (function () {
+    var D = '2026-12-16', U7209 = 'https://www.planalto.gov.br/ccivil_03/leis/1980-1988/l7209.htm';
+    function pl(id, url, fonte) { N[id].conf = D; N[id].url = url; N[id].fonte = fonte; }
+    n('cp109-vi-7209', 'CP, art. 109, VI (redação da Lei 7.209/1984)', 'lei', 'A prescrição ocorre em dois anos se o máximo da pena é inferior a um ano. Substituída pela Lei 12.234/2010, que elevou o prazo para três anos.', 'conferida');
+    pl('cp109-vi-7209', U7209, 'Planalto, texto da Lei 7.209, de 11/7/1984 (DOU 13/7/1984), art. 1º');
+    n('cp110-2-7209', 'CP, art. 110, § 2º (redação da Lei 7.209/1984)', 'lei', 'A prescrição pela pena aplicada (§ 1º) pode ter por termo inicial data anterior à do recebimento da denúncia ou da queixa. Revogado pela Lei 12.234/2010 (art. 4º).', 'conferida');
+    pl('cp110-2-7209', U7209, 'Planalto, texto da Lei 7.209, de 11/7/1984 (DOU 13/7/1984), art. 1º');
+    n('l11596', 'Lei 11.596/2007', 'lei', 'Deu ao art. 117, IV, do CP a redação "pela publicação da sentença ou acórdão condenatórios recorríveis". Vigência na publicação (art. 3º), no DOU de 30/11/2007.', 'conferida');
+    pl('l11596', 'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11596.htm', 'Planalto, texto da Lei 11.596, de 29/11/2007 (DOU 30/11/2007)');
+    N.lei12234.ref = 'Lei 12.234/2010 (DOU 6/5/2010)';
+    N.lei12234.sint = 'Elevou para três anos o prazo do art. 109, VI, e vedou a prescrição pela pena aplicada com termo inicial anterior à denúncia ou queixa (art. 110, § 1º), revogando o § 2º. Vigência na publicação (art. 3º), no DOU de 6/5/2010.';
+    N.lei12234.conf = D;
+    N.lei12234.fonte = 'Planalto, texto da Lei 12.234, de 5/5/2010, com a nota de publicação no DOU de 6/5/2010';
+  })();
   Object.keys(N).forEach(function (id) { var x = N[id]; if (x.st === 'pendente' && !x.pend) x.pend = 'Sem conferência registrada.'; });
 })(typeof window !== 'undefined' ? window : globalThis);

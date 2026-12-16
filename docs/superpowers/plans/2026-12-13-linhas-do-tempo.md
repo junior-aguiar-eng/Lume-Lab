@@ -2,7 +2,7 @@
 
 **Objetivo** — Para cada pergunta jurídica que um laboratório já resolve, o estudante escolhe uma data e vê a regra que valia naquele momento, de onde ela vinha (lei, jurisprudência firmada, orientação superada, divergência) e por que aquela data é a que importa.
 
-**Situação** — Frente proposta pelo mantenedor em 13/12/2026, a partir do piloto avulso *Linha do tempo normativa* (sucessão do cônjuge e do companheiro, 2002 a 2026). Plano de quatro etapas aprovado em 13/12/2026. L0 produz o [levantamento](../../linhas/README.md) (PR #53). L1 na v0.2.60, com Sucessão legítima, com o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026. L2 em andamento: Inventário (v0.2.63), Prescrição civil (v0.2.64), Recursos com Tutelas (v0.2.65) e Prisão preventiva (v0.2.68).
+**Situação** — Frente proposta pelo mantenedor em 13/12/2026, a partir do piloto avulso *Linha do tempo normativa* (sucessão do cônjuge e do companheiro, 2002 a 2026). Plano de quatro etapas aprovado em 13/12/2026. L0 produz o [levantamento](../../linhas/README.md) (PR #53). L1 na v0.2.60, com Sucessão legítima, com o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026. L2 em andamento: Inventário (v0.2.63), Prescrição civil (v0.2.64), Recursos com Tutelas (v0.2.65) Prisão preventiva (v0.2.68) e Prescrição penal (v0.2.72).
 
 **Referências** — [Plano do contraste](2026-12-12-contraste-lei-jurisprudencia.md) · [Governança](../../governanca.md) · [Contratos](../../DSL.md) · [Decisões](../../DECISOES.md)
 
