@@ -884,5 +884,12 @@
     N['cnj-res695'].pend = 'Texto e cláusula de vigência (art. 2º: na data da publicação) conferidos em 16/12/2026 no PDF oficial do CNJ, enviado pelo mantenedor. O PDF não traz a data do DJe: 28/8/2026 vem do IRIB e coincide com a data do arquivo no portal de atos do CNJ, sem confirmação direta da edição do DJe.';
     N['cnj-res571'].pend = 'Texto e cláusula de vigência (art. 3º: na data da publicação) conferidos no PDF oficial do CNJ, reconferido em 16/12/2026 em cópia enviada pelo mantenedor. O PDF não traz a data do DJe: 30/8/2024 vem do Portal DORI e coincide com a data do arquivo no portal de atos do CNJ, sem confirmação direta da edição do DJe.';
   })();
+  /* ---- Linhas do tempo: CC/1916, art. 1.806 (16/12/2026) ---- */
+  (function () {
+    var x = N['cc1916-1806'];
+    x.st = 'conferida'; x.conf = '2026-12-16'; delete x.pend;
+    x.fonte = 'Planalto, versão de impressão da Lei 3.071/1916 (l3071impressao.htm), impressa em PDF pelo mantenedor em 16/12/2026: "Art. 1.806. O Código Civil entrará em vigor no dia 1º de janeiro de 1917." (DOU de 5/1/1916)';
+    x.url = 'https://www.planalto.gov.br/ccivil_03/leis/l3071impressao.htm';
+  })();
   Object.keys(N).forEach(function (id) { var x = N[id]; if (x.st === 'pendente' && !x.pend) x.pend = 'Sem conferência registrada.'; });
 })(typeof window !== 'undefined' ? window : globalThis);
