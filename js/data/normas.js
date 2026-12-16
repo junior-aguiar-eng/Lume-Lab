@@ -861,6 +861,9 @@
     var x = N['stj-agrg-eresp1472945'];
     x.ref = 'STJ, AgRg nos EREsp 1.472.945/RJ (2ª Seção, Rel. Min. Antonio Carlos Ferreira, j. 24/6/2015, DJe 29/6/2015)';
     x.st = 'conferida'; x.conf = D; x.fonte = F; x.url = U; delete x.pend;
+    N['cnj-res695'].url = 'https://atos.cnj.jus.br/files/original132829202608286a918cfd903c8.pdf';
+    N['cnj-res695'].pend = 'Texto e cláusula de vigência (art. 2º: na data da publicação) conferidos em 16/12/2026 no PDF oficial do CNJ, enviado pelo mantenedor. O PDF não traz a data do DJe: 28/8/2026 vem do IRIB e coincide com a data do arquivo no portal de atos do CNJ, sem confirmação direta da edição do DJe.';
+    N['cnj-res571'].pend = 'Texto e cláusula de vigência (art. 3º: na data da publicação) conferidos no PDF oficial do CNJ, reconferido em 16/12/2026 em cópia enviada pelo mantenedor. O PDF não traz a data do DJe: 30/8/2024 vem do Portal DORI e coincide com a data do arquivo no portal de atos do CNJ, sem confirmação direta da edição do DJe.';
   })();
   Object.keys(N).forEach(function (id) { var x = N[id]; if (x.st === 'pendente' && !x.pend) x.pend = 'Sem conferência registrada.'; });
 })(typeof window !== 'undefined' ? window : globalThis);
