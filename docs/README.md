@@ -53,7 +53,15 @@ Em todo o LUME Lab, agrupe os botões que atuam sobre a mesma tarefa em **uma ú
 
 A ficha **Usada em** reúne um link por laboratório e distingue regra, exercício ou ambos. A fila editorial e a contagem de normas seguem o mesmo recorte. Para identificar os itens de uma revisão, consulte `LUME.usosPorNorma.cc151`, por exemplo. Cada entrada aponta o módulo e os IDs de regras e exercícios.
 
-O registro deriva esses vínculos de `rules[].say[].b`, `views[].rounds[].basis` e dos exercícios de `caseGroups`. A seção de contrastes tem índice próprio. Linhas do tempo, narrativas e citações em texto livre ainda exigem conferência separada. Um vínculo não altera o estado editorial da fonte.
+O registro deriva esses vínculos de `rules[].say[].b`, `views[].rounds[].basis` e dos exercícios de `caseGroups`. A seção de contrastes tem índice próprio.
+
+Para a **revisão interna**, use os comandos abaixo na raiz do projeto.
+
+- `node scripts/fontes.js` conta fontes e pares distintos de fonte e laboratório a cada ampliação do recorte.
+- `node scripts/fontes.js cpc219` mostra os usos de uma ficha. Em `laboratorios`, cada módulo reúne regras, exercícios, contrastes por papel e linhas normativas por período. Em `casos`, cada etapa conserva a história, a revisão, o módulo e as variantes que permitem alcançá-la. Para contar pares, o inventário usa o módulo da etapa uma vez por fonte, mesmo se houver também um uso direto.
+- `node tests/indice_fontes.js` confere os vínculos com os registros do acervo. A suíte completa também executa esse teste.
+
+A consulta roda em memória, fora do site, sem ler tentativas do estudante nem alterar o estado editorial. Citações livres, mapas e calculadoras exigem conferência separada. Uma ficha sem resultados pode ter usos nesses recursos.
 
 ## Regenerar os vínculos normativos
 

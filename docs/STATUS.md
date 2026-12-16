@@ -1,12 +1,12 @@
 # Retomada do LUME Lab
 
-**Conferência de 16/12/2026 (UTC)** · [main em c7bb3ba](https://github.com/junior-aguiar-eng/Lume-Lab/commit/c7bb3ba) · v0.2.71 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49873769030) · site desligado.
+**Conferência de 16/12/2026 (UTC)** · [main em b801017](https://github.com/junior-aguiar-eng/Lume-Lab/commit/b801017) · v0.2.71 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49875513518) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
 **ARQ-6C integrada pelo [#81](https://github.com/junior-aguiar-eng/Lume-Lab/pull/81).** O mantenedor aprovou o [experimento](superpowers/plans/2026-12-16-arq6c.md) e adiou a adoção. Preservar o empacotamento atual. Ao reavaliar a expansão, repetir a medição em celular físico antes de propor a mudança.
 
-**Rastreabilidade em avaliação.** O [PR de `docs/rastreabilidade-fontes` para a main](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Frastreabilidade-fontes) apresenta a proposta e a conferência da base. Sem dependência de outro PR ou mudança funcional.
+**Rastreabilidade · etapa 1 em revisão.** O mantenedor aprovou a proposta integrada pelo [#82](https://github.com/junior-aguiar-eng/Lume-Lab/pull/82). O [PR de `feat/indice-fontes` para a main](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afeat%2Findice-fontes) acrescenta a consulta interna e seus testes. Sem dependência de outro PR. A ficha do estudante permanece igual.
 
 **ARQ-5 integrada.** Após o [parecer #73](https://github.com/junior-aguiar-eng/Lume-Lab/pull/73) e os [pré-requisitos #74](https://github.com/junior-aguiar-eng/Lume-Lab/pull/74), o [#76](https://github.com/junior-aguiar-eng/Lume-Lab/pull/76) integrou [O guindaste de Elisa](casos/guindaste.md) à main que já continha o [#75 do Claude](https://github.com/junior-aguiar-eng/Lume-Lab/pull/75). Ainda falta observar com estudantes a justificativa das relações entre D3 e tempestividade e entre D4 e urgência.
 
@@ -38,7 +38,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 ## Próxima ação
 
-1. Aguardar a validação da [proposta de rastreabilidade](superpowers/plans/2026-12-16-rastreabilidade.md). A primeira entrega sugerida é conferir internamente o índice ampliado, preservando a ficha atual.
+1. Avaliar os [resultados da etapa 1](superpowers/plans/2026-12-16-rastreabilidade.md#conferência-da-etapa-1) com o mantenedor antes de iniciar a etapa 2. Conferir em especial as duas etapas de Elisa com `node scripts/fontes.js cpc219`.
 2. Conferir fontes e enunciados das 25 divergências propostas nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)) e a v0.2.64 inclui Prescrição civil, com a Lei 14.010 como intervalo. A v0.2.65 inclui Recursos e Tutelas provisórias e a v0.2.68, Prisão preventiva. O [#77 do Claude](https://github.com/junior-aguiar-eng/Lume-Lab/pull/77) integrou as conferências do CC/1916 e das Resoluções CNJ 571 e 695. Resta a ficha do EREsp 1.797.365 e a curadoria humana das faixas. Seguem Prescrição penal e Dosimetria.
 
@@ -58,11 +58,11 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 - **Sucessões** · [S1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/9) liga a vocação à partilha. [S2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/10) conecta o Caso Maré aos quatro laboratórios e inclui o desafio. O [PR #13](https://github.com/junior-aguiar-eng/Lume-Lab/pull/13) registra o padrão horizontal.
 - **P1 e exclusão de testes** · O [PR #16](https://github.com/junior-aguiar-eng/Lume-Lab/pull/16) entrou na branch do [PR #15](https://github.com/junior-aguiar-eng/Lume-Lab/pull/15). A integração do #15 levou à main a comparação de fases e prazos por crime e a exclusão de cenários e tentativas. O título do #15 menciona 0.2.37. Os arquivos integrados já indicam 0.2.38.
 - **Contraste** · C0 levantou as divergências. [C1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/11) implementou a leitura literal, [C2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/14) levou o contraste à interface e [C3](https://github.com/junior-aguiar-eng/Lume-Lab/pull/18), à lei seca e à ficha da norma. O [piloto C4](https://github.com/junior-aguiar-eng/Lume-Lab/pull/20) entrou na main. O [PR #24](https://github.com/junior-aguiar-eng/Lume-Lab/pull/24) expandiu o contraste para Sucessão Geral e Testamentária.
-- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49873769030) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
+- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49875513518) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
 
 ## Pendências e limites
 
-- **Rastreabilidade** · [Usada em](README.md#localizar-usos-de-uma-fonte) cobre 311 pares de fonte e laboratório em regras e exercícios. O levantamento soma 34 pares em contrastes e evolução normativa e 17 exclusivos de etapas dos casos. A ampliação aguarda aprovação.
+- **Rastreabilidade** · O [índice interno](README.md#localizar-usos-de-uma-fonte) preserva os 311 pares de fonte e laboratório de **Usada em**. Contrastes e linhas normativas acrescentam 34 pares. Outros 17 aparecem apenas nas etapas dos casos. As 88 fichas sem vínculo nesse recorte ainda podem ter outros usos.
 
 - A revisão humana da síntese do art. 15 da Resolução CNJ 35 continua pendente. Conferir prova de pagamento, comunicação ao fisco e ressalva de prazo tributário. No contraste, I-1, I-2, I-3, I-4, S-1, S-2, S-3, G-1, T-1, INV-1, INV-2 e PCIV-1 seguem `pendente` até a revisão final das sínteses e fontes. As questões abertas estão nos [levantamentos](contraste/README.md).
 - **Prazos sucessórios.** Continuam pendentes: a prorrogação do vencimento em fim de semana nos laboratórios sucessórios e na calculadora (CC, art. 132, § 1º); a intimação eletrônica em dia não útil em Recursos (Lei 11.419/2006, art. 5º, § 2º); a eventual incidência da Lei 14.010 sobre o prazo da rescisória; e os prazos de outros laboratórios para fatos anteriores a 2003.

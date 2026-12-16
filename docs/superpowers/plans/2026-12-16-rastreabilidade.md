@@ -1,6 +1,6 @@
 # Onde cada fonte é usada no LUME Lab
 
-**Proposta para validação do mantenedor · 16/12/2026** · [Base c7bb3ba](https://github.com/junior-aguiar-eng/Lume-Lab/tree/c7bb3ba) · v0.2.71
+**Proposta aprovada pelo mantenedor · 16/12/2026** · [#82](https://github.com/junior-aguiar-eng/Lume-Lab/pull/82) · etapa 1 em revisão · [Base c7bb3ba](https://github.com/junior-aguiar-eng/Lume-Lab/tree/c7bb3ba) · v0.2.71
 
 A [ARQ-1](2026-12-14-arquitetura.md#1--corrigir-a-rastreabilidade-das-fontes) ligou fontes a regras e exercícios. A proposta amplia essa consulta a contrastes, linhas do tempo e etapas de casos. Funciona com o site atual, independentemente da adoção do experimento da ARQ-6C.
 
@@ -46,4 +46,10 @@ São **46 fontes e 51 pares adicionais** no recorte ampliado. Os 17 pares exclus
 
 **Critérios de aceite.** Nenhuma perda dos 311 pares iniciais. Nenhum ID inexistente nos vínculos declarados. Uma fonte repetida em vários papéis preserva cada origem sem multiplicar links. Testar o retorno do PAD, as duas versões de Elisa, a Maré e um caso que repita um módulo. Respostas e dados locais do estudante ficam fora do índice e dos relatórios. Citações livres, mapas, calculadoras e inferências automáticas de fundamento ficam fora desta primeira ampliação.
 
-**Decisão solicitada.** Validar a separação entre a ficha de estudo e o relatório de revisão, o tratamento dos casos e a sequência das entregas. A primeira autorização de implementação proposta abrange apenas o índice e sua conferência interna.
+## Conferência da etapa 1
+
+Na [base b801017](https://github.com/junior-aguiar-eng/Lume-Lab/tree/b801017), a [consulta interna](../../README.md#localizar-usos-de-uma-fonte) reproduziu as três linhas do inventário. A comparação preservou os 311 pares originais e os IDs de suas regras e exercícios. Os arquivos compilados do site permaneceram idênticos.
+
+O [teste do índice](../../../tests/indice_fontes.js) confere os vínculos e as variantes com os registros do acervo. Para revisar o art. 219 do CPC, execute `node scripts/fontes.js cpc219`. Em `laboratorios`, confira apenas `pc.recursos`. Em `casos`, confira `prazo` nas variantes `base` e `tardia` e `recurso` apenas em `base`.
+
+**Próxima decisão.** Aguardar a avaliação do mantenedor antes de iniciar a etapa 2.

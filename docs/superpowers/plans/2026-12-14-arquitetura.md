@@ -40,7 +40,7 @@ Atualizar a base, conferir os PRs pendentes e registrar a situação encontrada 
 
 ### 1 · Corrigir a rastreabilidade das fontes
 
-A [ampliação proposta](2026-12-16-rastreabilidade.md) para contrastes, linhas normativas e etapas de casos aguarda validação do mantenedor.
+A [etapa 1](2026-12-16-rastreabilidade.md) amplia o índice interno para contrastes, linhas normativas e etapas de casos. A ficha do estudante aguarda a avaliação dos resultados pelo mantenedor.
 
 **Depende de 0.** Começar pela [ficha da norma](https://github.com/junior-aguiar-eng/Lume-Lab/blob/6ed3891/js/ui/core.js#L210-L215). Reunir os usos em mensagens de regras e exercícios, diferenciando cada origem. Em entrega posterior, estender o índice aos contrastes, às linhas do tempo e às etapas de casos. Explicitar os conteúdos ainda sem referências estruturadas.
 
