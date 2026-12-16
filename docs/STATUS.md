@@ -6,7 +6,7 @@ Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/
 
 **ARQ-6C integrada pelo [#81](https://github.com/junior-aguiar-eng/Lume-Lab/pull/81).** O mantenedor aprovou o [experimento](superpowers/plans/2026-12-16-arq6c.md) e adiou a adoção. Preservar o empacotamento atual. Ao reavaliar a expansão, repetir a medição em celular físico antes de propor a mudança.
 
-**PAD · curadoria aprovada, implementação em revisão.** Após o [parecer #86](https://github.com/junior-aguiar-eng/Lume-Lab/pull/86), o mantenedor validou [PAD-1 e PAD-2](contraste/ca-pad.md#curadoria-de-pad-1-e-pad-2) e aprovou separadamente a explicação de `q-sit`. O [PR de `fix/pad-recordacao` para a main](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fpad-recordacao) propõe a v0.2.72, sem outra dependência. Na comparação dos 2.880 cenários com a main, só as 220 decisões durante a interrupção mudaram de explicação. Cálculos e gabaritos preservados. Testes em Chromium a 375 e 1.280 px. PAD-3 segue adiada.
+**PAD · curadoria aprovada, implementação em revisão.** Após o [parecer #86](https://github.com/junior-aguiar-eng/Lume-Lab/pull/86), o mantenedor validou [PAD-1 e PAD-2](contraste/ca-pad.md#curadoria-de-pad-1-e-pad-2) e aprovou separadamente a explicação de `q-sit`. O [PR #87](https://github.com/junior-aguiar-eng/Lume-Lab/pull/87) de `fix/pad-recordacao` para a main preserva a numeração da base e independe do [#88](https://github.com/junior-aguiar-eng/Lume-Lab/pull/88). Na comparação dos 2.880 cenários com a main, só as 220 decisões durante a interrupção mudaram de explicação. Cálculos e gabaritos preservados. Testes em Chromium a 375 e 1.280 px. PAD-3 segue adiada.
 
 **Rastreabilidade concluída.** O [#85](https://github.com/junior-aguiar-eng/Lume-Lab/pull/85) integrou o [relatório de impacto](README.md#comparar-o-impacto-nas-fontes) após o índice e a ficha do estudante. A validação jurídica exige decisão humana registrada no PR.
 
@@ -40,8 +40,8 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 ## Próxima ação
 
-1. Revisar o PR de implementação do PAD e a CI antes de decidir a integração. As fichas de fonte mantêm o estado anterior.
-2. Após o PAD, restam 23 das 25 divergências para revisão. Começar pelas fontes do STF em Controle. Conferir os limites descritos nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
+1. Revisar o PR de implementação do PAD e a CI antes de decidir a integração. As fichas de fonte mantêm o estado anterior. Restam 23 contrastes para revisão jurídica.
+2. Prosseguir com a revisão das 25 divergências implementadas. Começar pelas fontes do STF em Controle após o PAD. Conferir os limites descritos nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)) e a v0.2.64 inclui Prescrição civil, com a Lei 14.010 como intervalo. A v0.2.65 inclui Recursos e Tutelas provisórias e a v0.2.68, Prisão preventiva. O [#77 do Claude](https://github.com/junior-aguiar-eng/Lume-Lab/pull/77) integrou as conferências do CC/1916 e das Resoluções CNJ 571 e 695. Resta a ficha do EREsp 1.797.365 e a curadoria humana das faixas. Seguem Prescrição penal e Dosimetria.
 
 ## O que já entrou

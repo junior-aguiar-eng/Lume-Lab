@@ -8,7 +8,7 @@
 
 **Parecer do [#86](https://github.com/junior-aguiar-eng/Lume-Lab/pull/86) · 16/12/2026 · [base 0c5f570](https://github.com/junior-aguiar-eng/Lume-Lab/tree/0c5f570) · v0.2.71.** O [#63](https://github.com/junior-aguiar-eng/Lume-Lab/pull/63) ajustou as premissas e o [#64](https://github.com/junior-aguiar-eng/Lume-Lab/pull/64) integrou os contrastes.
 
-**Decisão jurídica de 16/12/2026.** O mantenedor `junior-aguiar-eng` validou as duas sínteses e aprovou separadamente a explicação de `q-sit`. O [PR de `fix/pad-recordacao` para a main](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fpad-recordacao) registra a decisão comunicada ao Codex. O estado `validada` aplica-se aos dois contrastes. Cada ficha de fonte mantém o estado `conferida`.
+**Decisão jurídica de 16/12/2026.** O mantenedor `junior-aguiar-eng` validou as duas sínteses e aprovou separadamente a explicação de `q-sit`. O [PR #87](https://github.com/junior-aguiar-eng/Lume-Lab/pull/87) registra a decisão comunicada ao Codex. O estado `validada` aplica-se aos dois contrastes. Cada ficha de fonte mantém o estado `conferida`.
 
 | Item aprovado | Decisão e limite |
 |---|---|
