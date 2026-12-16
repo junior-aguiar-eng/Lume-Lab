@@ -9,7 +9,7 @@ Resultados da fase C0 do [plano de contraste](../superpowers/plans/2026-12-12-co
 | [Controle de constitucionalidade](ca-controle.md) | CTL-1 · pertinência temática. CTL-2 · ADI e direito anterior à Constituição. CTL-3 · perda do objeto da ADI por revogação, com exclusões. |
 | [Processo administrativo disciplinar](ca-pad.md) | PAD-1 · ciência da autoridade competente. PAD-2 · limite de 140 dias no PAD ordinário federal. Adiada PAD-3, sindicância investigativa. |
 
-A [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355) aprovou CTL-1, CTL-2 e PAD-2 como `restricao`, CTL-3 e PAD-1 como `integracao`. A v0.2.66 separa os ajustes de fontes e premissas. A v0.2.67 acrescenta os cinco contrastes e mantém pendente a revisão editorial das sínteses.
+A [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355) aprovou CTL-1, CTL-2 e PAD-2 como `restricao`, CTL-3 e PAD-1 como `integracao`. A v0.2.66 separa os ajustes de fontes e premissas. A v0.2.67 acrescentou os cinco contrastes. Em 16/12/2026, o mantenedor validou as [sínteses de PAD-1 e PAD-2](ca-pad.md#curadoria-de-pad-1-e-pad-2). CTL-1 a CTL-3 ainda aguardam revisão jurídica.
 
 ## C0 de Processo Penal · escopo aprovado em 14/12/2026
 

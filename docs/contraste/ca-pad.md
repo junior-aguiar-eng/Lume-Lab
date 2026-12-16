@@ -2,17 +2,19 @@
 
 [Laboratório ca.pad](../../js/modules/ca/pad.js) · [cálculo padClock](../../js/domain/calc.js) · base do levantamento original `da92236` · v0.2.63 · 13/12/2026 em Fortaleza (14/12 UTC).
 
-**Escopo aprovado em 13/12/2026 (Fortaleza)** pela [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355). PAD-1 e PAD-2 aprovadas. PAD-3 adiada. As sínteses aguardam curadoria editorial. Os casos fictícios tratam de servidores civis regidos pela Lei 8.112/1990, sem crime, causas especiais ou outro procedimento. Não se aplicam automaticamente a estados ou militares.
+**Escopo aprovado em 13/12/2026 (Fortaleza)** pela [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355). PAD-1 e PAD-2 aprovadas. PAD-3 adiada. Os casos fictícios tratam de servidores civis regidos pela Lei 8.112/1990, sem crime, causas especiais ou outro procedimento. Não se aplicam automaticamente a estados ou militares.
 
 ## Curadoria de PAD-1 e PAD-2
 
-**Para decisão do revisor jurídico · 16/12/2026 · [base 0c5f570](https://github.com/junior-aguiar-eng/Lume-Lab/tree/0c5f570) · v0.2.71.** O [#63](https://github.com/junior-aguiar-eng/Lume-Lab/pull/63) ajustou as premissas e o [#64](https://github.com/junior-aguiar-eng/Lume-Lab/pull/64) integrou os contrastes. O parecer abaixo revisa o que o estudante encontra em `#ca-pad`. As duas sínteses continuam com o estado `pendente`. A aprovação de escopo do #60 não conclui a [revisão jurídica](../governanca.md#curadoria-jurídica).
+**Parecer do [#86](https://github.com/junior-aguiar-eng/Lume-Lab/pull/86) · 16/12/2026 · [base 0c5f570](https://github.com/junior-aguiar-eng/Lume-Lab/tree/0c5f570) · v0.2.71.** O [#63](https://github.com/junior-aguiar-eng/Lume-Lab/pull/63) ajustou as premissas e o [#64](https://github.com/junior-aguiar-eng/Lume-Lab/pull/64) integrou os contrastes.
 
-| Decisão solicitada | Recomendação e limite |
+**Decisão jurídica de 16/12/2026.** O mantenedor `junior-aguiar-eng` validou as duas sínteses e aprovou separadamente a explicação de `q-sit`. O [PR #87](https://github.com/junior-aguiar-eng/Lume-Lab/pull/87) registra a decisão comunicada ao Codex. O estado `validada` aplica-se aos dois contrastes. Cada ficha de fonte mantém o estado `conferida`.
+
+| Item aprovado | Decisão e limite |
 |---|---|
 | **PAD-1** · [ciência](#pad-1--quem-precisa-conhecer-o-fato) | Manter `integracao`. O art. 142, § 1º, isolado deixa o destinatário em aberto. A Súmula 635 identifica a autoridade competente para instaurar. Exigir que o enunciado estabeleça essa competência e a ciência do mesmo fato. |
-| **PAD-2** · [interrupção](#pad-2--o-prazo-fica-interrompido-até-a-decisão-final) | Manter `restricao`. No PAD ordinário federal com primeira instauração válida e tempestiva, sem decisão até a consulta, a leitura isolada mantém a interrupção. Na aplicação sumular, o prazo integral volta a correr no 141º dia. |
-| **Recordação ativa** · `q-sit` | Aprovar em separado a explicação proposta abaixo para uma decisão até o 140º dia. Preservar gabaritos, alternativas, datas e o cálculo. |
+| **PAD-2** · [interrupção](#pad-2--o-prazo-fica-interrompido-até-a-decisão-final) | Manter `restricao`. No PAD ordinário federal, passados mais de 140 dias desde a publicação da primeira portaria válida e tempestiva, sem decisão até a consulta, a leitura isolada mantém a interrupção. Na aplicação sumular, o prazo integral volta a correr no 141º dia. |
+| **Recordação ativa** · `q-sit` | Usar a explicação abaixo para uma decisão durante a interrupção, até o 140º dia. Preservar gabaritos, alternativas, datas e o cálculo. |
 
 ### Evidências conferidas em 16/12/2026
 
@@ -35,15 +37,17 @@ No [módulo](../../js/modules/ca/pad.js), as perguntas de leitura literal e de a
 
 Os vencimentos são nominais. Por exemplo, o simulador projeta 21/04/2027 para o novo biênio de `portaria-pad`. Se não houver expediente no vencimento, aplicar o art. 238 antes de concluir pela prescrição. O exemplo pergunta sobre maio de 2026 e independe desse ajuste. O 141º dia já é o primeiro do novo prazo.
 
-### Resultado dos testes e ajuste proposto
+### Resultado dos testes e ajuste aprovado
 
 A comparação das duas leituras em 14 cenários reproduziu os marcos das tabelas e as exclusões. Em PAD-1, datas iguais não disparam o contraste. Uma instauração futura não altera a consulta. Em PAD-2, a decisão no 140º dia evita a retomada. Decisões no 141º ou no último dia nominal ainda são tempestivas no exemplo. No dia seguinte ao vencimento, com expediente no último dia, a decisão é tardia. Uma decisão ainda futura não encerra a contagem na data consultada.
 
-**Ponto de atenção em `q-sit`.** Em `#ca-pad`, escolha advertência, ciência em 10/01/2025, instauração em 12/02/2025, decisão final em 02/07/2025 e consulta em 30/12/2025. O resultado é “Decidida a tempo”. Em Recordação ativa, a resposta “Não” é correta, mas a explicação mostra “Vencimento nominal: —”. O [relógio](../../js/domain/calc.js) deixa o vencimento em branco porque não há novo período a contar.
+**Verificação de `q-sit`.** Em `#ca-pad`, escolha advertência, ciência em 10/01/2025, instauração em 12/02/2025, decisão final em 02/07/2025 e consulta em 30/12/2025. O resultado é “Decidida a tempo”. Em Recordação ativa, a resposta “Não” é correta. Na v0.2.71, a explicação mostrava “Vencimento nominal: —”. O [relógio](../../js/domain/calc.js) deixa o vencimento em branco porque não há novo período a contar.
 
-> Redação proposta para essa situação — A decisão final ocorreu durante a interrupção, até o 140º dia. O prazo não voltou a correr. Por isso, não há novo vencimento a calcular.
+**Texto aprovado**
 
-Se autorizada, a mudança deve ficar restrita à explicação quando houver decisão tempestiva durante a interrupção. No 141º dia e nas consultas com vencimento calculável, manter a data. Em `q-140`, preservar a pergunta condicional e a resposta de 140 dias. A pergunta já fica oculta diante de instauração futura ou tardia.
+> A decisão final ocorreu durante a interrupção, até o 140º dia. O prazo não voltou a correr. Por isso, não há novo vencimento a calcular.
+
+A explicação depende de decisão já ocorrida, interrupção válida e ausência de novo vencimento. Mudar a decisão para 03/07/2025 (141º dia) mantém a resposta “Não” e exibe o vencimento nominal de 29/12/2025. As demais consultas com vencimento calculável preservam a data. A questão `q-140` mantém a resposta de 140 dias e fica oculta diante de instauração futura ou tardia.
 
 **Impacto.** O [índice](../README.md#localizar-usos-de-uma-fonte) localizou as quatro fichas diretas (`l8112-142`, `l8112-142-3`, `l8112-152` e `stj-sum635`) e a auxiliar `l8112-238` apenas em `ca.pad`, sem etapas de casos integrados. Todas têm o estado `conferida`. As perguntas de recordação foram conferidas também no código, pois o índice de exercícios cobre rodadas e grupos de microcasos. Registrar a decisão sobre cada contraste e sobre `q-sit` no PR antes de alterar a interface ou os estados editoriais.
 
@@ -60,7 +64,7 @@ Não há `controversia` nem `excecao` infralegal. A leitura de `m-semins` e `m-d
 
 ## PAD-1 · Quem precisa conhecer o fato?
 
-**Proposta de `integracao`.** Em 10/06/2025, a chefia imediata tomou ciência documentada de infração punível com advertência. Não tinha competência para abrir o procedimento. Em 10/12/2025, o relatório chegou ao reitor, única autoridade competente. Não houve instauração. Pergunta em 10/04/2026, como na rodada `relatorio-2025-12-10` do laboratório.
+**Classificação validada · `integracao`.** Em 10/06/2025, a chefia imediata tomou ciência documentada de infração punível com advertência. Não tinha competência para abrir o procedimento. Em 10/12/2025, o relatório chegou ao reitor, única autoridade competente. Não houve instauração. Pergunta em 10/04/2026, como na rodada `relatorio-2025-12-10` do laboratório.
 
 | Leitura | É possível fixar o início e concluir pela prescrição? |
 |---|---|
@@ -73,7 +77,7 @@ Não há `controversia` nem `excecao` infralegal. A leitura de `m-semins` e `m-d
 
 ## PAD-2 · O prazo fica interrompido até a decisão final?
 
-**Proposta de `restricao`.** A autoridade competente conhece a infração em 10/01/2025. A primeira portaria válida de PAD ordinário é publicada em 12/02/2025, antes do vencimento original em 09/07/2025. Cabe apenas advertência. Em 30/12/2025 ainda não houve decisão. Admita expediente em 29/12/2025 e ausência de causa adicional de suspensão ou interrupção.
+**Classificação validada · `restricao`.** A autoridade competente conhece a infração em 10/01/2025. A primeira portaria válida de PAD ordinário é publicada em 12/02/2025, antes do vencimento original em 09/07/2025. Cabe apenas advertência. Em 30/12/2025 ainda não houve decisão. Admita expediente em 29/12/2025 e ausência de causa adicional de suspensão ou interrupção.
 
 | Leitura | Situação em 30/12/2025 |
 |---|---|

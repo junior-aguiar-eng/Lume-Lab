@@ -131,7 +131,7 @@
             var chosen = ans === o.v, isTruth = o.v === truth;
             return h('label', { class: 'opt' + (ans !== undefined ? (isTruth ? ' is-truth' : chosen ? ' is-wrong' : '') : '') }, h('input', { type: 'radio', name: name, value: o.v, checked: chosen, disabled: ans !== undefined, on: { change: function () { answers[q.id] = o.v; store.track(mod.id + ':' + q.id, o.v === truth); } } }), h('span', { text: o.l }));
           }));
-        if (ans !== undefined) el.appendChild(h('div', { class: 'rq-fb', role: 'status' }, h('strong', { text: ans === truth ? 'Correto. ' : 'Não é essa. ' }), U.tpl(q.expl || '', env), h('div', {}, UI.basisChips(q.b))));
+        if (ans !== undefined) el.appendChild(h('div', { class: 'rq-fb', role: 'status' }, h('strong', { text: ans === truth ? 'Correto. ' : 'Não é essa. ' }), U.tpl(L.dsl.explicacao(q.expl, env), env), h('div', {}, UI.basisChips(q.b))));
         if (store.progress[mod.id + ':' + q.id]) {
           el.appendChild(UI.excluir('Excluir histórico desta questão',
             'Apaga apenas as respostas e os acertos acumulados nesta questão. As outras questões ficam preservadas.', function () {
