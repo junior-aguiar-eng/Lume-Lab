@@ -26,5 +26,6 @@ Estas decisões orientam entregas no computador e na nuvem. Ao rever uma decisã
 
 ## Revisão e colaboração
 
+- Rastreabilidade ([#82](https://github.com/junior-aguiar-eng/Lume-Lab/pull/82), 16/12/2026) · Separe os usos diretos de cada laboratório das referências em etapas de casos. Uma citação em uma história não cria uma regra do laboratório nem confere validação jurídica à fonte. Preserve essa distinção na ficha e na revisão interna.
 - Indique a fonte, as hipóteses, as exceções, o grau de conferência e as controvérsias. Testes técnicos verificam o comportamento programado. A validação jurídica exige revisão humana identificável conforme a [governança](governanca.md).
 - Codex, Claude e colaboradores humanos seguem o mesmo [protocolo de continuidade](../CONTRIBUTING.md#continuidade-entre-conversas). Separe os objetivos por branch, declare dependências entre PRs e preserve o trabalho paralelo.

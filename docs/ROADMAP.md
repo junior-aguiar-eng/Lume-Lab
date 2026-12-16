@@ -4,14 +4,14 @@ Consulte o [estado atual](STATUS.md) para escolher o próximo trabalho. Este ín
 
 | Frente | Sequência | Referência |
 |---|---|---|
-| Arquitetura | ARQ-0 a [ARQ-6C](superpowers/plans/2026-12-16-arq6c.md) integradas · adoção do carregamento por assunto adiada → [rastreabilidade das fontes](superpowers/plans/2026-12-16-rastreabilidade.md) em avaliação | [Plano e medições](superpowers/plans/2026-12-14-arquitetura.md#ensaio-da-arq-6a) |
+| Arquitetura | ARQ-0 a [ARQ-6C](superpowers/plans/2026-12-16-arq6c.md) integradas · adoção do carregamento por assunto adiada → [rastreabilidade das fontes](superpowers/plans/2026-12-16-rastreabilidade.md) · etapa 1 em revisão | [Plano e medições](superpowers/plans/2026-12-14-arquitetura.md#ensaio-da-arq-6a) |
 | Acervo atual | 0 · fontes e orientação → S1 · vocação e quinhões → S2 · percurso de Sucessões → P1 · dosimetria e prescrição → A1 · demais laboratórios | [Plano de evolução](superpowers/plans/2026-12-11-evolucao.md) |
 | Lei e jurisprudência | C0 · levantamento → C1 · motor → C2 · resultado → C3 · lei seca → C4 · piloto → C5 · expansão | [Plano de contraste](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md) e [levantamentos jurídicos](contraste/README.md) |
 | Linhas do tempo (frente própria, aprovada em 13/12/2026; L1 na v0.2.60; L2 de Inventário na v0.2.63, de Prescrição civil na v0.2.64, de Recursos com Tutelas na v0.2.65 e de Prisão preventiva na v0.2.68) | L0 · levantamento → L1 · motor e Sucessão legítima → L2 · expansão por área → L3 · ligação com casos, contraste e recordação | [Plano das linhas do tempo](superpowers/plans/2026-12-13-linhas-do-tempo.md) e [levantamento L0](linhas/README.md) |
 
 ## Ponto de retomada
 
-**Arquitetura.** O [#80](https://github.com/junior-aguiar-eng/Lume-Lab/pull/80) consolidou o site como única entrega. O [#81](https://github.com/junior-aguiar-eng/Lume-Lab/pull/81) integrou o experimento isolado. O mantenedor adiou a adoção. A proposta de rastreabilidade dá continuidade à ARQ-1 com três entregas sujeitas a validação. Primeiro, conferir o índice interno. Depois, apresentar os usos na ficha e produzir o relatório de impacto para revisão jurídica.
+**Arquitetura.** O [#80](https://github.com/junior-aguiar-eng/Lume-Lab/pull/80) consolidou o site como única entrega. O [#81](https://github.com/junior-aguiar-eng/Lume-Lab/pull/81) integrou o experimento isolado. O mantenedor adiou a adoção. O [#82](https://github.com/junior-aguiar-eng/Lume-Lab/pull/82) integrou a proposta de rastreabilidade. O mantenedor avaliará o índice interno da etapa 1 antes de autorizar a ficha do estudante na etapa 2. O relatório de impacto fica para a etapa 3.
 
 O [PR #30](https://github.com/junior-aguiar-eng/Lume-Lab/pull/30) concluiu a verificação técnica de A1 na v0.2.45. A revisão humana das sínteses e das fontes continua aberta. O [PR #29](https://github.com/junior-aguiar-eng/Lume-Lab/pull/29) já incorporou as perguntas pareadas nos quatro módulos de Sucessões.
 
