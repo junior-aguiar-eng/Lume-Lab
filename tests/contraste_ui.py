@@ -110,7 +110,8 @@ class ContrasteUI(SiteLocal):
         painel.locator('summary').press('Enter')
         expect(painel.locator('.ct-lei')).to_contain_text(lei)
         expect(painel.locator('.ct-apl')).to_contain_text(aplicacao)
-        expect(painel.locator('.ct-why .tag.st')).to_contain_text('a validar')
+        estado = 'validada' if pergunta in ('ciencia', 'interrupcao') else 'a validar'
+        expect(painel.locator('.ct-why .tag.st')).to_contain_text(estado)
         self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), largura)
         page.get_by_role('tab', name='Recordação ativa').press('Enter')
         par = page.locator('.rq-par')
@@ -158,6 +159,42 @@ class ContrasteUI(SiteLocal):
                 expect(page.locator('[data-res=limite] .kv')).to_have_text('08/06/2026')
                 self.conferir_leituras_ca(page, 'inicio', 'não identifica', '10/12/2025', 'ciencia', largura)
 
+    def test_pad_explicacao_da_prescricao(self):
+        sem_retomada = ('A decisão final ocorreu durante a interrupção, até o 140º dia. '
+                        'O prazo não voltou a correr. Por isso, não há novo vencimento a calcular.')
+        retomado = 'Vencimento nominal: 29/12/2025. Prazo: 180 dias.'
+        inicial = 'Vencimento nominal: 09/07/2025. Prazo: 180 dias.'
+        base = {'penalidade': 'advertencia', 'dataCiencia': '2025-01-10', 'instaurado': True,
+                'dataInstauracao': '2025-02-12', 'referencia': '2025-12-30', 'decidido': True}
+        for largura in (375, 1280):
+            page = self.abrir(largura, 'ca.pad')
+            page.get_by_role('tab', name='Recordação ativa').press('Enter')
+            for ajuste, resposta, texto in [
+                ({'dataDecisao': '2025-07-01'}, 'nao', sem_retomada),
+                ({'dataDecisao': '2025-07-02'}, 'nao', sem_retomada),
+                ({'dataDecisao': '2025-07-03'}, 'nao', retomado),
+                ({'dataDecisao': '2025-12-29'}, 'nao', retomado),
+                ({'dataDecisao': '2025-12-30'}, 'sim', retomado),
+                ({'dataDecisao': '2025-07-02', 'referencia': '2025-07-01'}, 'nao', retomado),
+                ({'decidido': False}, 'sim', retomado),
+                ({'dataInstauracao': '2025-07-10', 'dataDecisao': '2025-07-11'}, 'sim', inicial),
+                ({'instaurado': False}, 'sim', inicial),
+            ]:
+                with self.subTest(largura=largura, ajuste=ajuste):
+                    self.cenario(page, 'ca.pad', {**base, **ajuste})
+                    questao = page.locator('[data-q="q-sit"]')
+                    questao.locator(f'input[value="{resposta}"]').press('Space')
+                    retorno = questao.locator('.rq-fb')
+                    expect(retorno).to_contain_text('Correto. ' + texto)
+                    expect(retorno).not_to_contain_text('Vencimento nominal: —')
+                    prazo = page.locator('[data-q="q-140"]')
+                    if texto == inicial:
+                        expect(prazo).to_have_count(0)
+                    else:
+                        prazo.locator('input[value="140"]').press('Space')
+                        expect(prazo.locator('.rq-fb')).to_contain_text('Correto. Após os 140 dias')
+                    self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), largura)
+
     def test_lei_seca_controle_pad(self):
         for modulo, artigo, total in [('ca.controle', 'cf:102', 2), ('ca.pad', 'l8112:142', 2)]:
             with self.subTest(modulo=modulo):
@@ -166,7 +203,8 @@ class ContrasteUI(SiteLocal):
                 quadro = page.locator(f'.drawer article.lit[data-k="{artigo}"] details.ct-lit')
                 quadro.locator('summary').press('Enter')
                 expect(quadro.locator('.ct-item')).to_have_count(total)
-                expect(quadro.locator('.tag.st').first).to_contain_text('a validar')
+                estado = 'validada' if modulo == 'ca.pad' else 'a validar'
+                expect(quadro.locator('.tag.st')).to_contain_text([estado] * total)
                 self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 375)
 
     def test_revisao_da_preventiva(self):

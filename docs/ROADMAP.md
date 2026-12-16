@@ -15,7 +15,7 @@ Consulte o [estado atual](STATUS.md) para escolher o próximo trabalho. Este ín
 
 O [PR #30](https://github.com/junior-aguiar-eng/Lume-Lab/pull/30) concluiu a verificação técnica de A1 na v0.2.45. A revisão humana das sínteses e das fontes continua aberta. O [PR #29](https://github.com/junior-aguiar-eng/Lume-Lab/pull/29) já incorporou as perguntas pareadas nos quatro módulos de Sucessões.
 
-**Curadoria jurídica do acervo.** O primeiro lote submete a [curadoria de PAD-1 e PAD-2](contraste/ca-pad.md#curadoria-de-pad-1-e-pad-2) ao mantenedor. O ajuste de explicação na recordação ativa depende de decisão própria. Controle de Constitucionalidade é o próximo lote proposto.
+**Curadoria jurídica do acervo.** O mantenedor validou [PAD-1 e PAD-2](contraste/ca-pad.md#curadoria-de-pad-1-e-pad-2) e aprovou a explicação de `q-sit` para decisões durante a interrupção. A implementação segue em revisão. O próximo lote proposto é Controle de Constitucionalidade (CTL-1 a CTL-3).
 
 Situação da [C5](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md#c5--expansão-e-treino).
 

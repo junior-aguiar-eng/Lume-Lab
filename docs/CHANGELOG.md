@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.72 — Decisão durante a interrupção no PAD
+
+- O mantenedor validou [PAD-1 e PAD-2](contraste/ca-pad.md#curadoria-de-pad-1-e-pad-2). Os contrastes preservam as classificações de integração e restrição. As fichas de fonte mantêm os estados anteriores.
+- A recordação ativa explica por que uma decisão até o 140º dia da interrupção dispensa novo vencimento. A partir do 141º dia, continua mostrando a data calculada. O relógio, as respostas e os estudos salvos permanecem iguais.
+
 ## 0.2.71 — Vigência do CC/1916 conferida
 
 - CC/1916, art. 1.806 (vigência em 1º/1/1917), conferido na versão de impressão do Planalto enviada pelo mantenedor. Fecha a última ficha pendente da linha da Sucessão legítima.
