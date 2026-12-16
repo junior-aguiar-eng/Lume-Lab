@@ -1149,7 +1149,7 @@
     });
     t('Linhas', 'conferência herdada das normas, sem estado próprio', function () {
       eq(LN.conferencia(['stf-t809', 'stf-t498'], L.normas), 'conferida');
-      eq(LN.conferencia(['stf-t809', 'stj-agrg-eresp1472945'], L.normas), 'pendente');
+      eq(LN.conferencia(['stf-t809', 'cc1916-1806'], L.normas), 'pendente');
       eq(LN.dados.some(function (l) { return 'st' in l || (l.faixas || []).some(function (f) { return 'st' in f; }); }), false, 'linha não declara conferência');
     });
     t('Linhas', 'Sucessão legítima: marcos e correções do piloto (P-1 a P-5)', function () {
@@ -1168,7 +1168,7 @@
       eq(r('suc-companheiro', { abertura: '2010-05-01', partilha: '2017-05-10' }).modulada, false);
       eq(r('suc-companheiro', { abertura: '1990-05-01' }).k, 'fora');
       eq(r('suc-lei-vocacao', { abertura: '2003-01-10' }).rot, 'CC/1916');
-      eq([r('suc-sep-convencional', { julgamento: '2012-01-01' }).k, r('suc-sep-convencional', { julgamento: '2015-06-24' }).normas[0]], ['sup', 'stj-agrg-eresp1472945']);
+      eq([r('suc-sep-convencional', { julgamento: '2012-01-01' }).k, r('suc-sep-convencional', { julgamento: '2015-04-22' }).normas[0], r('suc-sep-convencional', { julgamento: '2015-04-21' }).normas[0]], ['sup', 'stj-resp1382170', 'stj-resp1472945']);
     });
     t('Linhas', 'Inventário: lavratura como marco, norma administrativa e vigências da Lei 11.441 e das Resoluções 571 e 695', function () {
       function r(id, ato) { return LN.resolver(LN.dados.filter(function (l) { return l.id === id; })[0], { ato: ato }, '2026-12-14'); }
