@@ -261,6 +261,25 @@
     N[id].fonte = 'Câmara dos Deputados — Código de Processo Civil atualizado';
     N[id].url = cpcCamara;
   });
+  /* ARQ-5 · recortes de apoio ao parecer de O guindaste de Elisa. */
+  n('cc152', 'CC, art. 152', 'lei', 'A gravidade da coação depende das circunstâncias, inclusive sexo, idade, condição, saúde e temperamento da pessoa coagida.');
+  n('cc153', 'CC, art. 153', 'lei', 'A ameaça do exercício normal de um direito e o simples temor reverencial não configuram coação.');
+  n('cc157', 'CC, art. 157', 'lei', 'A lesão requer premente necessidade ou inexperiência e manifesta desproporção das prestações ao tempo da celebração. Suplemento suficiente oferecido ou redução do proveito aceita pela parte favorecida evita a anulação.');
+  n('cc173', 'CC, art. 173', 'lei', 'A confirmação deve conter a substância do negócio e a vontade expressa de mantê-lo.');
+  n('cc175', 'CC, art. 175', 'lei', 'A confirmação expressa ou a execução voluntária nos termos dos arts. 172 a 174 extingue as ações ou exceções de que o devedor dispunha contra o negócio anulável.');
+  n('cc482', 'CC, art. 482', 'lei', 'A compra e venda pura torna-se obrigatória e perfeita quando as partes acordam sobre objeto e preço.');
+  n('cpc10', 'CPC, art. 10', 'lei', 'Em qualquer grau de jurisdição, as partes devem poder se manifestar sobre o fundamento da decisão, inclusive em matéria de ofício.');
+  n('cpc203', 'CPC, art. 203, § 2º', 'lei', 'É interlocutória a decisão judicial que não se enquadra na definição de sentença do § 1º.');
+  n('cpc296', 'CPC, art. 296', 'lei', 'A tutela provisória mantém a eficácia na pendência do processo e pode ser revogada ou modificada a qualquer tempo. Durante a suspensão do processo, conserva a eficácia salvo decisão judicial em contrário.');
+  n('cpc298', 'CPC, art. 298', 'lei', 'O juiz deve motivar de modo claro e preciso a decisão que concede, nega, modifica ou revoga tutela provisória.');
+  n('cpc332', 'CPC, art. 332, § 1º', 'lei', 'O juiz pode julgar liminarmente improcedente o pedido se verificar desde logo a decadência ou a prescrição.');
+  ['cc152', 'cc153', 'cc157', 'cc173', 'cc175', 'cc482', 'cpc10', 'cpc203', 'cpc296', 'cpc298', 'cpc332'].forEach(function (id) {
+    var civil = id.startsWith('cc');
+    N[id].st = 'conferida';
+    N[id].conf = '2026-12-16';
+    N[id].fonte = 'Câmara dos Deputados — Código ' + (civil ? 'Civil' : 'de Processo Civil') + ' atualizado';
+    N[id].url = civil ? 'https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html' : cpcCamara;
+  });
   /* conferidas na v0.1.0 em fontes públicas; mantidas, com a origem registrada */
   ['stf-t809', 'stf-t498', 'stf-t1236', 'stf-hc176473', 'stf-adi6581', 'stj-resp1368123', 'stj-resp1472945', 'stj-resp992749', 'stj-resp1617650', 'stj-eresp1281594', 'stj-resp1760966', 'stj-resp1797365', 'stj-t988', 'stj-sum676', 'stj-sum635', 'cjf-enun527'].forEach(function (id) { var x = N[id]; x.conf = x.conf || DIA; x.fonte = x.fonte || 'Conferência v0.1.0 em portais dos tribunais e notícias institucionais'; });
   /* C5 · escopo aprovado, fichas ainda pendentes de curadoria (docs/contraste/civil-*.md). */

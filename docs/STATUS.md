@@ -1,10 +1,10 @@
 # Retomada do LUME Lab
 
-**Conferência de 14/12/2026 (UTC)** · [main em f8b242f](https://github.com/junior-aguiar-eng/Lume-Lab/commit/f8b242f) · v0.2.69 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49346202085) · site desligado.
+**Conferência de 16/12/2026 (UTC)** · [main em f476869](https://github.com/junior-aguiar-eng/Lume-Lab/commit/f476869) · v0.2.69 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49360644266) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
-**ARQ-5 · Revisão jurídica.** O [#71](https://github.com/junior-aguiar-eng/Lume-Lab/pull/71) atualizou as fontes das linhas do tempo e o [#72](https://github.com/junior-aguiar-eng/Lume-Lab/pull/72) integrou a migração da Maré. No [#73](https://github.com/junior-aguiar-eng/Lume-Lab/pull/73) (`docs/arq5-guindaste` para a main), registro do parecer do mantenedor sobre [O guindaste de Elisa](casos/guindaste.md). V1 a V3 aprovados em 14/12/2026, V4 aprovado com condições. Os ensaios constam do PR. A narrativa continua fora do aplicativo.
+**ARQ-5 · [O guindaste de Elisa](casos/guindaste.md) em revisão.** A main recebeu o parecer pelo [#73](https://github.com/junior-aguiar-eng/Lume-Lab/pull/73) e as seis fontes do CPC e o limite por variante pelo [#74](https://github.com/junior-aguiar-eng/Lume-Lab/pull/74). Implementação autorizada em 16/12/2026 na [branch `feat/arq5-guindaste` para a main](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afeat%2Farq5-guindaste). O PR registra os testes e o confronto com o [#75 do Claude](https://github.com/junior-aguiar-eng/Lume-Lab/pull/75). A validação do caso se limita às premissas do parecer. A eficácia pedagógica ainda precisa ser observada com estudantes.
 
 **C0 civil · escopo aprovado pelo mantenedor em 12/12/2026.** O [PR #33](https://github.com/junior-aguiar-eng/Lume-Lab/pull/33) integrou os levantamentos iniciais. O [PR #34](https://github.com/junior-aguiar-eng/Lume-Lab/pull/34) integrou a ineficácia relativa e a confirmação expressa da ausência de efeitos prospectivos no precedente contratual.
 
@@ -34,7 +34,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 ## Próxima ação
 
-1. Conferir na main os pré-requisitos de V4 antes de programar o guindaste. Verificar as seis fontes do CPC, o bloqueio das etapas 3 e 4 no percurso tardio e a autorização para implementar. Preservar a revelação progressiva e o fechamento sem gravação de texto livre.
+1. Revisar os dois percursos de `#caso-guindaste`, o controle sem D4 e o fechamento sem consulta. Antes de integrar, conferir o estado do #75 e a CI sobre a base atual. A numeração da versão e a integração dependem do mantenedor.
 2. Conferir fontes e enunciados das 25 divergências propostas nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)) e a v0.2.64 inclui Prescrição civil, com a Lei 14.010 como intervalo. A v0.2.65 inclui Recursos e Tutelas provisórias e a v0.2.68, Prisão preventiva. Curadoria humana das faixas pendente. Seguem Prescrição penal e Dosimetria.
 
@@ -54,7 +54,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 - **Sucessões** · [S1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/9) liga a vocação à partilha. [S2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/10) conecta o Caso Maré aos quatro laboratórios e inclui o desafio. O [PR #13](https://github.com/junior-aguiar-eng/Lume-Lab/pull/13) registra o padrão horizontal.
 - **P1 e exclusão de testes** · O [PR #16](https://github.com/junior-aguiar-eng/Lume-Lab/pull/16) entrou na branch do [PR #15](https://github.com/junior-aguiar-eng/Lume-Lab/pull/15). A integração do #15 levou à main a comparação de fases e prazos por crime e a exclusão de cenários e tentativas. O título do #15 menciona 0.2.37. Os arquivos integrados já indicam 0.2.38.
 - **Contraste** · C0 levantou as divergências. [C1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/11) implementou a leitura literal, [C2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/14) levou o contraste à interface e [C3](https://github.com/junior-aguiar-eng/Lume-Lab/pull/18), à lei seca e à ficha da norma. O [piloto C4](https://github.com/junior-aguiar-eng/Lume-Lab/pull/20) entrou na main. O [PR #24](https://github.com/junior-aguiar-eng/Lume-Lab/pull/24) expandiu o contraste para Sucessão Geral e Testamentária.
-- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49346202085) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
+- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49360644266) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
 
 ## Pendências e limites
 

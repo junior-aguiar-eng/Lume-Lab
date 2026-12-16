@@ -4,6 +4,36 @@
 const assert = require('node:assert/strict');
 
 module.exports = function (L) {
+  const elisa = L.criarCatalogoCasos([L.mare, L.guindaste], {});
+  const destino = (etapa, variante = 'base') => elisa.resolver({ caso: 'guindaste', revisao: 1, variante, etapa });
+  function simular(d, mudanca = {}) {
+    const saida = L.engine.run(d.modulo, { ...d.dados, ...mudanca }, { strict: true });
+    assert.equal(!!saida.invalid, false);
+    return Object.fromEntries(saida.results.filter(r => !r.hidden).map(r => [r.id, r.value]));
+  }
+  assert.deepEqual(elisa.etapasDaVariante('guindaste', 'tardia').map(e => e.id), ['vicio', 'prazo']);
+  for (const id of ['cautelar', 'recurso']) assert.equal(destino(id, 'tardia'), null);
+  for (const id of ['vicio', 'prazo']) {
+    assert.deepEqual(destino(id, 'tardia').dados, { ...destino(id).dados, referencia: '2026-09-09' });
+  }
+  for (const variante of ['base', 'tardia']) {
+    const vicio = simular(destino('vicio', variante)), prazo = simular(destino('prazo', variante));
+    assert.equal(vicio.espTxt, 'Anulabilidade');
+    assert.equal(vicio.last, '2026-09-08');
+    assert.equal(prazo.limite, vicio.last);
+    assert.equal(prazo.natTxt, 'Decadência');
+    assert.equal(prazo.situ, variante === 'base' ? 'Em curso' : 'Consumada');
+  }
+  assert.equal(simular(destino('cautelar')).resultado, 'Tutela concedida');
+  assert.equal(simular(destino('cautelar'), { perigo: false }).motivo, 'Falta o perigo de dano');
+  const recurso = simular(destino('recurso'));
+  assert.deepEqual([recurso.recursoTxt, recurso.dias, recurso.fim], ['Agravo de instrumento', 15, '2026-10-02']);
+  const fontes = L.guindaste.etapas.flatMap(e => e.fontes);
+  for (const n of [240, 297, 301, 312, 995, 1003]) {
+    assert.ok(fontes.includes('cpc' + n));
+    assert.equal(L.normas['cpc' + n].st, 'conferida');
+  }
+
   const paginas = { laboratorios: {}, casos: {}, calculadoras: {} };
   const civil = 'civil.invalidade', processo = 'pc.tutelas';
   const exemplo = {
