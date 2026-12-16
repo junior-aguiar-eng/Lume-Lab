@@ -142,6 +142,18 @@ class LinhaNormativaUI(SiteLocal):
         page.get_by_label('Exame da prisão').fill('2021-05-01')
         expect(rev.locator('.ln-rot')).to_contain_text('sob pena de tornar a prisão ilegal')
 
+    def test_prescricao_penal(self):
+        page = self.abrir(1280, '#penal-prescricao', 4)
+        retro = self.pergunta(page, 'entre o fato e a denúncia')
+        fato = page.get_by_label('Data do fato (consumação)')
+        fato.fill('2010-05-05')
+        expect(retro.locator('.ln-rot')).to_contain_text('Alcança')
+        fato.fill('2010-05-06')
+        expect(retro.locator('.ln-rot')).to_contain_text('Não alcança')
+        acordao = self.pergunta(page, 'apenas confirma a condenação')
+        page.get_by_label('Exame da prescrição').fill('2019-06-01')
+        expect(acordao.locator('.ln-rot')).to_contain_text('Divergência')
+
     def test_375px_sem_rolagem_horizontal(self):
         page = self.abrir(375)
         largura = page.evaluate('document.documentElement.scrollWidth')
