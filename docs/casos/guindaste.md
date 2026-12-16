@@ -1,6 +1,6 @@
 # O guindaste de Elisa
 
-**ARQ-5 · Piloto com parecer jurídico e pedagógico** · Revisão 1 de 14/12/2026 · v0.2.69 · [Base f8b242f](https://github.com/junior-aguiar-eng/Lume-Lab/tree/f8b242f). Caso fictício. V1 a V3 aprovados. Condições de V4 atendidas. Implementação em revisão em `#caso-guindaste`.
+**ARQ-5 · Piloto com parecer jurídico e pedagógico** · Revisão 1 de 14/12/2026 · v0.2.69 · [Base f8b242f](https://github.com/junior-aguiar-eng/Lume-Lab/tree/f8b242f). Caso fictício. V1 a V3 aprovados. Condições de V4 atendidas. Implementação integrada pelo [#76](https://github.com/junior-aguiar-eng/Lume-Lab/pull/76) em `#caso-guindaste`.
 
 > Elisa ainda pode anular a cessão? O protocolo da ação basta para impedir que o sócio venda o guindaste? E, se o juiz impedir a venda, até quando o sócio poderá recorrer?
 
