@@ -81,9 +81,10 @@ class LinhaNormativaUI(TestCase):
         page = self.abrir(1280)
         voc = self.pergunta(page, 'Que código rege')
         expect(voc.locator('.ln-fontes .tag.st')).to_contain_text('conferida')
-        page.get_by_label('Abertura da sucessão').fill('2001-05-01')
-        expect(voc.locator('.ln-fontes .tag.st')).to_contain_text('a validar')
-        voc.get_by_role('button', name='CC/1916, art. 1.806').click()
+        page = self.abrir(1280, '#pc-tutelas', 1)
+        tut = self.pergunta(page, 'estabilização da tutela antecedente')
+        expect(tut.locator('.ln-fontes .tag.st')).to_contain_text('a validar')
+        tut.get_by_role('button', name='STJ, Corte Especial, EREsp 1.797.365/RS').click()
         expect(page.locator('.drawer')).to_be_visible()
         expect(page.locator('.drawer')).to_contain_text('Por que está pendente')
 

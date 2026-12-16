@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.71 — Vigência do CC/1916 conferida
+
+- CC/1916, art. 1.806 (vigência em 1º/1/1917), conferido na versão de impressão do Planalto enviada pelo mantenedor. Fecha a última ficha pendente da linha da Sucessão legítima.
+- Resoluções CNJ 571/2024 e 695/2026 conferidas: datas do DJe/CNJ (30/8/2024 e 28/8/2026) confirmadas pelo mantenedor. A única ficha pendente nas linhas passa a ser o desfecho do EREsp 1.797.365 na Corte Especial.
+
 ## 0.2.70 — Marco da 2ª Seção na separação convencional
 
 - A linha da separação convencional passa a marcar a Segunda Seção em 22/4/2015, no REsp 1.382.170, que decidiu a própria questão (red. p/ acórdão Min. João Otávio de Noronha). O AgRg nos EREsp 1.472.945 (24/6/2015) aparece como reafirmação. Corrige a 0.2.69, que mantinha o marco em 24/6/2015.
