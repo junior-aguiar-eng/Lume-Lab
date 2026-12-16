@@ -871,5 +871,18 @@
     x.url = 'https://www.mpf.mp.br/pgr/arquivos/2023/ARE1309642_CPTMCTF.pdf';
     N['cc1916-1806'].pend = 'Tentativas de 14/12/2026 sem sucesso: a página do Planalto chega truncada antes do art. 1.806; Câmara e Senado não exibem o artigo ao acesso automatizado; o download direto foi recusado pela rede. A data de 1º/1/1917 aparece em fontes secundárias.';
   })();
+  /* ---- Linhas do tempo: terceira rodada de pendências (16/12/2026) ---- */
+  (function () {
+    var D = '2026-12-16', U = 'https://www.migalhas.com.br/arquivos/2015/11/art20151110-04.pdf';
+    var F = 'STJ, inteiro teor do REsp 1.294.404/RS (3ª T., Rel. Min. Ricardo Villas Bôas Cueva, j. 20/10/2015, DJe 29/10/2015; registro 2011/0280653-0, documento 1455397), em cópia do acórdão publicada pelo Migalhas. O voto cita o precedente como orientação da Segunda Seção';
+    n('stj-resp1382170', 'STJ, REsp 1.382.170/SP (2ª Seção, Rel. Min. Moura Ribeiro, red. p/ acórdão Min. João Otávio de Noronha, j. 22/4/2015, DJe 26/5/2015)', 'juris', 'O cônjuge casado em separação convencional é herdeiro necessário e concorre com os descendentes; a lei só afasta a concorrência na separação legal do art. 1.641.', 'conferida');
+    N['stj-resp1382170'].conf = D; N['stj-resp1382170'].fonte = F; N['stj-resp1382170'].url = U;
+    var x = N['stj-agrg-eresp1472945'];
+    x.ref = 'STJ, AgRg nos EREsp 1.472.945/RJ (2ª Seção, Rel. Min. Antonio Carlos Ferreira, j. 24/6/2015, DJe 29/6/2015)';
+    x.st = 'conferida'; x.conf = D; x.fonte = F; x.url = U; delete x.pend;
+    N['cnj-res695'].url = 'https://atos.cnj.jus.br/files/original132829202608286a918cfd903c8.pdf';
+    N['cnj-res695'].pend = 'Texto e cláusula de vigência (art. 2º: na data da publicação) conferidos em 16/12/2026 no PDF oficial do CNJ, enviado pelo mantenedor. O PDF não traz a data do DJe: 28/8/2026 vem do IRIB e coincide com a data do arquivo no portal de atos do CNJ, sem confirmação direta da edição do DJe.';
+    N['cnj-res571'].pend = 'Texto e cláusula de vigência (art. 3º: na data da publicação) conferidos no PDF oficial do CNJ, reconferido em 16/12/2026 em cópia enviada pelo mantenedor. O PDF não traz a data do DJe: 30/8/2024 vem do Portal DORI e coincide com a data do arquivo no portal de atos do CNJ, sem confirmação direta da edição do DJe.';
+  })();
   Object.keys(N).forEach(function (id) { var x = N[id]; if (x.st === 'pendente' && !x.pend) x.pend = 'Sem conferência registrada.'; });
 })(typeof window !== 'undefined' ? window : globalThis);

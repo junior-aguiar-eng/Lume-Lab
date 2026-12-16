@@ -49,12 +49,12 @@
   linha('suc-sep-convencional', {
     modulo: SUC, marco: 'julgamento',
     pergunta: 'Na separação convencional, o cônjuge concorre com os descendentes?',
-    porque: 'Orientação jurisprudencial: a pergunta é o que o tribunal decidia na data do julgamento. A lei aplicável continua sendo a da abertura. Em 22/4/2015, a 2ª Seção já mencionara a concorrência na separação convencional, mas só na fundamentação do REsp 1.368.123, que julgava a comunhão parcial; a linha marca a Seção no julgamento próprio sobre a separação convencional.',
+    porque: 'Orientação jurisprudencial: a pergunta é o que o tribunal decidia na data do julgamento. A lei aplicável continua sendo a da abertura. A Segunda Seção uniformizou a questão em 22/4/2015, no REsp 1.382.170, e a reafirmou no AgRg nos EREsp 1.472.945.',
     faixas: [
       { de: '2003-01-11', ate: '2009-11-30', k: 'lei', rot: 'Letra do art. 1.829, I: só a separação obrigatória exclui', normas: ['cc1829'] },
       { de: '2009-12-01', ate: '2014-10-22', k: 'sup', rot: 'Não concorre (3ª Turma, REsp 992.749)', normas: ['stj-resp992749', 'cc1829'] },
-      { de: '2014-10-23', ate: '2015-06-23', k: 'juris', rot: 'Concorre (3ª Turma, REsp 1.472.945)', normas: ['stj-resp1472945', 'cc1829'] },
-      { de: '2015-06-24', ate: null, k: 'juris', rot: 'Concorre (2ª Seção, AgRg nos EREsp 1.472.945)', normas: ['stj-agrg-eresp1472945', 'stj-resp1472945'] }
+      { de: '2014-10-23', ate: '2015-04-21', k: 'juris', rot: 'Concorre (3ª Turma, REsp 1.472.945)', normas: ['stj-resp1472945', 'cc1829'] },
+      { de: '2015-04-22', ate: null, k: 'juris', rot: 'Concorre (2ª Seção, REsp 1.382.170; reafirmado no AgRg nos EREsp 1.472.945)', normas: ['stj-resp1382170', 'stj-agrg-eresp1472945'] }
     ]
   });
 

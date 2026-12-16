@@ -1,5 +1,10 @@
 # Registro de alterações
 
+## 0.2.70 — Marco da 2ª Seção na separação convencional
+
+- A linha da separação convencional passa a marcar a Segunda Seção em 22/4/2015, no REsp 1.382.170, que decidiu a própria questão (red. p/ acórdão Min. João Otávio de Noronha). O AgRg nos EREsp 1.472.945 (24/6/2015) aparece como reafirmação. Corrige a 0.2.69, que mantinha o marco em 24/6/2015.
+- Duas fontes conferidas no inteiro teor do REsp 1.294.404/RS (3ª T., DJe 29/10/2015), que cita ambos os precedentes da Seção.
+
 ## 0.2.69 — Segunda rodada de fontes das linhas do tempo
 
 - CC, art. 1.641, II, redação original (sessenta anos): conferido pelo conteúdo no parecer da PGR no ARE 1.309.642 (Tema 1.236). A letra do DOU de 11/1/2002 segue sem leitura direta.
