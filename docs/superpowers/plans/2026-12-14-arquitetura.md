@@ -1,6 +1,6 @@
 # LUME Lab · Plano de arquitetura para expansão do acervo
 
-**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · ARQ-5 integrada · ARQ-6A em avaliação**
+**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · ARQ-6A integrada · ARQ-6B em avaliação**
 
 Base de análise · [v0.2.67, main em 6ed3891](https://github.com/junior-aguiar-eng/Lume-Lab/tree/6ed3891) · 14 laboratórios, 5 áreas, 66 exercícios e 1 caso integrado. O [PR #65](https://github.com/junior-aguiar-eng/Lume-Lab/pull/65) do Claude estava em rascunho e ficou fora dessa base.
 
@@ -8,7 +8,7 @@ Base de análise · [v0.2.67, main em 6ed3891](https://github.com/junior-aguiar-
 
 Cada laboratório deve funcionar sozinho. O estudante encontra o instituto por área, assunto ou busca. Ao abrir uma história, percorre uma sequência de decisões que pode atravessar áreas e voltar a um laboratório já visitado. A qualidade de um caso depende do que se aprende ao relacionar as etapas. Não haverá meta de incluir todos os laboratórios em narrativas.
 
-**Limite da execução.** O mantenedor aprovou o [piloto integrado pelo #76](https://github.com/junior-aguiar-eng/Lume-Lab/pull/76) e autorizou a ARQ-6A em 16/12/2026. A avaliação dos resultados precede a ARQ-6B. Qualquer alteração da distribuição requer uma decisão posterior.
+**Limite da execução.** Em 16/12/2026, o mantenedor aprovou a [ARQ-6A integrada pelo #78](https://github.com/junior-aguiar-eng/Lume-Lab/pull/78) e autorizou a [proposta da ARQ-6B](2026-12-16-arq6b.md). A ARQ-6C aguarda avaliação do mantenedor.
 
 | Bloco | Entregas | Decisão ao final |
 |---|---|---|
@@ -139,7 +139,7 @@ Com os dois casos integrados, o mesmo ensaio no Chromium 156 manteve cinco links
 
 ## Ensaio da ARQ-6A
 
-**Resultado para avaliação do mantenedor · 16/12/2026.** Na [base 07c06f2](https://github.com/junior-aguiar-eng/Lume-Lab/tree/07c06f2) o site abriu o catálogo em 206 ms. Com 500 laboratórios simulados, a mediana subiu para 1.049 ms e o JavaScript voltou a ser transferido em todas as cinco repetições. Depois da carga, as medianas de abertura dos dois casos permaneceram abaixo de 34 ms. O principal custo observado está na entrada no aplicativo. A ARQ-6B aguarda decisão.
+**Diagnóstico aprovado · 16/12/2026.** Na [base 07c06f2](https://github.com/junior-aguiar-eng/Lume-Lab/tree/07c06f2) o site abriu o catálogo em 206 ms. Com 500 laboratórios simulados, a mediana subiu para 1.049 ms e o JavaScript voltou a ser transferido em todas as cinco repetições. Depois da carga, as medianas de abertura dos dois casos permaneceram abaixo de 34 ms. O principal custo observado está na entrada no aplicativo. A [ARQ-6B](2026-12-16-arq6b.md) compara o peso dos módulos e das fontes.
 
 ### Volume e transferência
 
@@ -194,4 +194,4 @@ Ao contrário do ensaio de busca, o [gerador](../../../tests/carga_acervo.js) ac
 
 - Reavaliar o carregamento se a mediana local até o catálogo superar **1 segundo** ou se o site inicial ultrapassar **2 MB gzip**. Este volume sozinho exige cerca de 1,6 s em um enlace ideal de 10 Mbit/s. O limite de 1 s é uma referência de espera local, cerca de cinco vezes a mediana atual.
 - Acompanhar separadamente as rotas já carregadas, com referência inicial de **200 ms**, e o reaproveitamento do JS em novas visitas. Antes de fixar um teto de memória, repetir em aparelho de capacidade limitada.
-- Os dois formatos com 100 ficaram abaixo do tempo proposto. Com 500, ambos passaram de 1 segundo na primeira visita e o site ultrapassou 2 MB gzip. Avaliar estes resultados com o mantenedor antes de qualquer estudo de mudança da distribuição. Nenhum limite foi incorporado à CI.
+- Os dois formatos com 100 ficaram abaixo do tempo proposto. Com 500, ambos passaram de 1 segundo na primeira visita e o site ultrapassou 2 MB gzip. A proposta da ARQ-6B usa estes limites como referências experimentais. Nenhum limite foi incorporado à CI.
