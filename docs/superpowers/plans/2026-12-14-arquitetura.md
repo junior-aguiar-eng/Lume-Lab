@@ -1,6 +1,6 @@
 # LUME Lab · Plano de arquitetura para expansão do acervo
 
-**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · ARQ-5 em revisão**
+**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · ARQ-5 integrada · ARQ-6A em avaliação**
 
 Base de análise · [v0.2.67, main em 6ed3891](https://github.com/junior-aguiar-eng/Lume-Lab/tree/6ed3891) · 14 laboratórios, 5 áreas, 66 exercícios e 1 caso integrado. O [PR #65](https://github.com/junior-aguiar-eng/Lume-Lab/pull/65) do Claude estava em rascunho e ficou fora dessa base.
 
@@ -8,7 +8,7 @@ Base de análise · [v0.2.67, main em 6ed3891](https://github.com/junior-aguiar-
 
 Cada laboratório deve funcionar sozinho. O estudante encontra o instituto por área, assunto ou busca. Ao abrir uma história, percorre uma sequência de decisões que pode atravessar áreas e voltar a um laboratório já visitado. A qualidade de um caso depende do que se aprende ao relacionar as etapas. Não haverá meta de incluir todos os laboratórios em narrativas.
 
-**Limite da execução.** O mantenedor aprovou os contratos da [ARQ-4A](https://github.com/junior-aguiar-eng/Lume-Lab/pull/70) e autorizou a migração da Maré. O mantenedor aprovou V1 a V3 e condicionou V4 às fontes e ao bloqueio do percurso tardio. A programação do caso aguarda esses pré-requisitos e autorização.
+**Limite da execução.** O mantenedor aprovou o [piloto integrado pelo #76](https://github.com/junior-aguiar-eng/Lume-Lab/pull/76) e autorizou a ARQ-6A em 16/12/2026. A avaliação dos resultados precede a ARQ-6B. Qualquer alteração da distribuição requer uma decisão posterior.
 
 | Bloco | Entregas | Decisão ao final |
 |---|---|---|
@@ -72,7 +72,7 @@ Atualizar a base, conferir os PRs pendentes e registrar a situação encontrada 
 
 **Parecer de 14/12/2026** · [O guindaste de Elisa](../../casos/guindaste.md), pontos V1 a V4 registrados no [#73](https://github.com/junior-aguiar-eng/Lume-Lab/pull/73).
 
-**Implementação autorizada em 16/12/2026.** Após o [#74](https://github.com/junior-aguiar-eng/Lume-Lab/pull/74), a branch `feat/arq5-guindaste` amplia, em narrativa separada, o exercício [A cessão do guindaste](https://github.com/junior-aguiar-eng/Lume-Lab/blob/6ed3891/js/modules/civil/invalidade.js#L24-L43). As duas versões já existentes continuam disponíveis.
+**Piloto integrado em 16/12/2026.** Após o [#74](https://github.com/junior-aguiar-eng/Lume-Lab/pull/74), o [#76](https://github.com/junior-aguiar-eng/Lume-Lab/pull/76) ampliou, em narrativa separada, o exercício [A cessão do guindaste](https://github.com/junior-aguiar-eng/Lume-Lab/blob/6ed3891/js/modules/civil/invalidade.js#L24-L43). As duas versões já existentes continuam disponíveis.
 
 | Etapa | Laboratório | Pergunta do estudante |
 |---|---|---|
@@ -83,9 +83,9 @@ Atualizar a base, conferir os PRs pendentes e registrar a situação encontrada 
 
 A cessação da ameaça e a data de ajuizamento alimentam o cálculo. O risco de alienação, a prova disponível, a decisão e a intimação seguem as premissas aprovadas. A tempestividade isolada não demonstra urgência. A variante tardia termina na etapa 2 com explicação do recorte didático. Nenhuma etapa deverá inferir automaticamente o conteúdo da decisão judicial.
 
-**Antes de programar.** Submeter narrativa, cronologia, documentos fictícios, alternativas, fontes oficiais, gabaritos, hipóteses excluídas e tratamento de fatos insuficientes. Exigir decisão humana identificável sobre esses itens. Se faltar capacidade em um módulo, delimitar a hipótese ou propor a ampliação separadamente.
+**Parecer.** A revisão humana de V1 a V4 abrange a narrativa, as alternativas, os fundamentos e as exclusões nas premissas indicadas. O #74 complementou as fontes e limitou o percurso tardio antes da implementação.
 
-**Após validação específica.** Implementar um único caso. Testar mudança de um fato por vez, data de fronteira, ausência de prova, retorno à etapa correta e consistência com cada laboratório. Medir se o estudante consegue justificar o que mudou entre ramos antes de propor outras narrativas.
+**Validação técnica.** Os testes cobrem a data de fronteira, a retirada de D4, o retorno à etapa correta e a consistência com os quatro laboratórios. Antes de propor outras narrativas, medir se o estudante consegue justificar o que mudou entre ramos.
 
 ### 6 · Decidir a distribuição com base em medições
 
@@ -136,3 +136,60 @@ O ensaio abre por teclado uma rota do segundo lote e verifica a restauração da
 ## Ensaio da ARQ-5 · 16/12/2026
 
 Com os dois casos integrados, o mesmo ensaio no Chromium 156 manteve cinco links de menu e a altura inicial de 5.621 px a 375 px e 3.092 px a 1.280 px nas três escalas. O primeiro lote trouxe 14 cartões reais ou 24 com 100 e 500 entradas. Com 500 entradas, o p95 das buscas foi de 33,5 ms e 33,6 ms, respectivamente. A simulação mede o catálogo com cópias em memória. O custo de centenas de conteúdos distintos e a aprendizagem com o piloto continuam em aberto.
+
+## Ensaio da ARQ-6A
+
+**Resultado para avaliação do mantenedor · 16/12/2026.** Na [base 07c06f2](https://github.com/junior-aguiar-eng/Lume-Lab/tree/07c06f2) o site abriu o catálogo em 206 ms. Com 500 laboratórios simulados, a mediana subiu para 1.049 ms e o JavaScript voltou a ser transferido em todas as cinco repetições. Depois da carga, as medianas de abertura dos dois casos permaneceram abaixo de 34 ms. O principal custo observado está na entrada no aplicativo. A ARQ-6B aguarda decisão.
+
+### Volume e transferência
+
+| Laboratórios | Regras | Exercícios | Fichas | Textos | Site bruto | Site gzip | HTML avulso |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 14 reais | 329 | 66 | 423 | 219 | 1,62 MB | 0,41 MB | 1,78 MB |
+| 100 no total | 2.379 | 480 | 3.021 | 1.564 | 8,10 MB | 1,73 MB | 8,27 MB |
+| 500 no total | 11.775 | 2.360 | 15.107 | 7.821 | 38,07 MB | 7,82 MB | 38,23 MB |
+
+MB decimais. O site soma os corpos do HTML, CSS e JS, comprimidos individualmente na coluna gzip. Na segunda visita, com 14 e 100 laboratórios, o Chromium reaproveitou CSS e JS e recebeu apenas 685 bytes de HTML. Com 500, reaproveitou o CSS e recebeu 7.803.240 bytes, dos quais 7.802.555 eram JS. O ensaio registra a transferência efetiva. A causa da diferença de cache e o comportamento em outros navegadores permanecem em aberto.
+
+### Abertura e memória
+
+| Formato | Laboratórios | Primeira visita, ms (mín.–máx.) | Repetição, ms | Heap no catálogo, MB | Heap após rotas, MB |
+|---|---:|---:|---:|---:|---:|
+| Site | 14 | 206 (186–262) | 209 | 2,61 | 2,82 |
+| Site | 100 | 383 (351–432) | 345 | 5,62 | 5,83 |
+| Site | 500 | 1.049 (835–1.589) | 943 | 18,96 | 19,15 |
+| Avulso | 14 | 217 (202–257) | 209 | 2,67 | 2,88 |
+| Avulso | 100 | 444 (408–504) | 461 | 5,68 | 5,89 |
+| Avulso | 500 | 1.402 (1.259–1.496) | 1.311 | 19,01 | 19,21 |
+
+Medianas de cinco pares por combinação, 60 visitas. Cada par começa com contexto novo e abre uma segunda página no mesmo contexto. O relógio parte do início da navegação e termina após o clique automático em **Laboratórios** e a exibição do catálogo. Duas chamadas a `requestAnimationFrame` dão oportunidade de pintura. A medição inclui a inicialização e a interação, sem o tempo de leitura humana.
+
+O heap é a memória JS em uso na primeira visita após coleta de lixo forçada, medida pelo Chromium. Exclui o restante do processo. Antes da coleta, o catálogo do site com 500 chegou a **35,01 MB de mediana**. Essa amostra não mede o pico.
+
+| Rota após o catálogo | Faixa das medianas entre escalas, formatos e visitas |
+|---|---:|
+| Invalidade do negócio jurídico | 25,4–27,9 ms |
+| O guindaste de Elisa | 22,9–31,4 ms |
+| O arquivo da Maré | 33,1–33,7 ms |
+| Último laboratório do registro, variável por escala | 33,0–33,3 ms |
+
+As rotas foram abertas nessa ordem, por mudança de hash, com verificação do destino e dois quadros de animação. Os dois casos são os reais em todas as escalas. Não se mediu o crescimento do número de casos.
+
+### Reprodução e limites
+
+Na raiz, use Node 24, Python 3.12, as [dependências de teste](../../../tests/requirements.txt) e Chromium. Referência em Linux x86-64, Node 24.22.3, Python 3.12.14, Chromium 156.0.8078.79 sem interface, 1.280 × 812 px. A execução usou `CHROMIUM_PATH=/usr/bin/chromium`. Omita a variável para usar o Chromium do Playwright. Evite concorrer com a suíte de regressão durante a medição.
+
+```sh
+npm run check
+python tests/carga.py > /tmp/lume-arq6a.json
+```
+
+O [ensaio](../../../tests/carga.py) lê os builds sem alterar `dist`. O JSON inclui cada visita, medianas, ambiente, inventário e bytes. Para uma conferência rápida, use `--pares 1`. Os tempos variam entre máquinas e execuções. O servidor temporário em 127.0.0.1 entrega o site com gzip e permite cache dos recursos por uma hora. O HTML avulso é relido inteiro sem compressão ou recursos externos. Isso aproxima a leitura local sem medir o protocolo `file://`, uma conexão de internet ou um celular real.
+
+Ao contrário do ensaio de busca, o [gerador](../../../tests/carga_acervo.js) acrescenta ao código entregue declarações independentes antes do boot. Repete os 14 modelos em ordem, com novos identificadores, regras, exercícios e um volume proporcional de fichas e textos. O último lote parcial reutiliza referências da base quando necessário. Os 14 reais permanecem intactos. Os dados expandidos existem apenas no ensaio. A serialização pode expandir estruturas originalmente compartilhadas, enquanto a repetição de redações pode favorecer compressão e reúso de strings. Os valores de 100 e 500 representam cenários de carga, sem prever o peso exato de conteúdo jurídico inédito.
+
+### Limites propostos para discussão
+
+- Reavaliar o carregamento se a mediana local até o catálogo superar **1 segundo** ou se o site inicial ultrapassar **2 MB gzip**. Este volume sozinho exige cerca de 1,6 s em um enlace ideal de 10 Mbit/s. O limite de 1 s é uma referência de espera local, cerca de cinco vezes a mediana atual.
+- Acompanhar separadamente as rotas já carregadas, com referência inicial de **200 ms**, e o reaproveitamento do JS em novas visitas. Antes de fixar um teto de memória, repetir em aparelho de capacidade limitada.
+- Os dois formatos com 100 ficaram abaixo do tempo proposto. Com 500, ambos passaram de 1 segundo na primeira visita e o site ultrapassou 2 MB gzip. Avaliar estes resultados com o mantenedor antes de qualquer estudo de mudança da distribuição. Nenhum limite foi incorporado à CI.
