@@ -47,6 +47,7 @@ if (!only) {
   require(path.join(root, 'data/caso-guindaste.js'));
   require('../../tests/casos_integrados.js')(L);
   require('../../tests/indice_fontes.js');
+  require('../../tests/impacto_fontes.js');
   var u = L.unitSuite(), ub = u.filter(function (x) { return !x.ok; });
   console.log((ub.length ? 'FALHA ' : 'ok    ') + 'unitários  ' + (u.length - ub.length) + '/' + u.length);
   ub.forEach(function (x) { console.log('   ' + x.g + ' › ' + x.n + ': ' + x.err); });

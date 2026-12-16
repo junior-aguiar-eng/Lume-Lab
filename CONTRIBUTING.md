@@ -43,7 +43,7 @@ Ao criar uma atividade que guarda dados do estudante, inclua o caminho de exclus
 
 1. Descreva a seção e um exemplo que demonstre a mudança. Em correções, reproduza o defeito com um teste.
 2. Confirme o comportamento anterior das outras áreas e registre o resultado de `npm run verify`.
-3. Nas regras jurídicas, confira fonte oficial e datas, documente divergências e teste a regra e suas exceções.
+3. Nas regras jurídicas, confira fonte oficial e datas, documente divergências e teste a regra e suas exceções. Para localizar o impacto de mudanças nas fontes e nos vínculos, consulte o [relatório sob demanda](docs/README.md#comparar-o-impacto-nas-fontes).
 4. No site compilado, verifique celular, teclado e links diretos com requisições externas bloqueadas. Confira o [padrão de ações horizontais](docs/README.md#padrão-de-ações-horizontais) em cada estado da tarefa, inclusive após o envio.
 5. Revise o diff, inclusive arquivos gerados intencionalmente. Resolva as discussões e integre por squash após a conferência.
 

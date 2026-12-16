@@ -65,6 +65,23 @@ Para a **revisão interna**, use os comandos abaixo na raiz do projeto.
 
 A consulta roda em memória, fora do site, sem ler tentativas do estudante nem alterar o estado editorial. Citações livres, mapas e calculadoras exigem conferência separada. Uma ficha sem resultados pode ter usos nesses recursos.
 
+## Comparar o impacto nas fontes
+
+Para preparar a revisão jurídica de um PR, rode o [relatório](../scripts/impacto-fontes.js) na raiz do repositório. Use apenas commits de confiança. O comando executa os scripts de registro de cada revisão em memória. Requer que os dois commits estejam disponíveis localmente e ignora alterações sem commit.
+
+```sh
+git fetch origin
+node scripts/impacto-fontes.js "$(git merge-base origin/main HEAD)" HEAD
+```
+
+O primeiro argumento indica a base. O segundo assume `HEAD` se omitido. Para outro destino, substitua `origin/main` pela branch de destino do PR. O exemplo usa o ancestral comum para isolar as mudanças propostas. A saída em Markdown identifica os dois commits. Revise o resultado e inclua no PR os itens pertinentes. O comando não publica conteúdo nem altera arquivos.
+
+- Confira as fichas incluídas, retiradas e alteradas, os campos modificados e as pendências das fichas afetadas na revisão proposta. Os usos mantidos também precisam de atenção quando muda a fonte.
+- Em **Textos oficiais e destinos de leitura**, confira transcrições, remissões dos contrastes e blocos da lei seca. Só `normaTexto` associa uma transcrição a uma ficha. As referências de um artigo podem afetar várias fichas.
+- Uma referência inexistente ou um registro incompatível interrompe a comparação. Verifique o erro antes de concluir que o impacto é nulo. Os dois lados usam o mesmo indexador local. As [comparações históricas](superpowers/plans/2026-12-16-rastreabilidade.md#conferência-da-etapa-3) cobrem o catálogo da Maré desde o #72 e os percursos por variante do #74 em diante.
+
+O relatório compara as fontes e os vínculos declarados. Revise separadamente regras e exercícios cujo conteúdo mudou sob os mesmos IDs e fontes, além de mapas, calculadoras e citações livres. Mudanças relevantes reabrem a revisão conforme a [governança](governanca.md#curadoria-jurídica). O revisor humano registra a decisão no PR. O comando não modifica estados editoriais.
+
 ## Regenerar os vínculos normativos
 
 Execute `python tools/gerar_textos.py --offline` para reconstruir os vínculos e a lei seca a partir do acervo versionado e das fontes manuais. A geração preserva as datas de consulta. Para cada entrada manual, registre em `conf` a data documentada da conferência no formato AAAA-MM-DD. Se faltar evidência, mantenha a ficha pendente. O gerador recusa entradas manuais sem data. Confira o diff de `js/data/textos.js` e rode `npm run verify`.

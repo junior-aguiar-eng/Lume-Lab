@@ -1,6 +1,6 @@
 # Onde cada fonte é usada no LUME Lab
 
-**Proposta aprovada pelo mantenedor · 16/12/2026** · [#82](https://github.com/junior-aguiar-eng/Lume-Lab/pull/82) · etapa 2 em revisão · [Base c7bb3ba](https://github.com/junior-aguiar-eng/Lume-Lab/tree/c7bb3ba) · v0.2.71
+**Proposta aprovada pelo mantenedor · 16/12/2026** · [#82](https://github.com/junior-aguiar-eng/Lume-Lab/pull/82) · etapa 3 em revisão · [Base c7bb3ba](https://github.com/junior-aguiar-eng/Lume-Lab/tree/c7bb3ba) · v0.2.71
 
 A [ARQ-1](2026-12-14-arquitetura.md#1--corrigir-a-rastreabilidade-das-fontes) ligou fontes a regras e exercícios. A proposta amplia essa consulta a contrastes, linhas do tempo e etapas de casos. Funciona com o site atual, independentemente da adoção do experimento da ARQ-6C.
 
@@ -60,4 +60,16 @@ O mantenedor integrou a etapa 1 pelo [#83](https://github.com/junior-aguiar-eng/
 - Abra o art. 219 do CPC. Confira um link para Recursos e prazos e outro para Elisa. No art. 132 do CC, expanda os cinco laboratórios pelo teclado e use Esc para voltar ao botão da fonte.
 - No fim da versão B de Elisa, explore o prazo. Mesmo o link da ficha do art. 203 do CPC, citado apenas na etapa recursal, volta ao fim da versão B. O [teste de navegação](../../../tests/fluxos_ui.py) verifica também o histórico e a retomada da Maré.
 
-**Próxima decisão.** Avaliar a ficha da etapa 2. O relatório de impacto da etapa 3 continua pendente.
+## Conferência da etapa 3
+
+O mantenedor integrou a etapa 2 pelo [#84](https://github.com/junior-aguiar-eng/Lume-Lab/pull/84) e autorizou o [relatório interno](../../README.md#comparar-o-impacto-nas-fontes). Para reproduzir cada comparação, use `node scripts/impacto-fontes.js BASE REVISÃO` com os commits da tabela.
+
+| PR | Base | Revisão | Fichas a revisar | Verificação |
+|---|---|---|---:|---|
+| #74 | `4144986` | `f476869` | 6 | Seis textos oficiais, inclusive as complementações dos arts. 240 e 1.003 do CPC. |
+| #75 | `f476869` | `c4bcd4a` | 6 | Faixas anteriores e novas da separação convencional. As duas pendências do CNJ são históricas e foram resolvidas no #77. |
+| #76 | `c4bcd4a` | `07c06f2` | 34 | No art. 219 do CPC, duas etapas incluídas em Elisa, uma regra e dois exercícios mantidos em Recursos. |
+| #77 | `dbe643f` | `a1a71ec` | 3 | CC/1916 e Resoluções CNJ 571 e 695 passaram de pendentes a conferidos. |
+| #84 | `478f94f` | `c246702` | 0 | A alteração de interface preservou as fontes e os vínculos. |
+
+Os [testes do relatório](../../../tests/impacto_fontes.js) também simulam a retirada integral de uma ficha, a alteração de uma transcrição compartilhada, a troca do estado de um contraste e uma remissão inexistente. A execução é local e sob demanda. A avaliação do relatório pelo mantenedor continua pendente.
