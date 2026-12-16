@@ -1,6 +1,6 @@
 # LUME Lab · Plano de arquitetura para expansão do acervo
 
-**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · ARQ-5 com condições para implementação**
+**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · ARQ-5 em revisão**
 
 Base de análise · [v0.2.67, main em 6ed3891](https://github.com/junior-aguiar-eng/Lume-Lab/tree/6ed3891) · 14 laboratórios, 5 áreas, 66 exercícios e 1 caso integrado. O [PR #65](https://github.com/junior-aguiar-eng/Lume-Lab/pull/65) do Claude estava em rascunho e ficou fora dessa base.
 
@@ -72,7 +72,7 @@ Atualizar a base, conferir os PRs pendentes e registrar a situação encontrada 
 
 **Parecer de 14/12/2026** · [O guindaste de Elisa](../../casos/guindaste.md), pontos V1 a V4 registrados no [#73](https://github.com/junior-aguiar-eng/Lume-Lab/pull/73).
 
-**Depende de 3 e 4.** A primeira entrega é exclusivamente jurídica e pedagógica. Proponho ampliar, em narrativa separada, o exercício [A cessão do guindaste](https://github.com/junior-aguiar-eng/Lume-Lab/blob/6ed3891/js/modules/civil/invalidade.js#L24-L43). Preservar as duas versões já existentes.
+**Implementação autorizada em 16/12/2026.** Após o [#74](https://github.com/junior-aguiar-eng/Lume-Lab/pull/74), a branch `feat/arq5-guindaste` amplia, em narrativa separada, o exercício [A cessão do guindaste](https://github.com/junior-aguiar-eng/Lume-Lab/blob/6ed3891/js/modules/civil/invalidade.js#L24-L43). As duas versões já existentes continuam disponíveis.
 
 | Etapa | Laboratório | Pergunta do estudante |
 |---|---|---|
@@ -81,7 +81,7 @@ Atualizar a base, conferir os PRs pendentes e registrar a situação encontrada 
 | 3 | Tutelas provisórias | Na variante tempestiva, que prova do risco de alienação justificaria pedir proteção cautelar? |
 | 4 | Recursos e prazos | Dada uma decisão interlocutória expressa sobre a tutela e a intimação, qual via impugnativa e qual prazo examinar? |
 
-A cessação da ameaça e a data de ajuizamento alimentam o cálculo. O risco de alienação, a prova disponível, a decisão e a intimação são fatos novos a validar. A tempestividade isolada não demonstra urgência. A variante tardia termina na etapa 2 com explicação do recorte didático. Nenhuma etapa deverá inferir automaticamente o conteúdo da decisão judicial.
+A cessação da ameaça e a data de ajuizamento alimentam o cálculo. O risco de alienação, a prova disponível, a decisão e a intimação seguem as premissas aprovadas. A tempestividade isolada não demonstra urgência. A variante tardia termina na etapa 2 com explicação do recorte didático. Nenhuma etapa deverá inferir automaticamente o conteúdo da decisão judicial.
 
 **Antes de programar.** Submeter narrativa, cronologia, documentos fictícios, alternativas, fontes oficiais, gabaritos, hipóteses excluídas e tratamento de fatos insuficientes. Exigir decisão humana identificável sobre esses itens. Se faltar capacidade em um módulo, delimitar a hipótese ou propor a ampliação separadamente.
 
@@ -107,7 +107,7 @@ Medir tamanho bruto e comprimido do site, tamanho do arquivo avulso, tempo até 
 
 - [x] Inventariar a base em `6ed3891` e medir o catálogo. Reproduzir com `npm run offline` e `python tests/escala.py` no ambiente de testes. A saída JSON lista IDs, rotas, chaves, campos, exercícios e suas fontes por módulo. As cópias em memória ficam restritas ao ensaio.
 - [x] Conferir as rotas históricas, a recuperação de um estudo com placar e os testes de exclusão e da Maré em `tests/html_avulso.py`. Ver resultados no PR de `chore/arq0-compatibilidade`.
-- [x] Avaliação do primeiro bloco e aprovação da ARQ-3 pelo mantenedor em 14/12/2026. A escolha do guindaste como candidato mantém pendentes a narrativa e os gabaritos.
+- [x] Avaliação do primeiro bloco e aprovação da ARQ-3 pelo mantenedor em 14/12/2026. O parecer sobre a narrativa e os gabaritos consta da etapa 5.
 
 | Entradas | Links no menu avulso | Cartões iniciais | Altura a 375 px | Altura a 1.280 px |
 |---:|---:|---:|---:|---:|
@@ -132,3 +132,7 @@ Na branch `feat/arq3-navegacao`, executar `npm run offline` e `python tests/esca
 O início teve 273 elementos em todas as medições. Com 500 entradas, o p95 foi de **33,9 ms a 375 px** e **35,1 ms a 1.280 px**. Após dez buscas de aquecimento, mediram-se 30 consultas por largura, do evento de entrada até o segundo quadro de animação, como aproximação da atualização visível. A saída em JSON conserva as amostras de cada execução. A meta de 200 ms continua indicativa, sem limite obrigatório na CI.
 
 O ensaio abre por teclado uma rota do segundo lote e verifica a restauração da busca, do foco e da posição. As cópias usam o conteúdo dos módulos existentes. O custo de carregar centenas de conjuntos distintos de regras e textos continua em aberto.
+
+## Ensaio da ARQ-5 · 16/12/2026
+
+Com os dois casos integrados, o mesmo ensaio no Chromium 156 manteve cinco links de menu e a altura inicial de 5.621 px a 375 px e 3.092 px a 1.280 px nas três escalas. O primeiro lote trouxe 14 cartões reais ou 24 com 100 e 500 entradas. Com 500 entradas, o p95 das buscas foi de 33,5 ms e 33,6 ms, respectivamente. A simulação mede o catálogo com cópias em memória. O custo de centenas de conteúdos distintos e a aprendizagem com o piloto continuam em aberto.

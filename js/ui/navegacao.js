@@ -205,6 +205,8 @@
     var page = h('div', { class: 'page cat-pagina' },
       h('h1', { text: 'Casos integrados' }),
       h('p', { class: 'muted', text: casos.size === 1 ? '1 caso disponível' : casos.size + ' casos disponíveis' }));
+    var lista = h('div', { class: 'cat-casos' });
+    page.appendChild(lista);
     casos.forEach(function (caso) {
       var modulos = caso.etapas.map(function (e) { return reg.get(e.modulo); });
       var areas = new Set(modulos.map(function (m) { return m.area; }));
@@ -212,7 +214,7 @@
       var fam = reg.familiaDe(modulos[0].id);
       if (fam && modulos.every(function (m) { return fam.modulos.includes(m.id); })) nomes.push(fam.nome);
       var progresso = UI.progressoCaso(caso);
-      page.appendChild(h('article', { class: 'cat-caso' },
+      lista.appendChild(h('article', { class: 'cat-caso' },
         h('span', { class: 'cat-ramo', text: nomes.join(' / ') }),
         h('h2', { text: caso.titulo }),
         h('p', { text: progresso || UI.resumoCaso(caso) }),

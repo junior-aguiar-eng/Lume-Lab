@@ -1,6 +1,6 @@
 # O guindaste de Elisa
 
-**ARQ-5 · Proposta com parecer jurídico e pedagógico** · Revisão 1 de 14/12/2026 · v0.2.69 · [Base f8b242f](https://github.com/junior-aguiar-eng/Lume-Lab/tree/f8b242f). Caso fictício. V1 a V3 aprovados. V4 aprovado com condições. Sem implementação.
+**ARQ-5 · Piloto com parecer jurídico e pedagógico** · Revisão 1 de 14/12/2026 · v0.2.69 · [Base f8b242f](https://github.com/junior-aguiar-eng/Lume-Lab/tree/f8b242f). Caso fictício. V1 a V3 aprovados. Condições de V4 atendidas. Implementação em revisão em `#caso-guindaste`.
 
 > Elisa ainda pode anular a cessão? O protocolo da ação basta para impedir que o sócio venda o guindaste? E, se o juiz impedir a venda, até quando o sócio poderá recorrer?
 
@@ -8,7 +8,7 @@
 
 O estudante começa examinando a vontade de Elisa. Depois decide a alegação de decadência, avalia o pedido de proteção do bem e, por fim, assume a defesa do sócio. A cada mudança de papel, deve apontar qual documento sustenta sua conclusão.
 
-O piloto amplia [A cessão do guindaste](https://github.com/junior-aguiar-eng/Lume-Lab/blob/f8b242f/js/modules/civil/invalidade.js#L24-L43) em narrativa separada. Preserva os exercícios `guindaste-no-termo` e `guindaste-apos`. Os dois primeiros documentos retomam seus fatos. A identificação do bem, os detalhes probatórios e os atos processuais são premissas novas para revisão.
+O piloto amplia [A cessão do guindaste](https://github.com/junior-aguiar-eng/Lume-Lab/blob/f8b242f/js/modules/civil/invalidade.js#L24-L43) em narrativa separada. Preserva os exercícios `guindaste-no-termo` e `guindaste-apos`. Os dois primeiros documentos retomam seus fatos. A identificação do bem, os detalhes probatórios e os atos processuais são premissas específicas deste piloto.
 
 ## Dossiê inicial do estudante
 
@@ -128,7 +128,7 @@ A ata registra a intimação dos advogados na própria audiência. Não há praz
 
 Consulta em 14/12/2026 aos textos atualizados da Câmara dos Deputados. Aplicam-se o [Código Civil de 2002](https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-normaatualizada-pl.html) aos fatos de 2021 e 2022 e o [Código de Processo Civil de 2015](https://www2.camara.leg.br/legin/fed/lei/2015/lei-13105-16-marco-2015-780273-normaatualizada-pl.html) aos atos de 2026. Os comentários são sínteses. A decisão de D5 é ficção. Nenhum precedente é indispensável ao gabarito.
 
-**Antes de implementar.** A ficha `cpc240` está pendente e cobre apenas os §§ 1º a 3º. Incluir o § 4º como fundamento próprio da retroação na decadência. A ficha `cpc1003` cobre o § 5º. Complementar o caput e o § 1º para a intimação em audiência. Conferir e vincular os demais trechos de apoio ausentes, em especial CPC, arts. 297, 301, 312 e 995. Preservar os estados editoriais até a revisão humana.
+**Conferência antes da implementação.** O [#74](https://github.com/junior-aguiar-eng/Lume-Lab/pull/74) cobriu o art. 240, §§ 1º a 4º, o art. 1.003, caput e §§ 1º e 5º, e os arts. 297, 301, 312 e 995 do CPC. Em 16/12/2026 foram conferidos também os recortes de apoio do CC, arts. 152, 153, 157, 173, 175 e 482, e do CPC, arts. 10, 203, § 2º, 296, 298 e 332, § 1º, nas fontes acima. As [fichas](../../js/data/normas.js) distinguem a conferência da validação editorial.
 
 ## Compatibilidade com a versão atual
 
@@ -139,7 +139,7 @@ Consulta em 14/12/2026 aos textos atualizados da Câmara dos Deputados. Aplicam-
 | Tutelas | Cautelar incidental, probabilidade mantida, perigo sim ou não | O resultado muda com a premissa do perigo |
 | Recursos | Interlocutória sobre tutela, intimação em 11/09, prazo simples | Agravo, 15 dias úteis, 02/10 |
 
-Os ensaios isolados não avaliam provas nem validam a tese jurídica. O laboratório recursal não conhece feriados locais. Sem intimação definida, não fornecer data final. Na variante tardia, propor duas etapas e impedir visitas às etapas 3 e 4. A sessão atual pressupõe etapas comuns. Rever esse limite antes de programar.
+Os ensaios isolados não avaliam provas nem validam a tese jurídica. O laboratório recursal não conhece feriados locais. Sem intimação definida, não fornecer data final. Na versão B, o limite `ateEtapa` encerra o percurso em `prazo`, inclusive em visitas pelo histórico.
 
 ## Parecer do mantenedor · 14/12/2026
 
@@ -150,4 +150,10 @@ A revisão jurídica comunicada pelo mantenedor do projeto sobre a [revisão 1](
 - **V3 · Recurso · Aprovado.** D5, a troca de papel, a contagem, o gabarito C e a distinção entre cabimento e efeito suspensivo.
 - **V4 · Ensino e fontes · Aprovado com condições.** A sequência, as exclusões e a complementação das fontes. Para aferir a aprendizagem, pedir que o aluno explique por que trocar D3 muda a tempestividade e retirar D4 muda a urgência. Exigir a identificação dos dois fatos e de suas consequências, sem armazenar texto livre.
 
-**Condição de V4.** Antes de programar a narrativa, complementar as fichas dos arts. 240 e 1.003, conferir e vincular os arts. 297, 301, 312 e 995 do CPC e garantir que a versão tardia impeça o acesso às etapas 3 e 4, inclusive pelo histórico. Aguardar autorização para implementar o caso.
+**Condição de V4.** Antes de programar a narrativa, complementar as fichas dos arts. 240 e 1.003, conferir e vincular os arts. 297, 301, 312 e 995 do CPC e garantir que a versão tardia impeça o acesso às etapas 3 e 4, inclusive pelo histórico. O mantenedor autorizou a implementação em 16/12/2026.
+
+## Como testar o piloto
+
+Em **Casos integrados → O guindaste de Elisa**, escolha a versão A ou B. A [narrativa](../../js/data/caso-guindaste.js) usa o mesmo contrato da Maré. A [interface](../../js/ui/caso-guindaste.js) pede uma decisão e a indicação da prova. O recibo muda somente a data do protocolo. A versão B termina mesmo se o estudante errar a segunda questão.
+
+Na versão A, retire D4, responda à pergunta de controle e restaure o documento. D5 fornece a decisão independentemente da resposta anterior. Assuma a defesa do sócio, responda à pergunta sobre a entrega e complete as frases sem o dossiê. Cada frase exige acertar tanto a consequência quanto o fundamento. As escolhas ficam na memória da aba e podem ser excluídas por versão. Falta observar com estudantes se conseguem explicar as duas relações sem as alternativas.

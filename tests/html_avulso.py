@@ -158,8 +158,12 @@ class HtmlAvulso(TestCase):
 
     def test_lista_de_casos(self):
         page = self.abrir('casos', 320)
-        expect(page.locator('.cat-caso li')).to_have_count(4)
-        page.get_by_role('link', name='Iniciar caso').press('Enter')
+        cards = page.locator('.cat-caso')
+        expect(cards).to_have_count(2)
+        expect(cards.first.locator('li')).to_have_count(4)
+        expect(cards.last.locator('li')).to_have_count(4)
+        expect(cards.last.locator('.cat-ramo')).to_have_text('Direito Civil / Processo Civil')
+        cards.first.get_by_role('link', name='Iniciar caso').press('Enter')
         page.locator('.mare .opt').first.click()
         page.go_back()
         expect(page.get_by_role('link', name='Retomar o caso')).to_be_visible()
@@ -168,6 +172,143 @@ class HtmlAvulso(TestCase):
         page.go_back()
         page.get_by_role('link', name='Retomar o caso').press('Enter')
         expect(page.locator('.mare-retorno')).to_be_visible()
+
+    def responder_elisa(self, page, letra, prova=None):
+        page.locator(f'.elisa input[value="{letra}"]').press('Space')
+        if prova:
+            page.locator('.elisa select').select_option(label=prova)
+        page.get_by_role('button', name='Conferir decisão').press('Enter')
+        expect(page.locator('.elisa-ficha')).to_be_focused()
+        self.conferir_elisa(page)
+
+    def conferir_elisa(self, page):
+        self.assertEqual(page.evaluate('document.documentElement.scrollWidth'), page.viewport_size['width'])
+        self.assertTrue(page.locator('.elisa .acoes-estudo').evaluate_all("""faixas => faixas.every(f =>
+            new Set(Array.from(f.children, b => b.offsetTop)).size <= 1)"""))
+
+    def test_elisa_provas_laboratorios_e_fechamento(self):
+        for largura in (1280, 320):
+            page = self.abrir('casos', largura)
+            if largura == 320:
+                page.emulate_media(color_scheme='dark')
+            page.locator('.cat-caso a[href="#caso-guindaste"]').press('Enter')
+            page.set_default_timeout(4000)
+            pasta = page.locator('.elisa-pasta')
+            ficha = page.locator('.elisa-ficha')
+
+            def acionar(nome):
+                page.get_by_role('button', name=nome, exact=True).press('Enter')
+
+            def explorar(nome, modulo, campo, valor):
+                page.get_by_role('link', name=nome).press('Enter')
+                expect(page.locator('.mare-guia')).to_contain_text('O guindaste de Elisa')
+                self.assertEqual(page.evaluate('([m, k]) => LUME.ui.stores[m].value(k)', [modulo, campo]), valor)
+                self.assertEqual(sorted(page.evaluate('Object.keys(history.state.visitaCaso)')),
+                                 ['caso', 'chave', 'etapa', 'revisao', 'variante'])
+                page.get_by_role('link', name='Voltar ao caso').press('Enter')
+                expect(ficha).to_be_focused()
+
+            expect(pasta.locator('b')).to_have_text(['D1', 'D2'])
+            expect(page.locator('.elisa')).not_to_contain_text('2026')
+            page.locator('.elisa input[value=B]').press('Space')
+            acionar('Conferir decisão')
+            expect(ficha.locator('select')).to_be_focused()
+            expect(ficha.locator('.chip, a, .elisa-comentario')).to_have_count(0)
+            self.responder_elisa(page, 'B', 'D2')
+            expect(ficha).to_contain_text('A última mensagem')
+            expect(ficha.locator('a')).to_have_count(0)
+            acionar('Ver D3 →')
+            expect(pasta.locator('.elisa-recibo')).to_contain_text('08/09/2026')
+            expect(ficha.locator('a')).to_have_count(0)
+            self.responder_elisa(page, 'C', 'D3')
+            expect(ficha).to_contain_text('§ 4º')
+            explorar('Explorar invalidade', 'civil.invalidade', 'dataCessacao', '2022-09-08')
+            expect(ficha).to_contain_text('§ 4º')
+            explorar('Explorar o prazo', 'civil.prescricao', 'referencia', '2026-09-08')
+            acionar('Ver D4 →')
+            expect(pasta.locator('b')).to_have_text(['D1', 'D2', 'D3', 'D4'])
+            self.responder_elisa(page, 'A', 'D4')
+            acionar('Retirar D4')
+            expect(pasta.locator('b')).to_have_text(['D1', 'D2', 'D3'])
+            expect(ficha.locator('a, .elisa-comentario')).to_have_count(0)
+            self.responder_elisa(page, 'B')
+            expect(ficha).to_contain_text('Sem D4 · Tutela não concedida')
+            expect(ficha).not_to_contain_text('Ver D5')
+            acionar('Restaurar D4')
+            explorar('Explorar tutelas', 'pc.tutelas', 'perigo', True)
+            acionar('Ver D5 →')
+            expect(pasta).to_contain_text('Fica preservado o uso do bem')
+            expect(ficha).to_contain_text('Você representa o sócio')
+            self.responder_elisa(page, 'C', 'D5')
+            expect(ficha).to_contain_text('02/10/2026')
+            acionar('Sim')
+            expect(ficha).to_contain_text('não suspende automaticamente')
+            explorar('Explorar recursos', 'pc.recursos', 'dataIntimacao', '2026-09-11')
+            acionar('Fechar sem consulta')
+            expect(page.locator('.elisa-pasta, .elisa-comentario, .elisa .chip')).to_have_count(0)
+            for indices, pontos in [([1, 1, 0, 1], 1), ([1, 0, 0, 1], 2)]:
+                for nome, indice in zip(['efeito0', 'causa0', 'efeito1', 'causa1'], indices):
+                    ficha.locator(f'input[name="{nome}"][value="{indice}"]').press('Space')
+                acionar('Conferir as frases')
+                expect(ficha).to_contain_text(f'Fechamento · {pontos} de 2')
+                self.conferir_elisa(page)
+                if pontos == 1:
+                    expect(ficha).to_contain_text('Reveja o fundamento')
+                    acionar('Refazer fechamento')
+            self.assertFalse(page.evaluate("Object.keys(localStorage).some(k => k.includes('guindaste'))"))
+            page.reload()
+            expect(pasta.locator('b')).to_have_text(['D1', 'D2'])
+
+    def test_elisa_tardia_exclusao_e_historico(self):
+        page = self.abrir('caso-guindaste', 375)
+        page.set_default_timeout(4000)
+        ficha = page.locator('.elisa-ficha')
+        excluir = 'Excluir tentativa desta versão'
+
+        def acionar(nome):
+            page.get_by_role('button', name=nome, exact=True).press('Enter')
+
+        self.responder_elisa(page, 'A', 'D1')
+        expect(ficha).to_contain_text('Releia D2')
+        acionar('Versão B')
+        self.responder_elisa(page, 'C', 'D2')
+        acionar('Ver D3 →')
+        expect(page.locator('.elisa-recibo')).to_contain_text('09/09/2026')
+        self.responder_elisa(page, 'A', 'D3')
+        expect(ficha).to_contain_text('Fim da versão B')
+        expect(ficha).not_to_contain_text('D4')
+        page.get_by_role('link', name='Explorar o prazo').press('Enter')
+        expect(page.locator('.mare-guia')).to_contain_text('Etapa 2 de 2')
+        self.assertEqual(page.evaluate("LUME.ui.stores['civil.prescricao'].value('referencia')"), '2026-09-09')
+        ref = page.evaluate('history.state.visitaCaso')
+        page.go_back()
+        expect(ficha).to_be_focused()
+        for etapa, rota in [('cautelar', 'pc-tutelas'), ('recurso', 'pc-recursos')]:
+            page.goto(self.url + '#' + rota)
+            page.evaluate('''ref => {
+                history.replaceState({visitaCaso: ref}, '');
+                LUME.ui.refresh();
+            }''', {**ref, 'etapa': etapa})
+            expect(page.locator('.mare-guia')).to_have_count(0)
+            page.go_back()
+            expect(ficha).to_contain_text('Fim da versão B')
+        page.get_by_role('link', name='Explorar o prazo').press('Enter')
+        expect(page.locator('.mare-guia')).to_be_visible()
+        page.go_back()
+        expect(ficha).to_be_focused()
+        acionar(excluir)
+        page.keyboard.press('Escape')
+        expect(ficha).to_contain_text('Fim da versão B')
+        acionar(excluir)
+        acionar('Cancelar')
+        expect(ficha).to_contain_text('Fim da versão B')
+        acionar(excluir)
+        acionar('Confirmar exclusão')
+        expect(ficha.locator('input:checked')).to_have_count(0)
+        acionar('Versão A')
+        expect(ficha).to_contain_text('Você marcou A')
+        page.go_forward()
+        expect(page.locator('.mare-guia')).to_have_count(0)
 
     def test_faixas_de_sucessao_legitima(self):
         page = self.abrir('civil-sucessoes', 1800)
@@ -747,7 +888,7 @@ class HtmlAvulso(TestCase):
           });
         """)
         cards = page.locator('.cat-caso')
-        expect(cards).to_have_count(2)
+        expect(cards).to_have_count(3)
         expect(cards.last.locator('.cat-ramo')).to_have_text('Direito Civil / Processo Civil')
         expect(cards.last.locator('a')).to_have_count(1)
         cards.last.locator('a').press('Enter')
