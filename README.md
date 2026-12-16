@@ -35,9 +35,9 @@ Abra http://127.0.0.1:4175/. O comando de prévia serve somente o diretório de 
 | Comando | Resultado |
 |---|---|
 | npm run build | Site em dist/site com scripts e estilos identificados por hash |
-| npm run offline | HTML autocontido com recursos técnicos em dist/LUME-Lab.html |
+| npm run check | Testes JavaScript e compilação do site |
 | npm test | Testes do motor, dos módulos e das extensões de dosimetria |
-| npm run verify | Testes, duas compilações e verificação em Chromium |
+| npm run verify | Testes, compilação do site e verificação em Chromium |
 
 Antes de executar a verificação completa, instale as ferramentas de navegador em um ambiente Python isolado.
 
@@ -51,6 +51,6 @@ Se o Chromium já estiver instalado, configure CHROMIUM_PATH com o caminho do ex
 
 ## Distribuição e dados
 
-O repositório é público. O GitHub Pages permanece desligado. A verificação de qualidade não publica o site. Use casos fictícios e confira as referências jurídicas. O progresso fica no navegador e não é sincronizado pelo Git.
+A única distribuição é o site estático em `dist/site`. O repositório é público. O GitHub Pages permanece desligado. A verificação de qualidade não publica o site. Use casos fictícios e confira as referências jurídicas. O progresso fica no navegador e não é sincronizado pelo Git.
 
-Na prévia local, abra `#sucessoes`, `#sucessoes-caso`, `#sucessoes-calculadoras` ou `#penal-dosimetria` depois do endereço base. O HTML avulso também funciona sem conexão.
+Na prévia local, abra `#sucessoes`, `#sucessoes-caso`, `#sucessoes-calculadoras` ou `#penal-dosimetria` depois do endereço base.

@@ -47,7 +47,7 @@ Em todo o LUME Lab, agrupe os botões que atuam sobre a mesma tarefa em **uma ú
 
 - Use um contêiner flexível sem quebra de linha e mantenha a ordem visual igual à ordem de foco. O texto pode ocupar duas linhas dentro do botão. Preserve o rótulo completo e o foco visível.
 - Quando um grupo extenso não couber, limite a rolagem horizontal à faixa de ações. Mantenha a ação selecionada visível e a página sem transbordamento.
-- Verifique no desktop e em 375 px. Para pares de ações, confira também em 320 px. Percorra a faixa com Tab e Shift+Tab e acione os controles por teclado. A referência é `.mare-acoes` em `css/lab.css` e o teste `test_desafio_dentro_da_mare` em `tests/html_avulso.py`.
+- Verifique no desktop e em 375 px. Para pares de ações, confira também em 320 px. Percorra a faixa com Tab e Shift+Tab e acione os controles por teclado. A referência é `.mare-acoes` em `css/lab.css` e o teste `test_desafio_dentro_da_mare` em `tests/fluxos_ui.py`.
 
 ## Localizar usos de uma fonte
 
@@ -62,7 +62,7 @@ Execute `python tools/gerar_textos.py --offline` para reconstruir os vínculos e
 ## Estrutura
 
 ```
-index.html                 página única; abre por arquivo local ou servidor estático
+index.html                 entrada de desenvolvimento e ordem dos scripts
 css/lab.css                estilos (claro/escuro, responsivo, movimento reduzido)
 js/kernel.js               utilidades, DSL, motor, store, registro, validador
 js/data/normas.js          base normativa e registro de conferência
@@ -76,7 +76,7 @@ js/tests/run.js            executor no Node
 js/tests/unit.js           unitários do núcleo
 js/tests/mutation.js       teste de mutação e regressão de referência
 js/tests/referencia.js     referência gerada (não editar à mão)
-tests/html_avulso.py       fluxos de Sucessões em arquivo único e sem rede (Playwright)
+tests/fluxos_ui.py         fluxos de estudo, casos e navegação no site compilado (Playwright)
 tests/contraste_ui.py      contraste entre lei e jurisprudência na interface, com divergência de exemplo (Playwright)
 tests/ui_smoke.py          teste de interface com asserções (Playwright, opcional)
 tests/regressao_v0212.py   regressão dos defeitos da depuração de 11/12/2026 (Playwright)
@@ -93,15 +93,9 @@ docs/                      esta documentação
 
 Abra `index.html` no navegador. Para os testes: `node js/tests/run.js` (Node 24 ou superior, sem instalar nada). Detalhes em [DSL.md](DSL.md), seção 9. Relatórios: [v0.2.0](RELATORIO-v0.2.0.md), [v0.2.1](RELATORIO-v0.2.1.md), [v0.2.3](RELATORIO-v0.2.3.md), [v0.2.9](RELATORIO-v0.2.9.md); mutantes: [classificação](MUTANTES-v0.2.1.md).
 
-## Gerar o HTML avulso
+## Conferir a distribuição
 
-Edite os arquivos da pasta do projeto e abra `index.html` para acompanhar as alterações. Para gerar a distribuição em arquivo único, execute na raiz do projeto com Node.js 18 ou superior:
-
-```sh
-node scripts/gerar-html.js
-```
-
-O comando grava `dist/LUME-Lab.html` com o CSS e os scripts locais na ordem de `index.html`. A cada execução, o arquivo gerado recebe as alterações da fonte.
+Execute `npm run build` e `npm run preview` para conferir o site em `http://127.0.0.1:4175/`. A única entrega é `dist/site`. O `index.html` da raiz continua sendo a entrada de desenvolvimento e inclui os painéis técnicos. Os testes de interface usam o site compilado e bloqueiam requisições externas.
 
 ## Catálogo de laboratórios
 

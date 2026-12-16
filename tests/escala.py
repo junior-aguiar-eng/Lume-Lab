@@ -1,17 +1,16 @@
-"""ARQ-0 e ARQ-3. Mede o catálogo no HTML avulso sem incluir módulos fictícios na distribuição.
+"""ARQ-0 e ARQ-3. Mede o catálogo no site compilado sem incluir módulos fictícios na distribuição.
 
-Execute npm run offline e python tests/escala.py. A saída JSON inclui o inventário real
+Execute npm run build e python tests/escala.py. A saída JSON inclui o inventário real
 e as dimensões do catálogo. As cópias compartilham conteúdo e não simulam custo de carga.
 """
 import json
 import os
-from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-URL = 'http://127.0.0.1/LUME-Lab.html'
-BOOT = '<script>LUME.ui.boot();</script>'
-AMPLIAR = """<script>
+from site_local import URL, interceptar
+
+AMPLIAR = """
 (() => {
   const r = LUME.registry, originais = r.order.map(id => r.get(id));
   for (let i = originais.length; i < TOTAL; i++) {
@@ -19,7 +18,7 @@ AMPLIAR = """<script>
     r.register({...m, id: m.area + '.simulado' + i, divergencias: []});
   }
 })();
-LUME.ui.boot();</script>"""
+"""
 
 INVENTARIO = """() => {
   const r = LUME.registry;
@@ -98,18 +97,11 @@ def conferir_catalogo(page, dados):
     page.locator('.cat-total').wait_for()
 
 
-def medir(browser, html, total):
+def medir(browser, total):
     context = browser.new_context(offline=True)
     erros = []
     try:
-        def responder(rota):
-            if rota.request.url == URL:
-                rota.fulfill(body=html, content_type='text/html; charset=utf-8')
-            else:
-                erros.append(rota.request.url)
-                rota.abort()
-
-        context.route('**/*', responder)
+        interceptar(context, erros, AMPLIAR.replace('TOTAL', str(total)) if total else '')
         page = context.new_page()
         page.set_default_timeout(5000)
         page.on('pageerror', lambda erro: erros.append(str(erro)))
@@ -134,17 +126,12 @@ def medir(browser, html, total):
 
 
 def main():
-    arquivo = Path(os.getenv('LUME_HTML') or Path(__file__).resolve().parents[1] / 'dist/LUME-Lab.html')
-    html = arquivo.read_text(encoding='utf-8')
-    if html.count(BOOT) != 1:
-        raise ValueError('Confira o ponto de inicialização do HTML avulso')
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
-        medidas, modulos = medir(browser, html, None)
+        medidas, modulos = medir(browser, None)
         for total in (100, 500):
             if total > len(modulos):
-                simulacao = html.replace(BOOT, AMPLIAR.replace('TOTAL', str(total)))
-                medidas.extend(medir(browser, simulacao, total)[0])
+                medidas.extend(medir(browser, total)[0])
         print(json.dumps(dict(chromium=browser.version, medidas=medidas, modulos=modulos),
                          ensure_ascii=False, indent=2))
         browser.close()

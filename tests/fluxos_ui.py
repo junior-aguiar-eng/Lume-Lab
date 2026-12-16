@@ -1,48 +1,16 @@
-"""Fluxos de sucessões no HTML avulso, em Chromium com rede bloqueada.
-Gere o HTML antes. Passe seu caminho em LUME_HTML para testar a cópia de entrega.
+"""Fluxos de estudo e navegação no site compilado, em Chromium com rede bloqueada.
+Gere o site antes com npm run build.
 """
-import os
 import re
-from pathlib import Path
-from unittest import TestCase
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import expect
+
+from site_local import SiteLocal
 
 
-class HtmlAvulso(TestCase):
-    @classmethod
-    def setUpClass(cls):
-        arquivo = Path(os.getenv('LUME_HTML') or Path(__file__).resolve().parents[1] / 'dist/LUME-Lab.html')
-        cls.html = arquivo.resolve(strict=True)
-        cls.url = 'http://127.0.0.1/LUME-Lab.html'
-        p = sync_playwright().start()
-        cls.addClassCleanup(p.stop)
-        cls.browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
-        cls.addClassCleanup(cls.browser.close)
-
-    def abrir(self, rota, largura, antes_do_boot=None):
-        context = self.browser.new_context(offline=True, viewport={'width': largura, 'height': 950})
-        self.addCleanup(context.close)
-        page = context.new_page()
-        erros, externos = [], []
-        page.on('pageerror', lambda erro: erros.append(str(erro)))
-        arquivo = {'path': self.html}
-        if antes_do_boot:
-            html = self.html.read_text(encoding='utf-8')
-            boot = '<script>LUME.ui.boot();</script>'
-            self.assertEqual(html.count(boot), 1)
-            arquivo = {'body': html.replace(boot, '<script>' + antes_do_boot + '</script>' + boot)}
-        def responder(rota):
-            if rota.request.url == self.url:
-                rota.fulfill(**arquivo, content_type='text/html; charset=utf-8')
-            else:
-                externos.append(rota.request.url)
-                rota.abort()
-        context.route('**/*', responder)
-        self.addCleanup(lambda: self.assertEqual(erros, []))
-        self.addCleanup(lambda: self.assertEqual(externos, []))
-        page.goto(self.url + '#' + rota)
-        return page
+class FluxosUI(SiteLocal):
+    def abrir(self, rota, largura, antes_do_boot=''):
+        return self.pagina(largura, '#' + rota, antes_do_boot)
 
     def test_catalogo_busca_e_retorno(self):
         page = self.abrir('home', 1280)
@@ -80,8 +48,10 @@ class HtmlAvulso(TestCase):
             .includes('texto-privado-123')"""))
         page.get_by_role('button', name='Apagar busca').press('Enter')
         expect(cards).to_have_count(14)
-        page.locator('#side-nav a[href="#projeto"]').click()
-        expect(page.locator('#main a[href="#infra-testes"]')).to_be_visible()
+        page.locator('#side-nav a[href="#sobre-lab"]').click()
+        expect(page.locator('#main h1')).to_have_text('Sobre o LUME Lab')
+        expect(page.locator('a[href^="#infra-"]')).to_have_count(0)
+        self.assertFalse(page.evaluate("Object.keys(LUME.ui.pages).some(id => id.startsWith('infra-'))"))
 
     def test_paginacao_do_catalogo(self):
         page = self.abrir('home', 375)

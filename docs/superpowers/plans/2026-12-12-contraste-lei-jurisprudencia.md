@@ -118,9 +118,9 @@ Motor e contratos entregues sem divergência real em módulo: os testes usam um 
 
 **Diretriz visual** — O contraste é discreto e consistente. O resultado continua protagonista. O sinal usa o mesmo peso tipográfico das marcas existentes (como `cond`), não tem cor de alerta e não desloca o layout. O painel abre recolhido em toda visita, cabe em poucas linhas e não repete o texto dos fundamentos. Fica visível só quando a divergência foi disparada pelo cenário atual.
 
-Interface entregue em `js/ui/contraste.js`, com ganchos no simulador, na faixa (`renderStrip`), no resumo do cenário, na comparação e na árvore. Resultado que só a letra mostra entra como linha "não se aplica neste cenário". `tests/contraste_ui.py` injeta, só na memória da página, uma divergência de exemplo em Inventário e cobre teclado, 375 px e HTML avulso sem rede. A parte do aceite que depende do piloto fica para C4, quando entrar a primeira divergência aprovada.
+Interface entregue em `js/ui/contraste.js`, com ganchos no simulador, na faixa (`renderStrip`), no resumo do cenário, na comparação e na árvore. Resultado que só a letra mostra entra como linha "não se aplica neste cenário". `tests/contraste_ui.py` injeta, só na memória da página, uma divergência de exemplo em Inventário e cobre teclado, 375 px e site compilado com requisições externas bloqueadas. A parte do aceite que depende do piloto fica para C4, quando entrar a primeira divergência aprovada.
 
-**Aceite** — No piloto, o estudante identifica em qualquer visão quando o desfecho depende de jurisprudência, sem que o painel concorra com o resultado. A verificação cobre teclado, 375 px e HTML avulso sem rede.
+**Aceite** — No piloto, o estudante identifica em qualquer visão quando o desfecho depende de jurisprudência, sem que o painel concorra com o resultado. A verificação cobre teclado, 375 px e site compilado com requisições externas bloqueadas.
 
 ### C3 · Lei seca com aplicação
 
@@ -142,7 +142,7 @@ Inventário e Sucessão legítima, porque concentram as situações mais distint
 | civil/sucessoes.js | Companheiro como cônjuge (`inconstitucional`); afastamento da separação obrigatória do maior de 70 anos (`interpretacao-conforme`) |
 
 - [x] Implementar só as divergências aprovadas em C0, cada uma com o teste das duas leituras. Aprovadas em 12/12/2026: I-1, I-2, S-1 e S-2. Os commits seguem por módulo, porque I-1 e I-2 dividem a regra da via, e S-1 e S-2, o mesmo módulo.
-- [x] Abrir o contraste nos dois módulos e verificar texto, situação e retorno ao resultado. Feito em `tests/contraste_ui.py`, que já roda no `npm run verify` sem rede, em vez de `tests/html_avulso.py`.
+- [x] Abrir o contraste nos dois módulos e verificar texto, situação e retorno ao resultado. Feito em `tests/contraste_ui.py`, que já roda no `npm run verify` com requisições externas bloqueadas.
 
 Notas de implementação: em Inventário, `testOk` e `incOk` passaram a regras próprias (`via-testamento` e `via-incapaz`), porque cada regra se liga a uma só divergência; os valores e a ordem não mudaram. S-1 mostra a leitura do art. 1.790 só em texto, na regra `contraste-1790`, sem recalcular a partilha. A referência de regressão não foi regenerada.
 

@@ -1,46 +1,20 @@
-"""Linha do tempo normativa (L1) no HTML avulso, em Chromium com rede bloqueada.
+"""Linha do tempo normativa (L1) no site compilado, em Chromium com rede bloqueada.
 
 Confere comportamento programado da aba "Evolução normativa" de Sucessão legítima (L1) e de Inventário (L2): cada pergunta lê o próprio
 marco (celebração, abertura, julgamento), a modulação dos Temas 809 e 498 lê a partilha, as fontes herdam o
 estado da base normativa, o teclado alcança as datas e as faixas, e a tela cabe em 375 px.
 Não valida o conteúdo jurídico das faixas, que segue em curadoria (docs/linhas/README.md).
-Gere o HTML antes. Passe seu caminho em LUME_HTML para testar a cópia de entrega.
+Gere o site antes com npm run build.
 """
-import os
-from pathlib import Path
-from unittest import TestCase
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import expect
+
+from site_local import SiteLocal
 
 
-class LinhaNormativaUI(TestCase):
-    @classmethod
-    def setUpClass(cls):
-        arquivo = Path(os.getenv('LUME_HTML') or Path(__file__).resolve().parents[1] / 'dist/LUME-Lab.html')
-        cls.html = arquivo.resolve(strict=True)
-        cls.url = 'http://127.0.0.1/LUME-Lab.html'
-        p = sync_playwright().start()
-        cls.addClassCleanup(p.stop)
-        cls.browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
-        cls.addClassCleanup(cls.browser.close)
-
+class LinhaNormativaUI(SiteLocal):
     def abrir(self, largura, rota='#civil-sucessoes', perguntas=7):
-        context = self.browser.new_context(offline=True, viewport={'width': largura, 'height': 950})
-        self.addCleanup(context.close)
-        page = context.new_page()
-        erros, externos = [], []
-        page.on('pageerror', lambda erro: erros.append(str(erro)))
-
-        def responder(rota):
-            if rota.request.url == self.url:
-                rota.fulfill(path=self.html, content_type='text/html; charset=utf-8')
-            else:
-                externos.append(rota.request.url)
-                rota.abort()
-        context.route('**/*', responder)
-        self.addCleanup(lambda: self.assertEqual(erros, []))
-        self.addCleanup(lambda: self.assertEqual(externos, []))
-        page.goto(self.url + rota)
+        page = self.pagina(largura, rota)
         page.get_by_role('tab', name='Evolução normativa').click()
         expect(page.locator('.ln-q')).to_have_count(perguntas)
         return page

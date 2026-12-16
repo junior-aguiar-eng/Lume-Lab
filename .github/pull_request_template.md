@@ -16,6 +16,6 @@ Indique a etapa, a branch de destino, os PRs relacionados e a ordem de integraç
 - [ ] Se a atividade guarda testes ou tentativas, conferi a exclusão individual, o cancelamento e a preservação dos outros estudos.
 - [ ] Executei `npm run verify` ou registrei o impedimento.
 - [ ] Se alterei regra jurídica, indiquei fonte oficial, data, vigência, exceções e caso de regressão.
-- [ ] Se alterei a interface, conferi teclado, celular e HTML offline.
+- [ ] Se alterei a interface, conferi teclado, celular e links diretos no site compilado.
 - [ ] Se alterei ações, conferi os botões da mesma tarefa lado a lado no desktop e no celular, sem rolagem da página na horizontal.
 - [ ] Preservei rotas, identificadores e progresso ou documentei e testei a migração.
