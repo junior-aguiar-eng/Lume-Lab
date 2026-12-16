@@ -1,10 +1,10 @@
 # Retomada do LUME Lab
 
-**Conferência de 16/12/2026 (UTC)** · [main em dbe643f](https://github.com/junior-aguiar-eng/Lume-Lab/commit/dbe643f) · v0.2.70 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49861803726) · site desligado.
+**Conferência de 16/12/2026 (UTC)** · [main em 3781b18](https://github.com/junior-aguiar-eng/Lume-Lab/commit/3781b18) · v0.2.71 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49866527248) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
-**ARQ-6B · [Proposta de distribuição](superpowers/plans/2026-12-16-arq6b.md) em avaliação.** Após aprovar o [diagnóstico da ARQ-6A](superpowers/plans/2026-12-14-arquitetura.md#ensaio-da-arq-6a), integrado pelo [#78](https://github.com/junior-aguiar-eng/Lume-Lab/pull/78), o mantenedor autorizou avaliar a carga por ramo. O [PR de `docs/arq6b-distribuicao` para a main](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Farq6b-distribuicao) registra os testes e a compatibilidade com o [#77 do Claude](https://github.com/junior-aguiar-eng/Lume-Lab/pull/77), integrado na v0.2.71. Os recortes de tamanho são estimativas estáticas sobre as cargas da ARQ-6A. Esta proposta mantém o site atual. O mantenedor retirou o HTML avulso das entregas do projeto.
+**ARQ-6C · [Experimento para avaliação](superpowers/plans/2026-12-16-arq6c.md).** O mantenedor autorizou o ensaio isolado em 16/12/2026. O [PR de `feat/arq6c-experimento` para a main](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afeat%2Farq6c-experimento) registra os testes e as limitações. A [ARQ-6A](https://github.com/junior-aguiar-eng/Lume-Lab/pull/78) e a [proposta da ARQ-6B](https://github.com/junior-aguiar-eng/Lume-Lab/pull/79) já estão integradas. Sem dependência de outro PR. O catálogo experimental passou de 7,819 para 0,818 MB com 500 laboratórios simulados. Com os 14 atuais, o percurso de Elisa ficou mais lento. A adoção no site estável exige nova decisão do mantenedor.
 
 **ARQ-5 integrada.** Após o [parecer #73](https://github.com/junior-aguiar-eng/Lume-Lab/pull/73) e os [pré-requisitos #74](https://github.com/junior-aguiar-eng/Lume-Lab/pull/74), o [#76](https://github.com/junior-aguiar-eng/Lume-Lab/pull/76) integrou [O guindaste de Elisa](casos/guindaste.md) à main que já continha o [#75 do Claude](https://github.com/junior-aguiar-eng/Lume-Lab/pull/75). Ainda falta observar com estudantes a justificativa das relações entre D3 e tempestividade e entre D4 e urgência.
 
@@ -36,9 +36,9 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 ## Próxima ação
 
-1. Avaliar com o mantenedor se vale experimentar o catálogo global e a carga por assunto e por fonte apenas no site de teste. Aguardar autorização para a ARQ-6C antes de alterar o empacotamento ou o carregamento.
+1. Avaliar com o mantenedor o custo da abertura, das etapas e das atualizações na ARQ-6C. Conferir em celular físico antes de recomendar adoção. Preservar o empacotamento atual até nova autorização.
 2. Conferir fontes e enunciados das 25 divergências propostas nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
-3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)) e a v0.2.64 inclui Prescrição civil, com a Lei 14.010 como intervalo. A v0.2.65 inclui Recursos e Tutelas provisórias e a v0.2.68, Prisão preventiva. Curadoria humana das faixas pendente. Seguem Prescrição penal e Dosimetria.
+3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)) e a v0.2.64 inclui Prescrição civil, com a Lei 14.010 como intervalo. A v0.2.65 inclui Recursos e Tutelas provisórias e a v0.2.68, Prisão preventiva. O [#77 do Claude](https://github.com/junior-aguiar-eng/Lume-Lab/pull/77) integrou as conferências do CC/1916 e das Resoluções CNJ 571 e 695. Resta a ficha do EREsp 1.797.365 e a curadoria humana das faixas. Seguem Prescrição penal e Dosimetria.
 
 ## O que já entrou
 
@@ -56,7 +56,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 - **Sucessões** · [S1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/9) liga a vocação à partilha. [S2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/10) conecta o Caso Maré aos quatro laboratórios e inclui o desafio. O [PR #13](https://github.com/junior-aguiar-eng/Lume-Lab/pull/13) registra o padrão horizontal.
 - **P1 e exclusão de testes** · O [PR #16](https://github.com/junior-aguiar-eng/Lume-Lab/pull/16) entrou na branch do [PR #15](https://github.com/junior-aguiar-eng/Lume-Lab/pull/15). A integração do #15 levou à main a comparação de fases e prazos por crime e a exclusão de cenários e tentativas. O título do #15 menciona 0.2.37. Os arquivos integrados já indicam 0.2.38.
 - **Contraste** · C0 levantou as divergências. [C1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/11) implementou a leitura literal, [C2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/14) levou o contraste à interface e [C3](https://github.com/junior-aguiar-eng/Lume-Lab/pull/18), à lei seca e à ficha da norma. O [piloto C4](https://github.com/junior-aguiar-eng/Lume-Lab/pull/20) entrou na main. O [PR #24](https://github.com/junior-aguiar-eng/Lume-Lab/pull/24) expandiu o contraste para Sucessão Geral e Testamentária.
-- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49861803726) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
+- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49866527248) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
 
 ## Pendências e limites
 
@@ -64,7 +64,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 - A revisão humana da síntese do art. 15 da Resolução CNJ 35 continua pendente. Conferir prova de pagamento, comunicação ao fisco e ressalva de prazo tributário. No contraste, I-1, I-2, I-3, I-4, S-1, S-2, S-3, G-1, T-1, INV-1, INV-2 e PCIV-1 seguem `pendente` até a revisão final das sínteses e fontes. As questões abertas estão nos [levantamentos](contraste/README.md).
 - **Prazos sucessórios.** Continuam pendentes: a prorrogação do vencimento em fim de semana nos laboratórios sucessórios e na calculadora (CC, art. 132, § 1º); a intimação eletrônica em dia não útil em Recursos (Lei 11.419/2006, art. 5º, § 2º); a eventual incidência da Lei 14.010 sobre o prazo da rescisória; e os prazos de outros laboratórios para fatos anteriores a 2003.
-- **Distribuição · 16/12/2026.** O mantenedor definiu o site estático como única entrega. O [PR de `chore/somente-site` para a main](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Achore%2Fsomente-site), baseado em [a1a71ec](https://github.com/junior-aguiar-eng/Lume-Lab/commit/a1a71ec) · v0.2.71, registra a migração dos testes e os resultados. Conferir a CI antes da integração. A ARQ-6C continua condicionada à decisão do mantenedor.
+- **Distribuição** · O [#80](https://github.com/junior-aguiar-eng/Lume-Lab/pull/80) retirou o HTML avulso e migrou os testes para o site estático. A ARQ-6C roda apenas em diretórios temporários.
 - Preserve a separação do LUME e os dados locais. A publicação exige autorização própria. Consulte [decisões](DECISOES.md), [roteiro](ROADMAP.md) e [histórico](CHANGELOG.md).
 
 Ao encerrar a etapa, atualize a revisão, a versão, o que entrou, os PRs com destino e dependências, os testes, as pendências e a próxima ação. Mantenha este arquivo curto.

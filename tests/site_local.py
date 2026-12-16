@@ -1,5 +1,7 @@
 """Serve somente os arquivos do site compilado aos testes de navegador."""
 import os
+import re
+from hashlib import sha256
 from pathlib import Path
 from unittest import TestCase
 
@@ -11,8 +13,24 @@ URL = BASE + 'index.html'
 BOOT = b'LUME.ui.boot();'
 
 
-def arquivos_site(antes_do_boot=b''):
-    arquivos = {p.name: p.read_bytes() for p in SITE.iterdir() if p.is_file()}
+def conferir_arquivos(pasta, partes=()):
+    # A distribuição estável só declara HTML, CSS e JS. O ensaio acrescenta
+    # as partes declaradas pelo índice, inclusive as ainda não visitadas.
+    html = (pasta / 'index.html').read_text(encoding='utf-8')
+    principais = re.findall(r'(?:src|href)="(lab-[a-f0-9]{16}\.(?:css|js))"', html)
+    if sorted(Path(p).suffix for p in principais) != ['.css', '.js']:
+        raise ValueError('Recursos de entrada inválidos')
+    nomes = [*principais, *partes]
+    if len(set(nomes)) != len(nomes) or {p.name for p in pasta.iterdir()} != {'index.html', *nomes}:
+        raise ValueError('Conjunto de arquivos diferente do declarado')
+    for nome in nomes:
+        digest = sha256((pasta / nome).read_bytes()).hexdigest()[:16]
+        if nome not in (f'lab-{digest}.js', f'lab-{digest}.css'):
+            raise ValueError('Conteúdo inesperado em ' + nome)
+
+
+def arquivos_site(antes_do_boot=b'', pasta=SITE):
+    arquivos = {p.name: p.read_bytes() for p in pasta.iterdir() if p.is_file()}
     if antes_do_boot:
         # Os cenários sintéticos existem só no JS em memória, sem mudar a CSP do site.
         alvo, = [nome for nome, dados in arquivos.items() if nome.endswith('.js') and BOOT in dados]
@@ -22,8 +40,8 @@ def arquivos_site(antes_do_boot=b''):
     return arquivos
 
 
-def interceptar(contexto, erros, antes_do_boot=''):
-    arquivos = {BASE + nome: dados for nome, dados in arquivos_site(antes_do_boot.encode()).items()}
+def interceptar(contexto, erros, antes_do_boot='', pasta=SITE, base=BASE):
+    arquivos = {base + nome: dados for nome, dados in arquivos_site(antes_do_boot.encode(), pasta).items()}
     tipos = {'html': 'text/html', 'js': 'application/javascript', 'css': 'text/css'}
 
     def responder(rota):
@@ -40,6 +58,7 @@ def interceptar(contexto, erros, antes_do_boot=''):
 
 class SiteLocal(TestCase):
     url = URL
+    pasta = SITE
 
     @classmethod
     def setUpClass(cls):
@@ -52,7 +71,7 @@ class SiteLocal(TestCase):
         contexto = self.browser.new_context(offline=True, viewport={'width': largura, 'height': 950})
         self.addCleanup(contexto.close)
         erros = []
-        interceptar(contexto, erros, antes_do_boot)
+        interceptar(contexto, erros, antes_do_boot, self.pasta)
         page = contexto.new_page()
         page.on('pageerror', lambda erro: erros.append(str(erro)))
         self.addCleanup(lambda: self.assertEqual(erros, []))

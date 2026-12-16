@@ -1,6 +1,6 @@
 # LUME Lab · Plano de arquitetura para expansão do acervo
 
-**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · ARQ-6A integrada · ARQ-6B em avaliação**
+**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · ARQ-6B integrada · ARQ-6C em avaliação**
 
 Base de análise · [v0.2.67, main em 6ed3891](https://github.com/junior-aguiar-eng/Lume-Lab/tree/6ed3891) · 14 laboratórios, 5 áreas, 66 exercícios e 1 caso integrado. O [PR #65](https://github.com/junior-aguiar-eng/Lume-Lab/pull/65) do Claude estava em rascunho e ficou fora dessa base.
 
@@ -8,7 +8,7 @@ Base de análise · [v0.2.67, main em 6ed3891](https://github.com/junior-aguiar-
 
 Cada laboratório deve funcionar sozinho. O estudante encontra o instituto por área, assunto ou busca. Ao abrir uma história, percorre uma sequência de decisões que pode atravessar áreas e voltar a um laboratório já visitado. A qualidade de um caso depende do que se aprende ao relacionar as etapas. Não haverá meta de incluir todos os laboratórios em narrativas.
 
-**Limite da execução.** Em 16/12/2026, o mantenedor aprovou a [ARQ-6A integrada pelo #78](https://github.com/junior-aguiar-eng/Lume-Lab/pull/78) e autorizou a [proposta da ARQ-6B](2026-12-16-arq6b.md). A ARQ-6C aguarda avaliação do mantenedor.
+**Limite da execução.** Em 16/12/2026, o mantenedor aprovou a [ARQ-6A integrada pelo #78](https://github.com/junior-aguiar-eng/Lume-Lab/pull/78) e autorizou a [proposta da ARQ-6B](2026-12-16-arq6b.md). Após o [#79](https://github.com/junior-aguiar-eng/Lume-Lab/pull/79), autorizou a [ARQ-6C](2026-12-16-arq6c.md) apenas como experimento. A adoção depende de nova decisão.
 
 | Bloco | Entregas | Decisão ao final |
 |---|---|---|

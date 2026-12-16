@@ -4,12 +4,14 @@ Consulte o [estado atual](STATUS.md) para escolher o próximo trabalho. Este ín
 
 | Frente | Sequência | Referência |
 |---|---|---|
-| Arquitetura | ARQ-0 a ARQ-6A integradas → [ARQ-6B em avaliação](superpowers/plans/2026-12-16-arq6b.md) → ARQ-6C aguarda autorização para experimentar a proposta | [Plano e medições](superpowers/plans/2026-12-14-arquitetura.md#ensaio-da-arq-6a) |
+| Arquitetura | ARQ-0 a [ARQ-6B](superpowers/plans/2026-12-16-arq6b.md) integradas → [ARQ-6C em avaliação](superpowers/plans/2026-12-16-arq6c.md) → decisão do mantenedor sobre adoção | [Plano e medições](superpowers/plans/2026-12-14-arquitetura.md#ensaio-da-arq-6a) |
 | Acervo atual | 0 · fontes e orientação → S1 · vocação e quinhões → S2 · percurso de Sucessões → P1 · dosimetria e prescrição → A1 · demais laboratórios | [Plano de evolução](superpowers/plans/2026-12-11-evolucao.md) |
 | Lei e jurisprudência | C0 · levantamento → C1 · motor → C2 · resultado → C3 · lei seca → C4 · piloto → C5 · expansão | [Plano de contraste](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md) e [levantamentos jurídicos](contraste/README.md) |
 | Linhas do tempo (frente própria, aprovada em 13/12/2026; L1 na v0.2.60; L2 de Inventário na v0.2.63, de Prescrição civil na v0.2.64, de Recursos com Tutelas na v0.2.65 e de Prisão preventiva na v0.2.68) | L0 · levantamento → L1 · motor e Sucessão legítima → L2 · expansão por área → L3 · ligação com casos, contraste e recordação | [Plano das linhas do tempo](superpowers/plans/2026-12-13-linhas-do-tempo.md) e [levantamento L0](linhas/README.md) |
 
 ## Ponto de retomada
+
+**Arquitetura.** A [proposta #79](https://github.com/junior-aguiar-eng/Lume-Lab/pull/79) orienta o ensaio de catálogo global, assuntos e fontes compartilhadas. O [#80](https://github.com/junior-aguiar-eng/Lume-Lab/pull/80) consolidou o site como única entrega. A ARQ-6C comparou 14, 100 e 500 laboratórios até a conclusão de Elisa e Maré. O ganho apareceu nas escalas maiores. A recomendação é preservar o site atual com 14. A integração dos testes preserva a distribuição atual. Antes de qualquer troca, avaliar os resultados com o mantenedor e validar em celular físico.
 
 O [PR #30](https://github.com/junior-aguiar-eng/Lume-Lab/pull/30) concluiu a verificação técnica de A1 na v0.2.45. A revisão humana das sínteses e das fontes continua aberta. O [PR #29](https://github.com/junior-aguiar-eng/Lume-Lab/pull/29) já incorporou as perguntas pareadas nos quatro módulos de Sucessões.
 
