@@ -3,6 +3,7 @@
 ## 0.2.71 — Vigência do CC/1916 conferida
 
 - CC/1916, art. 1.806 (vigência em 1º/1/1917), conferido na versão de impressão do Planalto enviada pelo mantenedor. Fecha a última ficha pendente da linha da Sucessão legítima.
+- Resoluções CNJ 571/2024 e 695/2026 conferidas: datas do DJe/CNJ (30/8/2024 e 28/8/2026) confirmadas pelo mantenedor. A única ficha pendente nas linhas passa a ser o desfecho do EREsp 1.797.365 na Corte Especial.
 
 ## 0.2.70 — Marco da 2ª Seção na separação convencional
 

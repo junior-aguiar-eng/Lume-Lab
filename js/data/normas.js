@@ -890,6 +890,12 @@
     x.st = 'conferida'; x.conf = '2026-12-16'; delete x.pend;
     x.fonte = 'Planalto, versão de impressão da Lei 3.071/1916 (l3071impressao.htm), impressa em PDF pelo mantenedor em 16/12/2026: "Art. 1.806. O Código Civil entrará em vigor no dia 1º de janeiro de 1917." (DOU de 5/1/1916)';
     x.url = 'https://www.planalto.gov.br/ccivil_03/leis/l3071impressao.htm';
+    /* Datas do DJe/CNJ informadas pelo mantenedor em 16/12/2026; texto já conferido no PDF oficial. */
+    [['cnj-res571', '30/8/2024', 'Portal DORI'], ['cnj-res695', '28/8/2026', 'IRIB']].forEach(function (r) {
+      var y = N[r[0]];
+      y.st = 'conferida'; y.conf = '2026-12-16'; delete y.pend;
+      y.fonte = 'CNJ, PDF oficial da resolução (texto e cláusula de vigência na publicação); publicação no DJe/CNJ em ' + r[1] + ' confirmada pelo mantenedor em 16/12/2026, coincidente com o ' + r[2] + ' e com a data do arquivo no portal de atos do CNJ';
+    });
   })();
   Object.keys(N).forEach(function (id) { var x = N[id]; if (x.st === 'pendente' && !x.pend) x.pend = 'Sem conferência registrada.'; });
 })(typeof window !== 'undefined' ? window : globalThis);

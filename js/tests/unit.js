@@ -1149,7 +1149,7 @@
     });
     t('Linhas', 'conferência herdada das normas, sem estado próprio', function () {
       eq(LN.conferencia(['stf-t809', 'stf-t498'], L.normas), 'conferida');
-      eq(LN.conferencia(['stf-t809', 'cnj-res571'], L.normas), 'pendente');
+      eq(LN.conferencia(['stf-t809', 'stj-ce304'], L.normas), 'pendente');
       eq(LN.dados.some(function (l) { return 'st' in l || (l.faixas || []).some(function (f) { return 'st' in f; }); }), false, 'linha não declara conferência');
     });
     t('Linhas', 'Sucessão legítima: marcos e correções do piloto (P-1 a P-5)', function () {
