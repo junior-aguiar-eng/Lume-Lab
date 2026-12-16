@@ -163,7 +163,8 @@
     function grupo(titulo, arr) {
       if (!arr.length) return null;
       return [h('h4', { text: titulo }), h('ul', {}, arr.map(function (d) {
-        return h('li', { 'data-div': d.id }, h('span', { text: d.porque + ' ' }), h('span', { class: 'ct-sit', text: SITUACAO[d.situacao] || d.situacao }), ' ', UI.statusTag(d.st), ' ', linkModulo(d));
+        return h('li', { 'data-div': d.id }, h('span', { text: d.porque + ' ' }), h('span', { class: 'ct-sit', text: SITUACAO[d.situacao] || d.situacao }), ' ', UI.statusTag(d.st), ' ',
+          h('span', { class: 'muted', text: L.registry.get(d.modulo).titulo }));
       }))];
     }
     return h('section', { class: 'dw-ct', 'aria-label': 'Contraste entre lei e aplicação' },

@@ -1,6 +1,6 @@
 # Onde cada fonte é usada no LUME Lab
 
-**Proposta aprovada pelo mantenedor · 16/12/2026** · [#82](https://github.com/junior-aguiar-eng/Lume-Lab/pull/82) · etapa 1 em revisão · [Base c7bb3ba](https://github.com/junior-aguiar-eng/Lume-Lab/tree/c7bb3ba) · v0.2.71
+**Proposta aprovada pelo mantenedor · 16/12/2026** · [#82](https://github.com/junior-aguiar-eng/Lume-Lab/pull/82) · etapa 2 em revisão · [Base c7bb3ba](https://github.com/junior-aguiar-eng/Lume-Lab/tree/c7bb3ba) · v0.2.71
 
 A [ARQ-1](2026-12-14-arquitetura.md#1--corrigir-a-rastreabilidade-das-fontes) ligou fontes a regras e exercícios. A proposta amplia essa consulta a contrastes, linhas do tempo e etapas de casos. Funciona com o site atual, independentemente da adoção do experimento da ARQ-6C.
 
@@ -52,4 +52,12 @@ Na [base b801017](https://github.com/junior-aguiar-eng/Lume-Lab/tree/b801017), a
 
 O [teste do índice](../../../tests/indice_fontes.js) confere os vínculos e as variantes com os registros do acervo. Para revisar o art. 219 do CPC, execute `node scripts/fontes.js cpc219`. Em `laboratorios`, confira apenas `pc.recursos`. Em `casos`, confira `prazo` nas variantes `base` e `tardia` e `recurso` apenas em `base`.
 
-**Próxima decisão.** Aguardar a avaliação do mantenedor antes de iniciar a etapa 2.
+## Conferência da etapa 2
+
+O mantenedor integrou a etapa 1 pelo [#83](https://github.com/junior-aguiar-eng/Lume-Lab/pull/83) e autorizou a ficha de estudo. No site compilado, as 423 fichas foram percorridas em 320 px. As 335 com vínculos exibiram 345 links de laboratório e 52 de história. A contagem de histórias considera uma vez cada combinação de fonte e caso, inclusive quando o laboratório também cita a fonte. Já os 17 pares da tabela contam apenas combinações de fonte e laboratório acrescentadas pelas etapas.
+
+- Abra o Tema 809. Confira a explicação em **Como aplicação** e um único link para Sucessão legítima com os papéis de regra, contraste na aplicação e evolução normativa.
+- Abra o art. 219 do CPC. Confira um link para Recursos e prazos e outro para Elisa. No art. 132 do CC, expanda os cinco laboratórios pelo teclado e use Esc para voltar ao botão da fonte.
+- No fim da versão B de Elisa, explore o prazo. Mesmo o link da ficha do art. 203 do CPC, citado apenas na etapa recursal, volta ao fim da versão B. O [teste de navegação](../../../tests/fluxos_ui.py) verifica também o histórico e a retomada da Maré.
+
+**Próxima decisão.** Avaliar a ficha da etapa 2. O relatório de impacto da etapa 3 continua pendente.

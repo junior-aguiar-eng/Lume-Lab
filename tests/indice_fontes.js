@@ -66,6 +66,18 @@ assert.equal(base.size, 0);
 assert.deepEqual(observados, diretos);
 assert.deepEqual(comCasos, todos);
 
+// O resumo da ficha contém os destinos únicos e os papéis, sem etapas ou variantes.
+const fichas = structuredClone(L.criarUsosFicha(L.ui.casos));
+assert.deepEqual(Object.keys(fichas), Object.keys(indice));
+for (const [id, usos] of Object.entries(indice)) {
+  const destinos = fichas[id];
+  assert.deepEqual(destinos.casos, [...new Set(usos.casos.map(e => e.caso))]);
+  assert.deepEqual(destinos.laboratorios.map(l => l.modulo), Object.keys(usos.laboratorios));
+}
+assert.deepEqual(fichas.cpc219, { laboratorios: [
+  { modulo: 'pc.recursos', regra: true, exercicio: true, lei: false, aplicacao: false, evolucao: false }
+], casos: ['guindaste'] });
+
 const tema = indice['stf-t809'].laboratorios['civil.sucessoes'];
 assert.deepEqual(tema.contrastes, [{ id: 'suc-companheiro-1790', papel: 'aplicacao' }]);
 assert.deepEqual(tema.linhas.map(l => l.tipo), ['faixa', 'modulacao']);
@@ -91,6 +103,8 @@ const repetido = { ...L.mare, id: 'repetido', revisao: 2, etapas: [
   { ...etapa, fontes: ['cc1804', 'cc1804'] }, { ...etapa, id: 'volta' }
 ] };
 const sintetico = L.criarCatalogoCasos([repetido], {});
+const resumo = structuredClone(L.criarUsosFicha(sintetico));
+assert.deepEqual(resumo.cc1804.casos, ['repetido']);
 const visitas = L.criarIndiceFontes(sintetico).cc1804.casos;
 assert.deepEqual(Array.from(visitas, e => [e.caso, e.revisao, e.etapa]),
   [['repetido', 2, 'ato'], ['repetido', 2, 'volta']]);

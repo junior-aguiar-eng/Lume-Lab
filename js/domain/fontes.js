@@ -1,4 +1,4 @@
-/* Consulta interna. Só recebe o catálogo de casos validado, sem sessões da interface. */
+/* Vínculos das fontes. Recebe o catálogo de casos validado, sem sessões da interface. */
 (function (G) {
   'use strict';
   const L = G.LUME;
@@ -80,5 +80,21 @@
       }
     }
     return indice;
+  };
+
+  // A ficha só precisa dos destinos e papéis. Etapas, versões e marcos
+  // permanecem na consulta detalhada de revisão.
+  L.criarUsosFicha = function (casos) {
+    const fichas = Object.create(null);
+    for (const [id, usos] of Object.entries(L.criarIndiceFontes(casos))) {
+      const laboratorios = Object.entries(usos.laboratorios).map(([modulo, u]) => ({
+        modulo, regra: !!u.regras.length, exercicio: !!u.exercicios.length,
+        lei: u.contrastes.some(c => c.papel === 'lei'),
+        aplicacao: u.contrastes.some(c => c.papel === 'aplicacao'),
+        evolucao: !!u.linhas.length
+      }));
+      fichas[id] = { laboratorios, casos: [...new Set(usos.casos.map(e => e.caso))] };
+    }
+    return fichas;
   };
 })(typeof window !== 'undefined' ? window : globalThis);

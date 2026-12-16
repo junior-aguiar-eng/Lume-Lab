@@ -103,6 +103,9 @@ for (const lista of grupos.values()) {
   }
 }
 for (const arquivo of reais.values()) scripts.delete(arquivo);
+// Os cartões parciais do ensaio não têm regras nem fontes das etapas.
+// Derivar os destinos antes de separar os lotes, inclusive para áreas ainda não visitadas.
+scripts.set('js/domain/fontes.js', 'LUME.criarUsosFicha = () => (' + json(L.criarUsosFicha(L.ui.casos)) + ');');
 
 // Uma única cópia por ficha. Textos do mesmo diploma vão juntos para que
 // as remissões funcionem mesmo na primeira consulta. Cada lote simulado
