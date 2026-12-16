@@ -6,10 +6,9 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "build": "node scripts/site.js",
-    "offline": "node scripts/gerar-html.js",
     "test": "node js/tests/run.js && node tests/dose_historico.js && node tests/dose_segunda.js && node tests/dose_terceira.js && node tests/dose_efeitos.js && node tests/dose_prazos.js",
-    "check": "npm test && npm run build && npm run offline",
-    "verify": "npm run check && python -m unittest discover -s tests -p test_gerar_textos.py && python -m unittest discover -s tests -p html_avulso.py && python -m unittest discover -s tests -p contraste_ui.py && python -m unittest discover -s tests -p linha_normativa_ui.py && python tests/site.py",
+    "check": "npm test && npm run build",
+    "verify": "npm run check && python -m unittest discover -s tests -p test_gerar_textos.py && python -m unittest discover -s tests -p fluxos_ui.py && python -m unittest discover -s tests -p contraste_ui.py && python -m unittest discover -s tests -p linha_normativa_ui.py && python tests/site.py",
     "preview": "python -m http.server 4175 --bind 127.0.0.1 --directory dist/site"
   }
 }

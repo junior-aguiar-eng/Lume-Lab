@@ -1,4 +1,4 @@
-"""ARQ-6A. Com os dois builds atualizados, execute python tests/carga.py > carga.json.
+"""ARQ-6A. Com o site compilado, execute python tests/carga.py > carga.json.
 
 As expansões são exclusivas do ensaio. Não altera dist nem usa os estudos do usuário.
 """
@@ -16,9 +16,9 @@ from threading import Thread
 
 from playwright.sync_api import sync_playwright
 
+from site_local import arquivos_site
+
 ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / 'dist'
-BOOT = b'LUME.ui.boot();'
 # O clique ocorre dentro da página para não incluir uma ida ao controlador.
 INICIO = """
 window.medicao = new Promise((resolve, reject) => {
@@ -78,24 +78,11 @@ INVENTARIO = """
 """
 
 
-def artefatos(formato, extra):
-    if formato == 'site':
-        arquivos = {p.name: p.read_bytes() for p in (DIST / 'site').iterdir()}
-        alvo, = [nome for nome in arquivos if nome.endswith('.js')]
-    else:
-        arquivos = {'index.html': (DIST / 'LUME-Lab.html').read_bytes()}
-        alvo = 'index.html'
-    if arquivos[alvo].count(BOOT) != 1:
-        raise ValueError('Rever a posição do boot no build')
-    arquivos[alvo] = arquivos[alvo].replace(BOOT, extra + BOOT)
-    return arquivos
-
-
 @contextmanager
-def servidor(arquivos, site):
+def servidor(arquivos):
     # Mesma origem local nas duas visitas. O documento é relido e somente os
     # recursos estáticos do site têm cache. Interceptar rotas desativaria o cache.
-    conteudo = {k: gzip.compress(v, mtime=0) if site else v for k, v in arquivos.items()}
+    conteudo = {k: gzip.compress(v, mtime=0) for k, v in arquivos.items()}
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
@@ -107,8 +94,7 @@ def servidor(arquivos, site):
             self.send_header('Content-Type', tipo[nome.split('.')[-1]] + '; charset=utf-8')
             self.send_header('Content-Length', str(len(conteudo[nome])))
             self.send_header('Cache-Control', 'no-store' if nome == 'index.html' else 'max-age=3600')
-            if site:
-                self.send_header('Content-Encoding', 'gzip')
+            self.send_header('Content-Encoding', 'gzip')
             self.end_headers()
             self.wfile.write(conteudo[nome])
 
@@ -169,11 +155,11 @@ def medir(contexto, url, total, arquivos, quente):
         pagina.close()
 
 
-def ensaio(browser, formato, total, extra, repeticoes):
-    arquivos = artefatos(formato, extra)
-    dados = {'formato': formato, 'bytes': sum(map(len, arquivos.values()))}
+def ensaio(browser, total, extra, repeticoes):
+    arquivos = arquivos_site(extra)
+    dados = {'formato': 'site', 'bytes': sum(map(len, arquivos.values()))}
     amostras = {'fria': [], 'repetida': []}
-    with servidor(arquivos, formato == 'site') as (url, tamanho):
+    with servidor(arquivos) as (url, tamanho):
         dados['bytesCorpo'] = tamanho
         for _ in range(repeticoes):
             contexto = browser.new_context(viewport={'width': 1280, 'height': 812})
@@ -181,7 +167,7 @@ def ensaio(browser, formato, total, extra, repeticoes):
                 for visita, valores in amostras.items():
                     inv, medida = medir(contexto, url, total, arquivos, visita == 'repetida')
                     if visita == 'fria' and medida['bytesRecebidos'] != dados['bytesCorpo']:
-                        raise ValueError(f"Tamanho incorreto em {formato} com {total}: {medida}")
+                        raise ValueError(f"Tamanho incorreto no site com {total}: {medida}")
                     if dados.setdefault('inventario', inv) != inv:
                         raise ValueError('O acervo variou entre visitas')
                     valores.append(medida)
@@ -209,11 +195,7 @@ def main():
             extra = subprocess.check_output(['node', str(ROOT / 'tests/carga_acervo.js'), str(total)])
             if total == 14 and extra:
                 raise ValueError('O controle deve usar o build original')
-            for formato in ('site', 'avulso'):
-                dados = ensaio(browser, formato, total, extra, args.pares)
-                if formato == 'avulso' and dados['inventario'] != relatorio['resultados'][-1]['inventario']:
-                    raise ValueError('O site e o avulso carregaram acervos diferentes')
-                relatorio['resultados'].append(dados)
+            relatorio['resultados'].append(ensaio(browser, total, extra, args.pares))
         browser.close()
     print(json.dumps(relatorio, ensure_ascii=False, indent=2))
 

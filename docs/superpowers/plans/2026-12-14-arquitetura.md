@@ -62,7 +62,7 @@ Atualizar a base, conferir os PRs pendentes e registrar a situação encontrada 
 
 **Depende de 1 e 2.** Executar após 3 para evitar alterações simultâneas na navegação. Dividir em duas entregas.
 
-**4A · Contratos integrados pelo #70.** Os [testes Node](../../../tests/casos_integrados.js) exercitam o [contrato](../../DSL.md#62-casos-integrados) com Civil → Processo Civil → Civil e um segundo caso que reutiliza Invalidade. A consulta por módulo deve devolver dois casos para Invalidade, um para Tutelas e nenhum para PAD. Reordenar etapas conserva o destino por ID. Recusar identificadores repetidos, rotas ocupadas, fatos desconhecidos, entradas inválidas e referências ausentes. Reproduzir com `node js/tests/run.js`. Comparar as duas distribuições com a main em `a4a6520`.
+**4A · Contratos integrados pelo #70.** Os [testes Node](../../../tests/casos_integrados.js) exercitam o [contrato](../../DSL.md#62-casos-integrados) com Civil → Processo Civil → Civil e um segundo caso que reutiliza Invalidade. A consulta por módulo deve devolver dois casos para Invalidade, um para Tutelas e nenhum para PAD. Reordenar etapas conserva o destino por ID. Recusar identificadores repetidos, rotas ocupadas, fatos desconhecidos, entradas inválidas e referências ausentes. Reproduzir com `node js/tests/run.js`. Comparar o site com a main em `a4a6520`.
 
 **4B · Migração integrada pelo [#72](https://github.com/junior-aguiar-eng/Lume-Lab/pull/72).** A [declaração da Maré](../../../js/data/caso-mare.js) identifica cada etapa e os fatos fornecidos. A [sessão](../../../js/ui/casos.js) controla a visita temporária, a restauração e o retorno à resposta. Os cálculos sucessórios e o desafio documental continuam específicos da história. Rotas preservadas em `#sucessoes-caso` e `#sucessoes-caso/desafio`. Comparar com a ARQ-3 em `a4a6520` e com a base da migração em `6856665`.
 
@@ -91,9 +91,9 @@ A cessação da ameaça e a data de ajuizamento alimentam o cálculo. O risco de
 
 **Medir desde 0, repetir após 3 e 5.** A simulação anterior chegou a 514 links de menu e 82.513 px de altura no celular com 500 registros. Esses números descrevem a navegação. Para avaliar carregamento, usar também amostras com volumes representativos de regras, textos legais e exercícios, separando dados simulados dos reais.
 
-Medir tamanho bruto e comprimido do site, tamanho do arquivo avulso, tempo até a primeira interação, memória e abertura de rotas em ambiente reproduzível. Comparar 14, 100 e 500 entradas, em início frio e uso repetido. Propor os limites de carregamento após a linha de base.
+Medir tamanho bruto e comprimido do site, tempo até a primeira interação, memória e abertura de rotas em ambiente reproduzível. Comparar 14, 100 e 500 entradas, em início frio e uso repetido. Propor os limites de carregamento após a linha de base.
 
-**Critério de decisão.** Se as metas acordadas forem atendidas, manter a distribuição atual. Se houver gargalo comprovado, testar primeiro no site estático o carregamento por área com catálogo e índice de fontes disponíveis desde a abertura. A versão de arquivo único deve continuar plenamente utilizável sem rede. Qualquer mudança de formato offline exige decisão própria.
+**Critério de decisão.** Se as metas acordadas forem atendidas, manter a distribuição atual. Se houver gargalo comprovado, testar primeiro no site estático o carregamento por área com catálogo e índice de fontes disponíveis desde a abertura. A partir da decisão de 16/12/2026, a distribuição e os testes de carga abrangem apenas o site estático.
 
 ## Integração e reversão
 
@@ -105,8 +105,8 @@ Medir tamanho bruto e comprimido do site, tamanho do arquivo avulso, tempo até 
 
 ## Referência da ARQ-0 · v0.2.67
 
-- [x] Inventariar a base em `6ed3891` e medir o catálogo. Reproduzir com `npm run offline` e `python tests/escala.py` no ambiente de testes. A saída JSON lista IDs, rotas, chaves, campos, exercícios e suas fontes por módulo. As cópias em memória ficam restritas ao ensaio.
-- [x] Conferir as rotas históricas, a recuperação de um estudo com placar e os testes de exclusão e da Maré em `tests/html_avulso.py`. Ver resultados no PR de `chore/arq0-compatibilidade`.
+- [x] Inventariar a base em `6ed3891` e medir o catálogo. Reproduzir com `npm run build` e `python tests/escala.py` no ambiente de testes. A saída JSON lista IDs, rotas, chaves, campos, exercícios e suas fontes por módulo. As cópias em memória ficam restritas ao ensaio.
+- [x] Conferir as rotas históricas, a recuperação de um estudo com placar e os testes de exclusão e da Maré em `tests/fluxos_ui.py`. Ver resultados no PR de `chore/arq0-compatibilidade`.
 - [x] Avaliação do primeiro bloco e aprovação da ARQ-3 pelo mantenedor em 14/12/2026. O parecer sobre a narrativa e os gabaritos consta da etapa 5.
 
 | Entradas | Links no menu avulso | Cartões iniciais | Altura a 375 px | Altura a 1.280 px |
@@ -121,7 +121,7 @@ A chave de estudo é `lume.lab.<id>` com estado e placar. A preferência do menu
 
 ## Ensaio da ARQ-3 · navegação
 
-Na branch `feat/arq3-navegacao`, executar `npm run offline` e `python tests/escala.py`. Referência de 14/12/2026 em Linux x86-64, Chromium 156.0.8078.79 sem interface gráfica, Python 3.12.14 e Node 24.22.3. Janela com 812 px de altura. O arquivo avulso tem 1.716.439 bytes.
+A referência histórica usa a branch `feat/arq3-navegacao`. Para medir o site atual, executar `npm run build` e `python tests/escala.py`. Referência de 14/12/2026 em Linux x86-64, Chromium 156.0.8078.79 sem interface gráfica, Python 3.12.14 e Node 24.22.3. Janela com 812 px de altura. O arquivo avulso tem 1.716.439 bytes.
 
 | Entradas | Links no menu | Cartões no catálogo por vez | Altura do início a 375 px | Altura do início a 1.280 px |
 |---:|---:|---:|---:|---:|
@@ -142,6 +142,8 @@ Com os dois casos integrados, o mesmo ensaio no Chromium 156 manteve cinco links
 **Resultado para avaliação do mantenedor · 16/12/2026.** Na [base 07c06f2](https://github.com/junior-aguiar-eng/Lume-Lab/tree/07c06f2) o site abriu o catálogo em 206 ms. Com 500 laboratórios simulados, a mediana subiu para 1.049 ms e o JavaScript voltou a ser transferido em todas as cinco repetições. Depois da carga, as medianas de abertura dos dois casos permaneceram abaixo de 34 ms. O principal custo observado está na entrada no aplicativo. A ARQ-6B aguarda decisão.
 
 ### Volume e transferência
+
+As medições dos dois formatos abaixo são o registro histórico do [#78](https://github.com/junior-aguiar-eng/Lume-Lab/tree/dbe643f). A comparação com o avulso foi encerrada. Os comandos atuais exercitam apenas o site.
 
 | Laboratórios | Regras | Exercícios | Fichas | Textos | Site bruto | Site gzip | HTML avulso |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -184,7 +186,7 @@ npm run check
 python tests/carga.py > /tmp/lume-arq6a.json
 ```
 
-O [ensaio](../../../tests/carga.py) lê os builds sem alterar `dist`. O JSON inclui cada visita, medianas, ambiente, inventário e bytes. Para uma conferência rápida, use `--pares 1`. Os tempos variam entre máquinas e execuções. O servidor temporário em 127.0.0.1 entrega o site com gzip e permite cache dos recursos por uma hora. O HTML avulso é relido inteiro sem compressão ou recursos externos. Isso aproxima a leitura local sem medir o protocolo `file://`, uma conexão de internet ou um celular real.
+O [ensaio](../../../tests/carga.py) lê o site compilado sem alterar `dist`. O JSON inclui cada visita, medianas, ambiente, inventário e bytes. Para uma conferência rápida, use `--pares 1`. Os tempos variam entre máquinas e execuções. O servidor temporário em 127.0.0.1 entrega o site com gzip e permite cache dos recursos por uma hora. A medição local não representa uma conexão de internet ou um celular real.
 
 Ao contrário do ensaio de busca, o [gerador](../../../tests/carga_acervo.js) acrescenta ao código entregue declarações independentes antes do boot. Repete os 14 modelos em ordem, com novos identificadores, regras, exercícios e um volume proporcional de fichas e textos. O último lote parcial reutiliza referências da base quando necessário. Os 14 reais permanecem intactos. Os dados expandidos existem apenas no ensaio. A serialização pode expandir estruturas originalmente compartilhadas, enquanto a repetição de redações pode favorecer compressão e reúso de strings. Os valores de 100 e 500 representam cenários de carga, sem prever o peso exato de conteúdo jurídico inédito.
 

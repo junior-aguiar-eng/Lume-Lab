@@ -9,7 +9,7 @@ Ao começar ou retomar uma tarefa, leia [STATUS](docs/STATUS.md), [decisões per
 - Separe fontes em js/data, regras por área em js/modules, cálculos em js/domain e apresentação em js/ui. Use a estrutura de módulos descrita em docs/DSL.md.
 - Preserve IDs de módulos, rotas, chaves locais e semântica dos casos. Documente e teste migrações.
 - Registre incertezas jurídicas. Não marque uma fonte como conferida por inferência nem trate testes técnicos como validação editorial.
-- Prefira exemplos fictícios, arquivos locais e funcionamento offline. Nunca envie entradas do estudante a serviços externos.
+- Use exemplos fictícios e recursos locais. A única entrega é o site estático em `dist/site`. Nunca envie entradas do estudante a serviços externos.
 - Mantenha os botões da mesma tarefa em uma faixa horizontal, inclusive no celular. Preserve as alternativas de questões. Siga o [padrão de ações](docs/README.md#padrão-de-ações-horizontais).
 - Execute npm run check durante o trabalho e npm run verify antes de integrar. Verifique git diff --check e os arquivos novos. Explique testes que não puder executar.
 - Não edite dist nem a referência de regressão à mão. Não publique o site, altere visibilidade ou reescreva histórico sem autorização expressa.

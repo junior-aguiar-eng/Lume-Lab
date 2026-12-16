@@ -5,7 +5,7 @@ Estas decisões orientam entregas no computador e na nuvem. Ao rever uma decisã
 ## Produto e arquitetura
 
 - O LUME Lab tem repositório, acervo e evolução próprios, separados do LUME. O código é público. A publicação do site permanece desligada até autorização expressa do mantenedor.
-- Preserve a aplicação estática, o HTML avulso sem rede, os links diretos, os identificadores e o progresso local. O Git sincroniza arquivos versionados. Os dados de estudo do navegador ficam no dispositivo.
+- Em 16/12/2026 o mantenedor definiu o site estático como única entrega. A retirada do HTML avulso elimina a segunda compilação e concentra os testes na versão destinada aos estudantes. A decisão vale também para as etapas de arquitetura. Preserve os links diretos, os identificadores e o progresso local. O Git sincroniza arquivos versionados. Os dados de estudo do navegador ficam no dispositivo.
 - Mantenha as fontes, regras, cálculos e interface nas camadas descritas no [guia técnico](README.md) e nos [contratos dos módulos](DSL.md). Preserve as cinco áreas e o escopo do [roteiro](ROADMAP.md).
 - [Arquitetura do acervo](superpowers/plans/2026-12-14-arquitetura.md), aprovada em 14/12/2026 (UTC). Preservar a autonomia de cada laboratório e separar sua classificação do ID. Casos podem atravessar áreas e reutilizar módulos. Um laboratório pode participar de vários casos ou de nenhum.
 - Navegação aprovada em 14/12/2026. O menu tem cinco destinos (Início, Laboratórios, Casos integrados, Calculadoras e Sobre o projeto). A busca local combina área e assunto, exibe até 24 resultados por página e preserva o retorno ao resultado. A consulta fica na memória da aba, fora da URL e do armazenamento persistente. A exploração iniciada na Maré conserva o retorno à etapa.

@@ -1,4 +1,4 @@
-"""Contraste entre lei e aplicação no HTML avulso, em Chromium com rede bloqueada.
+"""Contraste entre lei e aplicação no site compilado, em Chromium com rede bloqueada.
 
 Piloto da C4: as divergências aprovadas em Inventário (I-1 testamento, I-2 incapaz) e em Sucessão legítima
 (S-1 companheiro, S-2 maior de 70) aparecem no resultado, nas demais visões, na lei seca e na ficha da norma.
@@ -6,13 +6,12 @@ Expansão da C5: Sucessão em geral (G-1 ato infracional) e Sucessão testament�
 O teste confere comportamento programado: sinal discreto, painel recolhido, filtro de fundamentos, faixa,
 matriz, árvore, retorno ao laboratório, teclado e 375 px. Não valida a classificação jurídica, que segue
 pendente de conferência editorial (governança).
-Gere o HTML antes. Passe seu caminho em LUME_HTML para testar a cópia de entrega.
+Gere o site antes com npm run build.
 """
-import os
-from pathlib import Path
-from unittest import TestCase
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import expect
+
+from site_local import SiteLocal
 
 INV, SUC, GER, TEST = 'civil.inventario', 'civil.sucessoes', 'civil.sucessaogeral', 'civil.testamentaria'
 CENARIO = "([id, s]) => window.LUME.ui.storeFor(window.LUME.registry.get(id)).setMany(s)"
@@ -30,34 +29,9 @@ INTEGRACAO = """() => {
 }"""
 
 
-class ContrasteUI(TestCase):
-    @classmethod
-    def setUpClass(cls):
-        arquivo = Path(os.getenv('LUME_HTML') or Path(__file__).resolve().parents[1] / 'dist/LUME-Lab.html')
-        cls.html = arquivo.resolve(strict=True)
-        cls.url = 'http://127.0.0.1/LUME-Lab.html'
-        p = sync_playwright().start()
-        cls.addClassCleanup(p.stop)
-        cls.browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
-        cls.addClassCleanup(cls.browser.close)
-
+class ContrasteUI(SiteLocal):
     def abrir(self, largura, modulo=INV, antes=None):
-        context = self.browser.new_context(offline=True, viewport={'width': largura, 'height': 950})
-        self.addCleanup(context.close)
-        page = context.new_page()
-        erros, externos = [], []
-        page.on('pageerror', lambda erro: erros.append(str(erro)))
-
-        def responder(rota):
-            if rota.request.url == self.url:
-                rota.fulfill(path=self.html, content_type='text/html; charset=utf-8')
-            else:
-                externos.append(rota.request.url)
-                rota.abort()
-        context.route('**/*', responder)
-        self.addCleanup(lambda: self.assertEqual(erros, []))
-        self.addCleanup(lambda: self.assertEqual(externos, []))
-        page.goto(self.url)
+        page = self.pagina(largura)
         if antes:
             page.evaluate(antes)
         page.evaluate('r => { location.hash = "#" + r; }', modulo.replace('.', '-'))

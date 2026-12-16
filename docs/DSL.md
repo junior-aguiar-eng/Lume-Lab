@@ -187,7 +187,7 @@ recall: [
 
 ### 6.2 Casos integrados
 
-O site e o HTML avulso carregam [o contrato](../js/domain/casos.js), [a declaração da Maré](../js/data/caso-mare.js) e [a do guindaste](../js/data/caso-guindaste.js). Os [percursos sintéticos](../tests/casos_integrados.js) ficam nos testes. O contrato é independente das famílias e dos microcasos de cada laboratório.
+O site carrega [o contrato](../js/domain/casos.js), [a declaração da Maré](../js/data/caso-mare.js) e [a do guindaste](../js/data/caso-guindaste.js). Os [percursos sintéticos](../tests/casos_integrados.js) ficam nos testes. O contrato é independente das famílias e dos microcasos de cada laboratório.
 
 `LUME.criarCatalogoCasos(casos, paginas)` recebe uma lista de declarações e um objeto com as rotas de página já ocupadas. Também reserva o início, os módulos e as rotas atuais das famílias. Uma configuração inválida lança `LumeError` de tipo `config`. O catálogo não registra páginas nem altera os módulos.
 

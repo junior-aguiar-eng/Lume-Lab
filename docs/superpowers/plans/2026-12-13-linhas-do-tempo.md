@@ -19,7 +19,7 @@ O diferencial do LUME é ligar a linha do tempo ao caso. A data relevante não �
 3. **Superação e modulação são curadoria.** Nenhuma base pública marca a superação de um precedente. Cada ligação `supera` ou `modula` tem fonte e entra como `pendente` até a revisão humana, como no contraste.
 4. **Vigência calculada, não presumida.** Data de vigência segue a cláusula da lei e a LC 95/1998, art. 8º, § 1º. A data de assinatura não substitui a de publicação. O levantamento registra as duas quando divergem.
 5. **Recorte honesto.** Fora do recorte é um estado visível (`fora`), não um vazio. A linha não sugere que antes do primeiro marco não havia regra.
-6. **Separação de camadas e offline.** Dados em `js/data`, validação em `js/domain`, componente em `js/ui`. Funciona no HTML avulso, sem rede, como o resto do site.
+6. **Separação de camadas.** Dados em `js/data`, validação em `js/domain`, componente em `js/ui`. Testar no site compilado com requisições externas bloqueadas.
 
 ## Modelo
 
@@ -58,7 +58,7 @@ Analisar o piloto, corrigir seus marcos e inventariar, por laboratório, as perg
 
 ### L1 · Motor, componente e primeira linha
 
-`js/data/linhas.js`, validação em `js/domain/linhas.js`, componente `linha-normativa` em `js/ui` (distinto de `js/ui/timeline.js`, que desenha prazos do caso). Primeira linha: Sucessão legítima, com o piloto corrigido, entrando como `pendente`. Teclado, 375 px, modo escuro, movimento reduzido e HTML avulso.
+`js/data/linhas.js`, validação em `js/domain/linhas.js`, componente `linha-normativa` em `js/ui` (distinto de `js/ui/timeline.js`, que desenha prazos do caso). Primeira linha: Sucessão legítima, com o piloto corrigido, entrando como `pendente`. Teclado, 375 px, modo escuro, movimento reduzido e site compilado.
 
 **Aceite** — Testes de validação e de interface; referência de regressão inalterada; `npm run verify` aprovado.
 
