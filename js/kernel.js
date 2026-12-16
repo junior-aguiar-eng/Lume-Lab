@@ -194,7 +194,13 @@
     len: ['["len", x]', 'tamanho de lista ou texto', 'não é lista nem texto'],
     count: ['["count", lista, "campo", valor]', 'quantos itens têm campo igual a valor', 'não é lista']
   };
-  L.dsl = { ev: ev, OPS: OPS, ARITY: ARITY, check: check, DOC: DOC };
+  function explicacao(expl, env) {
+    if (expl === undefined) return '';
+    var texto = Array.isArray(expl) ? ev(expl, env) : expl;
+    if (typeof texto !== 'string') throw D('a explicação deve produzir texto', expl);
+    return texto;
+  }
+  L.dsl = { ev: ev, explicacao: explicacao, OPS: OPS, ARITY: ARITY, check: check, DOC: DOC };
 
   /* ---------- motor ---------- */
   function statusOf(b) {
@@ -594,7 +600,7 @@
       })(vw, '');
     });
     /* Pergunta de contraste: leitura 'lei' avalia a resposta na leitura literal; div restringe aos cenários em que a divergência dispara. */
-    (mod.recall || []).forEach(function (q) { out.push({ where: 'recordação ' + q.id, when: q.when, x: q.correct, opts: q.opts.map(function (o) { return o.v; }), tpl: q.q + ' ' + (q.expl || ''), leitura: q.leitura === 'lei' ? 'lei' : undefined, div: q.div }); });
+    (mod.recall || []).forEach(function (q) { out.push({ where: 'recordação ' + q.id, when: q.when, x: q.correct, opts: q.opts.map(function (o) { return o.v; }), tpl: q.q, expl: q.expl, leitura: q.leitura === 'lei' ? 'lei' : undefined, div: q.div }); });
     (mod.cases || []).forEach(function (c) { c.partes.forEach(function (x, i) { if (x && x.t) out.push({ where: 'microcaso ' + c.id + '[' + i + ']', tpl: x.t }); }); });
     return out;
   }
@@ -607,7 +613,9 @@
       if (item.opts) { if (item.opts.indexOf(String(r)) < 0) throw LumeError('dsl', 'resposta correta ' + JSON.stringify(r) + ' não está entre as alternativas'); }
       else bool(r, item.x);
     }
-    if (item.tpl) { var miss = Object.keys(U.tplRefs(item.tpl, {})).filter(function (q) { return !has(env, q) || env[q] === undefined; }); if (miss.length) throw LumeError('ref', 'texto usa valor indefinido: ' + miss.join(', ')); }
+    var tpl = item.tpl;
+    if (item.opts) tpl += ' ' + explicacao(item.expl, env);
+    if (tpl) { var miss = Object.keys(U.tplRefs(tpl, {})).filter(function (q) { return !has(env, q) || env[q] === undefined; }); if (miss.length) throw LumeError('ref', 'texto usa valor indefinido: ' + miss.join(', ')); }
   }
 
   L.validate = function (mod, o) {
@@ -715,7 +723,11 @@
     });
     (mod.invariants || []).forEach(function (iv) { chk(iv.when, 'Invariante ' + iv.id); chk(iv.expr, 'Invariante ' + iv.id); });
     var vx = viewExprs(mod);
-    vx.forEach(function (it) { chk(it.x, it.where); chk(it.when, it.where); if (it.cell) { chk(it.cell.expr, it.where); chk(it.cell.indetWhen, it.where); chk(it.cell.zeroWhen, it.where); } });
+    vx.forEach(function (it) {
+      chk(it.x, it.where); chk(it.when, it.where);
+      if (Array.isArray(it.expl)) chk(it.expl, it.where);
+      if (it.cell) { chk(it.cell.expr, it.where); chk(it.cell.indetWhen, it.where); chk(it.cell.zeroWhen, it.where); }
+    });
     (mod.views || []).forEach(function (vw) { if (vw.rows && vw.rows.var !== undefined && !known[vw.rows.var]) errors.push('Visão ' + vw.id + ': linha usa variável inexistente ' + vw.rows.var); if (vw.cols && vw.cols.var !== undefined && !known[vw.cols.var]) errors.push('Visão ' + vw.id + ': coluna usa variável inexistente ' + vw.cols.var); });
     /* varredura estrita */
     var en = enumerate(mod, o.cap || 6000), bad = [], inv = [], indet = 0, fm = 0, firedAny = {}, msgAny = {}, resShown = {};

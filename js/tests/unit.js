@@ -967,6 +967,14 @@
       eq(falha(m, /recordação q-via-lei: resposta correta "Judicial" não está entre as alternativas/), true);
       m = recMod(); m.recall[1].expl = '{naoExiste}';
       eq(falha(m, /recordação q-via-lei: texto usa valor indefinido: naoExiste/), true);
+      m = recMod(); m.recall[1].expl = ['if', ['eq', '$viaTxt', 'Judicial'], '{viaTxt}', '{naoExiste}'];
+      eq(falha(m, /texto usa valor indefinido/), false, 'só interpola a explicação escolhida na leitura da pergunta');
+      m.recall[1].expl[2] = '{naoExiste}';
+      eq(falha(m, /texto usa valor indefinido: naoExiste/), true);
+      m.recall[1].expl[2] = 140;
+      eq(falha(m, /a explicação deve produzir texto/), true);
+      m.recall[1].expl = ['if', true];
+      eq(temErro(m, /aridade inválida/), true);
       m = recMod(); m.recall[1].q = 'Pela letra, {outroNaoExiste}?';
       eq(falha(m, /texto usa valor indefinido: outroNaoExiste/), true, 'o enunciado também é conferido');
       m = recMod(); m.recall[1].when = ['eq', '$testamento', 'nao'];
