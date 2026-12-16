@@ -1,6 +1,6 @@
 # Onde cada fonte é usada no LUME Lab
 
-**Proposta aprovada pelo mantenedor · 16/12/2026** · [#82](https://github.com/junior-aguiar-eng/Lume-Lab/pull/82) · etapa 3 em revisão · [Base c7bb3ba](https://github.com/junior-aguiar-eng/Lume-Lab/tree/c7bb3ba) · v0.2.71
+**Proposta aprovada pelo mantenedor · 16/12/2026** · [#82](https://github.com/junior-aguiar-eng/Lume-Lab/pull/82) · etapa 3 integrada pelo [#85](https://github.com/junior-aguiar-eng/Lume-Lab/pull/85) · [Base c7bb3ba](https://github.com/junior-aguiar-eng/Lume-Lab/tree/c7bb3ba) · v0.2.71
 
 A [ARQ-1](2026-12-14-arquitetura.md#1--corrigir-a-rastreabilidade-das-fontes) ligou fontes a regras e exercícios. A proposta amplia essa consulta a contrastes, linhas do tempo e etapas de casos. Funciona com o site atual, independentemente da adoção do experimento da ARQ-6C.
 
@@ -72,4 +72,4 @@ O mantenedor integrou a etapa 2 pelo [#84](https://github.com/junior-aguiar-eng/
 | #77 | `dbe643f` | `a1a71ec` | 3 | CC/1916 e Resoluções CNJ 571 e 695 passaram de pendentes a conferidos. |
 | #84 | `478f94f` | `c246702` | 0 | A alteração de interface preservou as fontes e os vínculos. |
 
-Os [testes do relatório](../../../tests/impacto_fontes.js) também simulam a retirada integral de uma ficha, a alteração de uma transcrição compartilhada, a troca do estado de um contraste e uma remissão inexistente. A execução é local e sob demanda. A avaliação do relatório pelo mantenedor continua pendente.
+Os [testes do relatório](../../../tests/impacto_fontes.js) também simulam a retirada integral de uma ficha, a alteração de uma transcrição compartilhada, a troca do estado de um contraste e uma remissão inexistente. A execução é local e sob demanda. A comparação entre `c246702` e `0c5f570` confirmou que a integração do relatório preservou as fontes e seus vínculos.
