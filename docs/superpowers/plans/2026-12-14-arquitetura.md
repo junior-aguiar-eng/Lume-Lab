@@ -1,6 +1,6 @@
 # LUME Lab · Plano de arquitetura para expansão do acervo
 
-**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · ARQ-6B integrada · ARQ-6C em avaliação**
+**Plano aprovado pelo mantenedor em 14/12/2026 (UTC) · ARQ-6C integrada · adoção adiada**
 
 Base de análise · [v0.2.67, main em 6ed3891](https://github.com/junior-aguiar-eng/Lume-Lab/tree/6ed3891) · 14 laboratórios, 5 áreas, 66 exercícios e 1 caso integrado. O [PR #65](https://github.com/junior-aguiar-eng/Lume-Lab/pull/65) do Claude estava em rascunho e ficou fora dessa base.
 
@@ -8,7 +8,7 @@ Base de análise · [v0.2.67, main em 6ed3891](https://github.com/junior-aguiar-
 
 Cada laboratório deve funcionar sozinho. O estudante encontra o instituto por área, assunto ou busca. Ao abrir uma história, percorre uma sequência de decisões que pode atravessar áreas e voltar a um laboratório já visitado. A qualidade de um caso depende do que se aprende ao relacionar as etapas. Não haverá meta de incluir todos os laboratórios em narrativas.
 
-**Limite da execução.** Em 16/12/2026, o mantenedor aprovou a [ARQ-6A integrada pelo #78](https://github.com/junior-aguiar-eng/Lume-Lab/pull/78) e autorizou a [proposta da ARQ-6B](2026-12-16-arq6b.md). Após o [#79](https://github.com/junior-aguiar-eng/Lume-Lab/pull/79), autorizou a [ARQ-6C](2026-12-16-arq6c.md) apenas como experimento. A adoção depende de nova decisão.
+**Limite da execução.** Em 16/12/2026, o mantenedor aprovou a [ARQ-6A integrada pelo #78](https://github.com/junior-aguiar-eng/Lume-Lab/pull/78) e autorizou a [proposta da ARQ-6B](2026-12-16-arq6b.md). Após o [#79](https://github.com/junior-aguiar-eng/Lume-Lab/pull/79), autorizou a [ARQ-6C](2026-12-16-arq6c.md) apenas como experimento. O mantenedor aprovou o experimento integrado pelo [#81](https://github.com/junior-aguiar-eng/Lume-Lab/pull/81) e adiou a adoção.
 
 | Bloco | Entregas | Decisão ao final |
 |---|---|---|
@@ -39,6 +39,8 @@ Atualizar a base, conferir os PRs pendentes e registrar a situação encontrada 
 **Aceite.** Registrar o resultado de `npm run verify` e as medições iniciais em 375 e 1.280 px. Demonstrar abertura de estudos antigos, cancelamento de exclusão e recuperação do estudo livre. Reproduzir a lacuna da etapa 1 na revisão efetivamente usada.
 
 ### 1 · Corrigir a rastreabilidade das fontes
+
+A [ampliação proposta](2026-12-16-rastreabilidade.md) para contrastes, linhas normativas e etapas de casos aguarda validação do mantenedor.
 
 **Depende de 0.** Começar pela [ficha da norma](https://github.com/junior-aguiar-eng/Lume-Lab/blob/6ed3891/js/ui/core.js#L210-L215). Reunir os usos em mensagens de regras e exercícios, diferenciando cada origem. Em entrega posterior, estender o índice aos contrastes, às linhas do tempo e às etapas de casos. Explicitar os conteúdos ainda sem referências estruturadas.
 

@@ -1,0 +1,49 @@
+# Onde cada fonte é usada no LUME Lab
+
+**Proposta para validação do mantenedor · 16/12/2026** · [Base c7bb3ba](https://github.com/junior-aguiar-eng/Lume-Lab/tree/c7bb3ba) · v0.2.71
+
+A [ARQ-1](2026-12-14-arquitetura.md#1--corrigir-a-rastreabilidade-das-fontes) ligou fontes a regras e exercícios. A proposta amplia essa consulta a contrastes, linhas do tempo e etapas de casos. Funciona com o site atual, independentemente da adoção do experimento da ARQ-6C.
+
+## O que o estudante veria
+
+Na ficha da fonte, manter **Usada em**, com um link por laboratório e a indicação dos usos diretos. Reunir os casos em um grupo próprio, com um link por história. Em fichas extensas, deixar os grupos expansíveis por teclado. Conservar a explicação jurídica do contraste que a ficha já exibe. Exibir o papel da fonte sem repetir a explicação.
+
+| Ficha | Exemplo de leitura proposta |
+|---|---|
+| CC, art. 151 | **Invalidade do negócio jurídico** · Exercício. **Caso integrado** · O guindaste de Elisa. |
+| STF, Tema 809 | **Sucessão legítima** · Regra, contraste na aplicação e evolução normativa. A mesma fonte aparece na faixa e na modulação. |
+| CPC, art. 219 | **Recursos e prazos** · Regra e exercício. **Caso integrado** · O guindaste de Elisa. A citação na etapa civil da história não torna esse artigo uma regra do laboratório de Prescrição e decadência. |
+| CP, art. 109 | Preservar os links para Prescrição da pretensão punitiva e Prescrição no processo disciplinar, mesmo antes de visitar o PAD. |
+
+O link de caso abre a entrada normal da história ou retoma a tentativa da aba. A ficha não revela etapas futuras, provas, respostas ou variantes. Em Elisa, a versão B continua encerrada na segunda etapa, inclusive ao navegar pelo histórico. Uma referência indica onde estudar. Sua presença, isoladamente, não determina a regra aplicável aos fatos do aluno.
+
+## O que a revisão jurídica precisa localizar
+
+O registro completo fica na revisão do projeto. Por exemplo, uma mudança no art. 219 do CPC pede conferir a regra e os dois exercícios de Recursos e prazos, além de duas etapas de Elisa. A etapa de prazo existe nas versões A e B. A de recurso só existe em A. O relatório deve distinguir esses destinos sem criar uma etapa ou uma resposta a partir da citação.
+
+Inventário de leitura da revisão indicada, com 423 fichas cadastradas. Cada linha acumula as anteriores. Contamos uma vez cada combinação de fonte e laboratório. Para examinar o impacto de um caso, usamos o laboratório declarado pela etapa. O vínculo continua identificado como uso pelo caso.
+
+| Referências consideradas | Fontes distintas | Pares distintos | Acréscimo de pares |
+|---|---:|---:|---:|
+| Regras e exercícios do índice atual | 289 | 311 | — |
+| Também os 25 contrastes e as 20 linhas normativas | 320 | 345 | 34 |
+| Também as oito etapas de Maré e Elisa | 335 | 362 | 17 |
+
+São **46 fontes e 51 pares adicionais** no recorte ampliado. Os 17 pares exclusivos de etapas precisam permanecer separados dos usos diretos. As 88 fichas sem vínculo nesse recorte podem aparecer em outros recursos, como calculadoras. A contagem não justifica excluir fichas nem alterar sua classificação.
+
+## Entregas propostas
+
+1. **Índice e conferência interna.** Derivar os vínculos das declarações abaixo, preservando o contrato de `LUME.usosPorNorma` e os totais atuais até a conferência. Validar os destinos, deduplicar ocorrências idênticas e conservar papéis diferentes. Comparar a lista com o inventário desta base e explicar alterações posteriores no PR. Entregar primeiro esta etapa para revisão, sem mudança visual.
+2. **Ficha do estudante.** A partir do índice conferido, apresentar os dois grupos propostos. Preservar as rotas, o foco ao voltar, o progresso, o texto das fontes e a distinção entre leitura literal e aplicação. Verificar teclado e telas de 320 e 375 px. Nenhum painel técnico ou relatório de desenvolvimento entra na navegação pública.
+3. **Impacto de alterações.** Produzir sob demanda, para o PR, a diferença entre a base e a revisão proposta, inclusive usos removidos. Listar fontes modificadas, itens potencialmente afetados e referências pendentes. Uma mudança relevante reabre a revisão pertinente conforme a [governança](../../governanca.md). O revisor humano avalia vigência, exceções, modulação e efeito nas hipóteses e registra sua decisão no PR. O relatório não concede validação jurídica.
+
+| Origem | Dados para reproduzir a conferência e preservar o contexto |
+|---|---|
+| [Regras e exercícios](../../../js/kernel.js) | Ler as mensagens `rules[].say[].b` e o campo `basis` nas rodadas e nos grupos de exercícios. Conservar o módulo e o ID de cada item. |
+| [Contrastes](../../../js/ui/contraste.js) | Em `LUME.divergencias`, distinguir `lei` de `aplicacao` por módulo e divergência. `textos` aponta trechos de lei seca. Preservar essas remissões sem inferir uma ficha jurídica pela coincidência do artigo. |
+| [Evolução normativa](../../../js/data/linhas.js) | Em `LUME.linhas.dados`, ler `faixas[].normas`, `faixas[].mod.normas` e `intervalo.normas`. Conservar pergunta, marco e datas. Verificar o Tema 809 na modulação e a Lei 14.010/2020 no intervalo. |
+| [Casos](../../../js/domain/casos.js) | Ler `etapas[].fontes` dos casos registrados. Identificar caso, revisão, etapa e módulo. Derivar as variantes permitidas pelo percurso existente. Duas etapas do mesmo módulo permanecem distintas. |
+
+**Critérios de aceite.** Nenhuma perda dos 311 pares iniciais. Nenhum ID inexistente nos vínculos declarados. Uma fonte repetida em vários papéis preserva cada origem sem multiplicar links. Testar o retorno do PAD, as duas versões de Elisa, a Maré e um caso que repita um módulo. Respostas e dados locais do estudante ficam fora do índice e dos relatórios. Citações livres, mapas, calculadoras e inferências automáticas de fundamento ficam fora desta primeira ampliação.
+
+**Decisão solicitada.** Validar a separação entre a ficha de estudo e o relatório de revisão, o tratamento dos casos e a sequência das entregas. A primeira autorização de implementação proposta abrange apenas o índice e sua conferência interna.
