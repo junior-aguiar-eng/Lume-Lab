@@ -110,8 +110,7 @@ class ContrasteUI(SiteLocal):
         painel.locator('summary').press('Enter')
         expect(painel.locator('.ct-lei')).to_contain_text(lei)
         expect(painel.locator('.ct-apl')).to_contain_text(aplicacao)
-        estado = 'validada' if pergunta in ('ciencia', 'interrupcao') else 'a validar'
-        expect(painel.locator('.ct-why .tag.st')).to_contain_text(estado)
+        expect(painel.locator('.ct-why .tag.st')).to_have_count(0)  # selos só no modo editor
         self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), largura)
         page.get_by_role('tab', name='Recordação ativa').press('Enter')
         par = page.locator('.rq-par')
@@ -203,8 +202,7 @@ class ContrasteUI(SiteLocal):
                 quadro = page.locator(f'.drawer article.lit[data-k="{artigo}"] details.ct-lit')
                 quadro.locator('summary').press('Enter')
                 expect(quadro.locator('.ct-item')).to_have_count(total)
-                estado = 'validada' if modulo == 'ca.pad' else 'a validar'
-                expect(quadro.locator('.tag.st')).to_contain_text([estado] * total)
+                expect(quadro.locator('.tag.st')).to_have_count(0)  # selos só no modo editor
                 self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 375)
 
     def test_revisao_da_preventiva(self):
@@ -316,7 +314,7 @@ class ContrasteUI(SiteLocal):
             expect(painel.locator('.ct-apl .chip').filter(has_text=numero)).to_have_count(1)
         expect(painel.locator('.ct-apl .chip').filter(has_text='Resolução CNJ 35')).to_have_count(1)
         expect(painel.locator('.ct-why')).to_contain_text('a aplicação amplia a letra')
-        expect(painel.locator('.ct-why .tag.st')).to_contain_text('a validar')
+        expect(painel.locator('.ct-why .tag.st')).to_have_count(0)  # selos só no modo editor
         # resultado que só a letra mostra (inventariante do processo judicial) entra como linha sem valor
         solo = page.locator('dd.ct-solo')
         expect(solo).to_contain_text('não se aplica neste cenário')
@@ -607,7 +605,7 @@ class ContrasteUI(SiteLocal):
         expect(quadro).to_have_attribute('open', '')
         expect(quadro.locator('.ct-item')).to_have_count(2)
         expect(quadro.locator('.chip').filter(has_text='1.808.767')).to_have_count(1)
-        expect(quadro.locator('.tag.st').first).to_contain_text('a validar')
+        expect(quadro.locator('.tag.st')).to_have_count(0)  # selos só no modo editor
         expect(art.locator('.lit-i')).to_have_count(0)
         chips = quadro.locator('.chip').all_inner_texts()
         self.assertEqual(len(chips), len(set(chips)))

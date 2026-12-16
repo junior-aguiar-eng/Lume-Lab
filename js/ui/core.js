@@ -72,7 +72,18 @@
     var m = UI.KIND[k] || { l: k, g: '?' };
     return h('span', { class: 'tag kind k-' + k, title: m.l }, h('span', { class: 'g', 'aria-hidden': 'true', text: m.g }), m.l);
   };
+  /* Modo editor: selos de conferência, motivo da pendência, notas editoriais (n.ed) e avisos say.ed.
+     O site publicado é sempre a visão do estudante; no ambiente de desenvolvimento, ?aluno na URL mostra essa visão. */
+  if (/[?&]aluno(?:[=&]|$)/.test((G.location && G.location.search) || '')) L.publico = true;
+  UI.editor = function () { return !L.publico; };
+  /* Para o estudante: só a fonte oficial e a data da consulta, e apenas de normas já conferidas. */
+  UI.fonteOficial = function (n, cls) {
+    if (!n || L.status(n) === 'pendente' || !(n.url || n.fonte)) return null;
+    var nome = n.fonte || n.ref;
+    return h('p', { class: cls || 'dw-src' }, 'Fonte oficial: ', n.url ? h('a', { href: n.url, target: '_blank', rel: 'noopener', text: nome }) : nome, n.conf ? ' · consulta em ' + U.fmtDate(n.conf) + '.' : '.');
+  };
   UI.statusTag = function (st) {
+    if (!UI.editor()) return null;
     var m = UI.STATUS[st] || UI.STATUS.pendente;
     return h('span', { class: 'tag st st-' + st, title: m.d }, h('span', { class: 'g', 'aria-hidden': 'true', text: m.g }), m.l);
   };
@@ -81,6 +92,7 @@
     if (!ids.length) return h('span', { class: 'basis none', text: 'sem base normativa' });
     return h('span', { class: 'basis' }, ids.map(function (id) {
       var n = L.normas[id], st = n ? L.status(n) : 'sem-base';
+      if (!UI.editor()) return h('button', { type: 'button', class: 'chip', title: n ? n.ref : id, on: { click: function (e) { e.stopPropagation(); UI.openNorma(id); } } }, n ? n.ref : id);
       return h('button', { type: 'button', class: 'chip st-' + st, title: (n ? n.ref : id) + ' — ' + UI.STATUS[st].l, on: { click: function (e) { e.stopPropagation(); UI.openNorma(id); } } },
         h('span', { class: 'g', 'aria-hidden': 'true', text: UI.STATUS[st].g }), n ? n.ref : id);
     }));
@@ -242,7 +254,7 @@
     o = o || {}; var n = L.normas[id], mod = modAtual();
     if (!o.keepFocus && (!drawer || drawer.hidden)) lastFocus = document.activeElement;
     if (!n) { moldura('Norma não encontrada', 'Norma', [], 'norma', h('p', { text: id })); return; }
-    var st = L.status(n);
+    var st = L.status(n), ed = UI.editor();
     var sel = h('select', { 'aria-label': 'Status editorial local', on: { change: function () { if (sel.value === n.st) delete L.overrides[id]; else L.overrides[id] = sel.value; UI.openNorma(id, { keepFocus: true }); if (UI.refresh) UI.refresh(); } } },
       ['pendente', 'conferida', 'validada'].map(function (s) { return h('option', { value: s, selected: s === st, text: UI.STATUS[s].l }); }));
     var lits = textosDe(id), temLei = mod && L.leiSeca && L.leiSeca[mod.id];
@@ -253,13 +265,14 @@
       })) : null,
       h('section', { class: 'dw-sin', 'aria-label': 'Síntese do laboratório' }, lits.length ? h('h3', { class: 'dw-sec', text: 'Síntese do laboratório' }) : null,
         h('p', { class: 'dw-sint', text: n.sint }),
-        h('div', { class: 'dw-row' }, UI.statusTag(st), n.st !== st ? h('span', { class: 'tag', text: 'status alterado localmente' }) : null),
-        h('p', { class: 'muted', text: UI.STATUS[st].d }),
+        ed ? h('div', { class: 'dw-row' }, UI.statusTag(st), n.st !== st ? h('span', { class: 'tag', text: 'status alterado localmente' }) : null) : null,
+        ed ? h('p', { class: 'muted', text: UI.STATUS[st].d }) : null,
         n.obs ? h('p', { class: 'note', text: n.obs }) : null,
-        n.conf ? h('p', { class: 'dw-src' }, 'Conferida em ' + U.fmtDate(n.conf) + ' — ', n.url ? h('a', { href: n.url, target: '_blank', rel: 'noopener', text: n.fonte }) : n.fonte + '.') : null,
-        n.st === 'pendente' && n.pend ? h('p', { class: 'note' }, h('strong', { text: 'Por que está pendente: ' }), n.pend) : null,
+        !ed ? UI.fonteOficial(n) : n.conf ? h('p', { class: 'dw-src' }, 'Conferida em ' + U.fmtDate(n.conf) + ' — ', n.url ? h('a', { href: n.url, target: '_blank', rel: 'noopener', text: n.fonte }) : n.fonte + '.') : null,
+        ed && n.st === 'pendente' && n.pend ? h('p', { class: 'note' }, h('strong', { text: 'Por que está pendente: ' }), n.pend) : null,
+        ed && n.ed ? h('p', { class: 'note' }, h('strong', { text: 'Nota editorial: ' }), n.ed) : null,
         h('p', { class: 'warn-note', text: lits.length ? 'A síntese é uma paráfrase do laboratório; o texto oficial está acima.' : 'A síntese acima é uma paráfrase do laboratório, não o texto oficial. Confira a fonte antes de citar.' }),
-        UI.site ? null : h('label', { class: 'dw-ed' }, 'Status editorial (sobreposição local deste navegador)', sel),
+        UI.site || !ed ? null : h('label', { class: 'dw-ed' }, 'Status editorial (sobreposição local deste navegador)', sel),
         UI.contraste ? UI.contraste.fichaNorma(id) : null,
         usosDaFonte(id))]);
     var c = d.querySelector(o.keepFocus ? '[role=tab][aria-selected=true]' : '.dw-close'); if (c) c.focus();

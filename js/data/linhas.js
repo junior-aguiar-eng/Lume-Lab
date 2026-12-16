@@ -210,7 +210,7 @@
     faixas: [
       { de: '2016-03-18', ate: '2018-12-03', k: 'lei', rot: 'Letra do art. 304: só o recurso impede; sem precedente do STJ sobre a contestação', normas: ['cpc304'] },
       { de: '2018-12-04', ate: '2019-10-02', k: 'juris', rot: 'Sim, a contestação basta (3ª Turma, REsp 1.760.966)', normas: ['stj-resp1760966', 'cpc304'] },
-      { de: '2019-10-03', ate: null, k: 'controv', rot: 'Divergência entre Turmas: 3ª admite a contestação; 1ª exige o agravo (REsp 1.797.365). Corte Especial sem desfecho conferido', normas: ['stj-resp1760966', 'stj-resp1797365', 'stj-ce304'] }
+      { de: '2019-10-03', ate: null, k: 'controv', rot: 'Divergência entre Turmas: 3ª admite a contestação; 1ª exige o agravo (REsp 1.797.365). Corte Especial em julgamento desde 5/8/2026', normas: ['stj-resp1760966', 'stj-resp1797365', 'stj-ce304'] }
     ]
   });
   /* ---------- Prisão preventiva · pp.cautelares (L2) ---------- */

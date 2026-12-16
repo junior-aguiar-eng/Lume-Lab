@@ -30,7 +30,8 @@
   n('lei9882-4', 'Lei 9.882/1999, art. 4º, §1º', 'lei', 'Subsidiariedade: a ADPF não é admitida havendo outro meio eficaz de sanar a lesividade.');
   n('lei9882-2', 'Lei 9.882/1999, art. 2º, I', 'lei', 'Podem propor ADPF os legitimados para a ação direta de inconstitucionalidade.');
   n('stf-pertinencia', 'STF, pertinência temática na ADI', 'juris', 'Para legitimados especiais, como a confederação sindical, o STF exige relação direta entre as finalidades institucionais do autor e o objeto da impugnação.');
-  n('stf-adpf-municipal', 'Orientação do STF sobre ADPF contra lei municipal', 'juris', 'A ADPF é admitida contra lei municipal quando o parâmetro é a Constituição Federal, em razão da ausência de ADI contra lei municipal e da exigência de subsidiariedade.', 'pendente', 'Conferir precedente de referência antes de citar.');
+  n('stf-adpf-municipal', 'Orientação do STF sobre ADPF contra lei municipal', 'juris', 'A ADPF é admitida contra lei municipal quando o parâmetro é a Constituição Federal, em razão da ausência de ADI contra lei municipal e da exigência de subsidiariedade.', 'pendente');
+  N['stf-adpf-municipal'].ed = 'Conferir precedente de referência antes de citar.';
   n('stf-recepcao', 'Orientação do STF sobre direito pré-constitucional', 'juris', 'Conflito entre lei anterior à Constituição e o novo texto é questão de recepção ou revogação, não de inconstitucionalidade; não cabe ADI, e a ADPF é a via concentrada.', 'pendente', 'Conferir precedente de referência antes de citar.');
   n('lei12063', 'Lei 9.868/1999, arts. 12-A a 12-H (Lei 12.063/2009)', 'lei', 'Procedimento da ação direta de inconstitucionalidade por omissão.');
   n('sv10', 'Súmula Vinculante 10', 'sumula', 'Viola a reserva de plenário a decisão de órgão fracionário que afasta a incidência de lei sem declará-la inconstitucional.');
@@ -65,7 +66,7 @@
   n('stj-resp1368123', 'STJ, REsp 1.368.123/SP (2ª Seção, DJe 8/6/2015)', 'juris', 'No regime da comunhão parcial, o cônjuge concorre com os descendentes apenas quanto aos bens particulares do falecido.', 'conferida', 'Acórdão do Min. Raul Araújo (vencida a Min. Nancy Andrighi).');
   n('stj-resp1472945', 'STJ, REsp 1.472.945/RJ (3ª T., Rel. Min. Ricardo Villas Bôas Cueva, j. 23/10/2014)', 'juris', 'No regime da separação convencional de bens, o cônjuge sobrevivente concorre com os descendentes.', 'conferida', 'Orientação que superou a posição do REsp 992.749/MS.');
   n('stj-resp992749', 'STJ, REsp 992.749/MS (3ª T.)', 'juris', 'Entendimento anterior, superado: afastava a concorrência do cônjuge casado em separação convencional.', 'conferida', 'Linha vencida; mantida no laboratório como contraste.');
-  n('stj-resp1617650', 'STJ, REsp 1.617.650/RS (3ª T., j. 11/6/2019, Inf. 651)', 'juris', 'A reserva da quarta parte (art. 1.832) não se aplica quando o cônjuge concorre com descendentes comuns e exclusivos (filiação híbrida).', 'conferida', 'Fontes secundárias grafam o número como 1.617.501; conferir antes de citar.');
+  n('stj-resp1617650', 'STJ, REsp 1.617.650/RS (3ª T., j. 11/6/2019, Inf. 651)', 'juris', 'A reserva da quarta parte (art. 1.832) não se aplica quando o cônjuge concorre com descendentes comuns e exclusivos (filiação híbrida).', 'conferida', 'Algumas fontes secundárias grafam o número como 1.617.501.');
   n('cjf-enun527', 'CJF, Enunciado 527 (V Jornada de Direito Civil)', 'doutrina', 'Na filiação híbrida, não se reserva a quarta parte da herança ao cônjuge sobrevivente.', 'conferida');
   n('stf-t1236', 'STF, Tema 1.236 (ARE 1.309.642)', 'tema', 'Nos casamentos e uniões estáveis envolvendo pessoa maior de 70 anos, o regime de separação do art. 1.641, II, do CC pode ser afastado por expressa manifestação de vontade das partes, mediante escritura pública.', 'conferida', 'Conferir o instrumento exigido (escritura pública) antes de citar.');
   n('dout-hibrido', 'Corrente minoritária sobre filiação híbrida', 'doutrina', 'Parte da doutrina sustenta a reserva da quarta parte também na sucessão híbrida, tratando todos como descendentes comuns.', 'pendente');
@@ -128,7 +129,8 @@
   n('cpc311', 'CPC, art. 311', 'lei', 'Tutela da evidência, independentemente de perigo de dano: abuso do direito de defesa, tese repetitiva com prova documental, depósito, prova documental sem contraprova razoável. Liminar apenas nos incisos II e III.');
   n('stj-resp1760966', 'STJ, REsp 1.760.966/SP (3ª T., 4/12/2018)', 'juris', 'A contestação, como manifestação inequívoca de resistência, também impede a estabilização da tutela antecedente; a interpretação não se limita ao agravo de instrumento.', 'conferida', 'Seguido em precedentes posteriores (ex.: REsp 1.938.645/CE, 4ª T., 2024).');
   n('stj-resp1797365', 'STJ, REsp 1.797.365/RS (1ª T., j. 3/10/2019)', 'juris', 'Orientação diversa: somente o agravo de instrumento obsta a estabilização, na literalidade do art. 304.', 'conferida', 'Linha contrária à do REsp 1.760.966/SP.');
-  n('stj-ce304', 'STJ, Corte Especial — embargos de divergência sobre o art. 304 (julgamento iniciado em 5/8/2026)', 'juris', 'A Corte Especial passou a examinar se a contestação, sem agravo, basta para impedir a estabilização. Conferir o desfecho antes de citar.', 'pendente', 'Notícia de imprensa; resultado não verificado.');
+  n('stj-ce304', 'STJ, Corte Especial — embargos de divergência sobre o art. 304 (julgamento iniciado em 5/8/2026)', 'juris', 'A Corte Especial passou a examinar se a contestação, sem agravo, basta para impedir a estabilização. Conferir o desfecho antes de citar.', 'pendente');
+  N['stj-ce304'].ed = 'Notícia de imprensa; resultado não verificado.';
   n('cpc219', 'CPC, art. 219', 'lei', 'Na contagem de prazo em dias, estabelecido por lei ou pelo juiz, computam-se somente os dias úteis.');
   n('cpc220', 'CPC, art. 220', 'lei', 'Suspende-se o curso do prazo processual de 20 de dezembro a 20 de janeiro, inclusive.');
   n('cpc224', 'CPC, art. 224', 'lei', 'Exclui-se o dia do começo e inclui-se o do vencimento; o prazo começa no primeiro dia útil após a intimação.');
@@ -341,7 +343,8 @@
   conf('cjf270', ['cjf-enun270']);
   conf('stfPortal', ['stf-recepcao']);
   N['stf-recepcao'].ref = 'STF, ADI 2/DF (Pleno, Rel. Min. Paulo Brossard, j. 6/2/1992)';
-  N['stf-recepcao'].obs = 'Tese localizada em publicação temática do STF. Conferir os inteiros teores da ADI 2/DF e da ADI 5.565 AgR (Pleno, j. 05/09/2022). A ADPF tem fundamento próprio na Lei 9.882/1999.';
+  N['stf-recepcao'].obs = 'Precedentes de referência: ADI 2/DF e ADI 5.565 AgR (Pleno, j. 05/09/2022). A ADPF tem fundamento próprio na Lei 9.882/1999.';
+  N['stf-recepcao'].ed = 'Tese localizada em publicação temática do STF. Conferir os inteiros teores da ADI 2/DF e da ADI 5.565 AgR.';
   /* súmulas: URL individual de cada enunciado */
   [['stj-sum195', 195], ['stj-sum220', 220], ['stj-sum243', 243], ['stj-sum415', 415], ['stj-sum438', 438], ['stj-sum659', 659]].forEach(function (x) { N[x[0]].url = 'https://scon.stj.jus.br/SCON/sumstj/toc.jsp?sumula=' + x[1] + '.num.'; });
   N['stf-sum497'].url = 'https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30&sumula=2108';
@@ -812,7 +815,8 @@
     N.lei11441.conf = D; N.lei11441.fonte = 'Planalto, texto da Lei 11.441, de 4/1/2007 (DOU 5/1/2007)'; N.lei11441.url = 'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11441.htm';
     n('cnj-res35-15-orig', 'Resolução CNJ 35/2007, art. 15 (redação original)', 'lei', 'O recolhimento dos tributos incidentes deve anteceder a lavratura da escritura.', 'conferida');
     N['cnj-res35-15-orig'].conf = D; N['cnj-res35-15-orig'].fonte = 'CNJ, texto original da Resolução 35, de 24/4/2007 (vigência na publicação, art. 54)'; N['cnj-res35-15-orig'].url = 'https://www.cnj.jus.br/wp-content/uploads/2016/07/rescnj_35.pdf';
-    N['cnj-res35-15-orig'].obs = 'A data de publicação no DJ não foi localizada (entre 24/4 e 3/5/2007); a linha começa na data do ato.';
+    N['cnj-res35-15-orig'].obs = 'A linha do tempo começa na data do ato.';
+    N['cnj-res35-15-orig'].ed = 'A data de publicação no DJ não foi localizada (entre 24/4 e 3/5/2007).';
     n('cnj-res571', 'Resolução CNJ 571/2024', 'lei', 'Altera a Resolução CNJ 35/2007 e inclui os arts. 12-A (interessado incapaz) e 12-B (testamento). Vigência na publicação (art. 3º).', 'pendente');
     N['cnj-res571'].pend = 'Texto e cláusula de vigência conferidos no PDF oficial do CNJ; a data do DJe (30/8/2024) vem do Portal DORI, porque a página do ato no CNJ não responde ao acesso automatizado.';
     N['cnj-res571'].url = 'https://atos.cnj.jus.br/files/original2309432024083066d251371bc21.pdf';
@@ -827,7 +831,8 @@
     ['stj-ea2', 'stj-ea3'].forEach(function (id) {
       N[id].conf = D; N[id].url = U;
       N[id].fonte = 'STJ, página oficial dos Enunciados administrativos (texto e datas de corte conferidos em 14/12/2026)';
-      N[id].obs = 'A data da sessão do Plenário que aprovou o enunciado não consta da página oficial e não foi usada como marco: a linha usa a data de publicação da decisão recorrida.';
+      N[id].obs = 'Na linha do tempo, o marco é a data de publicação da decisão recorrida.';
+      N[id].ed = 'A data da sessão do Plenário que aprovou o enunciado não consta da página oficial e não foi usada como marco.';
     });
   })();
   /* ---- L2 · linhas do tempo: fontes da Prisão preventiva (14/12/2026) ---- */
