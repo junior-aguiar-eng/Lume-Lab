@@ -154,6 +154,7 @@
           { f: 'j1', t: 'm6', k: 'interpreta' }, { f: 'j2', t: 'p1', k: 'interpreta' }, { f: 'j3', t: 'm1', k: 'interpreta' }, { f: 'j4', t: 'm3', k: 'interpreta' }
         ]
       },
+      { id: 'linha', type: 'linha-normativa', title: 'Evolução normativa', marcos: { fato: 'Data do fato (consumação)', julgamento: 'Exame da prescrição' } },
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [parecer(20), apelacao(3), parecer(21), apelacao(2)] }
     ],
     recall: [

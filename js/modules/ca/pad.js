@@ -78,11 +78,11 @@
         showWhen: '$cienciaChefia', probe: ['2018-08-10', '2019-02-10'], help: 'Informe a data da notícia recebida pela chefia antes ou no mesmo dia da ciência da autoridade competente.' }
     ],
     divergencias: [
-      { id: 'pad-ciencia', situacao: 'integracao', st: 'pendente',
+      { id: 'pad-ciencia', situacao: 'integracao', st: 'validada',
         textos: ['l8112:142'], lei: ['l8112-142'], aplicacao: ['stj-sum635'],
         hipotese: 'O § 1º não identifica qual das duas ciências inicia a contagem.',
         porque: 'A Súmula 635 do STJ adota a ciência da autoridade competente para instaurar o procedimento. A notícia anterior à chefia sem essa competência não antecipa o prazo.' },
-      { id: 'pad-interrupcao', situacao: 'restricao', st: 'pendente',
+      { id: 'pad-interrupcao', situacao: 'restricao', st: 'validada',
         textos: ['l8112:142'], lei: ['l8112-142-3'], aplicacao: ['stj-sum635', 'l8112-152'],
         hipotese: 'Leitura isolada dos §§ 3º e 4º do art. 142',
         porque: 'O § 3º menciona a decisão final. No PAD federal ordinário sem decisão, a Súmula 635 do STJ limita a interrupção a 140 dias. No 141º dia recomeça o prazo integral, independentemente do saldo anterior.' }
@@ -162,7 +162,11 @@
       { id: 'q-interrupcao', div: 'pad-interrupcao',
         q: 'Segundo a Súmula 635 do STJ, o que ocorreu com o prazo após o 140º dia sem decisão final?',
         opts: opcoesInterrupcao, correct: ['if', '$interrompida', 'interrompido', 'integral'], expl: 'O novo prazo integral começou em {retomada|date}. O vencimento nominal é {limite|date}.', b: ['stj-sum635', 'l8112-152'] },
-      { id: 'q-sit', q: 'Neste cenário, a pretensão punitiva disciplinar prescreveu?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$prescrita', 'sim', 'nao'], expl: 'Vencimento nominal: {limite|date}. Prazo: {termoTxt}.', b: ['l8112-142', 'stj-sum635'] },
+      { id: 'q-sit', q: 'Neste cenário, a pretensão punitiva disciplinar prescreveu?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$prescrita', 'sim', 'nao'],
+        expl: ['if', ['and', '$decOcorrida', ['ne', '$seg140', ''], ['eq', '$limite', null]],
+          'A decisão final ocorreu durante a interrupção, até o 140º dia. O prazo não voltou a correr. Por isso, não há novo vencimento a calcular.',
+          'Vencimento nominal: {limite|date}. Prazo: {termoTxt}.'],
+        b: ['l8112-142', 'stj-sum635'] },
       { id: 'q-140', q: 'Depois de quantos dias da primeira instauração válida e tempestiva do PAD ordinário o prazo recomeça por inteiro, se o processo não terminou?', when: ['ne', '$seg140', ''], opts: O([['100', '100 dias'], ['140', '140 dias'], ['180', '180 dias']]), correct: '140', expl: 'Após os 140 dias de interrupção, o 141º dia já conta para o novo prazo integral (Súmula 635 do STJ).', b: ['stj-sum635'] }
     ],
     cases: [{ id: 'c1', titulo: 'Ciência, instauração e decisão', partes: ['O fato chegou ao conhecimento da autoridade em ', { v: 'dataCiencia' }, ' e a penalidade em tese é ', { v: 'penalidade' }, '. ', { t: 'Situação: {situacao}.' }], pergunta: 'Mova a decisão para dentro dos 140 dias e depois para fora.' }],

@@ -967,6 +967,14 @@
       eq(falha(m, /recordação q-via-lei: resposta correta "Judicial" não está entre as alternativas/), true);
       m = recMod(); m.recall[1].expl = '{naoExiste}';
       eq(falha(m, /recordação q-via-lei: texto usa valor indefinido: naoExiste/), true);
+      m = recMod(); m.recall[1].expl = ['if', ['eq', '$viaTxt', 'Judicial'], '{viaTxt}', '{naoExiste}'];
+      eq(falha(m, /texto usa valor indefinido/), false, 'só interpola a explicação escolhida na leitura da pergunta');
+      m.recall[1].expl[2] = '{naoExiste}';
+      eq(falha(m, /texto usa valor indefinido: naoExiste/), true);
+      m.recall[1].expl[2] = 140;
+      eq(falha(m, /a explicação deve produzir texto/), true);
+      m.recall[1].expl = ['if', true];
+      eq(temErro(m, /aridade inválida/), true);
       m = recMod(); m.recall[1].q = 'Pela letra, {outroNaoExiste}?';
       eq(falha(m, /texto usa valor indefinido: outroNaoExiste/), true, 'o enunciado também é conferido');
       m = recMod(); m.recall[1].when = ['eq', '$testamento', 'nao'];
@@ -1232,6 +1240,20 @@
       eq(['2020-01-23', '2021-02-24', '2024-12-11'].map(function (d) { return r('prev-conversao', { ato: d }).k; }), ['controv', 'juris', 'juris']);
       eq(r('prev-conversao', { ato: '2025-01-10' }).normas[0], 'stj-sum676');
       eq([r('prev-revisao', { julgamento: '2022-03-07' }).k, r('prev-revisao', { julgamento: '2022-03-08' }).normas[0]], ['lei', 'stf-adi6581']);
+    });
+    t('Linhas', 'Prescrição penal: Lei 12.234 pelo fato, Lei 15.160 pelo fato e HC 176.473 pelo exame', function () {
+      function l(id) { return LN.dados.filter(function (x) { return x.id === id; })[0]; }
+      function r(id, datas) { return LN.resolver(l(id), datas, '2026-12-16'); }
+      eq(LN.porModulo('penal.prescricao').map(function (x) { return x.id; }), ['pres-retroativa', 'pres-prazo-minimo', 'pres-reducao-etaria', 'pres-acordao']);
+      eq(LN.marcosDe(LN.porModulo('penal.prescricao')), ['fato', 'julgamento']);
+      /* DOU de 6/5/2010, vigência na publicação: mesmo corte do laboratório de dosimetria (dataFato < 2010-05-06). */
+      eq([r('pres-retroativa', { fato: '2010-05-05' }).normas[0], r('pres-retroativa', { fato: '2010-05-06' }).normas[0]], ['cp110-2-7209', 'cp110']);
+      eq([r('pres-prazo-minimo', { fato: '2010-05-05' }).rot, r('pres-prazo-minimo', { fato: '2010-05-06' }).rot], ['Dois anos', 'Três anos']);
+      /* Mesmo corte do laboratório: fatoPos15160 = dataFato >= 2025-07-04. */
+      eq([r('pres-reducao-etaria', { fato: '2025-07-03' }).normas[1], r('pres-reducao-etaria', { fato: '2025-07-04' }).normas[1]], ['cf5-xl', 'lei15160']);
+      eq(r('pres-acordao', { julgamento: '2007-11-29' }).k, 'fora');
+      eq([r('pres-acordao', { julgamento: '2020-04-26' }).k, r('pres-acordao', { julgamento: '2020-04-27' }).k], ['controv', 'juris']);
+      ['pres-retroativa', 'pres-prazo-minimo', 'pres-reducao-etaria', 'pres-acordao'].forEach(function (id) { eq(LN.validar(l(id), { normas: L.normas }), [], id); });
     });
   })();
   L.unitSuite = function () {

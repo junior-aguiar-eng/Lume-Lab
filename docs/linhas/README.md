@@ -119,7 +119,12 @@ Estado: **implementada na v0.2.68 (L2)**, em curadoria. Diferenças em relação
 | Acórdão confirmatório interrompe? | `julgamento` | `controv` · interrompe sempre (HC 176.473, Plenário, 27/4/2020) | `cp117`, `stf-hc176473` |
 | Suspensão por embargos e recursos inadmissíveis (art. 116, III) | `fato` ou `ato` | sem regra · desde 23/1/2020 | `cp116` |
 
-Estado: pronta. **A conferir:** data do DOU da Lei 12.234 (o texto do Planalto traz só a data da lei, 5/5/2010). **Q-3, decidida em 13/12/2026: pergunta retirada.** Motivo original: a natureza material da causa suspensiva do art. 116, III, e portanto o marco (`fato` ou `ato`), precisa de precedente de referência antes de virar faixa.
+Estado: **implementada na v0.2.72 (L2)**, em curadoria. Diferenças em relação à tabela:
+
+- DOU da Lei 12.234 conferido: 6/5/2010, com vigência na publicação (art. 3º). O corte é o mesmo do laboratório de dosimetria (fato anterior a 6/5/2010).
+- As faixas anteriores começam na CF/1988, como nas demais linhas penais, e citam as redações da Lei 7.209/1984 (art. 109, VI, e art. 110, § 2º) conferidas no Planalto.
+- Entrou a redução etária do art. 115 com a ressalva da Lei 15.160/2025, pela data do fato e com o corte de 4/7/2025 que o laboratório já usa.
+- O acórdão confirmatório é lido na data do exame da prescrição, porque a mudança veio de interpretação do Plenário e não de lei nova. A faixa `controv` começa na Lei 11.596/2007 (DOU 30/11/2007), que pôs o acórdão no art. 117, IV. Antes dela a pergunta fica `fora`. **Q-3, decidida em 13/12/2026: pergunta retirada.** Motivo original: a natureza material da causa suspensiva do art. 116, III, e portanto o marco (`fato` ou `ato`), precisa de precedente de referência antes de virar faixa.
 
 ### Dosimetria e execução · ferramenta `penal-dosimetria` · prioridade 7
 

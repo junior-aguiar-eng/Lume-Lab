@@ -1,5 +1,12 @@
 # Registro de alterações
 
+## 0.2.72 — Linhas do tempo da Prescrição penal
+
+- Aba "Evolução normativa" no laboratório de Prescrição penal, com quatro perguntas: retroativa entre o fato e a denúncia e prazo mínimo do art. 109, VI (ambas pela data do fato, corte da Lei 12.234/2010 em 6/5/2010), redução etária nos crimes com violência sexual contra a mulher (Lei 15.160/2025, corte de 4/7/2025, igual ao do laboratório) e interrupção pelo acórdão confirmatório (pela data do exame: divergência desde a Lei 11.596/2007 e HC 176.473 desde 27/4/2020).
+- Fontes novas conferidas no Planalto: redações da Lei 7.209/1984 para o art. 109, VI, e o art. 110, § 2º, e a Lei 11.596/2007 (DOU 30/11/2007). A ficha da Lei 12.234/2010 passa a registrar o DOU de 6/5/2010, que fecha a pendência do levantamento.
+- A pergunta do art. 116, III, segue fora (Q-3).
+- A aba deixa de exibir ao estudante o aviso interno "Em curadoria". O estado de curadoria segue registrado nos dados (`curadoria: 'pendente'`) e no levantamento, para uso editorial.
+
 ## 0.2.71 — Vigência do CC/1916 conferida
 
 - CC/1916, art. 1.806 (vigência em 1º/1/1917), conferido na versão de impressão do Planalto enviada pelo mantenedor. Fecha a última ficha pendente da linha da Sucessão legítima.

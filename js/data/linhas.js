@@ -252,4 +252,48 @@
       { de: '2022-03-08', ate: null, k: 'juris', rot: 'Revisão até o fim da cognição plena em segundo grau; o atraso obriga a reavaliar, sem soltura automática (ADI 6.581)', normas: ['stf-adi6581', 'cpp316'] }
     ]
   });
+  /* ---------- Prescrição penal · penal.prescricao ----------
+     Lei 12.234/2010: DOU de 6/5/2010, vigência na publicação (art. 3º). Norma penal mais gravosa: só alcança fatos a partir dela (CF, art. 5º, XL).
+     Lei 15.160/2025: o laboratório já usa o corte de 4/7/2025 pela data do fato. Q-3: art. 116, III, fora até haver precedente de referência. */
+  var PRP = 'penal.prescricao';
+
+  linha('pres-retroativa', {
+    modulo: PRP, marco: 'fato',
+    pergunta: 'A prescrição pela pena aplicada alcança o período entre o fato e a denúncia?',
+    porque: 'A Lei 12.234/2010 revogou o § 2º do art. 110 e proibiu termo inicial anterior à denúncia ou queixa. Como agrava a situação do réu, a regra nova só vale para fatos praticados a partir de 6/5/2010; para os anteriores, a retroativa continua a alcançar o intervalo entre o fato e o recebimento da denúncia.',
+    faixas: [
+      { de: '1988-10-05', ate: '2010-05-05', k: 'lei', rot: 'Alcança: a pena aplicada pode ter termo inicial anterior ao recebimento da denúncia (art. 110, § 2º)', normas: ['cp110-2-7209', 'cf5-xl'] },
+      { de: '2010-05-06', ate: null, k: 'lei', rot: 'Não alcança: nenhum termo inicial anterior à denúncia ou queixa (art. 110, § 1º)', normas: ['cp110', 'lei12234'] }
+    ]
+  });
+
+  linha('pres-prazo-minimo', {
+    modulo: PRP, marco: 'fato',
+    pergunta: 'Qual o prazo prescricional quando o máximo da pena é inferior a um ano?',
+    porque: 'O prazo do art. 109, VI, passou de dois para três anos com a Lei 12.234/2010. Por ser mais gravoso, o prazo novo só alcança fatos praticados a partir da vigência da lei.',
+    faixas: [
+      { de: '1988-10-05', ate: '2010-05-05', k: 'lei', rot: 'Dois anos', normas: ['cp109-vi-7209', 'cf5-xl'] },
+      { de: '2010-05-06', ate: null, k: 'lei', rot: 'Três anos', normas: ['cp109', 'lei12234'] }
+    ]
+  });
+
+  linha('pres-reducao-etaria', {
+    modulo: PRP, marco: 'fato',
+    pergunta: 'Agente menor de 21 anos ou maior de 70, crime com violência sexual contra a mulher: o prazo cai pela metade?',
+    porque: 'A Lei 15.160/2025 excluiu a redução do art. 115 nos crimes que envolvem violência sexual contra a mulher. A vedação é mais gravosa e só alcança fatos a partir da publicação e vigência, em 4/7/2025.',
+    faixas: [
+      { de: '1988-10-05', ate: '2025-07-03', k: 'lei', rot: 'Sim: a redução pela metade vale para qualquer crime', normas: ['cp115', 'cf5-xl'] },
+      { de: '2025-07-04', ate: null, k: 'lei', rot: 'Não: a redução fica vedada nesses crimes', normas: ['cp115', 'lei15160'] }
+    ]
+  });
+
+  linha('pres-acordao', {
+    modulo: PRP, marco: 'julgamento',
+    pergunta: 'O acórdão que apenas confirma a condenação interrompe a prescrição?',
+    porque: 'Desde a Lei 11.596/2007, o art. 117, IV, fala em "sentença ou acórdão condenatórios recorríveis". O STJ negava a interrupção pelo acórdão meramente confirmatório até o Plenário do STF fixar, no HC 176.473, que o acórdão condenatório sempre interrompe. A resposta depende da orientação vigente quando a prescrição é examinada, e não da data do fato.',
+    faixas: [
+      { de: '2007-11-30', ate: '2020-04-26', k: 'controv', rot: 'Divergência: o STJ negava a interrupção pelo acórdão que só confirma a condenação ou reduz a pena', normas: ['cp117', 'l11596'] },
+      { de: '2020-04-27', ate: null, k: 'juris', rot: 'Interrompe sempre, ainda que mantenha, reduza ou aumente a pena (HC 176.473, Plenário)', normas: ['stf-hc176473', 'cp117'] }
+    ]
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
