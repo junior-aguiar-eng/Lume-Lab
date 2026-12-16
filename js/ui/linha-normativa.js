@@ -33,10 +33,6 @@
       function restaurar() { marcos.forEach(function (m) { datas[m] = PADRAO[m] === null ? hoje : (PADRAO[m] || ''); }); }
       restaurar();
 
-      host.appendChild(h('p', { class: 'ln-aviso' },
-        h('strong', { text: 'Em curadoria. ' }),
-        'Marcos, superações e modulações aguardam revisão humana. Cada fonte mantém o estado de conferência registrado na base normativa.'));
-
       var inputs = {};
       var form = h('fieldset', { class: 'ln-datas' }, h('legend', { text: 'Datas do caso' }),
         h('div', { class: 'ln-campos' }, marcos.map(function (m) {

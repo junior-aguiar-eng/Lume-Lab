@@ -660,7 +660,6 @@ input:not([type]),input[inputmode]{font:inherit;color:var(--ink);background:var(
 .rq-why{font-size:.78rem;line-height:1.4;margin:0 0 4px}
 
 /* ---------- linha do tempo normativa (L1) ---------- */
-.ln-aviso{margin:0 0 14px;padding:9px 13px;border:1px dashed var(--line2);border-radius:var(--r);font-size:.88rem;color:var(--ink2);max-width:90ch}
 .ln-datas{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);padding:12px 16px 14px;margin:0 0 12px}
 .ln-datas legend{font-weight:600;padding:0 6px}
 .ln-campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 16px;margin-bottom:10px}
