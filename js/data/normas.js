@@ -32,7 +32,7 @@
   n('stf-pertinencia', 'STF, pertinência temática na ADI', 'juris', 'Para legitimados especiais, como a confederação sindical, o STF exige relação direta entre as finalidades institucionais do autor e o objeto da impugnação.');
   n('stf-adpf-municipal', 'Orientação do STF sobre ADPF contra lei municipal', 'juris', 'A ADPF é admitida contra lei municipal quando o parâmetro é a Constituição Federal, em razão da ausência de ADI contra lei municipal e da exigência de subsidiariedade.', 'pendente');
   N['stf-adpf-municipal'].ed = 'Conferir precedente de referência antes de citar.';
-  n('stf-recepcao', 'Orientação do STF sobre direito pré-constitucional', 'juris', 'Conflito entre lei anterior à Constituição e o novo texto é questão de recepção ou revogação, não de inconstitucionalidade; não cabe ADI, e a ADPF é a via concentrada.', 'pendente', 'Conferir precedente de referência antes de citar.');
+  n('stf-recepcao', 'STF, ADI 2/DF e ADI 5.565 AgR/DF', 'juris', 'A incompatibilidade material da redação original de lei anterior à Constituição de 1988 com o novo parâmetro é questão de recepção. Não cabe ADI para resolvê-la. A ADPF depende de seus próprios requisitos.');
   n('lei12063', 'Lei 9.868/1999, arts. 12-A a 12-H (Lei 12.063/2009)', 'lei', 'Procedimento da ação direta de inconstitucionalidade por omissão.');
   n('sv10', 'Súmula Vinculante 10', 'sumula', 'Viola a reserva de plenário a decisão de órgão fracionário que afasta a incidência de lei sem declará-la inconstitucional.');
 
@@ -326,14 +326,12 @@
   pend('cpc610', 'Não conferido nesta rodada; dispositivo não determina cálculo.');
   pend('cc1790', 'Cadastrado na C4 do contraste para a leitura literal riscada. Texto exibido a partir do normas.leg.br, sem conferência editorial desta ficha.');
   pend('lei12234', 'A página da Lei 12.234/2010 no Planalto não respondeu. Os efeitos (CP, arts. 109, VI, e 110, §1º) foram conferidos no texto compilado do CP.');
-  pend('stf-perda-objeto', 'Orientação descrita sem precedente identificado; requer indicação de acórdão representativo pelo editor.');
-  pend('stf-pertinencia', 'Orientação descrita sem precedente identificado; requer indicação de acórdão representativo pelo editor.');
   pend('stf-adpf-municipal', 'Orientação descrita sem precedente identificado; requer indicação de acórdão representativo pelo editor.');
   pend('stj-ce304', 'Julgamento iniciado em 5/8/2026 na Corte Especial; nenhum desfecho localizado em busca de 10/12/2026.');
   ['dout-hibrido', 'dout-pf', 'dout-repr', 'dout-comp-nec', 'dout-inexist', 'dout-efeitos-anul', 'est-pmal'].forEach(function (id) { pend(id, 'Posição doutrinária ou nota do modelo: não há fonte oficial a conferir; depende de revisão editorial e indicação de autores.'); });
 
   /* ---- v0.2.1 (10/12/2026): pendências revisadas ---- */
-  F.cpp2 = F.cpp; F.stfPortal = ['STF — Publicação temática (portal oficial)', 'https://portal.stf.jus.br/publicacaotematica/vertema.asp?lei=5235'];
+  F.cpp2 = F.cpp;
   F.l12234 = ['Planalto — Lei 12.234/2010', 'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12234.htm'];
   F.cjf270 = ['CJF — Enunciado 270 (III Jornada de Direito Civil)', 'https://www.cjf.jus.br/enunciados/enunciado/531'];
   /* resolvidas por conferência em fonte oficial */
@@ -341,10 +339,22 @@
   N.cpp319.sint = 'Entre as cautelares diversas da prisão, o inciso II permite restringir o acesso a lugares determinados para evitar novas infrações e o III permite proibir contato com pessoa determinada quando circunstâncias do fato justificam o afastamento.';
   n('cjf-enun270', 'CJF, Enunciado 270 (III Jornada de Direito Civil)', 'doutrina', 'O art. 1.829, I, só assegura concorrência com descendentes na separação convencional ou, na comunhão parcial e na participação final nos aquestos, se houver bens particulares, e a concorrência se restringe a eles.');
   conf('cjf270', ['cjf-enun270']);
-  conf('stfPortal', ['stf-recepcao']);
-  N['stf-recepcao'].ref = 'STF, ADI 2/DF (Pleno, Rel. Min. Paulo Brossard, j. 6/2/1992)';
-  N['stf-recepcao'].obs = 'Precedentes de referência: ADI 2/DF e ADI 5.565 AgR (Pleno, j. 05/09/2022). A ADPF tem fundamento próprio na Lei 9.882/1999.';
-  N['stf-recepcao'].ed = 'Tese localizada em publicação temática do STF. Conferir os inteiros teores da ADI 2/DF e da ADI 5.565 AgR.';
+  /* Controle de constitucionalidade · fundamentos e limites em docs/contraste/ca-controle.md. */
+  function acordaoSTF(id, processo, documento, nota) {
+    var ficha = N[id];
+    ficha.st = 'conferida';
+    ficha.conf = '2026-12-18';
+    ficha.fonte = 'STF, Tribunal Pleno, ' + processo;
+    ficha.url = 'https://jurisprudencia.stf.jus.br/pages/search/' + documento + '/false';
+    ficha.obs = nota;
+  }
+  acordaoSTF('stf-pertinencia', 'ADI 7.907 AgR/DF, j. 30/03/2026, pp. 9–11', 'sjur559687',
+    'Na ADI 7.907 AgR/DF, faltou vínculo entre os fins da confederação e o financiamento eleitoral. Na ADI 7.898/RJ (22/06/2026, p. 13), o impacto do feriado sobre o comércio justificou a legitimidade da autora. O pedido foi julgado improcedente.');
+  acordaoSTF('stf-recepcao', 'ADI 5.565 AgR/DF, j. 05/09/2022, pp. 16–17', 'sjur473118',
+    'O voto do relator remete à ADI 2/DF (06/02/1992). A ADPF exige lesão ou ameaça a preceito fundamental e subsidiariedade. A modulação tributária na ADPF 1.029/RJ (26/03/2025) não define o cabimento da ação.');
+  N['stf-recepcao'].ed = 'ADI 2/DF (sjur114170) com ementa e ata oficiais conferidas. Falta conferir os votos. O link do inteiro teor retornou HTTP 403 em 18/12/2026.';
+  acordaoSTF('stf-perda-objeto', 'ADI 1.302/RN, j. 31/08/2020, pp. 10–14 e 21', 'sjur437420',
+    'Na ADI 1.302/RN, a alteração veio após o voto do relator. A ADI 7.257 ED/SC (10/06/2025, itens 4–6) examina as exceções. Se o conteúdo se repete, verifique o aditamento da inicial (ADI 6.396 AgR-segundo/DF, 02/12/2025). Efeitos concretos residuais podem ser discutidos nas vias ordinárias (ADI 2.571 ED/DF, 22/09/2025).');
   /* súmulas: URL individual de cada enunciado */
   [['stj-sum195', 195], ['stj-sum220', 220], ['stj-sum243', 243], ['stj-sum415', 415], ['stj-sum438', 438], ['stj-sum659', 659]].forEach(function (x) { N[x[0]].url = 'https://scon.stj.jus.br/SCON/sumstj/toc.jsp?sumula=' + x[1] + '.num.'; });
   N['stf-sum497'].url = 'https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30&sumula=2108';
@@ -445,8 +455,6 @@
   });
 
   /* permanecem pendentes, com motivo atualizado */
-  pend('stf-perda-objeto', 'ADI 1.302, Pleno, j. 31/08/2020, e ADI 7.257 ED, Pleno, j. 10/06/2025, itens 4 a 6. Ementas localizadas em pesquisa auxiliar. Falta conferir os acórdãos no STF.');
-  pend('stf-pertinencia', 'ADI 7.907 AgR, Pleno, j. 30/03/2026, publ. 15/04/2026. Ementa localizada em pesquisa auxiliar. Falta conferir o inteiro teor no STF.');
   pend('stf-adpf-municipal', 'Representativos identificados em votos de ministros reproduzidos por terceiros: ADPF 33 (Pleno, DJ 27/10/2006) e ADPF 388 (Pleno, j. 9/3/2016). Acórdãos não abertos no portal do STF.');
   pend('stj-ce304', 'Embargos de divergência na Corte Especial com julgamento iniciado em 5/8/2026. Os espelhos consultados em 13/12/2026 (janeiro a novembro) não confirmaram desfecho. Enquanto isso, o laboratório mantém as duas linhas (REsp 1.760.966/SP e REsp 1.797.365/RS) como controvérsia.');
   pend('dout-hibrido', 'Doutrina. Autor identificado: Francisco José Cahali (atribuição feita por Flávio Tartuce, GenJurídico, 28/2/2020). A corrente majoritária, contrária à reserva, é atribuída a Tartuce, Caio Mário e Maria Helena Diniz. Obras originais não consultadas.');

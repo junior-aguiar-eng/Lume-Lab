@@ -134,7 +134,61 @@ class ContrasteUI(SiteLocal):
                 page.get_by_role('radio', name='Revogado depois').press('Space')
                 expect(page.locator('details.contraste')).to_have_count(0)
                 page.get_by_role('radio', name='Revogação integral de lei permanente').press('Space')
+                expect(page.locator('details.contraste')).to_have_count(0)
+                page.get_by_label('Quem propõe').select_option('pgr')
+                expect(page.locator('details.contraste')).to_have_count(0)
+                page.get_by_role('radio', name='Lei ou ato normativo estadual').press('Space')
                 self.conferir_leituras_ca(page, 'situ', 'não resolve expressamente', 'Ação prejudicada', 'prej', largura)
+                page.get_by_label('Quem propõe').select_option('universal')
+                expect(page.locator('details.contraste')).to_have_count(0)
+
+    def test_controle_via_e_admissibilidade(self):
+        complemento = 'Consulte a situação para verificar a legitimidade, os requisitos da ação e a permanência do objeto.'
+        for largura in (375, 1280):
+            page = self.abrir(largura, 'ca.controle')
+            padrao = {'via': 'concentrada', 'ato': 'lei_federal', 'parametro': 'cf', 'pretensao': 'declarar',
+                      'legitimado': 'universal', 'momento': 'vigente'}
+            for ajuste, via in [
+                ({}, 'ADI'),
+                ({'legitimado': 'confederacao', 'pertinencia': 'ausente'}, 'ADI'),
+                ({'ato': 'lei_estadual', 'legitimado': 'pgr', 'momento': 'revogada', 'revogacao': 'integral'}, 'ADI'),
+                ({'pretensao': 'confirmar'}, 'ADC'),
+                ({'momento': 'anterior_cf88'}, 'ADPF'),
+                ({'ato': 'lei_estadual', 'parametro': 'ce'}, 'REP'),
+                ({'ato': 'lei_estadual', 'parametro': 'ce', 'momento': 'anterior_cf88'}, 'LOCAL'),
+                ({'via': 'difusa', 'orgao': 'stf'}, 'INC'),
+            ]:
+                with self.subTest(largura=largura, ajuste=ajuste):
+                    self.cenario(page, 'ca.controle', {**padrao, **ajuste})
+                    acao = page.locator('[data-res=acao] .kv').inner_text()
+                    tribunal = page.locator('[data-res=competencia] .kv').inner_text()
+                    page.get_by_role('tab', name='Recordação ativa').press('Enter')
+                    questao = page.locator('[data-q="q-acao"]')
+                    expect(questao.locator('legend')).to_have_text('Qual é a ação ou via em análise neste cenário?')
+                    questao.locator(f'input[value="{via}"]').press('Space')
+                    retorno = questao.locator('.rq-fb')
+                    expect(retorno).to_contain_text(f'Correto. {acao}. Competência: {tribunal}.')
+                    if via in ('ADI', 'ADC', 'ADPF'):
+                        expect(retorno).to_contain_text(complemento)
+                    else:
+                        expect(retorno).not_to_contain_text(complemento)
+                    self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), largura)
+                    page.get_by_role('tab', name='Laboratório').press('Enter')
+
+    def test_controle_fichas_do_stf(self):
+        page = self.abrir(375, 'ca.controle')
+        for ficha, registro, apoio in [('stf-pertinencia', 'sjur559687', '7.898/RJ'),
+                                       ('stf-recepcao', 'sjur473118', '1.029/RJ'),
+                                       ('stf-perda-objeto', 'sjur437420', '6.396 AgR-segundo/DF')]:
+            with self.subTest(ficha=ficha):
+                page.evaluate('id => LUME.ui.openNorma(id)', ficha)
+                fonte = page.locator('.drawer .dw-src')
+                expect(fonte.locator('a')).to_have_attribute('href', f'https://jurisprudencia.stf.jus.br/pages/search/{registro}/false')
+                expect(fonte).to_contain_text('18/12/2026')
+                expect(page.locator('.drawer')).to_contain_text(apoio)
+                expect(page.locator('.drawer')).not_to_contain_text('HTTP 403')
+                self.assertTrue(page.locator('.dw-body').evaluate('el => el.scrollWidth <= el.clientWidth'))
+                page.keyboard.press('Escape')
 
     def test_pad_contrastes(self):
         for largura in (375, 1280):

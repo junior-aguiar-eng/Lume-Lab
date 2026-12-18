@@ -647,8 +647,23 @@
     }
     eq(anterior('ca.controle', { legitimado: 'especial' }).indet, true);
     eq(anterior('ca.controle', { momento: 'revogada' }).ressalva, true);
+    var antigo = anterior('ca.controle', { ato: 'lei_estadual', momento: 'revogada', revogacao: 'integral', legitimado: 'universal' });
+    eq([antigo.leg, antigo.situ], ['universal', 'Ação prejudicada']);
     var pad = anterior('ca.pad', { dataCiencia: '2025-12-10', referencia: '2026-04-10', instaurado: false, penalidade: 'advertencia' });
     eq([pad.inicio, pad.duasCiencias, pad.limite], ['2025-12-10', false, '2026-06-08']);
+  });
+  t('Controle', 'curadoria distingue o estado dos contrastes e o das fichas do STF', function () {
+    var ds = L.registry.get('ca.controle').divergencias;
+    eq(ds.map(function (d) { return [d.id, d.situacao, d.st]; }), [
+      ['ctl-pertinencia', 'restricao', 'validada'], ['ctl-recepcao', 'restricao', 'validada'], ['ctl-revogacao', 'integracao', 'validada']
+    ]);
+    ['stf-pertinencia', 'stf-recepcao', 'stf-perda-objeto'].forEach(function (id) {
+      var ficha = L.normas[id];
+      eq(ficha.st, 'conferida', id);
+      eq(!!ficha.pend, false, id);
+      eq(ficha.url.indexOf('https://jurisprudencia.stf.jus.br/'), 0);
+    });
+    eq(/ADI 2\/DF.*403/.test(L.normas['stf-recepcao'].ed), true);
   });
   t('PAD', 'a pergunta de retomada exige instauração tempestiva até a data consultada', function () {
     var m = L.registry.get('ca.pad'), q = m.recall.find(function (item) { return item.id === 'q-140'; });
@@ -985,7 +1000,7 @@
       L.registry.order.forEach(function (id) {
         var m = L.registry.get(id), recall = m.recall || [];
         if (!(m.divergencias || []).length) return;
-        var estados = L.enumerate(m, 600).states;
+        var estados = L.cenariosContraste(m);
         recall.filter(function (q) { return q.leitura === 'lei'; }).forEach(function (q) {
           var par = recall.filter(function (x) { return x.id === q.par; })[0];
           eq(!!par, true, id + '/' + q.id + ' tem par');
@@ -1027,7 +1042,7 @@
       var casos = [
         ['ca.controle', { legitimado: 'confederacao', pertinencia: 'ausente' }, 'q-pert-lei', 'sim', 'q-pert', 'nao'],
         ['ca.controle', { momento: 'anterior_cf88' }, 'q-ant-lei', 'sim', 'q-ant', 'nao'],
-        ['ca.controle', { momento: 'revogada', revogacao: 'integral' }, 'q-prej-lei', 'lacuna', 'q-prej', 'sim'],
+        ['ca.controle', { ato: 'lei_estadual', legitimado: 'pgr', momento: 'revogada', revogacao: 'integral' }, 'q-prej-lei', 'lacuna', 'q-prej', 'sim'],
         ['ca.pad', { instaurado: false, cienciaChefia: true, dataChefia: '2018-08-10' }, 'q-ciencia-lei', 'aberto', 'q-ciencia', 'competente'],
         ['ca.pad', {}, 'q-interrupcao-lei', 'interrompido', 'q-interrupcao', 'integral'],
         ['penal.concurso', {}, 'q-formal-lei', 'faixa', 'q-formal', 'valor'],
@@ -1081,7 +1096,14 @@
       }
       conferir('controle', { legitimado: 'confederacao', pertinencia: 'ausente' }, 'ctl-pertinencia', ['situ']);
       conferir('controle', { momento: 'anterior_cf88', pertinencia: 'ausente' }, 'ctl-recepcao', ['adi']);
-      conferir('controle', { momento: 'revogada', revogacao: 'integral' }, 'ctl-revogacao', ['situ']);
+      var revogada = { ato: 'lei_estadual', legitimado: 'pgr', momento: 'revogada', revogacao: 'integral' };
+      conferir('controle', revogada, 'ctl-revogacao', ['situ']);
+      ['universal', 'especial', 'confederacao', 'nenhum'].forEach(function (legitimado) {
+        conferir('controle', Object.assign({}, revogada, { legitimado: legitimado }));
+      });
+      conferir('controle', Object.assign({}, revogada, { ato: 'lei_federal' }));
+      conferir('controle', Object.assign({}, revogada, { parametro: 'ce' }));
+      conferir('controle', Object.assign({}, revogada, { revogacao: 'ressalva' }));
       conferir('controle', { momento: 'revogada' });
       conferir('controle', { momento: 'anterior_cf88', ato: 'lei_municipal' });
       conferir('controle', { momento: 'anterior_cf88', ato: 'lei_estadual', parametro: 'ce' });

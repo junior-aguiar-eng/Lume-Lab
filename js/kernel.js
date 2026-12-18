@@ -586,6 +586,12 @@
     return { states: out, total: total, sampled: total > cap };
   }
   L.enumerate = enumerate;
+  // A amostra pode omitir recortes raros. Inclua também os cenários declarados para as duas leituras.
+  L.cenariosContraste = function (mod) {
+    var estados = enumerate(mod, 600).states;
+    (mod.tests || []).forEach(function (t) { if (t.lei && t.s) estados.push(t.s); });
+    return estados;
+  };
 
   /* Expressões das visões (fora das regras) que a interface avalia sobre o ambiente do motor. */
   var VKEYS = { a: 1, w: 1 };

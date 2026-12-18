@@ -13,7 +13,7 @@
     return {
       id: 'imprensa-' + ano, title: 'O jornal da associação de moradores',
       facts: 'A associação de moradores de Arvoredo foi intimada a obter licença do Ministério da Justiça para imprimir seu jornal. A exigência vem de lei federal editada em ' + ano + ', ainda aplicada em sua redação original. A controvérsia alcança publicações em todo o país. O procurador-geral da República pretende levar ao STF, em processo objetivo, a incompatibilidade material da exigência com a liberdade de imprensa garantida pela Constituição de 1988. Considere que as ações individuais em curso são insuficientes para sanar a lesão em caráter geral.',
-      state: { via: 'concentrada', ato: 'lei_federal', momento: anterior ? 'anterior_cf88' : 'vigente', parametro: 'cf', pretensao: 'declarar', legitimado: 'universal' },
+      state: { via: 'concentrada', ato: 'lei_federal', momento: anterior ? 'anterior_cf88' : 'vigente', parametro: 'cf', pretensao: 'declarar', legitimado: 'pgr' },
       outcome: { label: 'Qual instrumento o PGR deve empregar no STF?', correct: '$acaoId', options: O([['ADI', 'Ação direta de inconstitucionalidade'], ['ADPF', 'Arguição de descumprimento de preceito fundamental']]) },
       question: 'Qual tese articula o momento da edição da lei com a escolha da via?',
       correct: ['if', ['eq', '$acaoId', 'ADPF'], 'recepcao', 'validade'],
@@ -67,29 +67,29 @@
       { id: 'momento', label: 'Situação do ato', type: 'select', def: 'vigente', options: O([['vigente', 'Em vigor'], ['revogada', 'Revogado depois da propositura'], ['anterior_cf88', 'Anterior à Constituição de 1988, na redação original']]), showWhen: viaC,
         help: 'Compare a edição original com a Constituição de 1988. Reedição, alteração material ou confronto com emenda posterior exigem exame próprio.' },
       { id: 'pretensao', label: 'O que se pede', type: 'select', def: 'declarar', options: O([['declarar', 'Declarar a inconstitucionalidade'], ['confirmar', 'Declarar a constitucionalidade']]), showWhen: ['and', viaC, ['eq', '$ato', 'lei_federal']] },
-      { id: 'legitimado', label: 'Quem propõe', type: 'select', def: 'universal', options: O([['universal', 'Legitimado de rol amplo (Presidente, Mesas do Congresso, PGR, Conselho Federal da OAB, partido)'], ['especial', 'Legitimado que prova pertinência temática (Governador, Mesa de assembleia, entidade de classe nacional)'], ['confederacao', 'Confederação sindical nacional regularmente constituída e representativa'], ['nenhum', 'Sem legitimidade ativa (cidadão, pessoa jurídica comum)']]), showWhen: concentradaSTF },
+      { id: 'legitimado', label: 'Quem propõe', type: 'select', def: 'universal', options: O([['universal', 'Legitimado universal não especificado'], ['pgr', 'Procurador-Geral da República (PGR)'], ['especial', 'Legitimado que prova pertinência temática (Governador, Mesa de assembleia, entidade de classe nacional)'], ['confederacao', 'Confederação sindical nacional regularmente constituída e representativa'], ['nenhum', 'Sem legitimidade ativa (cidadão, pessoa jurídica comum)']]), showWhen: concentradaSTF },
       { id: 'pertinencia', label: 'Vínculo entre a norma e os fins institucionais da confederação', type: 'select', def: 'incerta',
         options: O([['incerta', 'Prova insuficiente ou não informada'], ['presente', 'Vínculo direto comprovado'], ['ausente', 'Ausência comprovada de vínculo']]),
         showWhen: ['and', objetoADI, ['eq', '$momento', 'vigente'], ['eq', '$legitimado', 'confederacao']] },
       { id: 'revogacao', label: 'Como ocorreu a revogação na ADI?', type: 'select', def: 'ressalva',
         options: O([['ressalva', 'Dados insuficientes ou ressalva'], ['integral', 'Revogação integral de lei permanente, comunicada antes do início do julgamento, sem reprodução ou indícios de fraude']]),
-        help: 'Reserve para exame próprio a revogação parcial, a reprodução do conteúdo, os indícios de fraude, a comunicação tardia ou o exaurimento de lei temporária.',
+        help: 'Para comparar as leituras, selecione lei estadual, Constituição Federal e PGR. Reserve para exame próprio a revogação parcial, a reprodução do conteúdo, os indícios de fraude, a comunicação tardia, o exaurimento de lei temporária ou os efeitos concretos residuais.',
         showWhen: ['and', objetoADI, ['eq', '$momento', 'revogada']] },
       { id: 'modulacao', label: 'Modulação de efeitos por dois terços', type: 'bool', def: false, showWhen: concentradaSTF },
       { id: 'orgao', label: 'Quem decide o caso concreto', type: 'select', def: 'fracionario', options: O([['juiz', 'Juiz de primeiro grau'], ['fracionario', 'Órgão fracionário de tribunal (turma ou câmara)'], ['plenario', 'Plenário ou órgão especial do tribunal'], ['stf', 'STF, em recurso extraordinário']]), showWhen: viaD }
     ],
     divergencias: [
-      { id: 'ctl-pertinencia', situacao: 'restricao', st: 'pendente', resultados: ['situ'],
+      { id: 'ctl-pertinencia', situacao: 'restricao', st: 'validada', resultados: ['situ'],
         textos: ['cf:103', 'lei9868:2'], lei: ['cf103', 'lei9868-2'], aplicacao: ['stf-pertinencia'],
         hipotese: 'apenas pelo rol, sem o requisito jurisprudencial',
         porque: 'Os dois incisos IX incluem a confederação sindical. O STF exige também vínculo direto entre seus fins institucionais e a norma impugnada. Aqui a ausência desse vínculo foi comprovada (ADI 7.907 AgR).' },
-      { id: 'ctl-recepcao', situacao: 'restricao', st: 'pendente', resultados: ['adi'],
+      { id: 'ctl-recepcao', situacao: 'restricao', st: 'validada', resultados: ['adi'],
         textos: ['cf:102'], lei: ['cf102-i-a'], aplicacao: ['stf-recepcao', 'lei9882-1', 'lei9882-4'],
         hipotese: 'leitura ampla sem corte temporal, afastada pelo STF',
         porque: 'O art. 102, I, a, menciona a origem federal ou estadual sem explicitar o corte temporal. O STF exclui a ADI contra a redação anterior à Constituição de 1988 por se tratar de recepção (ADI 2 e ADI 5.565 AgR). A ADPF permanece condicionada a seus próprios requisitos.' },
-      { id: 'ctl-revogacao', situacao: 'integracao', st: 'pendente', resultados: ['situ'],
+      { id: 'ctl-revogacao', situacao: 'integracao', st: 'validada', resultados: ['situ'],
         textos: ['cf:102'], lei: ['cf102-i-a'], aplicacao: ['stf-perda-objeto'],
-        porque: 'A Constituição e a Lei 9.868 não especificam o efeito da revogação superveniente. O STF reconhece em regra a perda do objeto da ADI (ADI 1.302). Aqui a lei permanente foi revogada integralmente, com comunicação antes do início do julgamento, sem reprodução do conteúdo ou indícios de fraude. Há exceções (ADI 7.257 ED).' }
+        porque: 'A Constituição e a Lei 9.868 não especificam o efeito da revogação superveniente. O STF reconhece em regra a perda do objeto da ADI (ADI 1.302). Nesta ADI do PGR, a lei estadual permanente foi revogada integralmente, com comunicação antes do início do julgamento, sem reprodução do conteúdo ou indícios de fraude. Há exceções (ADI 7.257 ED).' }
     ],
     rules: [
       {
@@ -118,7 +118,8 @@
         lei: { adiDisponivel: ['or', ['eq', '$acaoId', 'ADI'], ['and', '$anterior', objetoADI]] } },
       { id: 'revogacao-adi', div: 'ctl-revogacao',
         set: { prejudicada: '$revogacaoSimples' },
-        lei: { prejudicada: ['if', '$revogacaoSimples', null, false] } },
+        // Só o contraste exige PGR e lei estadual. A aplicação geral permanece nos estudos anteriores.
+        lei: { prejudicada: ['if', ['and', '$revogacaoSimples', ['eq', '$ato', 'lei_estadual'], ['eq', '$leg', 'pgr']], null, '$revogacaoSimples'] } },
       {
         id: 'admissao', set: {
           ilegit: ['or', '$semLeg', '$impedimentoPert'],
@@ -247,7 +248,10 @@
       { id: 'recall', type: 'recall', title: 'Recordação ativa', rounds: [imprensa(1985), licenca('fracionario'), imprensa(2005), licenca('juiz')] }
     ],
     recall: [
-      { id: 'q-acao', q: 'Que ação ou via cabe neste cenário?', opts: O([['ADI', 'ADI'], ['ADC', 'ADC'], ['ADPF', 'ADPF'], ['REP', 'Representação no TJ'], ['INC', 'Controle incidental'], ['LOCAL', 'Consultar a disciplina estadual da recepção']]), correct: '$acaoId', expl: '{acaoTxt}. Competência: {competencia}.', b: ['cf102-i-a', 'lei9882-1', 'cf125-2'] },
+      { id: 'q-acao', q: 'Qual é a ação ou via em análise neste cenário?', opts: O([['ADI', 'ADI'], ['ADC', 'ADC'], ['ADPF', 'ADPF'], ['REP', 'Representação no TJ'], ['INC', 'Controle incidental'], ['LOCAL', 'Consultar a disciplina estadual da recepção']]), correct: '$acaoId',
+        expl: ['cat', '{acaoTxt}. Competência: {competencia}.',
+          ['if', concentradaSTF, ' Consulte a situação para verificar a legitimidade, os requisitos da ação e a permanência do objeto.', '']],
+        b: ['cf102-i-a', 'lei9882-1', 'cf125-2'] },
       { id: 'q-pert-lei', leitura: 'lei', div: 'ctl-pertinencia', par: 'q-pert', q: 'A confederação sindical não tem vínculo com a matéria impugnada. Só pelo rol dos arts. 103, IX, da CF e 2º, IX, da Lei 9.868, é legitimada?',
         opts: simNao, correct: ['if', '$impedimentoPert', 'nao', 'sim'], expl: 'Os incisos incluem a confederação sindical sem mencionar o vínculo temático.', b: ['cf103', 'lei9868-2'] },
       { id: 'q-pert', div: 'ctl-pertinencia', q: 'Segundo o STF, a confederação sindical pode propor esta ADI se está comprovada a falta de vínculo com a matéria?',
@@ -265,7 +269,7 @@
     tests: [
       { n: 'CTL-1 · ADC não usa a prova de vínculo da ADI', s: { pretensao: 'confirmar', legitimado: 'confederacao', pertinencia: 'ausente' }, e: { ilegit: false, indet: true }, lei: { ilegit: false } },
       { n: 'CTL-1 · ADPF não usa a prova de vínculo da ADI', s: { ato: 'lei_municipal', legitimado: 'confederacao', pertinencia: 'ausente' }, e: { ilegit: false, indet: true }, lei: { ilegit: false } },
-      { n: 'CTL-1 · vínculo não exigido do PGR', s: { legitimado: 'universal', pertinencia: 'ausente' }, e: { ilegit: false, indet: false }, lei: { ilegit: false } },
+      { n: 'CTL-1 · vínculo não exigido do PGR', s: { legitimado: 'pgr', pertinencia: 'ausente' }, e: { ilegit: false, indet: false }, lei: { ilegit: false } },
       { n: 'CTL-2 · lei estadual anterior e CF', s: { ato: 'lei_estadual', momento: 'anterior_cf88' }, e: { acaoId: 'ADPF', adiDisponivel: false }, lei: { acaoId: 'ADPF', adiDisponivel: true } },
       { n: 'CTL-2 · lei municipal fora da ADI nas duas leituras', s: { ato: 'lei_municipal', momento: 'anterior_cf88' }, e: { adiDisponivel: false }, lei: { adiDisponivel: false } },
       { n: 'CTL-2 · lei federal posterior à Constituição', s: { momento: 'vigente' }, e: { adiDisponivel: true }, lei: { adiDisponivel: true } },
@@ -281,7 +285,8 @@
       { n: 'Lei municipal contra a CE: representação no TJ', s: { ato: 'lei_municipal', parametro: 'ce', modulacao: true }, e: { acaoId: 'REP', competencia: 'Tribunal de Justiça do Estado' }, msgs: ['m-rep'], nomsgs: ['m-efeitos', 'm-mod', 'm-mod-adpf'] },
       { n: 'Lei anterior a 1988: ADPF', s: { momento: 'anterior_cf88' }, e: { acaoId: 'ADPF', adiDisponivel: false }, lei: { acaoId: 'ADPF', adiDisponivel: true }, msgs: ['m-ant'] },
       { n: 'Revogação sem detalhes não indica perda do objeto', s: { momento: 'revogada' }, e: { prejudicada: false, indet: true }, msgs: ['m-ressalva'], nomsgs: ['m-prej'] },
-      { n: 'Ato revogado: ação prejudicada', s: { momento: 'revogada', revogacao: 'integral' }, e: { prejudicada: true, admissivel: false, situ: 'Ação prejudicada' }, lei: { prejudicada: null, situ: null }, msgs: ['m-prej'] },
+      { n: 'Revogação integral sem identificação do autor: preserva o resultado sem contraste', s: { momento: 'revogada', revogacao: 'integral' }, e: { prejudicada: true }, lei: { prejudicada: true } },
+      { n: 'CTL-3 · ADI do PGR contra lei estadual revogada integralmente', s: { ato: 'lei_estadual', legitimado: 'pgr', momento: 'revogada', revogacao: 'integral' }, e: { prejudicada: true, admissivel: false, situ: 'Ação prejudicada' }, lei: { prejudicada: null, situ: null }, msgs: ['m-prej'] },
       { n: 'Direito anterior e parâmetro só estadual não levam à ADPF', s: { ato: 'lei_estadual', parametro: 'ce', momento: 'anterior_cf88' }, e: { acaoId: 'LOCAL', indet: true, admissivel: false }, msgs: ['m-local'], nomsgs: ['m-adpf', 'm-ant', 'm-rep'] },
       { n: 'Confederação sem vínculo direto', s: { legitimado: 'confederacao', pertinencia: 'ausente' }, e: { ilegit: true, admissivel: false, situ: 'Inadmissível: falta de pertinência temática' }, lei: { ilegit: false, situ: 'Legitimada pelo rol' }, msgs: ['m-sem-vinculo'], nomsgs: ['m-ilegit', 'm-efeitos'] },
       { n: 'Confederação com vínculo direto', s: { legitimado: 'confederacao', pertinencia: 'presente' }, e: { ilegit: false, indet: false, situ: 'Admissível' } },
