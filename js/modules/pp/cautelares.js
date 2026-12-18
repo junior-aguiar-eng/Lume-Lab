@@ -68,7 +68,7 @@
       { id: 'mariaPenha', label: 'Aplica-se a Lei Maria da Penha', type: 'bool', def: false, showWhen: ['eq', '$provocacao', 'deOficio'],
         help: 'Examine a iniciativa para decretar a preventiva. A concessão de medida protetiva de urgência é outra questão.' },
       { id: 'corrente', label: 'Pedido do MP na audiência de custódia', type: 'select', def: 'estrita', showWhen: ['eq', '$provocacao', 'alternativas'],
-        options: O([['estrita', '5ª Turma · exige pedido específico de prisão'], ['ampla', '6ª Turma · admite provocação cautelar']]),
+        options: O([['estrita', 'Leitura estrita · 5ª Turma, AgRg no HC 1.093.285/SP'], ['ampla', 'Leitura ampla · 6ª Turma, AgRg no HC 1.116.419/DF']]),
         help: 'O MP pede liberdade com cautelares do art. 319. Não há representação policial, outro pedido ou manifestação posterior. A suficiência das alternativas é examinada separadamente.' },
       { id: 'indicios', label: 'Prova da existência do crime e indício suficiente de autoria', type: 'bool', def: true },
       { id: 'periculum', label: 'Perigo gerado pela liberdade', type: 'select', def: 'ordem', options: O([['nenhum', 'Não há'], ['ordem', 'Garantia da ordem pública ou econômica'], ['instrucao', 'Conveniência da instrução criminal'], ['aplicacao', 'Asseguração da aplicação da lei penal']]) },
@@ -83,16 +83,16 @@
       { id: 'diasSemRevisao', label: 'Dias desde a decretação ou a última revisão', type: 'int', def: 30, min: 0, max: 3650, step: 1, probe: [89, 90, 91], showWhen: ['eq', '$exame', 'manutencao'] }
     ],
     divergencias: [
-      { id: 'caut-revisao', situacao: 'interpretacao-conforme', st: 'pendente', resultados: ['rev'],
+      { id: 'caut-revisao', situacao: 'interpretacao-conforme', st: 'validada', resultados: ['rev'],
         textos: ['cpp:316'], lei: ['cpp316'], aplicacao: ['stf-adi6581'],
         porque: 'O texto não indica limite de fase. O STF excluiu a preventiva decorrente de condenação de segundo grau sem trânsito, após o encerramento da cognição plena. Seguem sujeitos a controle os fundamentos da prisão. Não há soltura automática.' },
-      { id: 'caut-iniciativa', situacao: 'restricao', st: 'pendente', resultados: ['decisao', 'motivo'],
+      { id: 'caut-iniciativa', situacao: 'restricao', st: 'validada', resultados: ['decisao', 'motivo'],
         textos: ['lmp:20'], lei: ['lmp20'], aplicacao: ['cpp311', 'cpp282', 'stj-rhc145225', 'stj-sum676'],
         hipotese: 'leitura isolada, afastada pelo STJ',
         porque: 'O art. 20 ainda menciona a iniciativa de ofício. Desde a Lei 13.964/2019, o sistema acusatório exige provocação também na Lei Maria da Penha. Discute-se a prisão preventiva, sem decidir sobre medidas protetivas de urgência.' },
-      { id: 'caut-pedido', situacao: 'controvertida', st: 'pendente', resultados: ['decisao', 'motivo'],
+      { id: 'caut-pedido', situacao: 'controvertida', st: 'validada', resultados: ['decisao', 'motivo'],
         textos: ['cpp:311'], lei: ['cpp311', 'stj-hc1093285', 'stj-hc1095343'], aplicacao: ['stj-hc1116419', 'stj-sum676'],
-        porque: 'A leitura estrita do art. 311 exige pedido de preventiva (5ª Turma). Na corrente selecionada da 6ª Turma, o pedido de cautelares do art. 319 na audiência de custódia já provoca a jurisdição cautelar. A Súmula 676 veda a iniciativa de ofício. Não se localizou uniformização sobre este pedido específico.' }
+        porque: 'A Súmula 676 veda a iniciativa de ofício. No AgRg no HC 1.093.285/SP, a 5ª Turma exigiu pedido específico de preventiva. No AgRg no HC 1.116.419/DF, a 6ª Turma entendeu que o pedido de cautelares do art. 319 na audiência de custódia permitia examinar a prisão. Os demais requisitos continuam exigíveis.' }
     ],
     rules: [
       { id: 'contexto', set: {
@@ -125,10 +125,10 @@
           soDuvida: ['and', '$duvidaIdentidade', ['not', ['and', '$doloso', ['gt', '$penaMaxAnos', 4]]], ['not', '$condenadoDoloso'], ['not', '$violDomestica']]
         }
       },
-      { id: 'm-prov', when: ['not', '$iniciativaOk'], say: [{ k: 'juris', tone: 'alert', t: 'Preventiva não se decreta de ofício', x: 'Desde a Lei 13.964/2019, a decretação, inclusive na conversão do flagrante, exige provocação. Aqui o requerimento ou a representação pede expressamente a prisão preventiva.', b: ['cpp311', 'stj-sum676'] }] },
+      { id: 'm-prov', when: ['not', '$iniciativaOk'], say: [{ k: 'juris', tone: 'alert', t: 'Preventiva não se decreta de ofício', x: 'Neste cenário, nenhum legitimado pediu medida cautelar e a autoridade policial não apresentou representação. Desde a Lei 13.964/2019, o juiz não pode decretar a preventiva nem converter o flagrante em preventiva por iniciativa própria.', b: ['cpp311', 'stj-sum676'] }] },
       { id: 'm-pedido', when: '$alternativas', say: [
-        { k: 'controversia', when: ['not', '$pedidoOk'], t: 'Falta pedido específico de preventiva na leitura estrita', x: 'Para a 5ª Turma, o pedido limitado ao art. 319 não basta. A 6ª Turma admite examinar a prisão nesse caso. A Súmula 676 não resolve expressamente essa diferença.', b: ['cpp311', 'stj-hc1093285', 'stj-hc1095343', 'stj-hc1116419', 'stj-sum676'] },
-        { k: 'controversia', when: '$pedidoOk', t: 'Jurisdição cautelar provocada na corrente da 6ª Turma', x: 'O juiz ainda precisa fundamentar a insuficiência das alternativas e os demais requisitos. A 5ª Turma exige pedido específico de prisão.', b: ['stj-hc1116419', 'stj-hc1093285', 'cpp319'] }
+        { k: 'controversia', when: ['not', '$pedidoOk'], t: 'Falta pedido específico de preventiva na leitura estrita', x: 'No AgRg no HC 1.093.285/SP, a 5ª Turma considerou insuficiente o pedido limitado ao art. 319. A Súmula 676 veda a iniciativa de ofício, mas não especifica o alcance desse pedido.', b: ['cpp311', 'stj-hc1093285', 'stj-hc1095343', 'stj-hc1116419', 'stj-sum676'] },
+        { k: 'controversia', when: '$pedidoOk', t: 'O pedido permite examinar a preventiva na leitura ampla', x: 'No AgRg no HC 1.116.419/DF, a 6ª Turma admitiu que o juiz examinasse a preventiva. Para decretá-la, ele precisa demonstrar por que as alternativas são insuficientes e fundamentar os demais requisitos.', b: ['stj-hc1116419', 'stj-hc1093285', 'cpp319'] }
       ] },
       { id: 'm-fumus', when: ['and', '$provOk', ['not', '$fumus']], say: [{ k: 'lei', tone: 'alert', t: 'Falta fumus comissi delicti', x: 'Sem prova da existência do crime e indício suficiente de autoria, a preventiva não cabe, ainda que haja perigo.', b: ['cpp312'] }] },
       { id: 'm-per', when: ['and', '$provOk', '$fumus', ['not', '$temPeric']], say: [{ k: 'lei', tone: 'alert', t: 'Falta periculum libertatis', x: 'A preventiva exige perigo gerado pelo estado de liberdade: ordem pública ou econômica, instrução ou aplicação da lei penal.', b: ['cpp312'] }] },
@@ -202,8 +202,8 @@
       { id: 'q-fase', div: 'caut-revisao', q: 'Segundo o STF, a revisão periódica incide sobre esta preventiva decorrente da condenação em apelação?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$revisaoIncide', 'sim', 'nao'], expl: 'Encerrada a cognição plena, esse título fica fora do dever periódico. Persiste o controle de legalidade.', b: ['stf-adi6581'] },
       { id: 'q-lmp-lei', leitura: 'lei', div: 'caut-iniciativa', par: 'q-lmp', q: 'O art. 20 isolado admite preventiva de ofício?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$iniciativaOk', 'sim', 'nao'], expl: 'A expressão permanece no texto. É leitura isolada, afastada pelo STJ.', b: ['lmp20'] },
       { id: 'q-lmp', div: 'caut-iniciativa', q: 'Segundo o STJ, o juiz pode decretar essa preventiva por iniciativa própria?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$iniciativaOk', 'sim', 'nao'], expl: 'A Lei Maria da Penha não dispensa provocação para a prisão.', b: ['stj-rhc145225', 'stj-sum676'] },
-      { id: 'q-pedido-lei', leitura: 'lei', div: 'caut-pedido', par: 'q-pedido', q: 'Na leitura estrita do art. 311, pedir só cautelares do art. 319 basta para provocar o exame da preventiva?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$pedidoOk', 'sim', 'nao'], expl: 'A 5ª Turma exige pedido específico de prisão neste caso.', b: ['cpp311', 'stj-hc1093285'] },
-      { id: 'q-pedido', div: 'caut-pedido', q: 'Na corrente da 6ª Turma selecionada, esse pedido basta para provocar o exame da preventiva?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$pedidoOk', 'sim', 'nao'], expl: 'A provocação permite examinar a prisão. Os demais requisitos continuam exigíveis.', b: ['stj-hc1116419'] },
+      { id: 'q-pedido-lei', leitura: 'lei', div: 'caut-pedido', par: 'q-pedido', q: 'Na leitura estrita do art. 311, pedir só cautelares do art. 319 basta para provocar o exame da preventiva?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$pedidoOk', 'sim', 'nao'], expl: 'No AgRg no HC 1.093.285/SP, a 5ª Turma exigiu pedido específico de prisão. O MP pediu apenas medidas alternativas.', b: ['cpp311', 'stj-hc1093285'] },
+      { id: 'q-pedido', div: 'caut-pedido', q: 'Na leitura ampla selecionada, esse pedido basta para provocar o exame da preventiva?', opts: O([['sim', 'Sim'], ['nao', 'Não']]), correct: ['if', '$pedidoOk', 'sim', 'nao'], expl: 'No AgRg no HC 1.116.419/DF, a 6ª Turma considerou suficiente a provocação para examinar a prisão. Os demais requisitos continuam exigíveis.', b: ['stj-hc1116419'] },
       { id: 'q-dec', q: 'Neste caso, a preventiva é cabível?', opts: O([['Cabível', 'Sim'], ['Não cabível', 'Não']]), correct: '$decisaoTxt', expl: 'Primeiro portão que trava: {motivoTxt}.', b: ['cpp312', 'cpp313'] },
       { id: 'q-ofi', q: 'O juiz pode converter o flagrante em preventiva por iniciativa própria?', opts: O([['nao', 'Não'], ['sim', 'Sim']]), correct: 'nao', expl: 'Súmula 676 do STJ.', b: ['stj-sum676'] },
       { id: 'q-rev', q: 'A inobservância da revisão de 90 dias revoga automaticamente a preventiva?', when: ['or', '$revisaoHoje', '$revisaoVencida'], opts: O([['nao', 'Não'], ['sim', 'Sim']]), correct: 'nao', expl: 'O prazo vence no 90º dia. O atraso exige reavaliação judicial e não implica soltura automática nem presume legalidade.', b: ['stf-adi6581'] }
