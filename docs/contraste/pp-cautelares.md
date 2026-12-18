@@ -1,4 +1,79 @@
-# Medidas cautelares no processo penal · C0
+# Prisão preventiva · C0 e curadoria da C5
+
+[Laboratório de Processo Penal](../../js/modules/pp/cautelares.js) · `#pp-cautelares` · [main em e3d35f5](https://github.com/junior-aguiar-eng/Lume-Lab/tree/e3d35f5) · v0.2.72 · 18/12/2026 (UTC).
+
+## Curadoria de CAUT-1 a CAUT-3
+
+**Parecer para decisão do mantenedor.** O [escopo aprovado em 14/12](#decisões-do-mantenedor-em-14122026) orientou a implementação integrada pelo [#59](https://github.com/junior-aguiar-eng/Lume-Lab/pull/59). Os três contrastes mantêm o estado `pendente`. As propostas abaixo preservam as alternativas, os gabaritos e os resultados. Os exemplos são fictícios.
+
+| Decisão proposta | Premissa decisiva | Recordação · referência → aplicação |
+|---|---|---|
+| CAUT-1 · `caut-revisao` · manter `interpretacao-conforme` | A preventiva decorre da condenação em apelação, encerrada a cognição plena, sem trânsito. Incide o dever periódico? | `q-fase-lei` sim → `q-fase` não |
+| CAUT-2 · `caut-iniciativa` · manter `restricao` | Lei Maria da Penha expressamente aplicável e nenhuma provocação. O juiz pode decretar a preventiva de ofício? | `q-lmp-lei` sim, pelo art. 20 isolado → `q-lmp` não |
+| CAUT-3 · `caut-pedido` · manter `controvertida` | Em audiência de custódia, o MP pede liberdade com cautelares do art. 319. Isso basta para o juiz examinar a preventiva? | `q-pedido-lei` não, na leitura estrita → `q-pedido` sim, na corrente ampla selecionada |
+| Explicações | Corrigir a contradição de `m-prov` e atribuir as correntes aos julgados examinados. | Preservar os gabaritos das nove perguntas |
+| Fichas | Conferir cinco sínteses pendentes e completar a referência ao art. 282, § 2º. | Decisão distinta da validação dos contrastes |
+
+### CAUT-1 · O que muda no 91º dia
+
+Em **Manutenção**, marque 91 dias desde a última decisão. Com a apelação ainda pendente ou a ação originária por prerrogativa de foro em curso, as duas leituras indicam atraso. No 89º dia, a revisão está no prazo. No 90º, vence naquele dia. Se a prisão decorrer da condenação em apelação nas condições da tabela, apenas a leitura isolada do [art. 316, parágrafo único, do CPP](https://legis.senado.leg.br/norma/528776/publicacao/34620736) aponta atraso no 91º dia. O resultado aplicado para a revisão é “Inaplicável”.
+
+**Pendência documental da C0 resolvida quanto ao dispositivo.** Comparei as decisões e ementas da [ADI 6.581, DOU de 13/05/2022](https://legis.senado.leg.br/norma/35565743/publicacao/35853811), e da [ADI 6.582, DOU de 22/09/2022](https://legis.senado.leg.br/norma/35565818/publicacao/36361196), nas republicações oficiais. O Plenário do STF julgou ambas em 08/03/2022, rel. Edson Fachin, redator para o acórdão Alexandre de Moraes. Os três comandos coincidem. A comparação não abrange todos os votos.
+
+A interpretação conforme em controle concentrado delimita o dever periódico. O simples envio dos autos ao tribunal não encerra a cognição. Onde o dever incide, a revisão fundamentada é de ofício. Vencido o prazo sem revisão, deve-se instar o juízo competente a reexaminar a legalidade e a atualidade dos fundamentos. O atraso não produz soltura automática nem presume a legalidade da prisão. Por isso, `q-rev` mantém “Não”. Onde o dever periódico cessa, permanece o controle do título cautelar. A simulação não autoriza execução antecipada.
+
+### CAUT-2 · Ausência de provocação
+
+Selecione **Decretação inicial**, iniciativa do próprio juiz e aplicação da Lei Maria da Penha. Com os demais campos no padrão, o [art. 20 da Lei 11.340/2006](https://www2.camara.leg.br/legin/fed/lei/2006/lei-11340-7-agosto-2006-545133-normaatualizada-pl.html), lido isoladamente, admite a iniciativa. O resultado aplicado é “Não cabível”. Os [arts. 282, § 2º, e 311 do CPP](https://legis.senado.leg.br/norma/528776/publicacao/34620736) exigem provocação. A [Súmula 676 do STJ](https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=%40CNOT%3D021208), aprovada pela Terceira Seção em 11/12/2024, abrange a decretação e a conversão do flagrante. O marco legislativo é 23/01/2020, quando entrou em vigor a Lei 13.964/2019.
+
+O [RHC 145.225/RO](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202100978596&dt_publicacao=22/03/2022), 6ª Turma, rel. Rogerio Schietti Cruz, julgado por maioria em 15/02/2022, afasta a iniciativa autônoma mesmo sob a lei especial (item 2). **A Turma manteve a prisão** porque o MP havia solicitado outras cautelares e a maioria entendeu suficiente essa provocação (itens 1 e 3 a 5). O caso concreto se aproxima de CAUT-3. Afastar a iniciativa autônoma não equivale a declarar o art. 20 inconstitucional.
+
+Marcar apenas violência doméstica para garantir medida protetiva (art. 313, III) não seleciona a lei especial. O inciso alcança outros grupos. A concessão da proteção tem disciplina própria. No exercício de Lia, o envio do flagrante não supre a iniciativa, mas a representação policial expressa permite examinar a preventiva mesmo com o silêncio do promotor. Preservar `q-ofi` com “Não”.
+
+### CAUT-3 · A extensão do pedido
+
+Selecione **Custódia · MP pede apenas cautelares do art. 319**. Não há representação policial, outro pedido ou manifestação posterior. A leitura estrita é a referência didática. O art. 311 não resolve expressamente se uma medida mais grave pode substituir a solicitada. A [Terceira Seção no RHC 131.263/GO](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202001850303&dt_publicacao=15/04/2021) vedou a conversão de ofício. A Súmula 676 também veda essa iniciativa. A controvérsia reside em qual manifestação a afasta.
+
+| Inteiro teor consultado no STJ | Razão decisiva e alcance |
+|---|---|
+| [AgRg no HC 1.093.285/SP](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202601676205&dt_publicacao=09/10/2026), 5ª Turma, rel. Messod Azulay Neto, 24/09/2026, itens 6 a 11 | Em violência doméstica contra a mulher, a conversão ultrapassou o pedido. A Turma preservou o relaxamento, as cautelares alternativas e a possibilidade de nova decretação regular. O item 11 invoca a orientação da Terceira Seção em apoio à leitura estrita. |
+| [AgRg no HC 1.095.343/MG](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202601805246&dt_publicacao=09/09/2026), 5ª Turma, mesmo relator, 02/09/2026, itens 4 e 5 | Em investigação sobre arma de fogo, exigir pedido específico protege a separação entre acusar e julgar. A solução estrita também aparece fora da violência doméstica. |
+| [AgRg no HC 1.116.419/DF](https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202603090001&dt_publicacao=21/09/2026), 6ª Turma, rel. Nilsoni de Freitas, 16/09/2026, itens 5 a 9 | Em violência doméstica contra a mulher, a iniciativa do MP permitiu ao juiz escolher a medida. A manutenção da preventiva também dependeu do risco concreto à vítima e da insuficiência das alternativas. |
+
+Os três julgamentos foram unânimes. São decisões de Turma em casos concretos. A leitura estrita encontra apoio relevante na fundamentação do acórdão paulista. O acórdão do DF enfrenta diretamente o mesmo tipo de pedido e admite a solução ampla. A sequência das publicações não demonstra superação. Não identifiquei modulação expressa nos dispositivos examinados nem uniformização específica na pesquisa delimitada abaixo.
+
+Com os demais requisitos presentes, a corrente ampla permite a prisão em tese. **Marque agora que as alternativas bastam.** Ambas as leituras rejeitam a preventiva. Na estrita falta pedido específico. Na ampla falha a subsidiariedade (art. 282, § 6º). O contraste aparece só em `motivo`. A pergunta sobre a provocação continua admitindo respostas diferentes. Ao voltar à corrente estrita, desaparece o contraste. O modelo não cumula CAUT-2 e CAUT-3 e ignora a iniciativa inicial na manutenção.
+
+### Decisões separadas sobre explicações e fichas
+
+**Explicações.** Em `m-prov`, o resultado aplicado rejeita a preventiva de ofício, mas a mensagem diz “Aqui o requerimento ou a representação pede expressamente a prisão preventiva.” Reproduzi a contradição no site compilado a 375 e 1.280 px. Ela ocorre também sem a lei especial. Proponho substituir a mensagem por esta redação.
+
+> Neste cenário, nenhum legitimado pediu medida cautelar e a autoridade policial não apresentou representação. Desde a Lei 13.964/2019, o juiz não pode decretar a preventiva nem converter o flagrante em preventiva por iniciativa própria.
+
+Em `corrente`, `m-pedido`, na explicação do contraste e no par `q-pedido`, vincular cada leitura ao precedente que a ilustra. Usar “Leitura estrita · 5ª Turma, AgRg no HC 1.093.285/SP” e “Leitura ampla · 6ª Turma, AgRg no HC 1.116.419/DF”. Conservar a explicação de que o pedido só abre o exame na segunda leitura. Evitar atribuir às Turmas posição permanente. Em `q-dec`, manter o gabarito de cabimento em tese. Na manutenção, o resultado não obriga a conservar a prisão.
+
+**Fichas.** O [índice de fontes](../README.md#localizar-usos-de-uma-fonte) aponta dez fichas nos contrastes, todas em `pp.cautelares`, sem etapas de casos integrados. Proponho registrar a consulta em 18/12/2026 nas fichas atualizadas.
+
+- Passar de `pendente` a `conferida` a síntese de `lmp20` e as de `stj-rhc145225`, `stj-hc1093285`, `stj-hc1095343` e `stj-hc1116419`. Distinguir no RHC os itens 2 e 3 a 5. Nos agravos, identificar a corrente e a ausência de outro pedido de prisão no cenário didático.
+- Em `cpp282`, a referência atual cita apenas os §§ 4º e 6º. Incluir o § 2º, já presente na lei seca, e resumir a iniciativa das partes e, na investigação, o requerimento do MP ou a representação policial. Preservar a subsidiariedade e o dever de justificar a insuficiência das alternativas.
+- Manter `cpp282`, `cpp311`, `cpp316`, `stj-sum676` e `stf-adi6581` como `conferida`. Preservar o identificador da ADI 6.581 usado na linha do tempo. A ADI 6.582 corrobora o dispositivo e fica documentada aqui.
+
+### Verificação e limites
+
+Em 18/12/2026, comparei os dispositivos legais, o enunciado oficial e os fundamentos pertinentes nos inteiros teores do STJ vinculados acima. O [catálogo da Terceira Seção](https://dadosabertos.web.stj.jus.br/dataset/espelhos-de-acordaos-terceira-secao) ainda terminava no arquivo de novembro de 2026, já incluído na [busca da C0](#verificação-no-motor-e-pendências-separadas). A busca complementar nos portais oficiais e nos espelhos de novembro da [5ª](https://dadosabertos.web.stj.jus.br/dataset/espelhos-de-acordaos-quinta-turma) e da [6ª Turma](https://dadosabertos.web.stj.jus.br/dataset/espelhos-de-acordaos-sexta-turma) não cobre todas as publicações de dezembro. Reexaminar CAUT-3 se houver pronunciamento uniformizador sobre esse pedido. Permanecem fora da decisão o saneamento posterior, a imputação culposa com condenação anterior dolosa e a ampliação do art. 313 no simulador.
+
+**Reprodução técnica.** Em `L.enumerate(mod, 900000)`, executei `L.engine.run` em modo estrito com a leitura padrão e com `leitura: 'lei'`. Comparei o cabimento, o prazo, os campos divergentes de `L.contraste` e os gabaritos aplicáveis das nove perguntas. A grade usa penas de 2, 4 e 8 anos e intervalos de 89, 90 e 91 dias. As 884.736 combinações incluem campos ocultos e não representam casos jurídicos distintos.
+
+| Contraste | Combinações | Campos que mudaram |
+|---|---:|---|
+| CAUT-1 | 147.456 | Apenas `rev` |
+| CAUT-2 | 55.296 | 2.322 com `decisao` e `motivo`, 52.974 só com `motivo` |
+| CAUT-3 | 55.296 | 2.322 com `decisao` e `motivo`, 52.974 só com `motivo` |
+| Nenhum | 626.688 | Nenhum |
+
+Não houve sobreposição de contrastes. Para a implementação, testar também a mensagem de ausência de provocação com e sem lei especial e sua ausência em pedido de alternativas, representação e manutenção. A revisão humana fica registrada no PR conforme a [governança](../governanca.md#curadoria-jurídica).
+
+## Levantamento original da C0
 
 Levantamento de 13/12/2026 sobre [Prisão preventiva](../../js/modules/pp/cautelares.js) (`pp.cautelares`), main `06d36c7`, v0.2.59. **Escopo dos três contrastes aprovado em 14/12/2026.** O STF delimitou a incidência da revisão periódica. O STJ afastou a decretação de ofício na Lei Maria da Penha e há divergência sobre o pedido de cautelares mais brandas. Cada contraste exige uma distinção factual ausente dos controles atuais. As observações sobre o motor abaixo descrevem a versão pesquisada.
 

@@ -15,7 +15,7 @@ Consulte o [estado atual](STATUS.md) para escolher o próximo trabalho. Este ín
 
 O [PR #30](https://github.com/junior-aguiar-eng/Lume-Lab/pull/30) concluiu a verificação técnica de A1 na v0.2.45. A revisão humana das sínteses e das fontes continua aberta. O [PR #29](https://github.com/junior-aguiar-eng/Lume-Lab/pull/29) já incorporou as perguntas pareadas nos quatro módulos de Sucessões.
 
-**Curadoria jurídica do acervo.** O mantenedor validou [PAD-1 e PAD-2](contraste/ca-pad.md#curadoria-de-pad-1-e-pad-2) e aprovou a explicação de `q-sit` para decisões durante a interrupção. O [#87](https://github.com/junior-aguiar-eng/Lume-Lab/pull/87) integrou a implementação. A [curadoria de CTL-1 a CTL-3](contraste/ca-controle.md#curadoria-de-ctl-1-a-ctl-3) foi aprovada pelo mantenedor, inclusive quanto às fichas do STF e à pergunta `q-acao`. Implementação em revisão.
+**Curadoria jurídica do acervo.** O mantenedor validou [PAD-1 e PAD-2](contraste/ca-pad.md#curadoria-de-pad-1-e-pad-2) e aprovou a explicação de `q-sit` para decisões durante a interrupção. O [#87](https://github.com/junior-aguiar-eng/Lume-Lab/pull/87) integrou a implementação. A [curadoria de CTL-1 a CTL-3](contraste/ca-controle.md#curadoria-de-ctl-1-a-ctl-3) foi aprovada pelo mantenedor, inclusive quanto às fichas do STF e à pergunta `q-acao`. O [#91](https://github.com/junior-aguiar-eng/Lume-Lab/pull/91) integrou a implementação. O [parecer de Prisão preventiva](contraste/pp-cautelares.md#curadoria-de-caut-1-a-caut-3) aguarda decisão sobre os três contrastes, as explicações e as fichas.
 
 Situação da [C5](superpowers/plans/2026-12-12-contraste-lei-jurisprudencia.md#c5--expansão-e-treino).
 
