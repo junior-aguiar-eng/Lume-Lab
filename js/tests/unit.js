@@ -652,6 +652,31 @@
     var pad = anterior('ca.pad', { dataCiencia: '2025-12-10', referencia: '2026-04-10', instaurado: false, penalidade: 'advertencia' });
     eq([pad.inicio, pad.duasCiencias, pad.limite], ['2025-12-10', false, '2026-06-08']);
   });
+  t('Prisão preventiva', 'curadoria dos três contrastes e das fichas de iniciativa e pedido', function () {
+    var ds = L.registry.get('pp.cautelares').divergencias;
+    eq(ds.map(function (d) { return [d.id, d.situacao, d.st]; }), [
+      ['caut-revisao', 'interpretacao-conforme', 'validada'], ['caut-iniciativa', 'restricao', 'validada'], ['caut-pedido', 'controvertida', 'validada']
+    ]);
+    ['lmp20', 'cpp282', 'stj-rhc145225', 'stj-hc1093285', 'stj-hc1095343', 'stj-hc1116419'].forEach(function (id) {
+      var ficha = L.normas[id];
+      eq([ficha.st, ficha.conf, !!ficha.pend], ['conferida', '2026-12-18', false], id);
+      eq(ficha.url.indexOf('https://'), 0, id);
+    });
+    eq(L.normas.cpp282.ref, 'CPP, art. 282, §§ 2º, 4º e 6º');
+  });
+  t('Prisão preventiva', 'a explicação de ofício pressupõe ausência de qualquer iniciativa cautelar', function () {
+    var m = L.registry.get('pp.cautelares');
+    function aviso(s) {
+      return L.engine.run(m, s, { strict: true }).msgs.find(function (msg) { return msg.rule === 'm-prov'; });
+    }
+    [true, false].forEach(function (lmp) {
+      var msg = aviso({ provocacao: 'deOficio', mariaPenha: lmp });
+      eq(msg.x.includes('nenhum legitimado pediu medida cautelar'), true);
+      eq(msg.x.includes('não apresentou representação'), true);
+    });
+    ['representacao', 'requerimento', 'alternativas'].forEach(function (p) { eq(!!aviso({ provocacao: p }), false); });
+    eq(!!aviso({ exame: 'manutencao', provocacao: 'deOficio' }), false);
+  });
   t('Controle', 'curadoria distingue o estado dos contrastes e o das fichas do STF', function () {
     var ds = L.registry.get('ca.controle').divergencias;
     eq(ds.map(function (d) { return [d.id, d.situacao, d.st]; }), [

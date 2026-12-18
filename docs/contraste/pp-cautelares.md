@@ -1,12 +1,12 @@
 # Prisão preventiva · C0 e curadoria da C5
 
-[Laboratório de Processo Penal](../../js/modules/pp/cautelares.js) · `#pp-cautelares` · [main em e3d35f5](https://github.com/junior-aguiar-eng/Lume-Lab/tree/e3d35f5) · v0.2.72 · 18/12/2026 (UTC).
+[Laboratório de Processo Penal](../../js/modules/pp/cautelares.js) · `#pp-cautelares` · [base do parecer em e3d35f5](https://github.com/junior-aguiar-eng/Lume-Lab/tree/e3d35f5) · v0.2.72 · 18/12/2026 (UTC).
 
 ## Curadoria de CAUT-1 a CAUT-3
 
-**Parecer para decisão do mantenedor.** O [escopo aprovado em 14/12](#decisões-do-mantenedor-em-14122026) orientou a implementação integrada pelo [#59](https://github.com/junior-aguiar-eng/Lume-Lab/pull/59). Os três contrastes mantêm o estado `pendente`. As propostas abaixo preservam as alternativas, os gabaritos e os resultados. Os exemplos são fictícios.
+**Decisão jurídica de 18/12/2026.** O [escopo aprovado em 14/12](#decisões-do-mantenedor-em-14122026) orientou a implementação integrada pelo [#59](https://github.com/junior-aguiar-eng/Lume-Lab/pull/59). No [parecer #92](https://github.com/junior-aguiar-eng/Lume-Lab/pull/92), o mantenedor `junior-aguiar-eng` aprovou os três recortes e, separadamente, as explicações e as fichas. A [implementação sobre bdb73f3](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fprisao-preventiva-curadoria) registra as divergências como `validada`. Em CAUT-3, a validação recai sobre a apresentação da controvérsia. Os exemplos são fictícios.
 
-| Decisão proposta | Premissa decisiva | Recordação · referência → aplicação |
+| Decisão aprovada | Premissa decisiva | Recordação · referência → aplicação |
 |---|---|---|
 | CAUT-1 · `caut-revisao` · manter `interpretacao-conforme` | A preventiva decorre da condenação em apelação, encerrada a cognição plena, sem trânsito. Incide o dever periódico? | `q-fase-lei` sim → `q-fase` não |
 | CAUT-2 · `caut-iniciativa` · manter `restricao` | Lei Maria da Penha expressamente aplicável e nenhuma provocação. O juiz pode decretar a preventiva de ofício? | `q-lmp-lei` sim, pelo art. 20 isolado → `q-lmp` não |
@@ -46,16 +46,16 @@ Com os demais requisitos presentes, a corrente ampla permite a prisão em tese. 
 
 ### Decisões separadas sobre explicações e fichas
 
-**Explicações.** Em `m-prov`, o resultado aplicado rejeita a preventiva de ofício, mas a mensagem diz “Aqui o requerimento ou a representação pede expressamente a prisão preventiva.” Reproduzi a contradição no site compilado a 375 e 1.280 px. Ela ocorre também sem a lei especial. Proponho substituir a mensagem por esta redação.
+**Explicações.** Antes da correção, em `m-prov`, o resultado aplicado rejeitava a preventiva de ofício, mas a mensagem dizia “Aqui o requerimento ou a representação pede expressamente a prisão preventiva.” Reproduzi a contradição no site compilado a 375 e 1.280 px. Ela ocorria também sem a lei especial. O mantenedor aprovou a seguinte redação.
 
 > Neste cenário, nenhum legitimado pediu medida cautelar e a autoridade policial não apresentou representação. Desde a Lei 13.964/2019, o juiz não pode decretar a preventiva nem converter o flagrante em preventiva por iniciativa própria.
 
 Em `corrente`, `m-pedido`, na explicação do contraste e no par `q-pedido`, vincular cada leitura ao precedente que a ilustra. Usar “Leitura estrita · 5ª Turma, AgRg no HC 1.093.285/SP” e “Leitura ampla · 6ª Turma, AgRg no HC 1.116.419/DF”. Conservar a explicação de que o pedido só abre o exame na segunda leitura. Evitar atribuir às Turmas posição permanente. Em `q-dec`, manter o gabarito de cabimento em tese. Na manutenção, o resultado não obriga a conservar a prisão.
 
-**Fichas.** O [índice de fontes](../README.md#localizar-usos-de-uma-fonte) aponta dez fichas nos contrastes, todas em `pp.cautelares`, sem etapas de casos integrados. Proponho registrar a consulta em 18/12/2026 nas fichas atualizadas.
+**Fichas.** O [índice de fontes](../README.md#localizar-usos-de-uma-fonte) aponta dez fichas nos contrastes, todas em `pp.cautelares`, sem etapas de casos integrados. As seis fichas atualizadas registram a consulta de 18/12/2026.
 
-- Passar de `pendente` a `conferida` a síntese de `lmp20` e as de `stj-rhc145225`, `stj-hc1093285`, `stj-hc1095343` e `stj-hc1116419`. Distinguir no RHC os itens 2 e 3 a 5. Nos agravos, identificar a corrente e a ausência de outro pedido de prisão no cenário didático.
-- Em `cpp282`, a referência atual cita apenas os §§ 4º e 6º. Incluir o § 2º, já presente na lei seca, e resumir a iniciativa das partes e, na investigação, o requerimento do MP ou a representação policial. Preservar a subsidiariedade e o dever de justificar a insuficiência das alternativas.
+- Passaram de `pendente` a `conferida` a síntese de `lmp20` e as de `stj-rhc145225`, `stj-hc1093285`, `stj-hc1095343` e `stj-hc1116419`. O RHC distingue o item 2 dos itens 3 a 5. Nos agravos, a síntese identifica a corrente e a ausência de outro pedido de prisão no cenário didático.
+- Em `cpp282`, a referência aos §§ 4º e 6º passou a incluir o § 2º, já presente na lei seca. A síntese explica a iniciativa das partes e, na investigação, o requerimento do MP ou a representação policial. Preserva a subsidiariedade e o dever de justificar a insuficiência das alternativas.
 - Manter `cpp282`, `cpp311`, `cpp316`, `stj-sum676` e `stf-adi6581` como `conferida`. Preservar o identificador da ADI 6.581 usado na linha do tempo. A ADI 6.582 corrobora o dispositivo e fica documentada aqui.
 
 ### Verificação e limites
@@ -71,7 +71,7 @@ Em 18/12/2026, comparei os dispositivos legais, o enunciado oficial e os fundame
 | CAUT-3 | 55.296 | 2.322 com `decisao` e `motivo`, 52.974 só com `motivo` |
 | Nenhum | 626.688 | Nenhum |
 
-Não houve sobreposição de contrastes. Para a implementação, testar também a mensagem de ausência de provocação com e sem lei especial e sua ausência em pedido de alternativas, representação e manutenção. A revisão humana fica registrada no PR conforme a [governança](../governanca.md#curadoria-jurídica).
+Não houve sobreposição de contrastes. A comparação com a base `bdb73f3` nas mesmas entradas preservou os resultados das duas leituras e os nove gabaritos. Os testes da implementação verificam a mensagem de ausência de provocação com e sem lei especial e sua ausência em pedido de alternativas, representação e manutenção. A recordação de CAUT-3 relaciona cada resposta ao respectivo acórdão. O [registro da decisão no #92](https://github.com/junior-aguiar-eng/Lume-Lab/pull/92) segue a [governança](../governanca.md#curadoria-jurídica).
 
 ## Levantamento original da C0
 

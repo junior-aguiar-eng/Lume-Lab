@@ -178,7 +178,7 @@
   n('stf-hc176473', 'STF, HC 176.473/RR (Plenário, 27/4/2020)', 'juris', 'O acórdão condenatório sempre interrompe a prescrição (CP, art. 117, IV), inclusive quando apenas confirma a condenação, mantendo, reduzindo ou aumentando a pena.', 'conferida', 'Rel. Min. Alexandre de Moraes.');
 
   /* ---- Processo Penal ---- */
-  n('cpp282', 'CPP, art. 282, §§ 4º e 6º', 'lei', 'Descumprida a cautelar, pode haver substituição ou cumulação e, em último caso, preventiva. A insuficiência das alternativas exige fundamentação individualizada.');
+  n('cpp282', 'CPP, art. 282, §§ 2º, 4º e 6º', 'lei', 'O juiz decreta cautelares a requerimento das partes ou, na investigação, por representação policial ou a requerimento do MP. Descumprida a cautelar, pode haver substituição ou cumulação e, em último caso, preventiva. A insuficiência das alternativas exige fundamentação individualizada.');
   n('cpp310', 'CPP, art. 310', 'lei', 'Na audiência de custódia o juiz aprecia o relaxamento, a conversão ou a liberdade provisória. O perigo para a instrução ou para a prova é circunstância que recomenda a conversão (§ 5º, VI). O § 6º exige decisão fundamentada, com exame das circunstâncias dos §§ 2º e 5º e dos critérios do art. 312, § 3º.');
   n('cpp311', 'CPP, art. 311', 'lei', 'A preventiva é decretada pelo juiz a requerimento do MP, do querelante ou do assistente, ou por representação da autoridade policial.');
   n('cpp312', 'CPP, art. 312', 'lei', 'Preventiva: prova da existência do crime, indício suficiente de autoria e perigo gerado pela liberdade, para garantia da ordem pública ou econômica, instrução ou aplicação da lei penal; o descumprimento de cautelar pode justificar a prisão (§ 1º), que exige fatos concretos novos ou contemporâneos (§ 2º).');
@@ -294,20 +294,20 @@
     N[id].fonte = fonte[0]; N[id].url = fonte[1];
     pend(id, 'Texto literal disponível na lei seca. Síntese da ação pauliana aguarda conferência editorial.');
   });
-  n('lmp20', 'Lei 11.340/2006, art. 20', 'lei', 'O texto prevê prisão preventiva do agressor de ofício, a requerimento do MP ou mediante representação policial. O STJ afasta a iniciativa autônoma.');
+  n('lmp20', 'Lei 11.340/2006, art. 20', 'lei', 'O texto prevê prisão preventiva do agressor de ofício, a requerimento do MP ou mediante representação policial. O STJ afasta a iniciativa autônoma para decretar a prisão, inclusive na Lei Maria da Penha.', 'conferida');
   N.lmp20.url = 'https://www2.camara.leg.br/legin/fed/lei/2006/lei-11340-7-agosto-2006-545133-normaatualizada-pl.html';
   N.lmp20.fonte = 'Câmara dos Deputados, Lei Maria da Penha atualizada';
-  pend('lmp20', 'Texto disponível na lei seca. A síntese sobre a iniciativa judicial aguarda conferência editorial.');
+  N.lmp20.conf = '2026-12-18';
   function cautelar(id, ref, sintese, registro, publicacao) {
-    n(id, 'STJ, ' + ref, 'juris', sintese);
+    n(id, 'STJ, ' + ref, 'juris', sintese, 'conferida');
     N[id].url = 'https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=' + registro + '&dt_publicacao=' + publicacao;
     N[id].fonte = 'STJ, inteiro teor publicado em ' + publicacao;
-    pend(id, 'Precedente examinado na C0. A síntese e os limites da provocação aguardam conferência editorial.');
+    N[id].conf = '2026-12-18';
   }
-  cautelar('stj-rhc145225', 'RHC 145.225/RO (6ª T., item 2)', 'A vedação à preventiva de ofício alcança a Lei Maria da Penha. No caso houve pedido de outras cautelares e a prisão foi mantida.', '202100978596', '22/03/2022');
-  cautelar('stj-hc1093285', 'AgRg no HC 1.093.285/SP (5ª T., itens 6 a 10)', 'A conversão excede o pedido do MP limitado a cautelares diversas.', '202601676205', '09/10/2026');
-  cautelar('stj-hc1095343', 'AgRg no HC 1.095.343/MG (5ª T., itens 4 e 5)', 'Pedir apenas cautelares diversas não supre o pedido de preventiva.', '202601805246', '09/09/2026');
-  cautelar('stj-hc1116419', 'AgRg no HC 1.116.419/DF (6ª T., itens 5 e 6)', 'Provocada a jurisdição cautelar, admite-se a escolha fundamentada da preventiva mesmo diante de pedido de cautelares diversas.', '202603090001', '21/09/2026');
+  cautelar('stj-rhc145225', 'RHC 145.225/RO (6ª T., itens 2 a 5)', 'A vedação à preventiva de ofício alcança a Lei Maria da Penha (item 2). A maioria manteve a prisão porque considerou suficiente a provocação do MP ao pedir outras cautelares (itens 3 a 5).', '202100978596', '22/03/2022');
+  cautelar('stj-hc1093285', 'AgRg no HC 1.093.285/SP (5ª T., itens 6 a 10)', 'Na leitura estrita, sem outro pedido de prisão ou representação policial, a conversão do flagrante em preventiva excede o pedido do MP limitado a cautelares diversas, mesmo em violência doméstica contra a mulher.', '202601676205', '09/10/2026');
+  cautelar('stj-hc1095343', 'AgRg no HC 1.095.343/MG (5ª T., itens 4 e 5)', 'Na leitura estrita, pedir apenas cautelares diversas não supre a falta de pedido específico de preventiva ou de representação policial pela prisão.', '202601805246', '09/09/2026');
+  cautelar('stj-hc1116419', 'AgRg no HC 1.116.419/DF (6ª T., itens 5 e 6)', 'Na leitura ampla, o pedido do MP de liberdade com cautelares diversas permite examinar a preventiva mesmo sem pedido de prisão. O juiz deve demonstrar a necessidade da prisão e a insuficiência das alternativas.', '202603090001', '21/09/2026');
   function pauliana(id, ref, sintese, registro, publicacao) {
     n(id, 'STJ, ' + ref, 'juris', sintese);
     N[id].url = 'https://processo.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=' + registro + '&dt_publicacao=' + publicacao;
@@ -492,6 +492,8 @@
     confNL('cf', ['cf220-6']);
     confNL('cp', ['cp10', 'cp180-3']);
     confNL('cpp', ['cpp282', 'cpp310', 'cpp312', 'cpp319']);
+    N.cpp282.conf = '2026-12-18';
+    N.cpp282.fonte = 'Congresso Nacional, Código de Processo Penal, art. 282, §§ 2º, 4º e 6º, conferido na compilação do Senado Federal';
     confNL('l8112', ['l8112-238']);
     confNL('l9605', ['lei9605-art34']);
     N.cpp310.sint = 'Em até 24 horas da prisão, o juiz promove audiência de custódia por videoconferência em tempo real (redação da Lei 15.358/2026; presencial só por força maior, § 13) e decide fundamentadamente pelo relaxamento, pela conversão ou pela liberdade provisória. O perigo para a instrução ou para a prova recomenda a conversão (§ 5º, VI). O § 6º exige decisão fundamentada, com exame das circunstâncias dos §§ 2º e 5º e dos critérios do art. 312, § 3º.';

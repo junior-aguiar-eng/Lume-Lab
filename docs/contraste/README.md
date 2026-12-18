@@ -13,7 +13,7 @@ A [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-L
 
 ## C0 de Processo Penal · escopo aprovado em 14/12/2026
 
-[Medidas cautelares · prisão preventiva](pp-cautelares.md) — CAUT-1 aplica `interpretacao-conforme` sobre o alcance da revisão periódica do art. 316, parágrafo único, do CPP. CAUT-2 trata da iniciativa de ofício no art. 20 da Lei Maria da Penha e CAUT-3 do pedido de cautelares mais brandas. Os campos de fase e título, incidência da lei especial e corrente delimitam o contraste. A falta de revisão não implica revogação automática. O mantenedor aprovou o escopo e os ajustes prévios em 14/12/2026. A v0.2.62 inclui os três contrastes na C5. O [parecer de 18/12](pp-cautelares.md#curadoria-de-caut-1-a-caut-3) submete as sínteses, as explicações e as fichas à revisão do mantenedor.
+[Medidas cautelares · prisão preventiva](pp-cautelares.md) — CAUT-1 aplica `interpretacao-conforme` sobre o alcance da revisão periódica do art. 316, parágrafo único, do CPP. CAUT-2 trata da iniciativa de ofício no art. 20 da Lei Maria da Penha e CAUT-3 do pedido de cautelares mais brandas. Os campos de fase e título, incidência da lei especial e corrente delimitam o contraste. A falta de revisão não implica revogação automática. O mantenedor aprovou o escopo e os ajustes prévios em 14/12/2026. A v0.2.62 inclui os três contrastes na C5. Em 18/12/2026, o mantenedor validou [CAUT-1 a CAUT-3](pp-cautelares.md#curadoria-de-caut-1-a-caut-3) e aprovou as explicações e as fichas no [#92](https://github.com/junior-aguiar-eng/Lume-Lab/pull/92).
 
 ## C0 penal · escopo aprovado em 13/12/2026
 
