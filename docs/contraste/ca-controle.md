@@ -2,18 +2,20 @@
 
 [Laboratório ca.controle](../../js/modules/ca/controle.js) · base do levantamento original `da92236` · v0.2.63 · 13/12/2026 em Fortaleza (14/12 UTC).
 
-**Escopo aprovado em 13/12/2026 (Fortaleza)** pela [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355). Os três contrastes preservam os limites abaixo. A revisão das sínteses aguarda decisão jurídica. Os casos são fictícios. Nenhuma das leituras isoladas serve como orientação para propor a ação.
+**Escopo aprovado em 13/12/2026 (Fortaleza)** pela [decisão do mantenedor no PR #60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355). Os três contrastes preservam os limites abaixo. O mantenedor validou as três sínteses em 18/12/2026. Os casos são fictícios. Nenhuma das leituras isoladas serve como orientação para propor a ação.
 
 ## Curadoria de CTL-1 a CTL-3
 
-**Para validação jurídica do mantenedor · 18/12/2026 (UTC)** · [main em cbb40a8](https://github.com/junior-aguiar-eng/Lume-Lab/tree/cbb40a8) · v0.2.72. O [#60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355) aprovou o escopo, o [#63](https://github.com/junior-aguiar-eng/Lume-Lab/pull/63) ajustou as premissas e o [#64](https://github.com/junior-aguiar-eng/Lume-Lab/pull/64) integrou os contrastes. Este parecer compara as sínteses e os gabaritos atuais de `#ca-controle` com as fontes. Os três contrastes continuam `pendente`.
+**Parecer do [#90](https://github.com/junior-aguiar-eng/Lume-Lab/pull/90) · 18/12/2026 (UTC)** · [main em cbb40a8](https://github.com/junior-aguiar-eng/Lume-Lab/tree/cbb40a8) · v0.2.72. O [#60](https://github.com/junior-aguiar-eng/Lume-Lab/pull/60#issuecomment-7684469355) aprovou o escopo, o [#63](https://github.com/junior-aguiar-eng/Lume-Lab/pull/63) ajustou as premissas e o [#64](https://github.com/junior-aguiar-eng/Lume-Lab/pull/64) integrou os contrastes. Este parecer compara as sínteses e os gabaritos atuais de `#ca-controle` com as fontes.
 
-| Decisão solicitada | Proposta | Resposta pelo texto isolado → aplicação |
+**Decisão jurídica de 18/12/2026.** O mantenedor `junior-aguiar-eng` validou os três contrastes, a atualização das fichas e, em separado, o ajuste de `q-acao`. O [PR de `fix/controle-curadoria` para a main](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fcontrole-curadoria) registra a decisão comunicada ao Codex. O estado `validada` pertence às três divergências. As três fichas de jurisprudência ficam como `conferida`.
+
+| Item aprovado | Decisão e limites | Resposta pelo texto isolado → aplicação |
 |---|---|---|
 | **CTL-1** · `ctl-pertinencia` | Manter `restricao` só para a confederação sindical com ausência comprovada de vínculo em ADI. | Integra o rol → não tem legitimidade para esta ADI. |
 | **CTL-2** · `ctl-recepcao` | Manter `restricao` só quanto à ADI contra a redação original anterior à CF/1988. | Sim, na hipótese didática que só considera a origem da lei → não, trata-se de recepção. |
 | **CTL-3** · `ctl-revogacao` | Manter `integracao` para revogação integral de lei permanente nas condições abaixo. | Sem resposta expressa → ação prejudicada, sem julgamento da validade da norma. |
-| **Recordação ativa** · `q-acao` | Decidir em separado se a pergunta deve distinguir identificação da via e admissibilidade. | Preservar as alternativas e o gabarito de cada cenário. |
+| **Recordação ativa** · `q-acao` | Distinguir a identificação da via da admissibilidade. | Preservar as alternativas e o gabarito de cada cenário. |
 
 ### CTL-1 · A categoria da autora e a prova do vínculo
 
@@ -22,7 +24,7 @@ A [CF, art. 103, IX](https://www2.camara.leg.br/legin/fed/consti/1988/constituic
 - Na [ADI 7.907 AgR/DF](https://jurisprudencia.stf.jus.br/pages/search/sjur559687/false), rel. Alexandre de Moraes, j. 30/03/2026, publ. 15/04/2026, pp. 9–11, os interesses de policiais civis não guardavam relação direta com a disciplina do financiamento eleitoral. A defesa genérica da lisura do processo eleitoral não bastou. O Plenário negou provimento ao agravo por unanimidade.
 - Na [ADI 7.898/RJ](https://jurisprudencia.stf.jus.br/pages/search/sjur567154/false), rel. Cármen Lúcia, j. 22/06/2026, publ. 02/07/2026, p. 13 e ata, o impacto do feriado estadual sobre o comércio justificou a legitimidade da confederação. O pedido foi julgado improcedente. Reconhecer o vínculo permite superar esse requisito, sem antecipar o mérito.
 
-**Aplicação proposta.** No exemplo fictício do comércio e da promoção de docentes, pressupor expressamente que a confederação é regular, representativa e não tem relação com a matéria. Com prova insuficiente, conservar a resposta condicional. Com relação direta demonstrada ou com o PGR, não há esse contraste. Preservar `legitimado=especial` nos estudos antigos. Não transportar a prova específica para ADC, ADPF ou outros legitimados.
+**Aplicação aprovada.** No exemplo fictício do comércio e da promoção de docentes, pressupor expressamente que a confederação é regular, representativa e não tem relação com a matéria. Com prova insuficiente, conservar a resposta condicional. Com relação direta demonstrada ou com o PGR, não há esse contraste. Preservar `legitimado=especial` nos estudos antigos. Não transportar a prova específica para ADC, ADPF ou outros legitimados.
 
 ### CTL-2 · O ano da lei e os requisitos da ADPF
 
@@ -32,7 +34,7 @@ O art. 102, I, “a”, da CF descreve a origem dos atos sujeitos a ADI no STF. 
 - [ADI 5.565 AgR/DF](https://jurisprudencia.stf.jus.br/pages/search/sjur473118/false), rel. Luiz Fux, j. 05/09/2022, publ. 06/12/2022, pp. 16–17 e ata. O voto do relator rejeita decidir em ADI a não recepção do art. 85, II, do CTN e cita a ADI 2. Havia também atos secundários e alteração normativa. O agravo foi desprovido por unanimidade, com ressalvas de três ministros. Usar esse fundamento específico, sem atribuir o desfecho inteiro à questão temporal.
 - [ADPF 1.029/RJ](https://jurisprudencia.stf.jus.br/pages/search/sjur533107/false), rel. Edson Fachin, j. 26/03/2025, publ. 30/05/2025, pp. 36–39 e 212. O voto examina a eficácia dos outros meios diante de normas estaduais anteriores e alterações sucessivas. A modulação a partir da publicação da ata, com ressalvas para processos pendentes e fatos geradores anteriores ou contemporâneos ainda sem pagamento, pertence ao mérito tributário daquele caso. Não cria data de corte para a via de controle.
 
-**Aplicação proposta.** Em `imprensa-1985`, considerar a redação original, a lesão ao art. 220, § 6º, a relevância da controvérsia e a inexistência de outro meio eficaz para saná-la de forma abrangente. A data da intimação não altera o ano da lei. Na versão de 2005, cabe ADI. Fora do exercício guiado, indicar ADPF sob condição. A exclusão da ADI, sozinha, não comprova a subsidiariedade. Preservar as exclusões da lei municipal, do parâmetro exclusivamente estadual e da alteração material posterior no contraste.
+**Aplicação aprovada.** Em `imprensa-1985`, considerar a redação original, a lesão ao art. 220, § 6º, a relevância da controvérsia e a inexistência de outro meio eficaz para saná-la de forma abrangente. A data da intimação não altera o ano da lei. Na versão de 2005, cabe ADI. Fora do exercício guiado, indicar ADPF sob condição. A exclusão da ADI, sozinha, não comprova a subsidiariedade. Preservar as exclusões da lei municipal, do parâmetro exclusivamente estadual e da alteração material posterior no contraste.
 
 ### CTL-3 · Quando a revogação esvazia o objeto
 
@@ -43,24 +45,30 @@ A CF e a Lei 9.868 não dizem expressamente que toda revogação superveniente p
 - [ADI 6.396 AgR-segundo/DF](https://jurisprudencia.stf.jus.br/pages/search/sjur550020/false), rel. Nunes Marques, j. 02/12/2025, publ. 10/12/2025, pp. 7–12. A reprodução do conteúdo em ato posterior exige verificar o aditamento da inicial. A continuidade, por si, não assegura o prosseguimento.
 - Na [ADI 2.571 ED/DF](https://jurisprudencia.stf.jus.br/pages/search/sjur544248/false), rel. André Mendonça, j. 22/09/2025, publ. 08/10/2025, pp. 10–11, o STF distinguiu os efeitos concretos residuais, discutíveis pelas vias ordinárias.
 
-**Aplicação proposta.** Considerar uma ADI do PGR contra lei estadual permanente, integralmente revogada e com a revogação comunicada antes do início do julgamento, sem reprodução da norma ou indícios de fraude. O resultado se limita à perda de objeto. Com ressalvas ou dados insuficientes, manter a análise individual. Não estender a resposta a ADC, ADPF ou representação estadual. Não há decisão de mérito a modular no cenário proposto.
+**Aplicação aprovada.** Considerar uma ADI do PGR contra lei estadual permanente, integralmente revogada e com a revogação comunicada antes do início do julgamento, sem reprodução da norma ou indícios de fraude. O resultado se limita à perda de objeto. Com ressalvas ou dados insuficientes, manter a análise individual. Não estender a resposta a ADC, ADPF ou representação estadual. Não há decisão de mérito a modular no cenário proposto.
 
 ### Decisão separada sobre a recordação ativa
 
-Em `#ca-controle`, escolha a confederação sem vínculo. Em seguida, teste o PGR com revogação integral sem ressalvas. Nos dois cenários, `q-acao` pergunta “Que ação ou via cabe neste cenário?” e aceita “ADI”. O resultado principal explica a ilegitimidade ou a perda do objeto, mas a questão isolada pode sugerir que a ação é admissível. A mesma ambiguidade surge quando a ADPF ainda depende de requisitos.
+Em `#ca-controle`, escolha a confederação sem vínculo. Em seguida, teste o PGR com revogação integral sem ressalvas. Antes do ajuste, nos dois cenários, `q-acao` perguntava “Que ação ou via cabe neste cenário?” e aceitava “ADI”. O resultado principal explica a ilegitimidade ou a perda do objeto, mas a questão isolada pode sugerir que a ação é admissível. A mesma ambiguidade surge quando a ADPF ainda depende de requisitos.
 
-**Redação proposta para `q-acao`**
+**Redação aprovada para `q-acao`**
 
 > Qual é a ação ou via em análise neste cenário?
 
-Manter as alternativas, o identificador e o gabarito. Proponho acrescentar à explicação atual, só na via concentrada perante o STF, a frase “Consulte a situação para verificar a legitimidade, os requisitos da ação e a permanência do objeto.” A mudança não atribui prioridade entre preliminares nem modifica a solução dos exercícios guiados. Testar também uma ADI admissível e manter a explicação atual no controle difuso e na via estadual.
+Manter as alternativas, o identificador e o gabarito. Acrescentar à explicação atual, só na via concentrada perante o STF, a frase “Consulte a situação para verificar a legitimidade, os requisitos da ação e a permanência do objeto.” A mudança não atribui prioridade entre preliminares nem modifica a solução dos exercícios guiados. Testar também uma ADI admissível e manter a explicação atual no controle difuso e na via estadual.
 
 ### Evidência técnica e limites da revisão
 
 - Em 18/12/2026, consultei os dispositivos acima, as [publicações da Lei 9.868](https://legis.senado.leg.br/norma/551744) e [da Lei 9.882](https://legis.senado.leg.br/norma/551758) e os registros do [STF](https://jurisprudencia.stf.jus.br/pages/search). Os julgados citados são do Plenário. As páginas remetem à numeração do inteiro teor indexado pelo STF. A pesquisa auxiliar de ementas na Exordial serviu para localizar precedentes. As referências são sínteses. A consulta foi dirigida aos fundamentos e às ressalvas relevantes. A limitação da ADI 2 está indicada acima.
-- Reproduzi as duas leituras com `L.engine.run` e as entradas de `L.enumerate(mod, 15000)`. Das 13.824 combinações brutas, incluindo campos ocultos, 64 acionaram CTL-1, 768 acionaram CTL-2, 384 acionaram CTL-3 e 12.608 não acionaram contraste. Os pares `q-pert`, `q-ant` e `q-prej` deram as respostas da tabela. A contagem não representa casos jurídicos distintos.
+- No levantamento do #90, reproduzi as duas leituras com `L.engine.run` e as entradas de `L.enumerate(mod, 15000)`. Das 13.824 combinações brutas, incluindo campos ocultos, 64 acionaram CTL-1, 768 acionaram CTL-2, 384 acionaram CTL-3 e 12.608 não acionaram contraste. Os pares `q-pert`, `q-ant` e `q-prej` deram as respostas da tabela. A contagem não representa casos jurídicos distintos.
 - O [índice de fontes](../README.md#localizar-usos-de-uma-fonte) localizou as oito fichas diretas apenas em `ca.controle`, sem etapas de casos integrados. A revisão inclui os dois exercícios de imprensa e os pares de recordação. O material do editor permanece separado da experiência do estudante conforme o [#89](https://github.com/junior-aguiar-eng/Lume-Lab/pull/89).
-- **Proposta sobre as fichas para validação** · Proponho documentar os acórdãos nas fichas `stf-pertinencia` e `stf-perda-objeto` e passar ambas de `pendente` a `conferida` com o recorte acima. Manter `stf-recepcao` como `conferida`, apontar a ADI 5.565 AgR como apoio direto e registrar em `ed` a pendência dos votos da ADI 2. Preservar as cinco fichas legislativas. A eventual validação dos três contrastes exige decisão humana própria. Nenhuma alteração de código, ficha, gabarito, estudo salvo ou estado editorial acompanha o parecer.
+- **Fichas** · `stf-pertinencia` e `stf-perda-objeto` passam de `pendente` a `conferida`. Em `stf-recepcao`, preservada como `conferida`, a ADI 5.565 AgR dá apoio direto ao recorte. O campo editorial `ed` registra a pendência dos votos da ADI 2. As cinco fichas legislativas permanecem iguais.
+
+### Compatibilidade e verificação da implementação
+
+A categoria `universal` dos estudos anteriores não identifica o autor. O seletor agora permite escolher expressamente o PGR (`legitimado=pgr`). Para reproduzir CTL-3, selecione a via concentrada, lei estadual, CF, PGR e revogação integral nas condições aprovadas. Fora desse recorte, o resultado da aplicação permanece igual e o par de perguntas de CTL-3 não aparece. A identificação do PGR é um limite do contraste pedagógico, sem criar requisito geral para perda do objeto.
+
+A comparação com a base do #90 preservou os resultados da aplicação e o gabarito de `q-acao` nas 13.824 combinações anteriores. Com a opção do PGR, `L.enumerate(mod, 20000)` produz 17.280 combinações brutas, incluindo campos ocultos. CTL-1 aparece em 64, CTL-2 em 960 e CTL-3 em 48. Para que os recortes mais específicos continuem disponíveis no sorteio, `L.cenariosContraste` combina a amostra de 600 entradas com os cenários de teste que declaram a leitura literal. O sorteio continua exigindo que as respostas do par sejam diferentes.
 
 ## Levantamento original de escopo
 

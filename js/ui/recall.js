@@ -87,7 +87,7 @@
   var candidatos = {};
   function sortearContraste(mod, store, rnd) {
     if (!candidatos[mod.id]) {
-      candidatos[mod.id] = L.enumerate(mod, 600).states.filter(function (st) {
+      candidatos[mod.id] = L.cenariosContraste(mod).filter(function (st) {
         try {
           var a = L.engine.run(mod, st), b = L.engine.run(mod, st, { leitura: 'lei' });
           return !a.invalid && !b.invalid && contrastaEm(mod, { apl: a, lei: b, divs: b.divs });

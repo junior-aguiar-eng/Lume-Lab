@@ -1,12 +1,12 @@
 # Retomada do LUME Lab
 
-**Conferência de 18/12/2026 (UTC)** · [main em cbb40a8](https://github.com/junior-aguiar-eng/Lume-Lab/commit/cbb40a8) · v0.2.72 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49931238916) · site desligado.
+**Conferência de 18/12/2026 (UTC)** · [main em 6166d4c](https://github.com/junior-aguiar-eng/Lume-Lab/commit/6166d4c) · v0.2.72 · [CI aprovada](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/50327153949) · site desligado.
 
 Antes de editar, confira a [main](https://github.com/junior-aguiar-eng/Lume-Lab/commits/main/) e os [PRs abertos](https://github.com/junior-aguiar-eng/Lume-Lab/pulls). Este registro descreve a revisão indicada acima. Siga o [protocolo de retomada](../CONTRIBUTING.md#continuidade-entre-conversas) se houver commits posteriores.
 
 **ARQ-6C integrada pelo [#81](https://github.com/junior-aguiar-eng/Lume-Lab/pull/81).** O mantenedor aprovou o [experimento](superpowers/plans/2026-12-16-arq6c.md) e adiou a adoção. Preservar o empacotamento atual. Ao reavaliar a expansão, repetir a medição em celular físico antes de propor a mudança.
 
-**Curadoria de Controle em revisão.** O [PR de `docs/curadoria-controle` para a main](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Adocs%2Fcuradoria-controle) submete [CTL-1 a CTL-3](contraste/ca-controle.md#curadoria-de-ctl-1-a-ctl-3), as fichas do STF e a redação de `q-acao` à validação jurídica. Entrega documental sem dependência. Comparadas as duas leituras nas 13.824 combinações de entrada. Na ADI 2/DF, disponíveis a ementa e a ata oficiais. Falta conferir os votos.
+**Controle · curadoria aprovada, implementação em revisão.** Após o [parecer #90](https://github.com/junior-aguiar-eng/Lume-Lab/pull/90), o mantenedor validou [CTL-1 a CTL-3](contraste/ca-controle.md#curadoria-de-ctl-1-a-ctl-3), as fichas do STF e o ajuste de `q-acao`. O [PR de `fix/controle-curadoria` para a main](https://github.com/junior-aguiar-eng/Lume-Lab/pulls?q=is%3Apr+head%3Afix%2Fcontrole-curadoria) não tem outra dependência. O contraste de revogação exige seleção explícita do PGR e lei estadual. As 13.824 combinações anteriores preservam resultados e gabaritos. Na ADI 2/DF, faltam os votos. A ADI 5.565 AgR dá apoio direto à síntese.
 
 **PAD e frentes paralelas integradas.** O [#87](https://github.com/junior-aguiar-eng/Lume-Lab/pull/87) registrou a [validação de PAD-1 e PAD-2](contraste/ca-pad.md#curadoria-de-pad-1-e-pad-2) e corrigiu `q-sit`. PAD-3 segue adiada. O [#88](https://github.com/junior-aguiar-eng/Lume-Lab/pull/88) incluiu as linhas de Prescrição penal. O [#89](https://github.com/junior-aguiar-eng/Lume-Lab/pull/89) reservou os estados de curadoria ao modo editor.
 
@@ -42,8 +42,8 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 
 ## Próxima ação
 
-1. Registrar no PR de Controle a decisão jurídica do mantenedor sobre os três contrastes, as fichas e a pergunta de recordação. Reservar os ajustes aprovados para PR posterior.
-2. Das 25 divergências implementadas, 23 aguardam validação, incluindo as três de Controle. Conferir os limites descritos nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
+1. Conferir a CI e o PR de implementação de Controle antes de decidir a integração.
+2. Com cinco das 25 divergências validadas, restam 20 para revisão jurídica. Conferir os limites descritos nos [levantamentos](contraste/README.md). INV-2 não determina o prazo se há ciência anterior, falta de registro, cancelamento ou conflito de prenotação.
 3. Linhas do tempo: a v0.2.60 implementa L1 (motor e Sucessão legítima) conforme o escopo e as decisões Q-1 a Q-4 aprovados pelo mantenedor em 13/12/2026 ([levantamento](linhas/README.md#3-decisões-do-mantenedor)). A v0.2.63 abre a L2 com Inventário ([PR #58](https://github.com/junior-aguiar-eng/Lume-Lab/pull/58)) e a v0.2.64 inclui Prescrição civil, com a Lei 14.010 como intervalo. A v0.2.65 inclui Recursos e Tutelas provisórias e a v0.2.68, Prisão preventiva. O [#77 do Claude](https://github.com/junior-aguiar-eng/Lume-Lab/pull/77) integrou as conferências do CC/1916 e das Resoluções CNJ 571 e 695. A v0.2.72 inclui Prescrição penal. Resta a ficha do EREsp 1.797.365 e a curadoria humana das faixas. Segue Dosimetria.
 
 ## O que já entrou
@@ -62,7 +62,7 @@ O [PR #45](https://github.com/junior-aguiar-eng/Lume-Lab/pull/45) integrou na ma
 - **Sucessões** · [S1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/9) liga a vocação à partilha. [S2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/10) conecta o Caso Maré aos quatro laboratórios e inclui o desafio. O [PR #13](https://github.com/junior-aguiar-eng/Lume-Lab/pull/13) registra o padrão horizontal.
 - **P1 e exclusão de testes** · O [PR #16](https://github.com/junior-aguiar-eng/Lume-Lab/pull/16) entrou na branch do [PR #15](https://github.com/junior-aguiar-eng/Lume-Lab/pull/15). A integração do #15 levou à main a comparação de fases e prazos por crime e a exclusão de cenários e tentativas. O título do #15 menciona 0.2.37. Os arquivos integrados já indicam 0.2.38.
 - **Contraste** · C0 levantou as divergências. [C1](https://github.com/junior-aguiar-eng/Lume-Lab/pull/11) implementou a leitura literal, [C2](https://github.com/junior-aguiar-eng/Lume-Lab/pull/14) levou o contraste à interface e [C3](https://github.com/junior-aguiar-eng/Lume-Lab/pull/18), à lei seca e à ficha da norma. O [piloto C4](https://github.com/junior-aguiar-eng/Lume-Lab/pull/20) entrou na main. O [PR #24](https://github.com/junior-aguiar-eng/Lume-Lab/pull/24) expandiu o contraste para Sucessão Geral e Testamentária.
-- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/49931238916) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
+- **Verificação técnica** · A [rotina de qualidade da main](https://github.com/junior-aguiar-eng/Lume-Lab/actions/runs/50327153949) corresponde à revisão acima. Consulte o PR de cada frente para ver o resultado do último commit.
 
 ## Pendências e limites
 
